@@ -3158,3 +3158,15 @@ Ejecuta exclusivamente la fase 07.\
 No avances a la fase 08 sin autorización.
 
 ````
+
+## P-MDD-08 · Validación integral de V1
+
+Se ejecutó el [encargo recibido de F08](evidencias/v1/prompt-recibido.md). El [informe de validación](VALIDACION_V1.md) identifica los árboles evaluados, sus resultados y el alcance pendiente.
+
+| Ejecutor | Encargo durante F08 |
+| --- | --- |
+| Agente principal | Preservar V0 y el entorno principal, fijar la candidata, ejecutar suites locales e integración, investigar fallos MDD y documentar resultados por revisión. |
+| Subagente `comparacion` | Revisar F01 y F04–F07. Comparar pruebas, consumidores, artefactos y archivos visuales entre V0 y la candidata. Cotejar los PIM LF/CRLF y reportar la cobertura histórica y RNF-09. |
+| Subagente `principal` | Preparar la adaptación desechable de los runners `principal` y M-01, usando puertos 3106, 18026 y 28005, y verificar que el único cambio del caso V0 corresponda a la sincronización de Pick & Pack. |
+
+Los dos subagentes trabajaron en revisión y preparación. El agente principal ejecutó las suites y todas las operaciones Docker.

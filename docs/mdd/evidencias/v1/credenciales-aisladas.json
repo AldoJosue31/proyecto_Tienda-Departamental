@@ -1,0 +1,7 @@
+{
+  "checkedPrivateVariables": 26,
+  "separateRuns": 4,
+  "allIndependent": true,
+  "envFilesArchived": false,
+  "setup": "scripts/setup-integration.mjs"
+}

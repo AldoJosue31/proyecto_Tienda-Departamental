@@ -1,0 +1,23 @@
+{
+  "completedAt": "2026-11-28T18:05:20.121Z",
+  "passed": true,
+  "project": "mdd-f08-v0-principal",
+  "scope": "Designated synthetic university fixture in principal; no destructive faults or concurrency load",
+  "checks": [
+    {
+      "name": "principal CUSTOMER sees delivered status and ADMIN opens Dashboard and CRM history",
+      "status": "passed",
+      "passed": true,
+      "milliseconds": 19469
+    },
+    {
+      "name": "principal CRM sends a coupon only to the designated inactive group, captures SMTP and redeems then cancels",
+      "status": "passed",
+      "passed": true,
+      "milliseconds": 16215
+    }
+  ],
+  "privacy": {
+    "tracesVideosPasswordsTokensExcluded": true
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "m01": {
+    "journey": {
+      "available": true,
+      "identicalToF05V0": true
+    },
+    "guards": {
+      "available": true,
+      "identicalToF05V0": true
+    }
+  },
+  "m03": {
+    "available": true,
+    "comparedCases": 7,
+    "cases": {
+      "T-M-03-01 · matriz diferencial SQL, HTTP y TypeScript": {
+        "identicalToF06": true
+      },
+      "T-M-03-02 · DTO, roles y límites de persistencia": {
+        "identicalToF06": true
+      },
+      "T-M-03-02 · movimientos, umbral nulo, liberación y commit": {
+        "identicalToF06": true
+      },
+      "T-M-03-02 · competencia real, reserva exacta y replay": {
+        "identicalToF06": true
+      },
+      "T-M-03-02 · expiración confirmada antes de 409": {
+        "identicalToF06": true
+      },
+      "T-M-03-02 · CHECK, UNIQUE y revisión segura en PostgreSQL": {
+        "identicalToF06": true
+      },
+      "T-M-03-02 · reposición y deduplicación mediante RabbitMQ real": {
+        "identicalToF06": true
+      }
+    }
+  }
+}

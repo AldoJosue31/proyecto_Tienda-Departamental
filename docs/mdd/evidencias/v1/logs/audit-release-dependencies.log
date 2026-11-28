@@ -1,0 +1,11 @@
+FAIL production dependency audit auth
+FAIL production dependency audit catalog
+FAIL production dependency audit web
+FAIL production dependency audit inventory
+FAIL production dependency audit pricing
+FAIL production dependency audit orders
+FAIL production dependency audit realtime
+FAIL production dependency audit analytics
+FAIL production dependency audit logistics
+FAIL production dependency audit crm
+FAIL production dependency audit notification

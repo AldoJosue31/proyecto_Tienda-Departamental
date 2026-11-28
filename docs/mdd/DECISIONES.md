@@ -70,3 +70,14 @@ Decisiones del agente principal dentro del [encargo P-MDD-06](PROMPTS.md#p-mdd-0
 | D-07-02 | Congelar el oráculo contra las imágenes originales y probar con Auth real y dos sockets. | Se cotejaron la fila, el mensaje independiente de la cola observadora y la proyección autorizada, con rechazo y recuperación. |
 | D-07-03 | Conservar los conteos de intentos del ensayo ordinario. Añadir un control temporal equivalente en las dos versiones. | Con el barrido de 15 s ambas tuvieron dos intentos. Se mantuvo el intervalo ordinario en el código y en la prueba principal. |
 | D-07-04 | Cambiar únicamente el nombre lógico de la suscripción en una copia y construir las imágenes locales. | El broker mostró ambas colas derivadas y el productor conservó su contrato. Se retiraron los recursos de la copia. [Evidencia](evidencias/f07/README.md) |
+
+## Fase 08 · 28 de noviembre de 2026
+
+| ID | Decisión | Motivo y comprobación |
+| --- | --- | --- |
+| D-08-01 | Fijar V0 y la candidata antes de ejecutar pruebas. | Se conservó la referencia V0 y se exportó la candidata a un directorio desechable. El [registro](evidencias/v1/ejecuciones.json) conserva el commit base, los árboles y las invocaciones. |
+| D-08-02 | Incluir en el contexto Docker web las nueve dependencias de tipos de las pruebas integradas. | El build inicial falló cuando Next.js comprobó importaciones a servicios excluidos. La [corrección](evidencias/v1/reproduccion/candidate-r2.diff) conserva el chequeo y el contenido que el Dockerfile copia a runtime. |
+| D-08-03 | Reusar el gate original y sus fixtures. Dar al recorrido adicional un proyecto y puertos propios. | Los puertos históricos 3005 y 18000 estaban ocupados. La adaptación conserva aserciones y sincronización. Los proyectos de V0 y V1 tienen volúmenes, subredes y credenciales distintos. [Reproducción](evidencias/v1/README.md). |
+| D-08-04 | Reutilizar las mutaciones históricas a partir de las huellas canónicas y el cotejo dirigido de consumidores. | El punto de decisión de M-03 conserva el cálculo, predicado y ruta de bajo stock. F07 añadió a ese consumidor el contrato de publicación. [Identidad](evidencias/v1/identidad-artefactos.json). |
+| D-08-05 | Conservar la auditoría de dependencias fallida en ambas revisiones y mantener fuera de F08 la actualización de dependencias. | Los once lockfiles y los conteos de severidad coincidieron. El fallo preexistente bloquea el pipeline completo de CI. [V0](evidencias/v1/reportes/v0-dependency-security.json) · [V1](evidencias/v1/reportes/v1-dependency-security.json). |
+| D-08-06 | Conservar el fallo de la confirmación visual de entrega y ejecutar por separado los casos que la serie omitió. | V0 y V1 guardaron `DELIVERED` versión 5. El componente idéntico en ambas revisiones oculta el acuse al quedar vacía la lista. Los dos casos restantes aprobaron con sus aserciones existentes. [Contraste](evidencias/v1/principal-entrega-comparacion.json). |

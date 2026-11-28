@@ -1,0 +1,35 @@
+{
+  "completedAt": "2026-11-28T18:08:11.648Z",
+  "passed": false,
+  "project": "mdd-f08-v1-principal",
+  "scope": "Designated synthetic university fixture in principal; no destructive faults or concurrency load",
+  "checks": [
+    {
+      "name": "principal CUSTOMER registers and explicitly confirms email accepted by local SMTP",
+      "status": "passed",
+      "passed": true,
+      "milliseconds": 5645
+    },
+    {
+      "name": "principal CUSTOMER buys online, views tracking and cancels a second purchase through UI",
+      "status": "passed",
+      "passed": true,
+      "milliseconds": 19831
+    },
+    {
+      "name": "principal ADMIN assigns a courier and advances Pendiente to Empacando and Enviado",
+      "status": "passed",
+      "passed": true,
+      "milliseconds": 5291
+    },
+    {
+      "name": "principal EMPLOYEE publishes DEMO, ADMIN sees actual OpenStreetMap tiles, and delivery is confirmed",
+      "status": "failed",
+      "passed": false,
+      "milliseconds": 42749
+    }
+  ],
+  "privacy": {
+    "tracesVideosPasswordsTokensExcluded": true
+  }
+}

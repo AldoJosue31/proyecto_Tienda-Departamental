@@ -1,0 +1,7 @@
+
+> [email-redacted] mdd:transform
+> tsx scripts/mdd/cli.ts transform
+
+unchanged models/psm/M-01.json
+unchanged models/psm/M-03.json
+unchanged models/psm/M-05.json

@@ -1,0 +1,8 @@
+PASS T-M-03-01 · matriz diferencial SQL, HTTP y TypeScript
+PASS T-M-03-02 · DTO, roles y límites de persistencia
+PASS T-M-03-02 · movimientos, umbral nulo, liberación y commit
+PASS T-M-03-02 · competencia real, reserva exacta y replay
+PASS T-M-03-02 · expiración confirmada antes de 409
+PASS T-M-03-02 · CHECK, UNIQUE y revisión segura en PostgreSQL
+PASS T-M-03-02 · reposición y deduplicación mediante RabbitMQ real
+PASS 7 casos reales de Inventory

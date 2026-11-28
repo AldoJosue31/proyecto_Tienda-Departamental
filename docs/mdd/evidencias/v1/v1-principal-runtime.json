@@ -1,0 +1,460 @@
+{
+  "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+  "tree": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe",
+  "project": "mdd-f08-v1-principal",
+  "ports": [
+    "127.0.0.1:18026",
+    "127.0.0.1:28005",
+    "127.0.0.1:3106"
+  ],
+  "started": "2026-11-28T17:54:40.3497606Z",
+  "runtime": [
+    {
+      "id": "911b4bc05f600b1afb274c899162cd0b71bafaacbe668feb7d87cf4bbac0f55a",
+      "service": "analytics-postgres",
+      "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "state": "running",
+      "health": "healthy",
+      "networks": [
+        "mdd-f08-v1-principal_analytics-data",
+        "mdd-f08-v1-principal_analytics-probe"
+      ],
+      "volumes": [
+        "mdd-f08-v1-principal_analytics_postgres_data"
+      ],
+      "ports": {
+        "5432/tcp": null
+      }
+    },
+    {
+      "id": "f8c329858347b76273ea63e7b2821817e88470e190864cbd515a1995cc8708fd",
+      "service": "aplicacion-web",
+      "image": "sha256:bcf2cc849d409f19ccd1197e4e5a69559b12b1c30ebd7dcc440acca705aa59f8",
+      "state": "running",
+      "health": "healthy",
+      "networks": [
+        "mdd-f08-v1-principal_edge"
+      ],
+      "volumes": [],
+      "ports": {
+        "3000/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "3106"
+          }
+        ]
+      }
+    },
+    {
+      "id": "d81c49f5ac5627c5fd6c70b71d75caaaebc72ee2720d44352001d2ebed85ec15",
+      "service": "auth-postgres",
+      "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "state": "running",
+      "health": "healthy",
+      "networks": [
+        "mdd-f08-v1-principal_auth-data",
+        "mdd-f08-v1-principal_auth-probe"
+      ],
+      "volumes": [
+        "mdd-f08-v1-principal_auth_postgres_data"
+      ],
+      "ports": {
+        "5432/tcp": null
+      }
+    },
+    {
+      "id": "41e49c624e7ee54925558d353edef19f8e5cea320062c94c5877f3e7ce0ea880",
+      "service": "catalog-postgres",
+      "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "state": "running",
+      "health": "healthy",
+      "networks": [
+        "mdd-f08-v1-principal_catalog-data",
+        "mdd-f08-v1-principal_catalog-probe"
+      ],
+      "volumes": [
+        "mdd-f08-v1-principal_catalog_postgres_data"
+      ],
+      "ports": {
+        "5432/tcp": null
+      }
+    },
+    {
+      "id": "d42d72e6ee0e39c02c53360fe767c0dca9f2b4cb36a6b06fee11d223bb81c8b5",
+      "service": "catalog-redis",
+      "image": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+      "state": "running",
+      "health": "healthy",
+      "networks": [
+        "mdd-f08-v1-principal_catalog-data"
+      ],
+      "volumes": [
+        "mdd-f08-v1-principal_catalog_redis_data"
+      ],
+      "ports": {
+        "6379/tcp": null
+      }
+    },
+    {
+      "id": "dcfd2fe8ef902f0cd70326a891d40450c0a6b967b3d3d4130e65847aed7bb3f0",
+      "service": "crm-postgres",
+      "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "state": "running",
+      "health": "healthy",
+      "networks": [
+        "mdd-f08-v1-principal_crm-data",
+        "mdd-f08-v1-principal_crm-probe"
+      ],
+      "volumes": [
+        "mdd-f08-v1-principal_crm_postgres_data"
+      ],
+      "ports": {
+        "5432/tcp": null
+      }
+    },
+    {
+      "id": "3bbb03461bdf3c5a3f0d373fb73abb4ad838be932623bd0eec6ea4a5aaf60f4e",
+      "service": "inventory-postgres",
+      "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "state": "running",
+      "health": "healthy",
+      "networks": [
+        "mdd-f08-v1-principal_inventory-data",
+        "mdd-f08-v1-principal_inventory-probe"
+      ],
+      "volumes": [
+        "mdd-f08-v1-principal_inventory_postgres_data"
+      ],
+      "ports": {
+        "5432/tcp": null
+      }
+    },
+    {
+      "id": "c52daa8d8c81c360c878b21fc2f1885ae150106400df78c1270e2bf1ce7539e3",
+      "service": "logistics-postgres",
+      "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "state": "running",
+      "health": "healthy",
+      "networks": [
+        "mdd-f08-v1-principal_logistics-data",
+        "mdd-f08-v1-principal_logistics-probe"
+      ],
+      "volumes": [
+        "mdd-f08-v1-principal_logistics_postgres_data"
+      ],
+      "ports": {
+        "5432/tcp": null
+      }
+    },
+    {
+      "id": "37a12212d070ad2f3889afd531b75b548945109a37db3a8d500bdb69cc083272",
+      "service": "notification-postgres",
+      "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "state": "running",
+      "health": "healthy",
+      "networks": [
+        "mdd-f08-v1-principal_notification-data",
+        "mdd-f08-v1-principal_notification-probe"
+      ],
+      "volumes": [
+        "mdd-f08-v1-principal_notification_postgres_data"
+      ],
+      "ports": {
+        "5432/tcp": null
+      }
+    },
+    {
+      "id": "7ccb52b906172c520fba240d0a2cba98dd01eee0e09087eccfea0509155c5877",
+      "service": "orders-postgres",
+      "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "state": "running",
+      "health": "healthy",
+      "networks": [
+        "mdd-f08-v1-principal_orders-data",
+        "mdd-f08-v1-principal_orders-probe"
+      ],
+      "volumes": [
+        "mdd-f08-v1-principal_orders_postgres_data"
+      ],
+      "ports": {
+        "5432/tcp": null
+      }
+    },
+    {
+      "id": "ec7a7d3fdaba1548f1c677fcbca68f21ffb210efe86f10c4f2ac5ab90c2a2acc",
+      "service": "pasarela-api",
+      "image": "sha256:93393a0fb52ddafe691659dc6dd36143ef3c4d5974ab0bc395468fb15e4ca00b",
+      "state": "running",
+      "health": "healthy",
+      "networks": [
+        "mdd-f08-v1-principal_analytics-internal",
+        "mdd-f08-v1-principal_auth-internal",
+        "mdd-f08-v1-principal_catalog-internal",
+        "mdd-f08-v1-principal_crm-internal",
+        "mdd-f08-v1-principal_edge",
+        "mdd-f08-v1-principal_inventory-internal",
+        "mdd-f08-v1-principal_logistics-internal",
+        "mdd-f08-v1-principal_orders-internal",
+        "mdd-f08-v1-principal_pricing-internal",
+        "mdd-f08-v1-principal_realtime-internal"
+      ],
+      "volumes": [],
+      "ports": {
+        "8000/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "28005"
+          }
+        ]
+      }
+    },
+    {
+      "id": "538813acaddb188a4c832b5506944ad5238721d326a0518f564e6f3a0db00abf",
+      "service": "pricing-postgres",
+      "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "state": "running",
+      "health": "healthy",
+      "networks": [
+        "mdd-f08-v1-principal_pricing-data",
+        "mdd-f08-v1-principal_pricing-probe"
+      ],
+      "volumes": [
+        "mdd-f08-v1-principal_pricing_postgres_data"
+      ],
+      "ports": {
+        "5432/tcp": null
+      }
+    },
+    {
+      "id": "8c2d63681d3704fe0ddd07fa8aa726db3d924d9f12a1602d596e1d4dd9c75fb2",
+      "service": "rabbitmq",
+      "image": "sha256:675e71f68c51d4b6c6f43272a0eb102202af3d80d0e8feb0589cdbe1a13178b9",
+      "state": "running",
+      "health": "healthy",
+      "networks": [
+        "mdd-f08-v1-principal_broker-probe",
+        "mdd-f08-v1-principal_events-internal"
+      ],
+      "volumes": [
+        "mdd-f08-v1-principal_rabbitmq_data"
+      ],
+      "ports": {
+        "15671/tcp": null,
+        "15672/tcp": null,
+        "15691/tcp": null,
+        "15692/tcp": null,
+        "25672/tcp": null,
+        "4369/tcp": null,
+        "5671/tcp": null,
+        "5672/tcp": null
+      }
+    },
+    {
+      "id": "192a4eed8d2cc0abd1d442bda9988eef4a871d3b69c147de445fa99f120623f3",
+      "service": "servicio-analitica",
+      "image": "sha256:3eb51b5afbad3c4907e65b7e0107f80e81831a5a553db728c83cfff0450f0407",
+      "state": "running",
+      "health": "healthy",
+      "networks": [
+        "mdd-f08-v1-principal_analytics-data",
+        "mdd-f08-v1-principal_analytics-internal",
+        "mdd-f08-v1-principal_analytics-probe",
+        "mdd-f08-v1-principal_auth-internal",
+        "mdd-f08-v1-principal_catalog-internal",
+        "mdd-f08-v1-principal_events-internal",
+        "mdd-f08-v1-principal_inventory-internal",
+        "mdd-f08-v1-principal_orders-internal"
+      ],
+      "volumes": [],
+      "ports": {
+        "3007/tcp": null
+      }
+    },
+    {
+      "id": "643b3eb131209d32ac06d6d559feecf8439f3775bc0734e9bd961ced29a15cf2",
+      "service": "servicio-autenticacion",
+      "image": "sha256:c23c1661dcb7d4f2337f903269dfea00aee6d9c8f43c7cbc6f6099863cef2d54",
+      "state": "running",
+      "health": "healthy",
+      "networks": [
+        "mdd-f08-v1-principal_auth-data",
+        "mdd-f08-v1-principal_auth-internal",
+        "mdd-f08-v1-principal_auth-probe",
+        "mdd-f08-v1-principal_events-internal"
+      ],
+      "volumes": [],
+      "ports": {
+        "3001/tcp": null
+      }
+    },
+    {
+      "id": "96794366a83b045d1fb284028989ebfffaa9ccce36aa79318b7adb1c273e1477",
+      "service": "servicio-catalogo",
+      "image": "sha256:2ec77af43ad8219e7abb81cef906f7c5760981b44abb8dfcebee472aa5096e8e",
+      "state": "running",
+      "health": "healthy",
+      "networks": [
+        "mdd-f08-v1-principal_auth-internal",
+        "mdd-f08-v1-principal_catalog-data",
+        "mdd-f08-v1-principal_catalog-internal",
+        "mdd-f08-v1-principal_catalog-probe"
+      ],
+      "volumes": [],
+      "ports": {
+        "3002/tcp": null
+      }
+    },
+    {
+      "id": "1ca66e3d35be6ef246409bca8264cd19b0f11606121a74714008eaf5b2d87390",
+      "service": "servicio-clientes",
+      "image": "sha256:0a7f3f1b05bb83812f477b8b4b1ab983fa2163af6cf5f947d69565785215d9a3",
+      "state": "running",
+      "health": "healthy",
+      "networks": [
+        "mdd-f08-v1-principal_auth-internal",
+        "mdd-f08-v1-principal_crm-data",
+        "mdd-f08-v1-principal_crm-internal",
+        "mdd-f08-v1-principal_crm-probe",
+        "mdd-f08-v1-principal_events-internal",
+        "mdd-f08-v1-principal_orders-internal",
+        "mdd-f08-v1-principal_pricing-internal"
+      ],
+      "volumes": [],
+      "ports": {
+        "3009/tcp": null
+      }
+    },
+    {
+      "id": "87ec0a62bd0d659c15e9443a8adc6c97e8f1c49fed79a6d7651ee0067af7ec4d",
+      "service": "servicio-inventario",
+      "image": "sha256:c458cb76539fe24440fa049f3b816ecf257003f1e8324836ea83c78c72381f0a",
+      "state": "running",
+      "health": "healthy",
+      "networks": [
+        "mdd-f08-v1-principal_auth-internal",
+        "mdd-f08-v1-principal_events-internal",
+        "mdd-f08-v1-principal_inventory-data",
+        "mdd-f08-v1-principal_inventory-internal",
+        "mdd-f08-v1-principal_inventory-probe"
+      ],
+      "volumes": [],
+      "ports": {
+        "3003/tcp": null
+      }
+    },
+    {
+      "id": "db83618b78b3eed289aae9a8ee29824e2db6c0927a6dc2645ab81c507160683f",
+      "service": "servicio-logistica",
+      "image": "sha256:d7a9274d5c3b15822f2fe2504c0a1709b963c023c21542341d6be68de401d051",
+      "state": "running",
+      "health": "healthy",
+      "networks": [
+        "mdd-f08-v1-principal_auth-internal",
+        "mdd-f08-v1-principal_events-internal",
+        "mdd-f08-v1-principal_logistics-data",
+        "mdd-f08-v1-principal_logistics-internal",
+        "mdd-f08-v1-principal_logistics-probe"
+      ],
+      "volumes": [],
+      "ports": {
+        "3008/tcp": null
+      }
+    },
+    {
+      "id": "ea8dbd10eecbe3e49d6af7e991751ef520af92d02495000a7740081ca0db3f96",
+      "service": "servicio-notificaciones",
+      "image": "sha256:07b461066dd5740f57ce3f05b97f4db306839cb4dc567a7681f85e6435a38681",
+      "state": "running",
+      "health": "healthy",
+      "networks": [
+        "mdd-f08-v1-principal_auth-internal",
+        "mdd-f08-v1-principal_events-internal",
+        "mdd-f08-v1-principal_notification-data",
+        "mdd-f08-v1-principal_notification-egress",
+        "mdd-f08-v1-principal_notification-internal",
+        "mdd-f08-v1-principal_notification-probe"
+      ],
+      "volumes": [],
+      "ports": {
+        "3010/tcp": null
+      }
+    },
+    {
+      "id": "2065f464c10aa77917f38bf73bebe8edb32cf9cc4032848ae4369dffd62ddad9",
+      "service": "servicio-pedidos",
+      "image": "sha256:1e7949079bc65839ccd803dda06301f3db5437f4890cdea6d89c6c4f93849668",
+      "state": "running",
+      "health": "healthy",
+      "networks": [
+        "mdd-f08-v1-principal_auth-internal",
+        "mdd-f08-v1-principal_catalog-internal",
+        "mdd-f08-v1-principal_events-internal",
+        "mdd-f08-v1-principal_inventory-internal",
+        "mdd-f08-v1-principal_logistics-internal",
+        "mdd-f08-v1-principal_orders-data",
+        "mdd-f08-v1-principal_orders-internal",
+        "mdd-f08-v1-principal_orders-probe",
+        "mdd-f08-v1-principal_pricing-internal"
+      ],
+      "volumes": [],
+      "ports": {
+        "3005/tcp": null
+      }
+    },
+    {
+      "id": "a845a791c75f701fd702213e0406dba0d9686bc675bb568482e411fd1ec201df",
+      "service": "servicio-precios",
+      "image": "sha256:b14da4067eaaae75e4e334bcf83920baf41e50af5f91ddc8965f37c2be7ffc23",
+      "state": "running",
+      "health": "healthy",
+      "networks": [
+        "mdd-f08-v1-principal_auth-internal",
+        "mdd-f08-v1-principal_catalog-internal",
+        "mdd-f08-v1-principal_events-internal",
+        "mdd-f08-v1-principal_orders-internal",
+        "mdd-f08-v1-principal_pricing-data",
+        "mdd-f08-v1-principal_pricing-internal",
+        "mdd-f08-v1-principal_pricing-probe"
+      ],
+      "volumes": [],
+      "ports": {
+        "3004/tcp": null
+      }
+    },
+    {
+      "id": "f4d82076c7e02cdfca1486b47b9cfd0da57c78e14687612b361be2ec55e7de9f",
+      "service": "servicio-tiempo-real",
+      "image": "sha256:1190710834beb84bbbb5679f5fcd4c9e7b9f763a2a7c3f6bb1e8814f4adeb711",
+      "state": "running",
+      "health": "healthy",
+      "networks": [
+        "mdd-f08-v1-principal_auth-internal",
+        "mdd-f08-v1-principal_events-internal",
+        "mdd-f08-v1-principal_realtime-internal"
+      ],
+      "volumes": [],
+      "ports": {
+        "3006/tcp": null
+      }
+    },
+    {
+      "id": "1aa230b83e7e4dc2d738cf3c7b0407350d3485a594603a6cda5b84c799f9b0ad",
+      "service": "smtp-capture",
+      "image": "sha256:b1f1be18af530d939a11ee8820b379e0c88eeec204d904bfad68862adced3a5a",
+      "state": "running",
+      "health": "healthy",
+      "networks": [
+        "mdd-f08-v1-principal_notification-egress"
+      ],
+      "volumes": [],
+      "ports": {
+        "8025/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "18026"
+          }
+        ]
+      }
+    }
+  ]
+}

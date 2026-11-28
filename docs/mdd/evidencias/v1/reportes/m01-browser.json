@@ -1,0 +1,23 @@
+{
+  "completedAt": "2026-11-28T17:59:02.912Z",
+  "passed": true,
+  "project": "mdd-f08-v1-principal",
+  "scope": "Playwright, HTTP, PostgreSQL y publicación confirmada en el Compose desechable de F05",
+  "checks": [
+    {
+      "name": "preparación y despacho en navegador, entrega asignada y efectos confirmados",
+      "status": "passed",
+      "passed": true,
+      "milliseconds": 13846
+    },
+    {
+      "name": "guardias, concurrencia y cancelación sin efectos duplicados",
+      "status": "passed",
+      "passed": true,
+      "milliseconds": 9725
+    }
+  ],
+  "privacy": {
+    "tracesVideosPasswordsTokensExcluded": true
+  }
+}

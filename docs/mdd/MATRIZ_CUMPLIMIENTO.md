@@ -1,6 +1,6 @@
 # Matriz de cumplimiento académico
 
-Seguimiento actualizado en Fase 07 a partir del [encargo de auditoría](PROMPTS.md#p-aud-01--auditoría-técnica-original), de la [evaluación previa](../../AUDITORIA_TECNICA.md#17-matriz-de-cumplimiento-académico) y de la [ejecución V0](evidencias/v0/README.md). **Parcial** indica evidencia con un requisito académico abierto. **Pendiente** indica que falta la demostración solicitada. El cierre exige evidencia identificada por revisión y ligada a la fase.
+Seguimiento actualizado en Fase 08 a partir del [encargo de auditoría](PROMPTS.md#p-aud-01--auditoría-técnica-original), de la [evaluación previa](../../AUDITORIA_TECNICA.md#17-matriz-de-cumplimiento-académico) y de las ejecuciones de [V0](evidencias/v0/README.md) y [V1](VALIDACION_V1.md). **Parcial** indica evidencia con un requisito académico abierto. **Pendiente** indica que falta la demostración solicitada. El cierre exige evidencia identificada por revisión y ligada a la fase.
 
 | ID | Requisito académico | Estado y evidencia de partida | Entrega pendiente y criterio de cierre | Fases | Herramienta prevista | Complejidad / prioridad |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -16,3 +16,13 @@ Seguimiento actualizado en Fase 07 a partir del [encargo de auditoría](PROMPTS.
 | AC-10 | Controlar y autorizar nuevas versiones | Parcial. [CI vigente](../../.github/workflows/ci.yml) y criterio de [autorización](DECISIONES.md). | Acta con criterios, evidencia, revisión candidata y decisión humana. | 13, 15 | CI, artefactos y acta | Media / Alta |
 | AC-11 | Documentar prompts, scripts, procesos, decisiones y resultados | Parcial. [Prompts](PROMPTS.md), [bitácora](BITACORA.md) y [decisiones](DECISIONES.md) actualizados con los encargos y decisiones de F04–07. [Infraestructura](INFRAESTRUCTURA_MDD.md), [Pick & Pack](PILOTO_M01_PICK_PACK.md) e [Inventory](PILOTO_M03_INVENTORY.md) enlazan las verificaciones, junto con el [expediente arquitectónico](PILOTO_M05_RABBITMQ_REALTIME.md). | Mantener el expediente por fase con entradas, invocaciones, salidas y guía de reproducción. | 00–15 | Markdown y reportes sanitizados | Media / Alta |
 | AC-12 | Presentar el proyecto profesionalmente en GitHub | Parcial. [README](../../README.md) y [documentación existente](../README.md). | Preparar navegación académica, demostración y evidencia verificables. Toda publicación requiere autorización correspondiente. | 14–15 | Markdown, diagramas, GitHub Actions | Baja / Media |
+
+## Evidencia añadida en Fase 08
+
+| Requisitos | Resultado acumulado |
+| --- | --- |
+| AC-01 y AC-02 | Los tres modelos, transformaciones y salidas canónicas se verificaron. Los cuatro módulos participaron en la aplicación integrada y los ensayos de mutación previos se cotejaron por huella. [Validación MDD](VALIDACION_V1.md#5-verificación-mdd). |
+| AC-03 y AC-11 | Se registraron el encargo, las dos delegaciones, los comandos, las revisiones, la corrección de empaquetado y el expediente reproducible. [Prompts](PROMPTS.md#p-mdd-08--validación-integral-de-v1) · [Evidencia](evidencias/v1/README.md). |
+| AC-04 y AC-07 | Se ejecutaron las suites web y de los diez servicios, el build con la corrección, la certificación aislada y los recorridos existentes. La situación exacta de CI y del navegador queda en el [dictamen](VALIDACION_V1.md#18-dictamen-técnico). |
+| AC-06 | Se ejercitaron recorridos existentes con cliente, empleado y administrador sintéticos. Los guiones académicos de simulación siguen en F10. [Playwright](VALIDACION_V1.md#10-resultados-playwright-e-interfaz). |
+| AC-09 y AC-10 | F08 aporta el contraste V0/V1 y los árboles del candidato. El refactor, la comparación con V2 y la autorización humana conservan sus fases previstas. [Matriz](evidencias/v1/MATRIZ_V0_V1.md). |

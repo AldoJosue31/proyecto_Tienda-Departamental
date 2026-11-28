@@ -1,0 +1,133 @@
+param(
+  [ValidateSet('v0','v1')][string]$Revision,
+  [ValidateSet('prepare','build','run')][string]$Action,
+  [string]$Repository,
+  [switch]$RepeatPrincipal
+)
+$ErrorActionPreference='Stop'
+$phase=Split-Path -Parent $PSScriptRoot
+$folder=if($Revision -eq 'v0'){'v0'}elseif($RepeatPrincipal){'v1-principal-repeat'}else{'v1-principal'}
+$runLabel=if($RepeatPrincipal){'v1-repeat'}else{$Revision}
+$root=Join-Path $phase $folder
+$project="mdd-f08-$Revision-principal"
+$networkPrefix=if($Revision -eq 'v0'){'10.246'}else{'10.244'}
+$candidate='5c65a41f3ac7e6525b5f5a77033e2007c44a9d28'
+$sha=if($Revision -eq 'v0'){'fc297e3c514cd2f0134bfc637f2a018aa6565f75'}else{$candidate}
+$tree=if($Revision -eq 'v0'){'abf1f8b5b6d6940bf5f6999b59a99a5a15783437'}else{(Get-Content "$phase/candidate-r2-tree.txt" -Raw).Trim()}
+$logs=Join-Path $phase 'logs'
+$aux=Join-Path $PSScriptRoot 'principal.mjs'
+$integrationImages=Join-Path $phase 'src/run/images.yaml'
+$subnets=Join-Path $phase 'src/run/subnets.yaml'
+$topology=Join-Path $PSScriptRoot 'principal-overlay.yaml'
+$changedServices=@('aplicacion-web','servicio-inventario','servicio-logistica','servicio-tiempo-real')
+$commonChanged=@('services/auth-service','services/catalog-service','services/pricing-service','services/orders-service','services/analytics-service','services/crm-service','services/notification-service','infra')
+function Invoke-Recorded([string]$id,[scriptblock]$invocation) {
+  $start=[DateTime]::UtcNow
+  & $invocation *> "$logs/$id.raw"
+  $code=$LASTEXITCODE
+  $code | Set-Content "$logs/$id.exit"
+  [ordered]@{id=$id;project=$project;commitBase=$sha;tree=$tree;start=$start.ToString('o');milliseconds=[math]::Round(([DateTime]::UtcNow-$start).TotalMilliseconds);exitCode=$code} | ConvertTo-Json -Compress | Add-Content "$phase/principal-commands.jsonl"
+  return $code
+}
+if($Action -eq 'prepare'){
+  if(!(Test-Path "$root/package.json")){
+    New-Item -ItemType Directory -Path $root | Out-Null
+    git -C $Repository archive --format=tar --output="$phase/$folder.tar" $sha
+    if($LASTEXITCODE){throw 'Could not archive requested revision'}
+    tar -xf "$phase/$folder.tar" -C $root
+    if($LASTEXITCODE){throw 'Could not extract requested revision'}
+  }
+  if(!(Test-Path "$root/node_modules")){
+    git -C $Repository diff --quiet $sha $candidate -- package-lock.json
+    if($LASTEXITCODE){throw 'Cannot share dependency tree across differing locks'}
+    New-Item -ItemType Junction -Path "$root/node_modules" -Target "$phase/src/node_modules" | Out-Null
+  }
+  if(!(Test-Path "$root/.env.f08-principal")){
+    if((Invoke-Recorded "$runLabel-principal-configure" { node $aux configure $root $project }) -ne 0){throw 'Could not configure project'}
+  }
+  New-Item -ItemType Directory -Path "$root/run" -Force | Out-Null
+  (Get-Content $subnets -Raw).Replace('10.242',$networkPrefix) | Set-Content -Encoding ascii "$root/run/subnets.yaml"
+  Copy-Item -LiteralPath $topology -Destination "$root/run/ports.yaml"
+  if($Revision -eq 'v0'){
+    git -C $Repository diff --quiet $sha $candidate -- @commonChanged
+    if($LASTEXITCODE){throw 'Support build context changed across revisions'}
+    $imageSpec=Get-Content $integrationImages -Raw
+    foreach($svc in $changedServices){$imageSpec=$imageSpec.Replace("v1-5c65a41-8ae0d8f8-$($svc):","v0-fc297e3-8ae0d8f8-$($svc):")}
+    $imageSpec | Set-Content -Encoding ascii "$root/run/images.yaml"
+  } else {
+    Copy-Item -LiteralPath $integrationImages -Destination "$root/run/images.yaml"
+  }
+  exit 0
+}
+Set-Location $root
+$prefix=@('compose','-p',$project,'--env-file','.env.f08-principal','-f','compose.yaml','-f','compose.integration.yaml','-f','run/images.yaml','-f','run/subnets.yaml','-f','run/ports.yaml')
+if($Action -eq 'build'){
+  if($Revision -ne 'v0'){throw 'The V1 images are created by integration build'}
+  $env:COMPOSE_PARALLEL_LIMIT='2'
+  exit (Invoke-Recorded 'v0-principal-build' { docker @prefix build @changedServices })
+}
+foreach($r in 'ps','network','volume'){
+  $found=if($r -eq 'ps'){docker ps -aq --filter "label=com.docker.compose.project=$project"}else{docker $r ls -q --filter "label=com.docker.compose.project=$project"}
+  if($LASTEXITCODE -or $found){throw 'Principal test project is already present'}
+}
+$required=@('127.0.0.1:18026','127.0.0.1:28005','127.0.0.1:3106')
+$ports=@(18026,28005,3106)
+if(Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue | Where-Object LocalPort -in $ports){throw 'Principal browser ports already in use'}
+$model=docker @prefix config --format json | ConvertFrom-Json
+if($LASTEXITCODE){throw 'Compose invalid'}
+$effectivePorts=@($model.services.PSObject.Properties | ForEach-Object {$_.Value.ports} | Where-Object {$_} | ForEach-Object {"$($_.host_ip):$($_.published)"} | Sort-Object)
+if(Compare-Object $required $effectivePorts){throw 'Unexpected effective ports'}
+foreach($asset in @($model.volumes.PSObject.Properties)+@($model.networks.PSObject.Properties)){
+  if($asset.Value.name -notlike "$($project)_*" -or $asset.Value.external){throw 'Shared network or volume'}
+}
+foreach($svc in $model.services.PSObject.Properties){
+  if($svc.Value.volumes | Where-Object {$_ -and $_.type -ne 'volume'}){throw 'Unexpected bind mount'}
+  if($svc.Value.build){
+    docker image inspect $svc.Value.image --format '{{.Id}}' | Out-Null
+    if($LASTEXITCODE){throw "Missing local image for $($svc.Name)"}
+  }
+}
+$phaseStarted=[DateTime]::UtcNow
+$env:CI='true'; $env:GITHUB_SHA=if($Revision -eq 'v0'){$sha}else{$tree}
+try{
+  if((Invoke-Recorded "$runLabel-principal-up" { docker @prefix up -d --no-build --wait --wait-timeout 300 }) -ne 0){
+    if((Invoke-Recorded "$runLabel-principal-up-retry" { docker @prefix up -d --no-build --wait --wait-timeout 300 }) -ne 0){throw 'Principal stack failed to start'}
+  }
+  $containers=@(docker @prefix ps -q)
+  if($LASTEXITCODE -or $containers.Count -ne 24){throw 'Unexpected stack size'}
+  $runtime = foreach($cid in $containers){
+    $entry=(docker inspect $cid | ConvertFrom-Json)[0]
+    if($entry.Config.Labels.'com.docker.compose.project' -ne $project){throw 'Unexpected runtime project'}
+    $volumes=@($entry.Mounts | Where-Object Type -eq 'volume' | ForEach-Object Name)
+    $networkNames=@($entry.NetworkSettings.Networks.PSObject.Properties.Name)
+    if(($volumes+$networkNames) | Where-Object {$_ -notlike "$($project)_*"}){throw 'Shared runtime asset'}
+    [ordered]@{id=$cid;service=$entry.Config.Labels.'com.docker.compose.service';image=$entry.Image;state=$entry.State.Status;health=$entry.State.Health.Status;networks=$networkNames;volumes=$volumes;ports=$entry.NetworkSettings.Ports}
+  }
+  [ordered]@{commitBase=$sha;tree=$tree;project=$project;ports=$effectivePorts;started=$phaseStarted.ToString('o');runtime=$runtime} | ConvertTo-Json -Depth 8 | Set-Content "$phase/$runLabel-principal-runtime.json"
+  $fixtureArgs=@(); if($Revision -eq 'v0'){$fixtureArgs=@("$phase/src/e2e/principal/flows.spec.ts")}
+  if((Invoke-Recorded "$runLabel-principal-fixture" { node $aux fixture $root $project @fixtureArgs }) -ne 0){throw 'Principal fixture failed'}
+  $grepArgs=@()
+  if($RepeatPrincipal){$grepArgs=@('--grep','registers and explicitly|buys online|assigns a courier|publishes DEMO')}
+  $browserStatus=Invoke-Recorded "$runLabel-principal-browser" { node node_modules/@playwright/test/cli.js test --config playwright.phase08-principal.config.ts @grepArgs }
+  if($browserStatus -ne 0){
+    $persisted=Invoke-Recorded "$runLabel-delivery-sql" { node "$phase/confirm-delivery.mjs" $root $project }
+    if($persisted -eq 0){
+      Start-Sleep -Seconds 61
+      (Get-Content playwright.phase08-principal.config.ts -Raw).Replace('principal-browser.json','principal-resume-browser.json').Replace('.codex-test-results/principal','.codex-test-results/principal-resume') |
+        Set-Content -Encoding utf8NoBOM playwright.phase08-principal-resume.config.ts
+      $null=Invoke-Recorded "$runLabel-principal-resume" { node node_modules/@playwright/test/cli.js test --config playwright.phase08-principal-resume.config.ts --grep 'sees delivered status|sends a coupon' }
+    }
+  }
+  if($Revision -eq 'v1' -and !$RepeatPrincipal){
+    if(Test-Path "$root/.env.principal-fixture"){
+      Start-Sleep -Seconds 61
+      if((Invoke-Recorded 'v1-m01-fixture' { node $aux m01 $root $project }) -eq 0){
+        $env:MDD_F05_FIXTURE_DIR="$root/.phase08"; $env:MDD_F05_REPORT_DIR="$root/.phase08/report"
+        $null=Invoke-Recorded 'v1-m01-browser' { node node_modules/@playwright/test/cli.js test --config playwright.phase08-m01.config.ts --grep-invert 'demostración HTTP' }
+      }
+    }
+  }
+} finally {
+  $down=Invoke-Recorded "$runLabel-principal-down" { docker @prefix down --volumes }
+  if($down){throw 'Principal stack cleanup failed'}
+}

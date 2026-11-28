@@ -1,0 +1,311 @@
+{
+  "revision": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+  "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+  "coreAutocrlf": "true",
+  "bufferMethods": [
+    "git cat-file blob <revision>:<path>",
+    "tar -xOf <archivo temporal original> <path>",
+    "git -c core.autocrlf=false archive --format=tar <revision> <path> | tar -xOf - <path> (binario entre procesos Node)",
+    "readFileSync de archivo extraído en copia temporal"
+  ],
+  "verifiedCanonicalHashes": 16,
+  "explanation": "El TAR original y la copia difieren del blob exclusivamente por CRLF en los tres PIM. El TAR generado con core.autocrlf=false conserva los diez archivos canónicos byte a byte.",
+  "files": [
+    {
+      "path": "models/pim/M-01.json",
+      "priorSha256": {
+        "F05": "f443f7822c785141ceacf8b250a873ae0edf9de8816e54e218e4dd884f781e07",
+        "F07": "f443f7822c785141ceacf8b250a873ae0edf9de8816e54e218e4dd884f781e07"
+      },
+      "gitBlob": {
+        "bytes": 616,
+        "sha256": "f443f7822c785141ceacf8b250a873ae0edf9de8816e54e218e4dd884f781e07",
+        "crlfCount": 0
+      },
+      "originalArchiveMember": {
+        "bytes": 626,
+        "sha256": "62d94d4c880fc8a70dc2def2bd475e7899fd9ba077c4ba71c3ee453760080112",
+        "crlfCount": 10
+      },
+      "extractedCopy": {
+        "bytes": 626,
+        "sha256": "62d94d4c880fc8a70dc2def2bd475e7899fd9ba077c4ba71c3ee453760080112",
+        "crlfCount": 10
+      },
+      "unconvertedArchiveMember": {
+        "bytes": 616,
+        "sha256": "f443f7822c785141ceacf8b250a873ae0edf9de8816e54e218e4dd884f781e07",
+        "crlfCount": 0
+      },
+      "extractedSha256WithCrlfAsLf": "f443f7822c785141ceacf8b250a873ae0edf9de8816e54e218e4dd884f781e07",
+      "archiveDifference": "CRLF only",
+      "blobMatchesEvidence": true
+    },
+    {
+      "path": "models/pim/M-03.json",
+      "priorSha256": {
+        "F06": "f602562dcefba77481f5f10c88dcc39da109801ab5329066a7af992a8965de32",
+        "F07": "f602562dcefba77481f5f10c88dcc39da109801ab5329066a7af992a8965de32"
+      },
+      "gitBlob": {
+        "bytes": 579,
+        "sha256": "f602562dcefba77481f5f10c88dcc39da109801ab5329066a7af992a8965de32",
+        "crlfCount": 0
+      },
+      "originalArchiveMember": {
+        "bytes": 588,
+        "sha256": "e181e461e2b5537c3f6e56357c34627cf854563f1504691bb53a2f0c2e739b18",
+        "crlfCount": 9
+      },
+      "extractedCopy": {
+        "bytes": 588,
+        "sha256": "e181e461e2b5537c3f6e56357c34627cf854563f1504691bb53a2f0c2e739b18",
+        "crlfCount": 9
+      },
+      "unconvertedArchiveMember": {
+        "bytes": 579,
+        "sha256": "f602562dcefba77481f5f10c88dcc39da109801ab5329066a7af992a8965de32",
+        "crlfCount": 0
+      },
+      "extractedSha256WithCrlfAsLf": "f602562dcefba77481f5f10c88dcc39da109801ab5329066a7af992a8965de32",
+      "archiveDifference": "CRLF only",
+      "blobMatchesEvidence": true
+    },
+    {
+      "path": "models/pim/M-05.json",
+      "priorSha256": {
+        "F07": "f7cf6e38cfbc96e36da8aaba08f384594a8982feed6f7dce075cdffe9aa12421"
+      },
+      "gitBlob": {
+        "bytes": 747,
+        "sha256": "f7cf6e38cfbc96e36da8aaba08f384594a8982feed6f7dce075cdffe9aa12421",
+        "crlfCount": 0
+      },
+      "originalArchiveMember": {
+        "bytes": 758,
+        "sha256": "faeeddc2bbf631e986ec723ff4bda4ea937f97db37b93d334408884a5ff8a724",
+        "crlfCount": 11
+      },
+      "extractedCopy": {
+        "bytes": 758,
+        "sha256": "faeeddc2bbf631e986ec723ff4bda4ea937f97db37b93d334408884a5ff8a724",
+        "crlfCount": 11
+      },
+      "unconvertedArchiveMember": {
+        "bytes": 747,
+        "sha256": "f7cf6e38cfbc96e36da8aaba08f384594a8982feed6f7dce075cdffe9aa12421",
+        "crlfCount": 0
+      },
+      "extractedSha256WithCrlfAsLf": "f7cf6e38cfbc96e36da8aaba08f384594a8982feed6f7dce075cdffe9aa12421",
+      "archiveDifference": "CRLF only",
+      "blobMatchesEvidence": true
+    },
+    {
+      "path": "models/psm/M-01.json",
+      "priorSha256": {
+        "F05": "9efcc6613e24f8059ff50b9e2496fb11f8157ba802cea9a7843c9b20836fbe1e",
+        "F07": "9efcc6613e24f8059ff50b9e2496fb11f8157ba802cea9a7843c9b20836fbe1e"
+      },
+      "gitBlob": {
+        "bytes": 1235,
+        "sha256": "9efcc6613e24f8059ff50b9e2496fb11f8157ba802cea9a7843c9b20836fbe1e",
+        "crlfCount": 0
+      },
+      "originalArchiveMember": {
+        "bytes": 1235,
+        "sha256": "9efcc6613e24f8059ff50b9e2496fb11f8157ba802cea9a7843c9b20836fbe1e",
+        "crlfCount": 0
+      },
+      "extractedCopy": {
+        "bytes": 1235,
+        "sha256": "9efcc6613e24f8059ff50b9e2496fb11f8157ba802cea9a7843c9b20836fbe1e",
+        "crlfCount": 0
+      },
+      "unconvertedArchiveMember": {
+        "bytes": 1235,
+        "sha256": "9efcc6613e24f8059ff50b9e2496fb11f8157ba802cea9a7843c9b20836fbe1e",
+        "crlfCount": 0
+      },
+      "extractedSha256WithCrlfAsLf": "9efcc6613e24f8059ff50b9e2496fb11f8157ba802cea9a7843c9b20836fbe1e",
+      "archiveDifference": "identical",
+      "blobMatchesEvidence": true
+    },
+    {
+      "path": "models/psm/M-03.json",
+      "priorSha256": {
+        "F06": "4d9ca6668bdd369ee0723df401f14b4fbb0385b487a6aec1c39e34f61a2a85b5",
+        "F07": "4d9ca6668bdd369ee0723df401f14b4fbb0385b487a6aec1c39e34f61a2a85b5"
+      },
+      "gitBlob": {
+        "bytes": 1202,
+        "sha256": "4d9ca6668bdd369ee0723df401f14b4fbb0385b487a6aec1c39e34f61a2a85b5",
+        "crlfCount": 0
+      },
+      "originalArchiveMember": {
+        "bytes": 1202,
+        "sha256": "4d9ca6668bdd369ee0723df401f14b4fbb0385b487a6aec1c39e34f61a2a85b5",
+        "crlfCount": 0
+      },
+      "extractedCopy": {
+        "bytes": 1202,
+        "sha256": "4d9ca6668bdd369ee0723df401f14b4fbb0385b487a6aec1c39e34f61a2a85b5",
+        "crlfCount": 0
+      },
+      "unconvertedArchiveMember": {
+        "bytes": 1202,
+        "sha256": "4d9ca6668bdd369ee0723df401f14b4fbb0385b487a6aec1c39e34f61a2a85b5",
+        "crlfCount": 0
+      },
+      "extractedSha256WithCrlfAsLf": "4d9ca6668bdd369ee0723df401f14b4fbb0385b487a6aec1c39e34f61a2a85b5",
+      "archiveDifference": "identical",
+      "blobMatchesEvidence": true
+    },
+    {
+      "path": "models/psm/M-05.json",
+      "priorSha256": {
+        "F07": "2e3cc52f2c5347eebb79dfcad14aad73d951bde839b2483093ebb35c7d72dfd0"
+      },
+      "gitBlob": {
+        "bytes": 2009,
+        "sha256": "2e3cc52f2c5347eebb79dfcad14aad73d951bde839b2483093ebb35c7d72dfd0",
+        "crlfCount": 0
+      },
+      "originalArchiveMember": {
+        "bytes": 2009,
+        "sha256": "2e3cc52f2c5347eebb79dfcad14aad73d951bde839b2483093ebb35c7d72dfd0",
+        "crlfCount": 0
+      },
+      "extractedCopy": {
+        "bytes": 2009,
+        "sha256": "2e3cc52f2c5347eebb79dfcad14aad73d951bde839b2483093ebb35c7d72dfd0",
+        "crlfCount": 0
+      },
+      "unconvertedArchiveMember": {
+        "bytes": 2009,
+        "sha256": "2e3cc52f2c5347eebb79dfcad14aad73d951bde839b2483093ebb35c7d72dfd0",
+        "crlfCount": 0
+      },
+      "extractedSha256WithCrlfAsLf": "2e3cc52f2c5347eebb79dfcad14aad73d951bde839b2483093ebb35c7d72dfd0",
+      "archiveDifference": "identical",
+      "blobMatchesEvidence": true
+    },
+    {
+      "path": "services/inventory-service/src/generated/stock-event.generated.ts",
+      "priorSha256": {
+        "F07": "803c9eababe464131d26787d3547376050f90e40ed2161bdde9dc85c7ce1959c"
+      },
+      "gitBlob": {
+        "bytes": 591,
+        "sha256": "803c9eababe464131d26787d3547376050f90e40ed2161bdde9dc85c7ce1959c",
+        "crlfCount": 0
+      },
+      "originalArchiveMember": {
+        "bytes": 591,
+        "sha256": "803c9eababe464131d26787d3547376050f90e40ed2161bdde9dc85c7ce1959c",
+        "crlfCount": 0
+      },
+      "extractedCopy": {
+        "bytes": 591,
+        "sha256": "803c9eababe464131d26787d3547376050f90e40ed2161bdde9dc85c7ce1959c",
+        "crlfCount": 0
+      },
+      "unconvertedArchiveMember": {
+        "bytes": 591,
+        "sha256": "803c9eababe464131d26787d3547376050f90e40ed2161bdde9dc85c7ce1959c",
+        "crlfCount": 0
+      },
+      "extractedSha256WithCrlfAsLf": "803c9eababe464131d26787d3547376050f90e40ed2161bdde9dc85c7ce1959c",
+      "archiveDifference": "identical",
+      "blobMatchesEvidence": true
+    },
+    {
+      "path": "services/inventory-service/src/generated/stock-rules.generated.ts",
+      "priorSha256": {
+        "F06": "db8327e1d285c22be898f197e807002a4dbe88bcc97cb25f6701e967147b6def",
+        "F07": "db8327e1d285c22be898f197e807002a4dbe88bcc97cb25f6701e967147b6def"
+      },
+      "gitBlob": {
+        "bytes": 771,
+        "sha256": "db8327e1d285c22be898f197e807002a4dbe88bcc97cb25f6701e967147b6def",
+        "crlfCount": 0
+      },
+      "originalArchiveMember": {
+        "bytes": 771,
+        "sha256": "db8327e1d285c22be898f197e807002a4dbe88bcc97cb25f6701e967147b6def",
+        "crlfCount": 0
+      },
+      "extractedCopy": {
+        "bytes": 771,
+        "sha256": "db8327e1d285c22be898f197e807002a4dbe88bcc97cb25f6701e967147b6def",
+        "crlfCount": 0
+      },
+      "unconvertedArchiveMember": {
+        "bytes": 771,
+        "sha256": "db8327e1d285c22be898f197e807002a4dbe88bcc97cb25f6701e967147b6def",
+        "crlfCount": 0
+      },
+      "extractedSha256WithCrlfAsLf": "db8327e1d285c22be898f197e807002a4dbe88bcc97cb25f6701e967147b6def",
+      "archiveDifference": "identical",
+      "blobMatchesEvidence": true
+    },
+    {
+      "path": "services/logistics-service/src/generated/pick-pack.generated.ts",
+      "priorSha256": {
+        "F05": "eed285e7c3efcf75859414c8ad8c73a297c84e9fad9e411a546837a85894996f",
+        "F07": "eed285e7c3efcf75859414c8ad8c73a297c84e9fad9e411a546837a85894996f"
+      },
+      "gitBlob": {
+        "bytes": 1891,
+        "sha256": "eed285e7c3efcf75859414c8ad8c73a297c84e9fad9e411a546837a85894996f",
+        "crlfCount": 0
+      },
+      "originalArchiveMember": {
+        "bytes": 1891,
+        "sha256": "eed285e7c3efcf75859414c8ad8c73a297c84e9fad9e411a546837a85894996f",
+        "crlfCount": 0
+      },
+      "extractedCopy": {
+        "bytes": 1891,
+        "sha256": "eed285e7c3efcf75859414c8ad8c73a297c84e9fad9e411a546837a85894996f",
+        "crlfCount": 0
+      },
+      "unconvertedArchiveMember": {
+        "bytes": 1891,
+        "sha256": "eed285e7c3efcf75859414c8ad8c73a297c84e9fad9e411a546837a85894996f",
+        "crlfCount": 0
+      },
+      "extractedSha256WithCrlfAsLf": "eed285e7c3efcf75859414c8ad8c73a297c84e9fad9e411a546837a85894996f",
+      "archiveDifference": "identical",
+      "blobMatchesEvidence": true
+    },
+    {
+      "path": "services/realtime-service/src/generated/stock-binding.generated.ts",
+      "priorSha256": {
+        "F07": "abf0270792434dab6c3f46dd32c6557b976394bbba01cc93e3780b3b487232d7"
+      },
+      "gitBlob": {
+        "bytes": 744,
+        "sha256": "abf0270792434dab6c3f46dd32c6557b976394bbba01cc93e3780b3b487232d7",
+        "crlfCount": 0
+      },
+      "originalArchiveMember": {
+        "bytes": 744,
+        "sha256": "abf0270792434dab6c3f46dd32c6557b976394bbba01cc93e3780b3b487232d7",
+        "crlfCount": 0
+      },
+      "extractedCopy": {
+        "bytes": 744,
+        "sha256": "abf0270792434dab6c3f46dd32c6557b976394bbba01cc93e3780b3b487232d7",
+        "crlfCount": 0
+      },
+      "unconvertedArchiveMember": {
+        "bytes": 744,
+        "sha256": "abf0270792434dab6c3f46dd32c6557b976394bbba01cc93e3780b3b487232d7",
+        "crlfCount": 0
+      },
+      "extractedSha256WithCrlfAsLf": "abf0270792434dab6c3f46dd32c6557b976394bbba01cc93e3780b3b487232d7",
+      "archiveDifference": "identical",
+      "blobMatchesEvidence": true
+    }
+  ]
+}

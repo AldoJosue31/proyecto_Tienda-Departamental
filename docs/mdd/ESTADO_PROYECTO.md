@@ -2,7 +2,9 @@
 
 **Actualización** 28 de noviembre de 2026, Ciudad de México.
 
-**Fases 00–07 cerradas. Fases 08–15 pendientes.** F07 integró RF-13 y verificó el [recorrido hasta Socket.IO](PILOTO_M05_RABBITMQ_REALTIME.md).
+**Fases 00–07 cerradas. Fase 08 ejecutada con V1 pendiente de validación integral. Fases 09–15 pendientes.** [Informe y dictamen de F08](VALIDACION_V1.md).
+
+**Rama de Fase 08** `feature/mdd-fase-08-validacion-v1`, desde `5c65a41f3ac7e6525b5f5a77033e2007c44a9d28`. El árbol de pruebas inicial fue `3a2de582e9b75ec855f4427e72d8bf1128b9bc04`. El árbol corregido para empaquetado es `f2c576d69df7752fe175dbeb5cd6c1995d6563fe`.
 
 **Rama de Fase 07** `feature/mdd-fase-07-rabbitmq-realtime`, desde `d8083ea`.
 
@@ -46,7 +48,11 @@ F05 confirmó `SHIPMENT_VERSION_CONFLICT` por una versión anterior a la asignac
 
 F06 aprobó 13/13 pruebas de Inventory y 7/7 casos reales antes y después. La matriz diferencial SQL y TypeScript coincidió en sus siete filas. La mutación temporal de INV-04 cambió el evento de bajo stock observado en el outbox real. [Expediente F06](evidencias/f06/README.md)
 
-F07 aprobó 91 pruebas MDD, las suites de ambos servicios y el control comparativo de reintentos. Los tres pilotos están integrados. F08 queda pendiente de autorización para validar V1 de forma integral. [Expediente F07](evidencias/f07/README.md) La [ventana de concurrencia del tablero de Pick & Pack](evidencias/f05/DIAGNOSTICO_HTTP_409.md#clasificación-y-puerta-de-integración) queda documentada para tratamiento independiente. RNF-09 sigue sujeto a aprobación y medición. RNF-10 requiere la comparación completa V0/V1/V2.
+F07 aprobó 91 pruebas MDD, las suites de ambos servicios y el control comparativo de reintentos. Los tres pilotos están integrados. [Expediente F07](evidencias/f07/README.md).
+
+F08 aprobó 472 pruebas locales, los builds de los once paquetes y 14/14 pasos de certificación aislada tras corregir el contexto Docker web. El gate registró 15/15 casos de Playwright y 1.080/1.080 solicitudes durante 30 minutos. La auditoría de dependencias de CI sigue fallida con los mismos conteos en V0 y V1. Ambas revisiones confirmaron la entrega real y reprodujeron el mismo fallo del mensaje de acuse en la serie Playwright adicional. Los dos casos omitidos aprobaron por separado. [Ejecuciones y bloqueos](VALIDACION_V1.md) · [Matriz V0/V1](evidencias/v1/MATRIZ_V0_V1.md).
+
+La [ventana de concurrencia de Pick & Pack](evidencias/f05/DIAGNOSTICO_HTTP_409.md#clasificación-y-puerta-de-integración) queda documentada para tratamiento independiente. RNF-09 conserva la aprobación de metas, retención y recuperación coordinada pendientes. RNF-10 requiere la comparación completa V0/V1/V2.
 
 ## Referencias de trabajo
 

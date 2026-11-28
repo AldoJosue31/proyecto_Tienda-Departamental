@@ -1,0 +1,1328 @@
+ Image mdd-v1-5c65a41-8ae0d8f8-aplicacion-web:local Building
+ Image mdd-v1-5c65a41-8ae0d8f8-servicio-logistica:local Building
+ Image mdd-v1-5c65a41-8ae0d8f8-servicio-autenticacion:local Building
+ Image mdd-v1-5c65a41-8ae0d8f8-servicio-catalogo:local Building
+ Image mdd-v1-5c65a41-8ae0d8f8-servicio-clientes:local Building
+ Image mdd-v1-5c65a41-8ae0d8f8-servicio-inventario:local Building
+ Image mdd-v1-5c65a41-8ae0d8f8-pasarela-api:local Building
+ Image mdd-v1-5c65a41-8ae0d8f8-servicio-precios:local Building
+ Image mdd-v1-5c65a41-8ae0d8f8-servicio-analitica:local Building
+ Image mdd-v1-5c65a41-8ae0d8f8-servicio-tiempo-real:local Building
+ Image mdd-v1-5c65a41-8ae0d8f8-servicio-notificaciones:local Building
+ Image mdd-v1-5c65a41-8ae0d8f8-servicio-pedidos:local Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 7.53kB 0.0s done
+#1 DONE 0.1s
+
+#2 [servicio-analitica internal] load build definition from Dockerfile
+#2 transferring dockerfile: 30B 0.2s
+#2 transferring dockerfile: 925B 0.3s done
+#2 ...
+
+#3 [pasarela-api internal] load build definition from Dockerfile
+#3 transferring dockerfile: 760B 0.2s done
+#3 DONE 0.6s
+
+#2 [servicio-analitica internal] load build definition from Dockerfile
+#2 DONE 0.7s
+
+#4 [pasarela-api internal] load metadata for docker.io/library/kong:3.9@sha256:92035d16d7ff86b7bc12fb1d0090d29357d924238b1880f78735f3f2fea6b631
+#4 ...
+
+#5 [aplicacion-web internal] load build definition from Dockerfile
+#5 transferring dockerfile: 1.46kB 0.0s done
+#5 DONE 0.8s
+
+#6 [aplicacion-web internal] load metadata for docker.io/library/node:22-alpine
+#6 DONE 3.9s
+
+#4 [pasarela-api internal] load metadata for docker.io/library/kong:3.9@sha256:92035d16d7ff86b7bc12fb1d0090d29357d924238b1880f78735f3f2fea6b631
+#4 DONE 3.9s
+
+#7 [pasarela-api internal] load .dockerignore
+#7 transferring context: 2B 0.1s done
+#7 DONE 0.5s
+
+#8 [servicio-analitica internal] load .dockerignore
+#8 transferring context: 2B 0.1s done
+#8 DONE 1.3s
+
+#9 [aplicacion-web internal] load .dockerignore
+#9 transferring context: 208B 0.0s done
+#9 ...
+
+#10 [servicio-analitica internal] load build context
+#10 DONE 0.0s
+
+#11 [pasarela-api internal] load build context
+#11 ...
+
+#9 [aplicacion-web internal] load .dockerignore
+#9 DONE 2.0s
+
+#11 [pasarela-api internal] load build context
+#11 transferring context: 22.62kB 0.5s done
+#11 DONE 0.7s
+
+#12 [servicio-analitica build 1/7] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#12 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#12 ...
+
+#13 [aplicacion-web internal] load build context
+#13 DONE 0.0s
+
+#14 [pasarela-api 1/5] FROM docker.io/library/kong:3.9@sha256:92035d16d7ff86b7bc12fb1d0090d29357d924238b1880f78735f3f2fea6b631
+#14 resolve docker.io/library/kong:3.9@sha256:92035d16d7ff86b7bc12fb1d0090d29357d924238b1880f78735f3f2fea6b631
+#14 ...
+
+#12 [aplicacion-web build 1/7] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#12 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a 2.5s done
+#12 DONE 2.6s
+
+#10 [servicio-analitica internal] load build context
+#10 ...
+
+#14 [pasarela-api 1/5] FROM docker.io/library/kong:3.9@sha256:92035d16d7ff86b7bc12fb1d0090d29357d924238b1880f78735f3f2fea6b631
+#14 resolve docker.io/library/kong:3.9@sha256:92035d16d7ff86b7bc12fb1d0090d29357d924238b1880f78735f3f2fea6b631 2.7s done
+#14 DONE 2.8s
+
+#15 [pasarela-api 2/5] COPY kong.yml.template /usr/local/share/departamental/kong.yml.template
+#15 CACHED
+
+#16 [pasarela-api 3/5] COPY docker-entrypoint.sh /usr/local/bin/departamental-kong-entrypoint.sh
+#16 CACHED
+
+#17 [pasarela-api 4/5] RUN tr -d '\r' < /usr/local/bin/departamental-kong-entrypoint.sh > /usr/local/bin/departamental-kong-entrypoint.sh.normalized && mv /usr/local/bin/departamental-kong-entrypoint.sh.normalized /usr/local/bin/departamental-kong-entrypoint.sh && chmod 0555 /usr/local/bin/departamental-kong-entrypoint.sh
+#17 CACHED
+
+#18 [pasarela-api 5/5] COPY plugins/onboarding-client-ip /usr/local/share/lua/5.1/kong/plugins/onboarding-client-ip
+#18 CACHED
+
+#10 [servicio-analitica internal] load build context
+#10 transferring context: 230.14kB 1.4s done
+#10 DONE 1.5s
+
+#13 [aplicacion-web internal] load build context
+#13 ...
+
+#19 [servicio-analitica build 4/7] RUN npm ci
+#19 CACHED
+
+#20 [servicio-analitica build 2/7] WORKDIR /app
+#20 CACHED
+
+#21 [servicio-analitica build 3/7] COPY package.json package-lock.json ./
+#21 CACHED
+
+#22 [servicio-analitica build 5/7] COPY tsconfig.json tsconfig.build.json ./
+#22 CACHED
+
+#13 [aplicacion-web internal] load build context
+#13 ...
+
+#23 [servicio-analitica build 6/7] COPY src ./src
+#23 DONE 3.3s
+
+#24 [servicio-analitica build 7/7] RUN npm run build
+#24 ...
+
+#25 [pasarela-api] exporting to image
+#25 exporting layers 0.0s done
+#25 exporting manifest sha256:4c3e6d663be8c59849e1690fab074e36c36a1cf9bded8f7e181f4f319cd1d9d6 3.3s done
+#25 exporting config sha256:3f863a214da6d7cd7e282350736e29b86f2f8eb033b091855c73a185399bd218 1.4s done
+#25 exporting attestation manifest sha256:f091ede2d5bf25c9abe2a2cfb0b278c73c9f1e9e0c4d64c67d3fe61f40e0f927 0.6s done
+#25 exporting manifest list sha256:93393a0fb52ddafe691659dc6dd36143ef3c4d5974ab0bc395468fb15e4ca00b
+#25 ...
+
+#13 [aplicacion-web internal] load build context
+#13 transferring context: 4.37MB 10.1s
+#13 transferring context: 5.88MB 15.3s
+#13 ...
+
+#25 [pasarela-api] exporting to image
+#25 exporting manifest list sha256:93393a0fb52ddafe691659dc6dd36143ef3c4d5974ab0bc395468fb15e4ca00b 10.5s done
+#25 naming to docker.io/library/mdd-v1-5c65a41-8ae0d8f8-pasarela-api:local
+#25 naming to docker.io/library/mdd-v1-5c65a41-8ae0d8f8-pasarela-api:local 0.1s done
+#25 unpacking to docker.io/library/mdd-v1-5c65a41-8ae0d8f8-pasarela-api:local 0.2s done
+#25 DONE 18.0s
+
+#13 [aplicacion-web internal] load build context
+#13 transferring context: 11.17MB 20.3s
+#13 transferring context: 12.48MB 27.8s
+#13 transferring context: 13.26MB 32.8s
+#13 transferring context: 14.08MB 38.0s
+#13 transferring context: 15.10MB 43.3s
+#13 transferring context: 17.14MB 48.4s
+#13 transferring context: 17.95MB 54.2s
+#13 transferring context: 19.46MB 60.0s
+#13 transferring context: 20.70MB 65.1s
+#13 transferring context: 21.23MB 70.5s
+#13 transferring context: 21.95MB 76.0s
+#13 transferring context: 23.15MB 81.6s
+#13 ...
+
+#26 [pasarela-api] resolving provenance for metadata file
+#26 DONE 0.5s
+
+#13 [aplicacion-web internal] load build context
+#13 transferring context: 27.82MB 86.7s
+#13 ...
+
+#27 [servicio-autenticacion internal] load build definition from Dockerfile
+#27 transferring dockerfile: 946B 0.6s done
+#27 DONE 1.0s
+
+#13 [aplicacion-web internal] load build context
+#13 ...
+
+#6 [servicio-autenticacion internal] load metadata for docker.io/library/node:22-alpine
+#6 DONE 6.0s
+
+#13 [aplicacion-web internal] load build context
+#13 ...
+
+#28 [servicio-autenticacion internal] load .dockerignore
+#28 transferring context: 103B 0.2s done
+#28 DONE 1.3s
+
+#13 [aplicacion-web internal] load build context
+#13 ...
+
+#12 [servicio-autenticacion build 1/7] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#12 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a 2.5s done
+#12 DONE 4.2s
+
+#13 [aplicacion-web internal] load build context
+#13 transferring context: 33.73MB 91.4s done
+#13 DONE 92.5s
+
+#20 [servicio-autenticacion build 2/7] WORKDIR /app
+#20 CACHED
+
+#29 [aplicacion-web dependencies 3/4] COPY package.json package-lock.json ./
+#29 ...
+
+#30 [servicio-autenticacion internal] load build context
+#30 transferring context: 268.46kB 1.5s done
+#30 DONE 1.7s
+
+#31 [servicio-autenticacion build 4/7] RUN npm ci
+#31 CACHED
+
+#32 [servicio-autenticacion build 3/7] COPY package.json package-lock.json ./
+#32 CACHED
+
+#33 [servicio-autenticacion build 5/7] COPY tsconfig.json tsconfig.build.json ./
+#33 CACHED
+
+#34 [servicio-autenticacion build 6/7] COPY src ./src
+#34 ...
+
+#29 [aplicacion-web dependencies 3/4] COPY package.json package-lock.json ./
+#29 DONE 1.2s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#34 [servicio-autenticacion build 6/7] COPY src ./src
+#34 DONE 0.8s
+
+#36 [servicio-autenticacion build 7/7] RUN npm run build
+#36 ...
+
+#24 [servicio-analitica build 7/7] RUN npm run build
+#24 91.60
+#24 91.60 > @departamental/[email-redacted] build
+#24 91.60 > tsc -p tsconfig.build.json
+#24 91.60
+#24 ...
+
+#36 [servicio-autenticacion build 7/7] RUN npm run build
+#36 8.899
+#36 8.899 > @departamental/[email-redacted] build
+#36 8.899 > tsc -p tsconfig.build.json
+#36 8.899
+#36 ...
+
+#24 [servicio-analitica build 7/7] RUN npm run build
+#24 DONE 130.5s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#36 [servicio-autenticacion build 7/7] RUN npm run build
+#36 DONE 182.7s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#37 [servicio-analitica runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#37 CACHED
+
+#38 [servicio-analitica runtime 5/8] COPY --from=build /app/dist ./dist
+#38 DONE 0.9s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#39 [servicio-analitica runtime 6/8] COPY migrations ./migrations
+#39 DONE 0.4s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#40 [servicio-analitica runtime 7/8] COPY docker-entrypoint.sh ./docker-entrypoint.sh
+#40 DONE 0.7s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#41 [servicio-analitica runtime 8/8] RUN tr -d '\r' < ./docker-entrypoint.sh > ./docker-entrypoint.sh.normalized && mv ./docker-entrypoint.sh.normalized ./docker-entrypoint.sh && chmod 0555 ./docker-entrypoint.sh
+#41 DONE 4.1s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#42 [servicio-analitica] exporting to image
+#42 exporting layers
+#42 exporting layers 10.5s done
+#42 exporting manifest sha256:7800a26cfdfb00b5a9ea13f4cb29b43e46bcb313c228b708e7a1a77201ef7a3d
+#42 exporting manifest sha256:7800a26cfdfb00b5a9ea13f4cb29b43e46bcb313c228b708e7a1a77201ef7a3d 0.3s done
+#42 exporting config sha256:133f96ae8a4b0be6d96c98a9d9f1db7c124b5c15c3c84450b4b37e194edba8e3
+#42 exporting config sha256:133f96ae8a4b0be6d96c98a9d9f1db7c124b5c15c3c84450b4b37e194edba8e3 0.4s done
+#42 exporting attestation manifest sha256:1c69956839684aa050ad639e553f597db524dc24388dadc7a154daefc7c0b414
+#42 exporting attestation manifest sha256:1c69956839684aa050ad639e553f597db524dc24388dadc7a154daefc7c0b414 1.3s done
+#42 exporting manifest list sha256:3eb51b5afbad3c4907e65b7e0107f80e81831a5a553db728c83cfff0450f0407
+#42 exporting manifest list sha256:3eb51b5afbad3c4907e65b7e0107f80e81831a5a553db728c83cfff0450f0407 0.5s done
+#42 naming to docker.io/library/mdd-v1-5c65a41-8ae0d8f8-servicio-analitica:local
+#42 naming to docker.io/library/mdd-v1-5c65a41-8ae0d8f8-servicio-analitica:local done
+#42 unpacking to docker.io/library/mdd-v1-5c65a41-8ae0d8f8-servicio-analitica:local
+#42 unpacking to docker.io/library/mdd-v1-5c65a41-8ae0d8f8-servicio-analitica:local 4.0s done
+#42 DONE 17.8s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#43 [servicio-analitica] resolving provenance for metadata file
+#43 DONE 0.2s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#44 [servicio-catalogo internal] load build definition from Dockerfile
+#44 transferring dockerfile: 946B 0.0s done
+#44 DONE 0.1s
+
+#6 [servicio-catalogo internal] load metadata for docker.io/library/node:22-alpine
+#6 DONE 7.8s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#12 [servicio-catalogo build 1/7] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#12 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a 2.5s done
+#12 DONE 4.2s
+
+#20 [servicio-catalogo build 2/7] WORKDIR /app
+#20 CACHED
+
+#45 [servicio-catalogo internal] load .dockerignore
+#45 transferring context: 2B 0.0s done
+#45 DONE 0.1s
+
+#46 [servicio-catalogo internal] load build context
+#46 transferring context: 328.68kB 0.3s done
+#46 DONE 0.3s
+
+#47 [servicio-catalogo build 3/7] COPY package.json package-lock.json ./
+#47 CACHED
+
+#48 [servicio-catalogo build 4/7] RUN npm ci
+#48 CACHED
+
+#49 [servicio-catalogo build 5/7] COPY tsconfig.json tsconfig.build.json ./
+#49 CACHED
+
+#50 [servicio-catalogo build 6/7] COPY src ./src
+#50 DONE 0.5s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#51 [servicio-catalogo build 7/7] RUN npm run build
+#51 1.848
+#51 1.848 > @departamental/[email-redacted] build
+#51 1.848 > tsc -p tsconfig.build.json
+#51 1.848
+#51 ...
+
+#52 [servicio-autenticacion runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#52 CACHED
+
+#53 [servicio-autenticacion runtime 5/8] COPY --from=build /app/dist ./dist
+#53 DONE 0.3s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 214.7 npm warn deprecated [email-redacted]: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+#35 ...
+
+#54 [servicio-autenticacion runtime 6/8] COPY migrations ./migrations
+#54 DONE 0.2s
+
+#55 [servicio-autenticacion runtime 7/8] COPY docker-entrypoint.sh ./docker-entrypoint.sh
+#55 DONE 0.1s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#56 [servicio-autenticacion runtime 8/8] RUN tr -d '\r' < ./docker-entrypoint.sh > ./docker-entrypoint.sh.normalized && mv ./docker-entrypoint.sh.normalized ./docker-entrypoint.sh && chmod 0555 ./docker-entrypoint.sh
+#56 DONE 0.9s
+
+#57 [servicio-autenticacion] exporting to image
+#57 exporting layers
+#57 exporting layers 1.1s done
+#57 exporting manifest sha256:9dc4cc06fe5d0ba0f60e02164552e2d8a2dc9a67a93a0a8bf0cfe780499fa95c 0.1s done
+#57 exporting config sha256:d5d96c1ac1126c743fba4741fdf4d795a8f94cfde63e5d63a7516f7f625eee35
+#57 exporting config sha256:d5d96c1ac1126c743fba4741fdf4d795a8f94cfde63e5d63a7516f7f625eee35 0.1s done
+#57 exporting attestation manifest sha256:7015a9b6a7dc5c80a1a95cfd51f85896f807454486d3816fa52db85e2d22128f
+#57 exporting attestation manifest sha256:7015a9b6a7dc5c80a1a95cfd51f85896f807454486d3816fa52db85e2d22128f 0.1s done
+#57 exporting manifest list sha256:c23c1661dcb7d4f2337f903269dfea00aee6d9c8f43c7cbc6f6099863cef2d54 0.1s done
+#57 naming to docker.io/library/mdd-v1-5c65a41-8ae0d8f8-servicio-autenticacion:local
+#57 naming to docker.io/library/mdd-v1-5c65a41-8ae0d8f8-servicio-autenticacion:local 0.0s done
+#57 unpacking to docker.io/library/mdd-v1-5c65a41-8ae0d8f8-servicio-autenticacion:local
+#57 unpacking to docker.io/library/mdd-v1-5c65a41-8ae0d8f8-servicio-autenticacion:local 0.6s done
+#57 DONE 2.4s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#58 [servicio-autenticacion] resolving provenance for metadata file
+#58 DONE 0.0s
+
+#59 [servicio-clientes internal] load build definition from Dockerfile
+#59 transferring dockerfile:
+#59 transferring dockerfile: 925B 0.0s done
+#59 DONE 0.2s
+
+#6 [servicio-clientes internal] load metadata for docker.io/library/node:22-alpine
+#6 DONE 8.1s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#60 [servicio-clientes internal] load .dockerignore
+#60 transferring context: 2B 0.1s done
+#60 DONE 0.2s
+
+#12 [servicio-clientes build 1/7] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#12 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a 2.5s done
+#12 DONE 4.2s
+
+#20 [servicio-clientes build 2/7] WORKDIR /app
+#20 CACHED
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#61 [servicio-clientes internal] load build context
+#61 transferring context: 251.10kB 0.1s done
+#61 DONE 0.2s
+
+#62 [servicio-clientes build 3/7] COPY package.json package-lock.json ./
+#62 DONE 0.5s
+
+#51 [servicio-catalogo build 7/7] RUN npm run build
+#51 ...
+
+#63 [servicio-clientes runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#63 ...
+
+#51 [servicio-catalogo build 7/7] RUN npm run build
+#51 DONE 14.5s
+
+#64 [servicio-clientes build 4/7] RUN npm ci
+#64 ...
+
+#65 [servicio-catalogo runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#65 CACHED
+
+#66 [servicio-catalogo runtime 5/8] COPY --from=build /app/dist ./dist
+#66 DONE 0.5s
+
+#64 [servicio-clientes build 4/7] RUN npm ci
+#64 ...
+
+#67 [servicio-catalogo runtime 6/8] COPY migrations ./migrations
+#67 DONE 0.2s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#68 [servicio-catalogo runtime 7/8] COPY docker-entrypoint.sh ./docker-entrypoint.sh
+#68 DONE 1.7s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#69 [servicio-catalogo runtime 8/8] RUN tr -d '\r' < ./docker-entrypoint.sh > ./docker-entrypoint.sh.normalized && mv ./docker-entrypoint.sh.normalized ./docker-entrypoint.sh && chmod 0555 ./docker-entrypoint.sh
+#69 DONE 2.2s
+
+#64 [servicio-clientes build 4/7] RUN npm ci
+#64 ...
+
+#70 [servicio-catalogo] exporting to image
+#70 exporting layers
+#70 exporting layers 1.9s done
+#70 exporting manifest sha256:025a9940cdd51bb56c5d6db3a1b48e6366ca3eba962fec73cf699abdb5b2003d 0.1s done
+#70 exporting config sha256:156f0697727cd0c79331d1322f1cc3f2e27d14639734f37362d48231aef0495f
+#70 exporting config sha256:156f0697727cd0c79331d1322f1cc3f2e27d14639734f37362d48231aef0495f 0.1s done
+#70 exporting attestation manifest sha256:3a12b3e7835d923562e2d3a1537548b86eaaf577c433190f89033383cee8a045
+#70 exporting attestation manifest sha256:3a12b3e7835d923562e2d3a1537548b86eaaf577c433190f89033383cee8a045 0.1s done
+#70 exporting manifest list sha256:2ec77af43ad8219e7abb81cef906f7c5760981b44abb8dfcebee472aa5096e8e
+#70 exporting manifest list sha256:2ec77af43ad8219e7abb81cef906f7c5760981b44abb8dfcebee472aa5096e8e 0.1s done
+#70 naming to docker.io/library/mdd-v1-5c65a41-8ae0d8f8-servicio-catalogo:local
+#70 naming to docker.io/library/mdd-v1-5c65a41-8ae0d8f8-servicio-catalogo:local 0.0s done
+#70 unpacking to docker.io/library/mdd-v1-5c65a41-8ae0d8f8-servicio-catalogo:local
+#70 unpacking to docker.io/library/mdd-v1-5c65a41-8ae0d8f8-servicio-catalogo:local 1.5s done
+#70 DONE 4.3s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#71 [servicio-catalogo] resolving provenance for metadata file
+#71 DONE 0.1s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#72 [servicio-inventario internal] load build definition from Dockerfile
+#72 transferring dockerfile: 946B 0.1s done
+#72 DONE 0.2s
+
+#64 [servicio-clientes build 4/7] RUN npm ci
+#64 ...
+
+#6 [servicio-inventario internal] load metadata for docker.io/library/node:22-alpine
+#6 DONE 8.7s
+
+#63 [servicio-clientes runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#63 ...
+
+#12 [servicio-inventario build 1/7] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#12 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a 2.5s done
+#12 DONE 4.2s
+
+#20 [servicio-inventario build 2/7] WORKDIR /app
+#20 CACHED
+
+#73 [servicio-inventario internal] load .dockerignore
+#73 transferring context: 2B 0.0s done
+#73 DONE 0.1s
+
+#74 [servicio-inventario internal] load build context
+#74 transferring context: 272.96kB 0.2s done
+#74 DONE 0.3s
+
+#64 [servicio-clientes build 4/7] RUN npm ci
+#64 ...
+
+#75 [servicio-inventario build 3/7] COPY package.json package-lock.json ./
+#75 CACHED
+
+#76 [servicio-inventario build 4/7] RUN npm ci
+#76 CACHED
+
+#77 [servicio-inventario build 5/7] COPY tsconfig.json tsconfig.build.json ./
+#77 CACHED
+
+#78 [servicio-inventario build 6/7] COPY src ./src
+#78 DONE 0.4s
+
+#63 [servicio-clientes runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#63 ...
+
+#79 [servicio-inventario build 7/7] RUN npm run build
+#79 1.834
+#79 1.834 > @departamental/[email-redacted] build
+#79 1.834 > tsc -p tsconfig.build.json
+#79 1.834
+#79 ...
+
+#63 [servicio-clientes runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#63 27.59
+#63 27.59 added 128 packages, and audited 129 packages in 26s
+#63 27.59
+#63 27.59 44 packages are looking for funding
+#63 27.59   run `npm fund` for details
+#63 27.61
+#63 27.61 4 vulnerabilities (1 moderate, 3 high)
+#63 27.61
+#63 27.61 To address all issues, run:
+#63 27.61   npm audit fix
+#63 27.61
+#63 27.61 Run `npm audit` for details.
+#63 27.61 npm notice
+#63 27.61 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#63 27.61 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#63 27.61 npm notice To update run: npm install -g [email-redacted]
+#63 27.61 npm notice
+#63 28.64 npm warn using --force Recommended protections disabled.
+#63 DONE 30.1s
+
+#64 [servicio-clientes build 4/7] RUN npm ci
+#64 ...
+
+#79 [servicio-inventario build 7/7] RUN npm run build
+#79 DONE 18.7s
+
+#64 [servicio-clientes build 4/7] RUN npm ci
+#64 ...
+
+#80 [servicio-inventario runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#80 CACHED
+
+#81 [servicio-inventario runtime 5/8] COPY --from=build /app/dist ./dist
+#81 DONE 0.9s
+
+#64 [servicio-clientes build 4/7] RUN npm ci
+#64 ...
+
+#82 [servicio-inventario runtime 6/8] COPY migrations ./migrations
+#82 DONE 0.7s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#83 [servicio-inventario runtime 7/8] COPY docker-entrypoint.sh ./docker-entrypoint.sh
+#83 DONE 0.5s
+
+#64 [servicio-clientes build 4/7] RUN npm ci
+#64 ...
+
+#84 [servicio-inventario runtime 8/8] RUN tr -d '\r' < ./docker-entrypoint.sh > ./docker-entrypoint.sh.normalized && mv ./docker-entrypoint.sh.normalized ./docker-entrypoint.sh && chmod 0555 ./docker-entrypoint.sh
+#84 DONE 5.9s
+
+#64 [servicio-clientes build 4/7] RUN npm ci
+#64 ...
+
+#85 [servicio-inventario] exporting to image
+#85 exporting layers
+#85 exporting layers 1.8s done
+#85 exporting manifest sha256:23d52e5087296f8676964ece798ca4b3deaa890dbd9597f7127ebcfb398fac44 0.1s done
+#85 exporting config sha256:15d5441d67f6a8bb74d1f724d7c118652474bcd7f2f4fd2ecfa60b3b0f77817d 0.1s done
+#85 exporting attestation manifest sha256:01c5c6bf07d1f95f386bf890fcde4884207fe812fff6e30f44f01ce3fe11e077 0.1s done
+#85 exporting manifest list sha256:c458cb76539fe24440fa049f3b816ecf257003f1e8324836ea83c78c72381f0a
+#85 exporting manifest list sha256:c458cb76539fe24440fa049f3b816ecf257003f1e8324836ea83c78c72381f0a 0.1s done
+#85 naming to docker.io/library/mdd-v1-5c65a41-8ae0d8f8-servicio-inventario:local
+#85 naming to docker.io/library/mdd-v1-5c65a41-8ae0d8f8-servicio-inventario:local 0.0s done
+#85 unpacking to docker.io/library/mdd-v1-5c65a41-8ae0d8f8-servicio-inventario:local
+#85 unpacking to docker.io/library/mdd-v1-5c65a41-8ae0d8f8-servicio-inventario:local 2.7s done
+#85 DONE 5.2s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#86 [servicio-inventario] resolving provenance for metadata file
+#86 DONE 0.0s
+
+#64 [servicio-clientes build 4/7] RUN npm ci
+#64 ...
+
+#87 [servicio-logistica internal] load build definition from Dockerfile
+#87 transferring dockerfile: 925B done
+#87 DONE 0.0s
+
+#6 [servicio-logistica internal] load metadata for docker.io/library/node:22-alpine
+#6 DONE 9.2s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#12 [servicio-logistica build 1/7] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#12 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a 2.5s done
+#12 DONE 4.2s
+
+#20 [servicio-logistica build 2/7] WORKDIR /app
+#20 CACHED
+
+#88 [servicio-logistica internal] load .dockerignore
+#88 transferring context: 2B done
+#88 DONE 0.0s
+
+#89 [servicio-logistica internal] load build context
+#89 transferring context: 247.64kB 0.1s done
+#89 DONE 0.1s
+
+#90 [servicio-logistica build 3/7] COPY package.json package-lock.json ./
+#90 CACHED
+
+#91 [servicio-logistica build 4/7] RUN npm ci
+#91 CACHED
+
+#92 [servicio-logistica build 5/7] COPY tsconfig.json tsconfig.build.json ./
+#92 CACHED
+
+#93 [servicio-logistica build 6/7] COPY src ./src
+#93 DONE 0.3s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#94 [servicio-logistica build 7/7] RUN npm run build
+#94 1.047
+#94 1.047 > @departamental/[email-redacted] build
+#94 1.047 > tsc -p tsconfig.build.json
+#94 1.047
+#94 ...
+
+#64 [servicio-clientes build 4/7] RUN npm ci
+#64 72.14 npm warn deprecated [email-redacted]: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+#64 ...
+
+#94 [servicio-logistica build 7/7] RUN npm run build
+#94 DONE 12.6s
+
+#64 [servicio-clientes build 4/7] RUN npm ci
+#64 ...
+
+#95 [servicio-logistica runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#95 CACHED
+
+#96 [servicio-logistica runtime 5/8] COPY --from=build /app/dist ./dist
+#96 DONE 0.3s
+
+#64 [servicio-clientes build 4/7] RUN npm ci
+#64 ...
+
+#97 [servicio-logistica runtime 6/8] COPY migrations ./migrations
+#97 DONE 0.3s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#98 [servicio-logistica runtime 7/8] COPY docker-entrypoint.sh ./docker-entrypoint.sh
+#98 DONE 0.4s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#99 [servicio-logistica runtime 8/8] RUN tr -d '\r' < ./docker-entrypoint.sh > ./docker-entrypoint.sh.normalized && mv ./docker-entrypoint.sh.normalized ./docker-entrypoint.sh && chmod 0555 ./docker-entrypoint.sh
+#99 DONE 1.0s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#100 [servicio-logistica] exporting to image
+#100 exporting layers
+#100 exporting layers 0.8s done
+#100 exporting manifest sha256:b6b3f3984a8c47bcc2a8f1041a0438bebb98aeafdaea9e8fea889803484f45b6 0.1s done
+#100 exporting config sha256:9d3cacad27bee0917aeadcf1b1c4d5c5e2462daf567122c7874f4218dd59473b 0.1s done
+#100 exporting attestation manifest sha256:d8a885a32733111fc45ed05ef4f951896e41d4ca703fde2583845106d9a5255b 0.1s done
+#100 exporting manifest list sha256:d7a9274d5c3b15822f2fe2504c0a1709b963c023c21542341d6be68de401d051
+#100 exporting manifest list sha256:d7a9274d5c3b15822f2fe2504c0a1709b963c023c21542341d6be68de401d051 0.0s done
+#100 naming to docker.io/library/mdd-v1-5c65a41-8ae0d8f8-servicio-logistica:local done
+#100 unpacking to docker.io/library/mdd-v1-5c65a41-8ae0d8f8-servicio-logistica:local
+#100 unpacking to docker.io/library/mdd-v1-5c65a41-8ae0d8f8-servicio-logistica:local 0.3s done
+#100 DONE 1.5s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#101 [servicio-logistica] resolving provenance for metadata file
+#101 DONE 0.0s
+
+#102 [servicio-notificaciones internal] load build definition from Dockerfile
+#102 transferring dockerfile:
+#102 transferring dockerfile: 925B 0.1s done
+#102 DONE 0.3s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#6 [servicio-notificaciones internal] load metadata for docker.io/library/node:22-alpine
+#6 DONE 14.5s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#12 [servicio-notificaciones build 1/7] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#12 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a 2.5s done
+#12 DONE 4.2s
+
+#20 [servicio-notificaciones build 2/7] WORKDIR /app
+#20 CACHED
+
+#103 [servicio-notificaciones internal] load .dockerignore
+#103 transferring context: 2B 0.0s done
+#103 DONE 0.1s
+
+#104 [servicio-notificaciones internal] load build context
+#104 transferring context: 237.91kB 0.1s done
+#104 DONE 0.2s
+
+#64 [servicio-clientes build 4/7] RUN npm ci
+#64 ...
+
+#105 [servicio-notificaciones build 3/7] COPY package.json package-lock.json ./
+#105 CACHED
+
+#106 [servicio-notificaciones build 4/7] RUN npm ci
+#106 CACHED
+
+#107 [servicio-notificaciones build 5/7] COPY tsconfig.json tsconfig.build.json ./
+#107 DONE 0.2s
+
+#64 [servicio-clientes build 4/7] RUN npm ci
+#64 ...
+
+#108 [servicio-notificaciones build 6/7] COPY src ./src
+#108 DONE 0.3s
+
+#64 [servicio-clientes build 4/7] RUN npm ci
+#64 ...
+
+#109 [servicio-notificaciones build 7/7] RUN npm run build
+#109 2.004
+#109 2.004 > @departamental/[email-redacted] build
+#109 2.004 > tsc -p tsconfig.build.json
+#109 2.004
+#109 DONE 8.5s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#110 [servicio-notificaciones runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#110 CACHED
+
+#111 [servicio-notificaciones runtime 5/8] COPY --from=build /app/dist ./dist
+#111 DONE 0.1s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#112 [servicio-notificaciones runtime 6/8] COPY migrations ./migrations
+#112 DONE 0.1s
+
+#113 [servicio-notificaciones runtime 7/8] COPY docker-entrypoint.sh ./docker-entrypoint.sh
+#113 DONE 0.1s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#114 [servicio-notificaciones runtime 8/8] RUN tr -d '\r' < ./docker-entrypoint.sh > ./docker-entrypoint.sh.normalized && mv ./docker-entrypoint.sh.normalized ./docker-entrypoint.sh && chmod 0555 ./docker-entrypoint.sh
+#114 DONE 0.4s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#115 [servicio-notificaciones] exporting to image
+#115 exporting layers
+#115 exporting layers 1.1s done
+#115 exporting manifest sha256:144e5d4498f179f2d1961841aefd160660d9bc775265a4b6396c55a6363f1fcf 0.1s done
+#115 exporting config sha256:3fdf496f27364a285fe0b84800272aef8ee8b6507def8469deab50d24add80dc 0.1s done
+#115 exporting attestation manifest sha256:732eb4c855e965953fc04297267e4be224e4a937d9711be1975b666c2419a08b 0.1s done
+#115 exporting manifest list sha256:07b461066dd5740f57ce3f05b97f4db306839cb4dc567a7681f85e6435a38681
+#115 exporting manifest list sha256:07b461066dd5740f57ce3f05b97f4db306839cb4dc567a7681f85e6435a38681 0.1s done
+#115 naming to docker.io/library/mdd-v1-5c65a41-8ae0d8f8-servicio-notificaciones:local 0.0s done
+#115 unpacking to docker.io/library/mdd-v1-5c65a41-8ae0d8f8-servicio-notificaciones:local
+#115 unpacking to docker.io/library/mdd-v1-5c65a41-8ae0d8f8-servicio-notificaciones:local 0.3s done
+#115 DONE 1.9s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#116 [servicio-notificaciones] resolving provenance for metadata file
+#116 DONE 0.0s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#117 [servicio-pedidos internal] load build definition from Dockerfile
+#117 transferring dockerfile: 930B done
+#117 DONE 0.1s
+
+#6 [servicio-pedidos internal] load metadata for docker.io/library/node:22-alpine
+#6 DONE 14.7s
+
+#64 [servicio-clientes build 4/7] RUN npm ci
+#64 ...
+
+#12 [servicio-pedidos build 1/7] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#12 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a 2.5s done
+#12 DONE 4.2s
+
+#20 [servicio-pedidos build 2/7] WORKDIR /app
+#20 CACHED
+
+#118 [servicio-pedidos internal] load .dockerignore
+#118 transferring context: 2B done
+#118 DONE 0.0s
+
+#119 [servicio-pedidos internal] load build context
+#119 transferring context: 274.87kB 0.1s done
+#119 DONE 0.1s
+
+#120 [servicio-pedidos build 4/7] RUN npm ci
+#120 CACHED
+
+#121 [servicio-pedidos build 3/7] COPY package.json package-lock.json ./
+#121 CACHED
+
+#122 [servicio-pedidos build 5/7] COPY tsconfig.json tsconfig.build.json ./
+#122 CACHED
+
+#123 [servicio-pedidos build 6/7] COPY src ./src
+#123 DONE 0.2s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#124 [servicio-pedidos build 7/7] RUN npm run build
+#124 0.678
+#124 0.678 > @departamental/[email-redacted] build
+#124 0.678 > tsc -p tsconfig.build.json
+#124 0.678
+#124 DONE 7.9s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#125 [servicio-pedidos runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#125 CACHED
+
+#126 [servicio-pedidos runtime 5/8] COPY --from=build /app/dist ./dist
+#126 DONE 0.4s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#127 [servicio-pedidos runtime 6/8] COPY migrations ./migrations
+#127 DONE 0.3s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#128 [servicio-pedidos runtime 7/8] COPY docker-entrypoint.sh ./docker-entrypoint.sh
+#128 DONE 0.2s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#129 [servicio-pedidos runtime 8/8] RUN tr -d '\r' < ./docker-entrypoint.sh > ./docker-entrypoint.sh.normalized && mv ./docker-entrypoint.sh.normalized ./docker-entrypoint.sh && chmod 0555 ./docker-entrypoint.sh
+#129 DONE 0.5s
+
+#64 [servicio-clientes build 4/7] RUN npm ci
+#64 ...
+
+#130 [servicio-pedidos] exporting to image
+#130 exporting layers
+#130 exporting layers 0.5s done
+#130 exporting manifest sha256:f9b1ada40769bcbae7bc3f1be832bd7d2fb69e1d332b81ed168647b850027bf9 0.0s done
+#130 exporting config sha256:2194a4db36c59836e79516eb17ed689b6d887a2556bdd8803ccc13e73eb120f7 0.0s done
+#130 exporting attestation manifest sha256:7473586cd09d9601ea27f7eaf8839ee0f343ada6adcaa51e08c1914d997ae0e9
+#130 exporting attestation manifest sha256:7473586cd09d9601ea27f7eaf8839ee0f343ada6adcaa51e08c1914d997ae0e9 0.0s done
+#130 exporting manifest list sha256:1e7949079bc65839ccd803dda06301f3db5437f4890cdea6d89c6c4f93849668 0.0s done
+#130 naming to docker.io/library/mdd-v1-5c65a41-8ae0d8f8-servicio-pedidos:local done
+#130 unpacking to docker.io/library/mdd-v1-5c65a41-8ae0d8f8-servicio-pedidos:local
+#130 unpacking to docker.io/library/mdd-v1-5c65a41-8ae0d8f8-servicio-pedidos:local 0.3s done
+#130 DONE 1.1s
+
+#64 [servicio-clientes build 4/7] RUN npm ci
+#64 ...
+
+#131 [servicio-pedidos] resolving provenance for metadata file
+#131 DONE 0.0s
+
+#132 [servicio-precios internal] load build definition from Dockerfile
+#132 transferring dockerfile:
+#132 transferring dockerfile: 930B done
+#132 DONE 0.1s
+
+#6 [servicio-precios internal] load metadata for docker.io/library/node:22-alpine
+#6 DONE 14.9s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#12 [servicio-precios build 1/7] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#12 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a 2.5s done
+#12 DONE 4.2s
+
+#20 [servicio-precios build 2/7] WORKDIR /app
+#20 CACHED
+
+#133 [servicio-precios internal] load .dockerignore
+#133 transferring context: 2B done
+#133 DONE 0.1s
+
+#134 [servicio-precios internal] load build context
+#134 transferring context: 254.38kB 0.1s done
+#134 DONE 0.1s
+
+#135 [servicio-precios build 3/7] COPY package.json package-lock.json ./
+#135 CACHED
+
+#136 [servicio-precios build 4/7] RUN npm ci
+#136 CACHED
+
+#137 [servicio-precios build 5/7] COPY tsconfig.json tsconfig.build.json ./
+#137 CACHED
+
+#138 [servicio-precios build 6/7] COPY src ./src
+#138 DONE 0.4s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#139 [servicio-precios build 7/7] RUN npm run build
+#139 1.723
+#139 1.723 > @departamental/[email-redacted] build
+#139 1.723 > tsc -p tsconfig.build.json
+#139 1.723
+#139 DONE 12.6s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#64 [servicio-clientes build 4/7] RUN npm ci
+#64 129.6
+#64 129.6 added 295 packages, and audited 296 packages in 2m
+#64 129.6
+#64 129.6 95 packages are looking for funding
+#64 129.6   run `npm fund` for details
+#64 130.1
+#64 130.1 17 vulnerabilities (9 moderate, 6 high, 2 critical)
+#64 130.1
+#64 130.1 To address issues that do not require attention, run:
+#64 130.1   npm audit fix
+#64 130.1
+#64 130.1 To address all issues (including breaking changes), run:
+#64 130.1   npm audit fix --force
+#64 130.1
+#64 130.1 Run `npm audit` for details.
+#64 130.1 npm notice
+#64 130.1 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#64 130.1 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#64 130.1 npm notice To update run: npm install -g [email-redacted]
+#64 130.1 npm notice
+#64 DONE 130.7s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#140 [servicio-clientes build 5/7] COPY tsconfig.json tsconfig.build.json ./
+#140 DONE 1.1s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#141 [servicio-clientes build 6/7] COPY src ./src
+#141 ...
+
+#142 [servicio-precios runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#142 CACHED
+
+#141 [servicio-clientes build 6/7] COPY src ./src
+#141 DONE 0.7s
+
+#143 [servicio-clientes build 7/7] RUN npm run build
+#143 ...
+
+#144 [servicio-precios runtime 5/8] COPY --from=build /app/dist ./dist
+#144 DONE 0.4s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#145 [servicio-precios runtime 6/8] COPY migrations ./migrations
+#145 DONE 0.6s
+
+#143 [servicio-clientes build 7/7] RUN npm run build
+#143 ...
+
+#146 [servicio-precios runtime 7/8] COPY docker-entrypoint.sh ./docker-entrypoint.sh
+#146 DONE 0.3s
+
+#143 [servicio-clientes build 7/7] RUN npm run build
+#143 1.466
+#143 1.466 > @departamental/[email-redacted] build
+#143 1.466 > tsc -p tsconfig.build.json
+#143 1.466
+#143 ...
+
+#147 [servicio-precios runtime 8/8] RUN tr -d '\r' < ./docker-entrypoint.sh > ./docker-entrypoint.sh.normalized && mv ./docker-entrypoint.sh.normalized ./docker-entrypoint.sh && chmod 0555 ./docker-entrypoint.sh
+#147 DONE 0.7s
+
+#148 [servicio-precios] exporting to image
+#148 exporting layers
+#148 exporting layers 0.8s done
+#148 exporting manifest sha256:7945693575c4827d6cf7eae202313fa7fafbb2a39953f5499d9a50be2af7cac6 0.0s done
+#148 exporting config sha256:50d7fd12480978d7f81403640e5ced32f77a57f4ea291ac864d7c5e71ccb9344 0.0s done
+#148 exporting attestation manifest sha256:280e8f7074b4d2cec5db8811eeb304481bc0206a252850ee052b6a7f794b2060
+#148 exporting attestation manifest sha256:280e8f7074b4d2cec5db8811eeb304481bc0206a252850ee052b6a7f794b2060 0.1s done
+#148 exporting manifest list sha256:b14da4067eaaae75e4e334bcf83920baf41e50af5f91ddc8965f37c2be7ffc23 0.1s done
+#148 naming to docker.io/library/mdd-v1-5c65a41-8ae0d8f8-servicio-precios:local
+#148 naming to docker.io/library/mdd-v1-5c65a41-8ae0d8f8-servicio-precios:local 0.0s done
+#148 unpacking to docker.io/library/mdd-v1-5c65a41-8ae0d8f8-servicio-precios:local
+#148 unpacking to docker.io/library/mdd-v1-5c65a41-8ae0d8f8-servicio-precios:local 0.4s done
+#148 DONE 1.6s
+
+#143 [servicio-clientes build 7/7] RUN npm run build
+#143 ...
+
+#149 [servicio-precios] resolving provenance for metadata file
+#149 DONE 0.0s
+
+#150 [servicio-tiempo-real internal] load build definition from Dockerfile
+#150 transferring dockerfile: 680B 0.0s done
+#150 DONE 0.1s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#6 [servicio-tiempo-real internal] load metadata for docker.io/library/node:22-alpine
+#6 DONE 15.2s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#12 [servicio-tiempo-real build 1/7] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#12 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a 2.5s done
+#12 DONE 4.2s
+
+#20 [servicio-tiempo-real build 2/7] WORKDIR /app
+#20 CACHED
+
+#151 [servicio-tiempo-real internal] load .dockerignore
+#151 transferring context: 2B 0.0s done
+#151 DONE 0.0s
+
+#152 [servicio-tiempo-real internal] load build context
+#152 transferring context: 196.36kB 0.1s done
+#152 DONE 0.1s
+
+#153 [servicio-tiempo-real build 4/7] RUN npm ci
+#153 CACHED
+
+#154 [servicio-tiempo-real build 3/7] COPY package.json package-lock.json ./
+#154 CACHED
+
+#155 [servicio-tiempo-real build 5/7] COPY tsconfig.json tsconfig.build.json ./
+#155 CACHED
+
+#156 [servicio-tiempo-real build 6/7] COPY src ./src
+#156 DONE 0.6s
+
+#143 [servicio-clientes build 7/7] RUN npm run build
+#143 ...
+
+#157 [servicio-tiempo-real build 7/7] RUN npm run build
+#157 0.955
+#157 0.955 > @departamental/[email-redacted] build
+#157 0.955 > tsc -p tsconfig.build.json
+#157 0.955
+#157 ...
+
+#143 [servicio-clientes build 7/7] RUN npm run build
+#143 DONE 7.4s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#158 [servicio-clientes runtime 5/8] COPY --from=build /app/dist ./dist
+#158 DONE 0.5s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#159 [servicio-clientes runtime 6/8] COPY migrations ./migrations
+#159 DONE 0.3s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#160 [servicio-clientes runtime 7/8] COPY docker-entrypoint.sh ./docker-entrypoint.sh
+#160 DONE 0.3s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#161 [servicio-clientes runtime 8/8] RUN tr -d '\r' < ./docker-entrypoint.sh > ./docker-entrypoint.sh.normalized && mv ./docker-entrypoint.sh.normalized ./docker-entrypoint.sh && chmod 0555 ./docker-entrypoint.sh
+#161 DONE 0.8s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#162 [servicio-clientes] exporting to image
+#162 exporting layers
+#162 ...
+
+#157 [servicio-tiempo-real build 7/7] RUN npm run build
+#157 DONE 7.3s
+
+#162 [servicio-clientes] exporting to image
+#162 ...
+
+#163 [servicio-tiempo-real runtime 4/5] RUN npm ci --omit=dev && npm cache clean --force
+#163 CACHED
+
+#164 [servicio-tiempo-real runtime 5/5] COPY --from=build /app/dist ./dist
+#164 DONE 0.1s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#162 [servicio-clientes] exporting to image
+#162 exporting layers 3.5s done
+#162 exporting manifest sha256:52a4832b918eeda3130c03c6775798ee8301ff08bed614470b331558c28cf7c2 0.1s done
+#162 exporting config sha256:9091d0c73cda7d2593fb8bcd0f06898bf94d0f8ce6f09d9bcf3f39becb93dbc5 0.0s done
+#162 exporting attestation manifest sha256:977904b297339361595091adec8a54af959fb364bea5f34dcc14e84318f763ef
+#162 exporting attestation manifest sha256:977904b297339361595091adec8a54af959fb364bea5f34dcc14e84318f763ef 0.1s done
+#162 exporting manifest list sha256:0a7f3f1b05bb83812f477b8b4b1ab983fa2163af6cf5f947d69565785215d9a3 0.0s done
+#162 naming to docker.io/library/mdd-v1-5c65a41-8ae0d8f8-servicio-clientes:local 0.0s done
+#162 unpacking to docker.io/library/mdd-v1-5c65a41-8ae0d8f8-servicio-clientes:local
+#162 ...
+
+#165 [servicio-tiempo-real] exporting to image
+#165 exporting layers 0.3s done
+#165 exporting manifest sha256:78eab60f0b10fd9874d5064fda1d9c52dc855fd60c72eab5c8abc4daec5349da 0.1s done
+#165 exporting config sha256:b3efc0dea70a36cca0fd28d7f2b7f56248057f2739df78ba4e31571329f6d8e6 0.1s done
+#165 exporting attestation manifest sha256:b8ab71decf9746d9bebbd56f2f308b3dbba5ef7e8d58f9b0c222ce8cfbfcd72f 0.1s done
+#165 exporting manifest list sha256:1190710834beb84bbbb5679f5fcd4c9e7b9f763a2a7c3f6bb1e8814f4adeb711 0.0s done
+#165 naming to docker.io/library/mdd-v1-5c65a41-8ae0d8f8-servicio-tiempo-real:local 0.0s done
+#165 unpacking to docker.io/library/mdd-v1-5c65a41-8ae0d8f8-servicio-tiempo-real:local 0.1s done
+#165 DONE 0.7s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#166 [servicio-tiempo-real] resolving provenance for metadata file
+#166 DONE 0.0s
+
+#162 [servicio-clientes] exporting to image
+#162 unpacking to docker.io/library/mdd-v1-5c65a41-8ae0d8f8-servicio-clientes:local 2.1s done
+#162 DONE 6.0s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 ...
+
+#167 [servicio-clientes] resolving provenance for metadata file
+#167 DONE 0.0s
+
+#35 [aplicacion-web dependencies 4/4] RUN npm ci
+#35 371.8
+#35 371.8 added 456 packages, and audited 457 packages in 6m
+#35 371.8
+#35 371.8 169 packages are looking for funding
+#35 371.8   run `npm fund` for details
+#35 372.2
+#35 372.2 12 vulnerabilities (9 moderate, 2 high, 1 critical)
+#35 372.2
+#35 372.2 To address issues that do not require attention, run:
+#35 372.2   npm audit fix
+#35 372.2
+#35 372.2 To address all issues, run:
+#35 372.2   npm audit fix --force
+#35 372.2
+#35 372.2 Run `npm audit` for details.
+#35 372.2 npm notice
+#35 372.2 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#35 372.2 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#35 372.2 npm notice To update run: npm install -g [email-redacted]
+#35 372.2 npm notice
+#35 DONE 373.3s
+
+#168 [aplicacion-web production-dependencies 1/1] RUN npm prune --omit=dev --ignore-scripts
+#168 7.646
+#168 7.646 up to date, audited 74 packages in 6s
+#168 7.646
+#168 7.647 14 packages are looking for funding
+#168 7.647   run `npm fund` for details
+#168 7.774
+#168 7.774 2 vulnerabilities (1 high, 1 critical)
+#168 7.774
+#168 7.774 To address issues that do not require attention, run:
+#168 7.774   npm audit fix
+#168 7.774
+#168 7.774 To address all issues, run:
+#168 7.774   npm audit fix --force
+#168 7.774
+#168 7.774 Run `npm audit` for details.
+#168 DONE 8.3s
+
+#169 [aplicacion-web build 3/5] COPY --from=dependencies /app/node_modules ./node_modules
+#169 CACHED
+
+#170 [aplicacion-web build 4/5] COPY . ./
+#170 DONE 0.6s
+
+#171 [aplicacion-web build 5/5] RUN npm run build
+#171 0.786
+#171 0.786 > [email-redacted] build
+#171 0.786 > next build
+#171 0.786
+#171 2.016 ▲ Next.js 16.3.8 (Turbopack)
+#171 2.592 ✓ Running next.config.ts took 574ms
+#171 2.610
+#171 2.667   Creating an optimized production build ...
+#171 20.54 ✓ Compiled successfully in 17.5s
+#171 20.54   Running TypeScript ...
+#171 68.87 tests/mdd/M-01.test.ts(9,8): error TS2307: Cannot find module '../../services/logistics-service/src/generated/pick-pack.generated' or its corresponding type declarations.
+#171 68.87 tests/mdd/M-03.test.ts(9,8): error TS2307: Cannot find module '../../services/inventory-service/src/generated/stock-rules.generated' or its corresponding type declarations.
+#171 68.87 tests/mdd/M-05.test.ts(7,56): error TS2307: Cannot find module '../../services/inventory-service/src/generated/stock-event.generated' or its corresponding type declarations.
+#171 68.87 tests/mdd/M-05.test.ts(8,31): error TS2307: Cannot find module '../../services/realtime-service/src/generated/stock-binding.generated' or its corresponding type declarations.
+#171 68.87 tests/mdd/contracts.ts(1,37): error TS2307: Cannot find module '../../services/inventory-service/src/inventory/inventory.types' or its corresponding type declarations.
+#171 68.87 tests/mdd/contracts.ts(2,52): error TS2307: Cannot find module '../../services/logistics-service/src/shipments/shipments.types' or its corresponding type declarations.
+#171 68.87 tests/mdd/contracts.ts(3,63): error TS2307: Cannot find module '../../services/realtime-service/src/realtime/realtime.types' or its corresponding type declarations.
+#171 68.87 tests/mdd/contracts.ts(6,8): error TS2307: Cannot find module '../../services/inventory-service/src/generated/stock-event.generated' or its corresponding type declarations.
+#171 68.87 tests/mdd/contracts.ts(7,44): error TS2307: Cannot find module '../../services/inventory-service/src/generated/stock-rules.generated' or its corresponding type declarations.
+#171 68.87 tests/mdd/contracts.ts(10,8): error TS2307: Cannot find module '../../services/logistics-service/src/generated/pick-pack.generated' or its corresponding type declarations.
+#171 68.87 tests/mdd/contracts.ts(11,31): error TS2307: Cannot find module '../../services/realtime-service/src/generated/stock-binding.generated' or its corresponding type declarations.
+#171 68.87 tests/mdd/contracts.ts(40,3): error TS2578: Unused '@ts-expect-error' directive.
+#171 68.87 tests/mdd/contracts.ts(42,3): error TS2578: Unused '@ts-expect-error' directive.
+#171 68.87 tests/mdd/contracts.ts(44,3): error TS2578: Unused '@ts-expect-error' directive.
+#171 68.87 tests/mdd/contracts.ts(46,3): error TS2578: Unused '@ts-expect-error' directive.
+#171 68.87 tests/mdd/contracts.ts(48,3): error TS2578: Unused '@ts-expect-error' directive.
+#171 68.87 tests/mdd/pipeline.test.ts(365,33): error TS2307: Cannot find module '../../services/logistics-service/src/generated/pick-pack.generated' or its corresponding type declarations.
+#171 68.87 tests/mdd/pipeline.test.ts(384,32): error TS2307: Cannot find module '../../services/inventory-service/src/generated/stock-rules.generated' or its corresponding type declarations.
+#171 68.87 tests/mdd/pipeline.test.ts(400,35): error TS2307: Cannot find module '../../services/realtime-service/src/generated/stock-binding.generated' or its corresponding type declarations.
+#171 68.87 tests/phase-seven-realtime.test.ts(6,31): error TS2307: Cannot find module '../services/realtime-service/src/generated/stock-binding.generated' or its corresponding type declarations.
+#171 68.87 tests/phase-six-eventing.test.ts(6,36): error TS2307: Cannot find module '../services/inventory-service/src/generated/stock-event.generated' or its corresponding type declarations.
+#171 68.98 Failed to type check.
+#171 68.98
+#171 69.05 npm notice
+#171 69.05 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#171 69.05 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#171 69.05 npm notice To update run: npm install -g [email-redacted]
+#171 69.05 npm notice
+#171 ERROR: process "/bin/sh -c npm run build" did not complete successfully: exit code: 1
+------
+ > [aplicacion-web build 5/5] RUN npm run build:
+68.87 tests/mdd/pipeline.test.ts(400,35): error TS2307: Cannot find module '../../services/realtime-service/src/generated/stock-binding.generated' or its corresponding type declarations.
+68.87 tests/phase-seven-realtime.test.ts(6,31): error TS2307: Cannot find module '../services/realtime-service/src/generated/stock-binding.generated' or its corresponding type declarations.
+68.87 tests/phase-six-eventing.test.ts(6,36): error TS2307: Cannot find module '../services/inventory-service/src/generated/stock-event.generated' or its corresponding type declarations.
+68.98 Failed to type check.
+68.98
+69.05 npm notice
+69.05 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+69.05 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+69.05 npm notice To update run: npm install -g [email-redacted]
+69.05 npm notice
+------
+Dockerfile:17
+
+--------------------
+
+  15 |     COPY --from=dependencies /app/node_modules ./node_modules
+
+  16 |     COPY . ./
+
+  17 | >>> RUN npm run build
+
+  18 |
+
+  19 |     FROM node:22-alpine AS runtime
+
+--------------------
+
+target aplicacion-web: failed to solve: process "/bin/sh -c npm run build" did not complete successfully: exit code: 1

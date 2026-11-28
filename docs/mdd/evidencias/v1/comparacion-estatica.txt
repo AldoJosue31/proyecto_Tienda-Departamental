@@ -1,0 +1,35 @@
+## Frontend, Compose, Dockerfiles, SQL y lockfiles
+git diff --name-status V0 V1 -- src public infra compose.yaml compose.integration.yaml compose.university.yaml compose.release.yaml compose.release-fases-4-6.yaml compose.release-fases-7-9.yaml :glob:**/Dockerfile :glob:**/migrations/** package-lock.json :glob:services/*/package-lock.json
+exit=0
+## Pruebas versionadas y configuraciones
+git diff --name-status V0 V1 -- tests e2e :glob:services/*/test/** :glob:playwright*.config.ts
+A	e2e/mdd/pick-pack.spec.ts
+M	e2e/principal/flows.spec.ts
+A	tests/mdd/M-01.test.ts
+A	tests/mdd/M-03.test.ts
+A	tests/mdd/M-05.test.ts
+A	tests/mdd/contracts.ts
+A	tests/mdd/pipeline.test.ts
+A	tests/mdd/tsconfig.json
+M	tests/phase-seven-realtime.test.ts
+M	tests/phase-six-eventing.test.ts
+exit=0
+## Contextos sin cambios para soporte V0
+git diff --name-status V0 V1 -- services/auth-service services/catalog-service services/pricing-service services/orders-service services/analytics-service services/crm-service services/notification-service infra
+exit=0
+## Scripts oficiales, excluyendo el nuevo directorio MDD
+git diff --name-status V0 V1 -- scripts :!scripts/mdd
+exit=0
+## Corrección de F08
+git diff --name-status <commit-base> <árbol-corregido>
+M	.dockerignore
+exit=0
+## Verificación de ancestro V0
+git merge-base --is-ancestor fc297e3c514cd2f0134bfc637f2a018aa6565f75 5c65a41f3ac7e6525b5f5a77033e2007c44a9d28
+exit=0
+## Referencias preservadas
+fc297e3c514cd2f0134bfc637f2a018aa6565f75
+abf1f8b5b6d6940bf5f6999b59a99a5a15783437
+5c65a41f3ac7e6525b5f5a77033e2007c44a9d28
+3a2de582e9b75ec855f4427e72d8bf1128b9bc04
+exit=0

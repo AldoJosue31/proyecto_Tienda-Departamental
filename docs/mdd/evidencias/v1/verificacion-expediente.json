@@ -1,0 +1,31 @@
+{
+  "evidenceFiles": 196,
+  "privateValuesCompared": 104,
+  "captures": [
+    {
+      "name": "m-01-mapa-real-v0.png",
+      "sha256": "d069aa5285d6f4746545fb415a8baeff84780f6244251a820c193d907d8c40de"
+    },
+    {
+      "name": "m-01-mapa-real-v1.png",
+      "sha256": "dd1329fc782188de217a91049fa5f45de444979f8c9f88cdf6c0fa8f2ea8f88a"
+    },
+    {
+      "name": "m-01-pick-pack.png",
+      "sha256": "1817242310eaf7cbbd3efdfc7f21e61be4a2278fefb27b756fa505c35325dc8e"
+    },
+    {
+      "name": "m-03-reabastecimiento.png",
+      "sha256": "ac16f649e7359e6eddab23770f97a94b40853ab4b2115fc5208464c0c458dfb6"
+    },
+    {
+      "name": "m-05-agotado-realtime.png",
+      "sha256": "64c2868c60fc8b87f3510a44b9213a6d79ecdf76d96623a6af4a8ce690d9cc94"
+    },
+    {
+      "name": "m-05-tablero-estable.png",
+      "sha256": "80d3dd3f5aa05f4b4782e463e5a70252d92b06c6ef53b8a7b8309d9112bd9cc5"
+    }
+  ],
+  "findings": []
+}

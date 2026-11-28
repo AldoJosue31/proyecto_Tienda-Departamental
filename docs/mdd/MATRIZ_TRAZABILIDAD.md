@@ -115,3 +115,14 @@ Los casos F04 acreditan esquemas, transformaciones, contratos estáticos y difer
 | RF-13 · EVT-P01/B01/B02/B03 · T-M-05-01 | StockChangedData y constantes → enqueueStockEvents y publish → binding de connect | Fila SQL, confirm, envelope, propiedades AMQP, ambas colas y rechazo de mensajes incompatibles. [Antes y después](evidencias/f07/comparacion.json) |
 | RF-13 · EVT-C01/C02/C03 · T-M-05-02 | consume y gateway → dos clientes Socket.IO → lectura de snapshot | Seis ACK, filtro de duplicados y revisión, dos rechazos a DLQ, autorización y reconexión. EVT-C03 se observó a nivel de cliente y snapshot HTTP. [Resultados](evidencias/f07/candidate.json) |
 | RF-13 · EVT-B02/B03 · F07-MUTACION | Nombre lógico → PSM y TS → declaraciones, bindings y consumidor efectivo | Solo cambian los nombres de las dos colas en el diferencial con el candidato. [Mutación](evidencias/f07/mutated.json) · [Cadena completa](PILOTO_M05_RABBITMQ_REALTIME.md) |
+
+## Validación transversal · Fase 08
+
+| Requisito y traza | Verificación de V1 y vínculo |
+| --- | --- |
+| RF-14 · PP-T01–PP-T06 · T-M-01-01/02 | Logistics ejecuta la política generada. El gate ejercitó empaque, asignación, despacho, entrega, permisos y control de versión. Los recorridos adicionales y la ventana del HTTP 409 quedan registrados en el [informe V1](VALIDACION_V1.md#12-verificación-de-los-tres-pilotos). |
+| RF-10 · INV-01–07 · T-M-03-01/02 | V1 conservó 13/13 pruebas de Inventory. El gate confirmó umbral inclusivo, reservas y ventas concurrentes en PostgreSQL. [Contraste SQL y TypeScript](VALIDACION_V1.md#12-verificación-de-los-tres-pilotos) · [Oráculo y mutación F06](evidencias/f06/resultado.json). |
+| RF-13 · EVT-P01/B01–03/C01–03 · T-M-05-01/02 | El broker aislado declaró las colas y bindings canónicos. Una serie de doce ventas físicas actualizó el stock hasta el tablero por Kong y Socket.IO. Se probó reconexión y stock agotado. [Bindings](evidencias/v1/logs/rabbit-bindings.log) · [Navegador y latencia](evidencias/v1/reportes/verification-inventory-browser-latency.json). |
+| RNF-07 · interfaz | Se cotejó el código visual y se ejercitaron los recorridos de navegador. [Comparación por escena](evidencias/v1/capturas/README.md) · [Informe](VALIDACION_V1.md#10-resultados-playwright-e-interfaz). |
+| RNF-09 · rendimiento, disponibilidad, ubicación y recuperación | Se documentaron las mediciones reproducibles, sus condiciones y metas propuestas. Se confirmó la clave primaria de ubicación actual. Retención temporal y recuperación coordinada quedan pendientes. [Evaluación](VALIDACION_V1.md#13-evaluación-de-rnf-09). |
+| RNF-10 · equivalencia | Se registraron resultados comparables y diferencias V0/V1. La evaluación formal conserva la comparación V0/V1/V2 en F12. [Matriz de ejecución](evidencias/v1/MATRIZ_V0_V1.md). |

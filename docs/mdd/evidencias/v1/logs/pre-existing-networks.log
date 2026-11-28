@@ -1,0 +1,25 @@
+bridge 172.17.0.0/16
+host
+none
+web_analytics-data 10.243.5.0/28
+web_analytics-internal 172.26.0.0/16
+web_auth-data 10.243.0.0/28
+web_auth-internal 172.24.0.0/16
+web_catalog-data 10.243.1.0/28
+web_catalog-internal 172.30.0.0/16
+web_crm-data 10.243.7.0/28
+web_crm-internal 172.21.0.0/16
+web_edge 172.29.0.0/16
+web_events-internal 172.28.0.0/16
+web_inventory-data 10.243.2.0/28
+web_inventory-internal 172.18.0.0/16
+web_logistics-data 10.243.6.0/28
+web_logistics-internal 172.27.0.0/16
+web_notification-data 10.243.8.0/28
+web_notification-egress 172.22.0.0/16
+web_notification-internal 172.25.0.0/16
+web_orders-data 10.243.4.0/28
+web_orders-internal 172.23.0.0/16
+web_pricing-data 10.243.3.0/28
+web_pricing-internal 172.19.0.0/16
+web_realtime-internal 172.20.0.0/16

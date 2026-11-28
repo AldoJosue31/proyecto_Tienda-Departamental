@@ -1,0 +1,37 @@
+services:
+  aplicacion-web:
+    ports: !override ["127.0.0.1:3106:3000"]
+  pasarela-api:
+    ports: !override ["127.0.0.1:28005:8000"]
+  smtp-capture:
+    ports: !override ["127.0.0.1:18026:8025"]
+  servicio-autenticacion:
+    ports: !reset []
+  servicio-inventario:
+    ports: !reset []
+  servicio-pedidos:
+    ports: !reset []
+  servicio-precios:
+    ports: !reset []
+  servicio-clientes:
+    environment:
+      # Restore the base Compose value for the independent principal email flow.
+      OUTBOX_PUBLISH_INTERVAL_MILLISECONDS: "1000"
+  analytics-postgres:
+    ports: !reset []
+  auth-postgres:
+    ports: !reset []
+  crm-postgres:
+    ports: !reset []
+  inventory-postgres:
+    ports: !reset []
+  logistics-postgres:
+    ports: !reset []
+  notification-postgres:
+    ports: !reset []
+  orders-postgres:
+    ports: !reset []
+  pricing-postgres:
+    ports: !reset []
+  rabbitmq:
+    ports: !reset []

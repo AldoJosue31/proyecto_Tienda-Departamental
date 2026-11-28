@@ -1,0 +1,11 @@
+web_analytics_postgres_data local 2026-11-28T04:57:17Z
+web_auth_postgres_data local 2026-11-28T04:57:17Z
+web_catalog_postgres_data local 2026-11-28T04:57:17Z
+web_catalog_redis_data local 2026-11-28T04:57:17Z
+web_crm_postgres_data local 2026-11-28T04:57:17Z
+web_inventory_postgres_data local 2026-11-28T04:57:17Z
+web_logistics_postgres_data local 2026-11-28T04:57:17Z
+web_notification_postgres_data local 2026-11-28T04:57:17Z
+web_orders_postgres_data local 2026-11-28T04:57:17Z
+web_pricing_postgres_data local 2026-11-28T04:57:17Z
+web_rabbitmq_data local 2026-11-28T04:57:17Z

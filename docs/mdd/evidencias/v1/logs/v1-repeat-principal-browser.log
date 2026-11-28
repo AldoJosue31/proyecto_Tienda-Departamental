@@ -1,0 +1,5 @@
+PASS principal CUSTOMER registers and explicitly confirms email accepted by local SMTP
+PASS principal CUSTOMER buys online, views tracking and cancels a second purchase through UI
+PASS principal ADMIN assigns a courier and advances Pendiente to Empacando and Enviado
+FAIL principal EMPLOYEE publishes DEMO, ADMIN sees actual OpenStreetMap tiles, and delivery is confirmed (SPEC_LINE_41)
+Browser result: failed. Detailed errors are omitted to keep credentials and invitation links private.

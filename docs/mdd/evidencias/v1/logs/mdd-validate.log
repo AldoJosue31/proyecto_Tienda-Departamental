@@ -1,0 +1,10 @@
+
+> [email-redacted] mdd:validate
+> tsx scripts/mdd/cli.ts validate
+
+valid models/pim/M-01.json
+valid models/pim/M-03.json
+valid models/pim/M-05.json
+valid models/psm/M-01.json
+valid models/psm/M-03.json
+valid models/psm/M-05.json

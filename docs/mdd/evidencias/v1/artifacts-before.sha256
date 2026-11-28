@@ -1,0 +1,10 @@
+62d94d4c880fc8a70dc2def2bd475e7899fd9ba077c4ba71c3ee453760080112  models/pim/M-01.json
+e181e461e2b5537c3f6e56357c34627cf854563f1504691bb53a2f0c2e739b18  models/pim/M-03.json
+faeeddc2bbf631e986ec723ff4bda4ea937f97db37b93d334408884a5ff8a724  models/pim/M-05.json
+9efcc6613e24f8059ff50b9e2496fb11f8157ba802cea9a7843c9b20836fbe1e  models/psm/M-01.json
+4d9ca6668bdd369ee0723df401f14b4fbb0385b487a6aec1c39e34f61a2a85b5  models/psm/M-03.json
+2e3cc52f2c5347eebb79dfcad14aad73d951bde839b2483093ebb35c7d72dfd0  models/psm/M-05.json
+803c9eababe464131d26787d3547376050f90e40ed2161bdde9dc85c7ce1959c  services/inventory-service/src/generated/stock-event.generated.ts
+db8327e1d285c22be898f197e807002a4dbe88bcc97cb25f6701e967147b6def  services/inventory-service/src/generated/stock-rules.generated.ts
+eed285e7c3efcf75859414c8ad8c73a297c84e9fad9e411a546837a85894996f  services/logistics-service/src/generated/pick-pack.generated.ts
+abf0270792434dab6c3f46dd32c6557b976394bbba01cc93e3780b3b487232d7  services/realtime-service/src/generated/stock-binding.generated.ts

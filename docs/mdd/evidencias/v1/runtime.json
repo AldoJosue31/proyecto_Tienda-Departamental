@@ -1,0 +1,531 @@
+[
+  {
+    "id": "f5de0c2be584",
+    "service": "aplicacion-web",
+    "image": "sha256:bcf2cc849d409f19ccd1197e4e5a69559b12b1c30ebd7dcc440acca705aa59f8",
+    "state": "running",
+    "health": "healthy",
+    "restartCount": 0,
+    "networks": [
+      "departamental-five-phases_edge"
+    ],
+    "volumes": [],
+    "ports": {
+      "3000/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "3105"
+        }
+      ]
+    }
+  },
+  {
+    "id": "90da73155089",
+    "service": "pasarela-api",
+    "image": "sha256:93393a0fb52ddafe691659dc6dd36143ef3c4d5974ab0bc395468fb15e4ca00b",
+    "state": "running",
+    "health": "healthy",
+    "restartCount": 0,
+    "networks": [
+      "departamental-five-phases_analytics-internal",
+      "departamental-five-phases_auth-internal",
+      "departamental-five-phases_catalog-internal",
+      "departamental-five-phases_crm-internal",
+      "departamental-five-phases_edge",
+      "departamental-five-phases_inventory-internal",
+      "departamental-five-phases_logistics-internal",
+      "departamental-five-phases_orders-internal",
+      "departamental-five-phases_pricing-internal",
+      "departamental-five-phases_realtime-internal"
+    ],
+    "volumes": [],
+    "ports": {
+      "8000/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "8005"
+        }
+      ]
+    }
+  },
+  {
+    "id": "c84311e90fe7",
+    "service": "servicio-pedidos",
+    "image": "sha256:1e7949079bc65839ccd803dda06301f3db5437f4890cdea6d89c6c4f93849668",
+    "state": "running",
+    "health": "healthy",
+    "restartCount": 0,
+    "networks": [
+      "departamental-five-phases_auth-internal",
+      "departamental-five-phases_catalog-internal",
+      "departamental-five-phases_events-internal",
+      "departamental-five-phases_inventory-internal",
+      "departamental-five-phases_logistics-internal",
+      "departamental-five-phases_orders-data",
+      "departamental-five-phases_orders-internal",
+      "departamental-five-phases_orders-probe",
+      "departamental-five-phases_pricing-internal"
+    ],
+    "volumes": [],
+    "ports": {
+      "3005/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "3305"
+        }
+      ]
+    }
+  },
+  {
+    "id": "6251a02a6810",
+    "service": "servicio-notificaciones",
+    "image": "sha256:07b461066dd5740f57ce3f05b97f4db306839cb4dc567a7681f85e6435a38681",
+    "state": "running",
+    "health": "healthy",
+    "restartCount": 0,
+    "networks": [
+      "departamental-five-phases_auth-internal",
+      "departamental-five-phases_events-internal",
+      "departamental-five-phases_notification-data",
+      "departamental-five-phases_notification-egress",
+      "departamental-five-phases_notification-internal",
+      "departamental-five-phases_notification-probe"
+    ],
+    "volumes": [],
+    "ports": {
+      "3010/tcp": null
+    }
+  },
+  {
+    "id": "d4fc6363f5ee",
+    "service": "servicio-inventario",
+    "image": "sha256:c458cb76539fe24440fa049f3b816ecf257003f1e8324836ea83c78c72381f0a",
+    "state": "running",
+    "health": "healthy",
+    "restartCount": 0,
+    "networks": [
+      "departamental-five-phases_auth-internal",
+      "departamental-five-phases_events-internal",
+      "departamental-five-phases_inventory-data",
+      "departamental-five-phases_inventory-internal",
+      "departamental-five-phases_inventory-probe"
+    ],
+    "volumes": [],
+    "ports": {
+      "3003/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "3303"
+        }
+      ]
+    }
+  },
+  {
+    "id": "5859e850f4a0",
+    "service": "servicio-clientes",
+    "image": "sha256:0a7f3f1b05bb83812f477b8b4b1ab983fa2163af6cf5f947d69565785215d9a3",
+    "state": "running",
+    "health": "healthy",
+    "restartCount": 0,
+    "networks": [
+      "departamental-five-phases_auth-internal",
+      "departamental-five-phases_crm-data",
+      "departamental-five-phases_crm-internal",
+      "departamental-five-phases_crm-probe",
+      "departamental-five-phases_events-internal",
+      "departamental-five-phases_orders-internal",
+      "departamental-five-phases_pricing-internal"
+    ],
+    "volumes": [],
+    "ports": {
+      "3009/tcp": null
+    }
+  },
+  {
+    "id": "94cce2abb93c",
+    "service": "servicio-logistica",
+    "image": "sha256:d7a9274d5c3b15822f2fe2504c0a1709b963c023c21542341d6be68de401d051",
+    "state": "running",
+    "health": "healthy",
+    "restartCount": 0,
+    "networks": [
+      "departamental-five-phases_auth-internal",
+      "departamental-five-phases_events-internal",
+      "departamental-five-phases_logistics-data",
+      "departamental-five-phases_logistics-internal",
+      "departamental-five-phases_logistics-probe"
+    ],
+    "volumes": [],
+    "ports": {
+      "3008/tcp": null
+    }
+  },
+  {
+    "id": "5bf5f16ab4ae",
+    "service": "servicio-precios",
+    "image": "sha256:b14da4067eaaae75e4e334bcf83920baf41e50af5f91ddc8965f37c2be7ffc23",
+    "state": "running",
+    "health": "healthy",
+    "restartCount": 0,
+    "networks": [
+      "departamental-five-phases_auth-internal",
+      "departamental-five-phases_catalog-internal",
+      "departamental-five-phases_events-internal",
+      "departamental-five-phases_orders-internal",
+      "departamental-five-phases_pricing-data",
+      "departamental-five-phases_pricing-internal",
+      "departamental-five-phases_pricing-probe"
+    ],
+    "volumes": [],
+    "ports": {
+      "3004/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "3304"
+        }
+      ]
+    }
+  },
+  {
+    "id": "df3735bfe09c",
+    "service": "servicio-analitica",
+    "image": "sha256:3eb51b5afbad3c4907e65b7e0107f80e81831a5a553db728c83cfff0450f0407",
+    "state": "running",
+    "health": "healthy",
+    "restartCount": 0,
+    "networks": [
+      "departamental-five-phases_analytics-data",
+      "departamental-five-phases_analytics-internal",
+      "departamental-five-phases_analytics-probe",
+      "departamental-five-phases_auth-internal",
+      "departamental-five-phases_catalog-internal",
+      "departamental-five-phases_events-internal",
+      "departamental-five-phases_inventory-internal",
+      "departamental-five-phases_orders-internal"
+    ],
+    "volumes": [],
+    "ports": {
+      "3007/tcp": null
+    }
+  },
+  {
+    "id": "75dbbb4e1cf8",
+    "service": "servicio-tiempo-real",
+    "image": "sha256:1190710834beb84bbbb5679f5fcd4c9e7b9f763a2a7c3f6bb1e8814f4adeb711",
+    "state": "running",
+    "health": "healthy",
+    "restartCount": 0,
+    "networks": [
+      "departamental-five-phases_auth-internal",
+      "departamental-five-phases_events-internal",
+      "departamental-five-phases_realtime-internal"
+    ],
+    "volumes": [],
+    "ports": {
+      "3006/tcp": null
+    }
+  },
+  {
+    "id": "98e181856f5d",
+    "service": "servicio-catalogo",
+    "image": "sha256:2ec77af43ad8219e7abb81cef906f7c5760981b44abb8dfcebee472aa5096e8e",
+    "state": "running",
+    "health": "healthy",
+    "restartCount": 0,
+    "networks": [
+      "departamental-five-phases_auth-internal",
+      "departamental-five-phases_catalog-data",
+      "departamental-five-phases_catalog-internal",
+      "departamental-five-phases_catalog-probe"
+    ],
+    "volumes": [],
+    "ports": {
+      "3002/tcp": null
+    }
+  },
+  {
+    "id": "3187fb139e65",
+    "service": "servicio-autenticacion",
+    "image": "sha256:c23c1661dcb7d4f2337f903269dfea00aee6d9c8f43c7cbc6f6099863cef2d54",
+    "state": "running",
+    "health": "healthy",
+    "restartCount": 1,
+    "networks": [
+      "departamental-five-phases_auth-data",
+      "departamental-five-phases_auth-internal",
+      "departamental-five-phases_auth-probe",
+      "departamental-five-phases_events-internal"
+    ],
+    "volumes": [],
+    "ports": {
+      "3001/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "3301"
+        }
+      ]
+    }
+  },
+  {
+    "id": "a0aea0fa5ca4",
+    "service": "rabbitmq",
+    "image": "sha256:675e71f68c51d4b6c6f43272a0eb102202af3d80d0e8feb0589cdbe1a13178b9",
+    "state": "running",
+    "health": "healthy",
+    "restartCount": 0,
+    "networks": [
+      "departamental-five-phases_broker-probe",
+      "departamental-five-phases_events-internal"
+    ],
+    "volumes": [
+      "departamental-five-phases_rabbitmq_data"
+    ],
+    "ports": {
+      "5672/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "55672"
+        }
+      ]
+    }
+  },
+  {
+    "id": "a9e41945db61",
+    "service": "pricing-postgres",
+    "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+    "state": "running",
+    "health": "healthy",
+    "restartCount": 0,
+    "networks": [
+      "departamental-five-phases_pricing-data",
+      "departamental-five-phases_pricing-probe"
+    ],
+    "volumes": [
+      "departamental-five-phases_pricing_postgres_data"
+    ],
+    "ports": {
+      "5432/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "55434"
+        }
+      ]
+    }
+  },
+  {
+    "id": "272e377e95cc",
+    "service": "logistics-postgres",
+    "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+    "state": "running",
+    "health": "healthy",
+    "restartCount": 0,
+    "networks": [
+      "departamental-five-phases_logistics-data",
+      "departamental-five-phases_logistics-probe"
+    ],
+    "volumes": [
+      "departamental-five-phases_logistics_postgres_data"
+    ],
+    "ports": {
+      "5432/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "55438"
+        }
+      ]
+    }
+  },
+  {
+    "id": "2474fcf16ade",
+    "service": "catalog-postgres",
+    "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+    "state": "running",
+    "health": "healthy",
+    "restartCount": 0,
+    "networks": [
+      "departamental-five-phases_catalog-data",
+      "departamental-five-phases_catalog-probe"
+    ],
+    "volumes": [
+      "departamental-five-phases_catalog_postgres_data"
+    ],
+    "ports": {
+      "5432/tcp": null
+    }
+  },
+  {
+    "id": "9250965c7963",
+    "service": "auth-postgres",
+    "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+    "state": "running",
+    "health": "healthy",
+    "restartCount": 0,
+    "networks": [
+      "departamental-five-phases_auth-data",
+      "departamental-five-phases_auth-probe"
+    ],
+    "volumes": [
+      "departamental-five-phases_auth_postgres_data"
+    ],
+    "ports": {
+      "5432/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "55431"
+        }
+      ]
+    }
+  },
+  {
+    "id": "f66daa8c3c11",
+    "service": "catalog-redis",
+    "image": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+    "state": "running",
+    "health": "healthy",
+    "restartCount": 0,
+    "networks": [
+      "departamental-five-phases_catalog-data"
+    ],
+    "volumes": [
+      "departamental-five-phases_catalog_redis_data"
+    ],
+    "ports": {
+      "6379/tcp": null
+    }
+  },
+  {
+    "id": "d87b65bf9798",
+    "service": "orders-postgres",
+    "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+    "state": "running",
+    "health": "healthy",
+    "restartCount": 0,
+    "networks": [
+      "departamental-five-phases_orders-data",
+      "departamental-five-phases_orders-probe"
+    ],
+    "volumes": [
+      "departamental-five-phases_orders_postgres_data"
+    ],
+    "ports": {
+      "5432/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "55435"
+        }
+      ]
+    }
+  },
+  {
+    "id": "d43f59bec4e7",
+    "service": "inventory-postgres",
+    "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+    "state": "running",
+    "health": "healthy",
+    "restartCount": 0,
+    "networks": [
+      "departamental-five-phases_inventory-data",
+      "departamental-five-phases_inventory-probe"
+    ],
+    "volumes": [
+      "departamental-five-phases_inventory_postgres_data"
+    ],
+    "ports": {
+      "5432/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "55433"
+        }
+      ]
+    }
+  },
+  {
+    "id": "6a0c88c80c20",
+    "service": "analytics-postgres",
+    "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+    "state": "running",
+    "health": "healthy",
+    "restartCount": 0,
+    "networks": [
+      "departamental-five-phases_analytics-data",
+      "departamental-five-phases_analytics-probe"
+    ],
+    "volumes": [
+      "departamental-five-phases_analytics_postgres_data"
+    ],
+    "ports": {
+      "5432/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "55437"
+        }
+      ]
+    }
+  },
+  {
+    "id": "069efa601739",
+    "service": "crm-postgres",
+    "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+    "state": "running",
+    "health": "healthy",
+    "restartCount": 0,
+    "networks": [
+      "departamental-five-phases_crm-data",
+      "departamental-five-phases_crm-probe"
+    ],
+    "volumes": [
+      "departamental-five-phases_crm_postgres_data"
+    ],
+    "ports": {
+      "5432/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "55439"
+        }
+      ]
+    }
+  },
+  {
+    "id": "21531d2b61f8",
+    "service": "notification-postgres",
+    "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+    "state": "running",
+    "health": "healthy",
+    "restartCount": 0,
+    "networks": [
+      "departamental-five-phases_notification-data",
+      "departamental-five-phases_notification-probe"
+    ],
+    "volumes": [
+      "departamental-five-phases_notification_postgres_data"
+    ],
+    "ports": {
+      "5432/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "55440"
+        }
+      ]
+    }
+  },
+  {
+    "id": "729da678ee13",
+    "service": "smtp-capture",
+    "image": "sha256:b1f1be18af530d939a11ee8820b379e0c88eeec204d904bfad68862adced3a5a",
+    "state": "running",
+    "health": "healthy",
+    "restartCount": 0,
+    "networks": [
+      "departamental-five-phases_notification-egress"
+    ],
+    "volumes": [],
+    "ports": {
+      "8025/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "18025"
+        }
+      ]
+    }
+  }
+]

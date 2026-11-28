@@ -1,0 +1,8 @@
+
+> [email-redacted] mdd:generate
+> tsx scripts/mdd/cli.ts generate
+
+unchanged services/inventory-service/src/generated/stock-event.generated.ts
+unchanged services/inventory-service/src/generated/stock-rules.generated.ts
+unchanged services/logistics-service/src/generated/pick-pack.generated.ts
+unchanged services/realtime-service/src/generated/stock-binding.generated.ts

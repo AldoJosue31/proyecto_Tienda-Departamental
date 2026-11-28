@@ -129,3 +129,19 @@ No se observó una incidencia funcional preexistente en los escenarios ejecutado
 Se ejecutó la caracterización en las imágenes F06 antes de integrar M-05. Se conectaron los cinco adaptadores y se repitió el mismo oráculo contra imágenes F07 y dos pares mixtos. Se conservaron los tres fallos de inspección estática y se actualizaron sus referencias a los contratos. Inventory obtuvo 13/13 y Realtime 16/16 antes y después. MDD pasó de 89 pruebas existentes a 91 aprobadas. Lint, tipos y compilaciones independientes aprobaron.
 
 La variación de tres a dos intentos con el barrido de 1 s quedó registrada. Con el control de 15 s ambas versiones publicaron al segundo intento y el diferencial quedó vacío. La mutación cambió las dos colas en el broker y llegó a los dos sockets. Se retiraron los recursos temporales, las seis etiquetas y la copia con secretos sintéticos. El inventario Docker principal y la huella SQL de Inventory coincidieron con la toma inicial. [Informe](PILOTO_M05_RABBITMQ_REALTIME.md) · [Comandos y códigos](evidencias/f07/verificaciones.log)
+
+## Ejecución MDD-08-01
+
+28 de noviembre de 2026, Ciudad de México. El agente principal ejecutó pruebas, corrección y aislamiento Docker. `comparacion` cotejó fuentes, mutaciones y huellas. `principal` preparó el auxiliar de fixtures y los overlays desechables. [Encargo y delegaciones](PROMPTS.md#p-mdd-08--validación-integral-de-v1).
+
+| Verificación | Resultado |
+| --- | --- |
+| Git y protección | Se creó la rama local F08 desde `5c65a41f3ac7e6525b5f5a77033e2007c44a9d28`, con árbol `3a2de582e9b75ec855f4427e72d8bf1128b9bc04`. Se preservó V0 `fc297e3c514cd2f0134bfc637f2a018aa6565f75`. El índice temporal identificó el árbol corregido `f2c576d69df7752fe175dbeb5cd6c1995d6563fe`. |
+| Pruebas locales | Los cinco comandos MDD aprobaron y las regeneraciones mantuvieron las huellas. MDD 91/91, web 235/235 y servicios 237/237. Lint, tipos y builds aprobaron en once paquetes. Se preservaron los dos timeouts iniciales del caso CLI. |
+| Corrección | El build Docker web inicial falló con importaciones de servicios excluidas por `.dockerignore`. Se agregaron nueve excepciones exactas y el build original aprobó. |
+| Integración | Seis perfiles Compose, 24 contenedores sanos, topología de RabbitMQ verificada y 14/14 pasos del gate. El ensayo de 30 minutos registró 1.080 solicitudes, cero errores y p95 52 ms. |
+| Navegador y pilotos | El gate aprobó 15/15 y M-01 dirigido 2/2. Inventory aprobó 7/7 en el stack integral con igualdad de resultados F06. Las 12 ventas en el tablero dieron p95 de 1.057 ms. La serie `principal` reprodujo el mismo fallo visual de entrega en V0/V1 y los dos casos omitidos aprobaron por separado en ambas. |
+| Aislamiento | Se retiraron los tres proyectos de la fase y sus 16 etiquetas temporales. Coincidieron los 24 contenedores, 11 volúmenes y 22 redes principales, además de las tres redes integradas. |
+| Dictamen | **V1 PENDIENTE POR VERIFICACIONES BLOQUEADAS.** La auditoría de CI dio salida 1 con cifras iguales en V0/V1. El fallo visual preexistente conserva abierta la serie completa de E2E. Los cambios quedan locales sin commit. |
+
+[Informe V1](VALIDACION_V1.md) · [Comandos, códigos y revisiones](evidencias/v1/ejecuciones.json) · [Comparación con V0](evidencias/v1/MATRIZ_V0_V1.md).

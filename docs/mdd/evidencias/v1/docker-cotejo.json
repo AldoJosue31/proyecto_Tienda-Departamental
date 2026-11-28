@@ -1,0 +1,56 @@
+{
+  "context": "desktop-linux",
+  "containersBefore": 24,
+  "containersAfter": 24,
+  "volumesBefore": 11,
+  "volumesAfter": 11,
+  "primaryNetworksBefore": 22,
+  "primaryNetworksAfter": 22,
+  "builtInNetworksBefore": 3,
+  "builtInNetworksAfter": 3,
+  "sameContainerIdsNamesAndState": true,
+  "sameVolumeNames": true,
+  "sameNetworks": true,
+  "samePrimaryStartsRestartsAndImages": true,
+  "samePrimaryVolumeDriverAndCreation": true,
+  "leftoverF08Projects": [
+    {
+      "project": "departamental-five-phases",
+      "containers": [],
+      "volumes": [],
+      "networks": []
+    },
+    {
+      "project": "mdd-f08-v1-principal",
+      "containers": [],
+      "volumes": [],
+      "networks": []
+    },
+    {
+      "project": "mdd-f08-v0-principal",
+      "containers": [],
+      "volumes": [],
+      "networks": []
+    }
+  ],
+  "imageTagsRemoved": [
+    "mdd-v0-fc297e3-8ae0d8f8-aplicacion-web:local",
+    "mdd-v0-fc297e3-8ae0d8f8-servicio-inventario:local",
+    "mdd-v0-fc297e3-8ae0d8f8-servicio-logistica:local",
+    "mdd-v0-fc297e3-8ae0d8f8-servicio-tiempo-real:local",
+    "mdd-v1-5c65a41-8ae0d8f8-aplicacion-web:local",
+    "mdd-v1-5c65a41-8ae0d8f8-pasarela-api:local",
+    "mdd-v1-5c65a41-8ae0d8f8-servicio-analitica:local",
+    "mdd-v1-5c65a41-8ae0d8f8-servicio-autenticacion:local",
+    "mdd-v1-5c65a41-8ae0d8f8-servicio-catalogo:local",
+    "mdd-v1-5c65a41-8ae0d8f8-servicio-clientes:local",
+    "mdd-v1-5c65a41-8ae0d8f8-servicio-inventario:local",
+    "mdd-v1-5c65a41-8ae0d8f8-servicio-logistica:local",
+    "mdd-v1-5c65a41-8ae0d8f8-servicio-notificaciones:local",
+    "mdd-v1-5c65a41-8ae0d8f8-servicio-pedidos:local",
+    "mdd-v1-5c65a41-8ae0d8f8-servicio-precios:local",
+    "mdd-v1-5c65a41-8ae0d8f8-servicio-tiempo-real:local"
+  ],
+  "imageTagsRemaining": [],
+  "imagesCleanupExit": 0
+}

@@ -1,0 +1,30 @@
+
+> [email-redacted] mdd:test
+> vitest run tests/mdd && tsc -p tests/mdd/tsconfig.json
+
+
+ RUN  v4.1.11 <aislado-f08>/src
+
+ ❯ tests/mdd/pipeline.test.ts (16 tests | 1 failed) 9203ms
+     × propaga el código del CLI para argumento desconocido, entrada inválida y deriva 5852ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/mdd/pipeline.test.ts > CLI MDD · generación e inventario > propaga el código del CLI para argumento desconocido, entrada inválida y deriva
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/mdd/pipeline.test.ts:286:3
+    284|   });
+    285|
+    286|   it("propaga el código del CLI para argumento desconocido, entrada in…
+       |   ^
+    287|     const root = fixture();
+    288|     const cli = (command: string) => spawnSync(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 90 passed (91)
+   Start at  10:58:33
+   Duration  11.83s (transform 681ms, setup 0ms, import 2.94s, tests 9.34s, environment 1ms)

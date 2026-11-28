@@ -1,0 +1,25 @@
+services:
+  servicio-autenticacion:
+    image: mdd-v1-5c65a41-8ae0d8f8-servicio-autenticacion:local
+  servicio-catalogo:
+    image: mdd-v1-5c65a41-8ae0d8f8-servicio-catalogo:local
+  servicio-inventario:
+    image: mdd-v1-5c65a41-8ae0d8f8-servicio-inventario:local
+  servicio-precios:
+    image: mdd-v1-5c65a41-8ae0d8f8-servicio-precios:local
+  servicio-pedidos:
+    image: mdd-v1-5c65a41-8ae0d8f8-servicio-pedidos:local
+  servicio-tiempo-real:
+    image: mdd-v1-5c65a41-8ae0d8f8-servicio-tiempo-real:local
+  servicio-analitica:
+    image: mdd-v1-5c65a41-8ae0d8f8-servicio-analitica:local
+  servicio-logistica:
+    image: mdd-v1-5c65a41-8ae0d8f8-servicio-logistica:local
+  servicio-clientes:
+    image: mdd-v1-5c65a41-8ae0d8f8-servicio-clientes:local
+  servicio-notificaciones:
+    image: mdd-v1-5c65a41-8ae0d8f8-servicio-notificaciones:local
+  pasarela-api:
+    image: mdd-v1-5c65a41-8ae0d8f8-pasarela-api:local
+  aplicacion-web:
+    image: mdd-v1-5c65a41-8ae0d8f8-aplicacion-web:local

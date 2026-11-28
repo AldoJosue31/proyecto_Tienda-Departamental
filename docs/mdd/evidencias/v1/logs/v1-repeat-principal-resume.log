@@ -1,0 +1,3 @@
+PASS principal CUSTOMER sees delivered status and ADMIN opens Dashboard and CRM history
+PASS principal CRM sends a coupon only to the designated inactive group, captures SMTP and redeems then cancels
+Browser result: passed. Detailed errors are omitted to keep credentials and invitation links private.

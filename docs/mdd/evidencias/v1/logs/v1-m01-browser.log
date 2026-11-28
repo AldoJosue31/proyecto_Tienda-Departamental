@@ -1,0 +1,6 @@
+CHECK El guard rechaza CUSTOMER antes de actualizar el envío
+CHECK Esperar asignación exitosa y versión actualizada antes de empaque
+CHECK Empaque y despacho reales por BFF, Gateway y Logistics
+PASS preparación y despacho en navegador, entrega asignada y efectos confirmados
+PASS guardias, concurrencia y cancelación sin efectos duplicados
+Browser result: passed. Detailed errors are omitted to keep credentials and invitation links private.
