@@ -1,0 +1,355 @@
+Fase 06 · RF-10 · Inventario
+Base de trabajo: e5b6e2b829954fe18908f572c5c93fdb2b939921
+PostgreSQL aislado consultado con SHOW server_version: 16.16
+
+$ git worktree add --detach <temporal>/baseline e5b6e2b
+Updating files:  99% (1089/1100)
+Updating files: 100% (1100/1100)
+Updating files: 100% (1100/1100), done.
+HEAD is now at e5b6e2b feat(mdd): integrar la política generada de Pick & Pack
+exit=0
+
+$ node compose.mjs setup
+Isolated integration configuration created; secrets were not printed.
+Configuración aislada validada.
+exit=0
+
+$ node compose.mjs baseline [primer arranque]
+El Inventory de prueba rechaza el intervalo de barrido 0. Se fijaron 300 segundos según su configuración admitida.
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  status: 1,
+  signal: null,
+  output: [ null, null, null ],
+  pid: 32788,
+  stdout: null,
+  stderr: null
+}
+
+Node.js v25.0.0
+exit=1
+
+$ node compose.mjs baseline [arranque con intervalo válido]
+ Container mdd-f06-inventory-rabbitmq-1 Healthy
+ Container mdd-f06-inventory-auth-postgres-1 Healthy
+ Container mdd-f06-inventory-inventory-postgres-1 Healthy
+ Container mdd-f06-inventory-servicio-autenticacion-1 Healthy
+ Container mdd-f06-inventory-servicio-inventario-1 Healthy
+{"principalVerificado":true,"principal":{"containers":24,"volumes":11,"networks":22},"aislado":{"containers":5,"volumes":3,"networks":5}}
+exit=0
+
+$ node inventory.mjs baseline [preflight inicial de puertos]
+Docker omitió los puertos en servicios conectados solo a redes internas. Se añadió una red de prueba y se conservó el enlace loopback.
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [],
+  expected: [ { HostIp: '127.0.0.1', HostPort: '38603' } ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v25.0.0
+exit=1
+
+$ node compose.mjs baseline [arranque definitivo]
+ Container mdd-f06-inventory-servicio-inventario-1 Waiting
+ Container mdd-f06-inventory-inventory-postgres-1 Waiting
+ Container mdd-f06-inventory-rabbitmq-1 Waiting
+ Container mdd-f06-inventory-inventory-postgres-1 Healthy
+ Container mdd-f06-inventory-rabbitmq-1 Healthy
+ Container mdd-f06-inventory-auth-postgres-1 Healthy
+ Container mdd-f06-inventory-servicio-inventario-1 Healthy
+ Container mdd-f06-inventory-servicio-autenticacion-1 Healthy
+{"principalVerificado":true,"principal":{"containers":24,"volumes":11,"networks":22},"aislado":{"containers":5,"volumes":3,"networks":6}}
+exit=0
+
+$ npm test [Inventory antes]
+> @departamental/inventory-service@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.7 <repositorio>/services/inventory-service
+
+ ✓ test/identity-guard.spec.ts (2 tests) 38ms
+ ✓ test/auth-status.client.spec.ts (7 tests) 61ms
+ ✓ test/inventory.service.spec.ts (4 tests) 16ms
+
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+   Start at  05:33:31
+   Duration  5.21s (transform 488ms, setup 0ms, collect 8.62s, tests 115ms, environment 2ms, prepare 1.21s)
+exit=0
+
+$ node inventory.mjs baseline ../before.json
+PASS T-M-03-01 · matriz diferencial SQL, HTTP y TypeScript
+PASS T-M-03-02 · DTO, roles y límites de persistencia
+PASS T-M-03-02 · movimientos, umbral nulo, liberación y commit
+PASS T-M-03-02 · competencia real, reserva exacta y replay
+PASS T-M-03-02 · expiración confirmada antes de 409
+PASS T-M-03-02 · CHECK, UNIQUE y revisión segura en PostgreSQL
+PASS T-M-03-02 · reposición y deduplicación mediante RabbitMQ real
+PASS 7 casos reales de Inventory
+exit=0
+
+$ npm run mdd:validate
+> web@0.1.0 mdd:validate
+> tsx scripts/mdd/cli.ts validate
+
+valid models/pim/M-01.json
+valid models/pim/M-03.json
+valid models/pim/M-05.json
+valid models/psm/M-01.json
+valid models/psm/M-03.json
+valid models/psm/M-05.json
+exit=0
+
+$ npm run mdd:transform
+> web@0.1.0 mdd:transform
+> tsx scripts/mdd/cli.ts transform
+
+unchanged models/psm/M-01.json
+unchanged models/psm/M-03.json
+unchanged models/psm/M-05.json
+exit=0
+
+$ npm run mdd:generate
+> web@0.1.0 mdd:generate
+> tsx scripts/mdd/cli.ts generate
+
+unchanged services/inventory-service/src/generated/stock-event.generated.ts
+unchanged services/inventory-service/src/generated/stock-rules.generated.ts
+unchanged services/logistics-service/src/generated/pick-pack.generated.ts
+unchanged services/realtime-service/src/generated/stock-binding.generated.ts
+exit=0
+
+$ npm run mdd:check
+> web@0.1.0 mdd:check
+> tsx scripts/mdd/cli.ts check
+
+ok models/psm/M-01.json sha256=9efcc6613e24f8059ff50b9e2496fb11f8157ba802cea9a7843c9b20836fbe1e
+ok models/psm/M-03.json sha256=4d9ca6668bdd369ee0723df401f14b4fbb0385b487a6aec1c39e34f61a2a85b5
+ok models/psm/M-05.json sha256=2e3cc52f2c5347eebb79dfcad14aad73d951bde839b2483093ebb35c7d72dfd0
+ok services/inventory-service/src/generated/stock-event.generated.ts sha256=803c9eababe464131d26787d3547376050f90e40ed2161bdde9dc85c7ce1959c
+ok services/inventory-service/src/generated/stock-rules.generated.ts sha256=db8327e1d285c22be898f197e807002a4dbe88bcc97cb25f6701e967147b6def
+ok services/logistics-service/src/generated/pick-pack.generated.ts sha256=eed285e7c3efcf75859414c8ad8c73a297c84e9fad9e411a546837a85894996f
+ok services/realtime-service/src/generated/stock-binding.generated.ts sha256=abf0270792434dab6c3f46dd32c6557b976394bbba01cc93e3780b3b487232d7
+exit=0
+
+$ npm run mdd:test
+> web@0.1.0 mdd:test
+> vitest run tests/mdd && tsc -p tests/mdd/tsconfig.json
+
+
+ RUN  v4.1.11 <repositorio>
+
+
+ Test Files  4 passed (4)
+      Tests  89 passed (89)
+   Start at  05:38:01
+   Duration  4.62s (transform 488ms, setup 0ms, import 1.68s, tests 3.53s, environment 1ms)
+exit=0
+
+$ npm test [Inventory candidato]
+> @departamental/inventory-service@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.7 <repositorio>/services/inventory-service
+
+ ✓ test/identity-guard.spec.ts (2 tests) 32ms
+ ✓ test/auth-status.client.spec.ts (7 tests) 75ms
+ ✓ test/inventory.service.spec.ts (4 tests) 17ms
+
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+   Start at  05:39:19
+   Duration  3.50s (transform 442ms, setup 0ms, collect 5.56s, tests 124ms, environment 1ms, prepare 978ms)
+exit=0
+
+$ npm run lint -- --max-warnings=0 [Inventory]
+> @departamental/inventory-service@0.1.0 lint
+> eslint src test --max-warnings=0
+exit=0
+
+$ npm run typecheck -- --incremental false [Inventory]
+> @departamental/inventory-service@0.1.0 typecheck
+> tsc --noEmit --incremental false
+exit=0
+
+$ npm run build -- --outDir <temporal>/inventory-dist --incremental false [Inventory]
+> @departamental/inventory-service@0.1.0 build
+> tsc -p tsconfig.build.json --outDir <temporal>/inventory-dist --incremental false
+exit=0
+
+$ npm run lint -- --max-warnings=0 docs/mdd/evidencias/f06/reproduccion
+> web@0.1.0 lint
+> eslint --max-warnings=0 docs/mdd/evidencias/f06/reproduccion
+exit=0
+
+$ docker build --tag mdd-f06-inventory-app:candidate services/inventory-service
+#17 exporting manifest sha256:e84c3b42caea0f24c44fbb5fc75eb5ba122ecf485624bc50588546165668c807
+#17 exporting manifest sha256:e84c3b42caea0f24c44fbb5fc75eb5ba122ecf485624bc50588546165668c807 0.0s done
+#17 exporting config sha256:bf6eb1888933e87e6bc1adced9d995ee693fde00348b4986d8ccea82908804e1 0.0s done
+#17 exporting attestation manifest sha256:d91ed60e035a589a06ce0d4f92be2523653498503b07c82e1c3ce6d0c7734b27
+#17 exporting attestation manifest sha256:d91ed60e035a589a06ce0d4f92be2523653498503b07c82e1c3ce6d0c7734b27 0.0s done
+#17 exporting manifest list sha256:95c26ca437828548def7618d36c1409137c0a2654e70b6118a66508959f14092 0.0s done
+#17 naming to docker.io/library/mdd-f06-inventory-app:candidate done
+#17 unpacking to docker.io/library/mdd-f06-inventory-app:candidate
+#17 unpacking to docker.io/library/mdd-f06-inventory-app:candidate 0.5s done
+#17 DONE 1.4s
+exit=0
+
+$ node compose.mjs activate candidate
+ Container mdd-f06-inventory-servicio-inventario-1 Recreated
+ Container mdd-f06-inventory-servicio-inventario-1 Starting
+ Container mdd-f06-inventory-servicio-inventario-1 Started
+ Container mdd-f06-inventory-servicio-inventario-1 Waiting
+ Container mdd-f06-inventory-servicio-inventario-1 Healthy
+{"image":"candidate","id":"sha256:95c26ca437828548def7618d36c1409137c0a2654e70b6118a66508959f14092"}
+exit=0
+
+$ node inventory.mjs candidate ../candidate.json
+PASS T-M-03-01 · matriz diferencial SQL, HTTP y TypeScript
+PASS T-M-03-02 · DTO, roles y límites de persistencia
+PASS T-M-03-02 · movimientos, umbral nulo, liberación y commit
+PASS T-M-03-02 · competencia real, reserva exacta y replay
+PASS T-M-03-02 · expiración confirmada antes de 409
+PASS T-M-03-02 · CHECK, UNIQUE y revisión segura en PostgreSQL
+PASS T-M-03-02 · reposición y deduplicación mediante RabbitMQ real
+PASS 7 casos reales de Inventory
+exit=0
+
+$ Comparar en Node assert.deepEqual(before.cases, candidate.cases)
+Siete escenarios y siete filas de equivalencia SQL. Los dos SHA-256 de cases coincidieron.
+
+exit=0
+
+$ node mutate-m03.mjs <repositorio> [copia inicial]
+Se eliminó de la lista de copias un archivo .dockerignore que no forma parte del paquete.
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:691:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'lstat',
+  path: 'C:\\Users\\Aldo\\Documents\\Proyectos\\ApliacionWeb\\web\\services\\inventory-service\\.dockerignore'
+}
+
+Node.js v25.0.0
+exit=1
+
+$ node mutate-m03.mjs <repositorio> [copia temporal]
+M-03 temporal validate exit=0
+valid models/pim/M-01.json
+valid models/pim/M-03.json
+valid models/pim/M-05.json
+M-03 temporal transform exit=0
+written models/psm/M-01.json
+written models/psm/M-03.json
+written models/psm/M-05.json
+M-03 temporal generate exit=0
+unchanged services/inventory-service/src/generated/stock-event.generated.ts
+written services/inventory-service/src/generated/stock-rules.generated.ts
+written services/logistics-service/src/generated/pick-pack.generated.ts
+written services/realtime-service/src/generated/stock-binding.generated.ts
+M-03 temporal check exit=0
+ok models/psm/M-01.json sha256=9efcc6613e24f8059ff50b9e2496fb11f8157ba802cea9a7843c9b20836fbe1e
+ok models/psm/M-03.json sha256=2dbf43685aaf4c6dfdf4d3c4fde3d016c6b123ec37499bc4e5c9e55870fcc26a
+ok models/psm/M-05.json sha256=2e3cc52f2c5347eebb79dfcad14aad73d951bde839b2483093ebb35c7d72dfd0
+ok services/inventory-service/src/generated/stock-event.generated.ts sha256=803c9eababe464131d26787d3547376050f90e40ed2161bdde9dc85c7ce1959c
+ok services/inventory-service/src/generated/stock-rules.generated.ts sha256=84b8394643f0488083d157532073e2a075df05fd6a690de09ff9bfc6d8290173
+ok services/logistics-service/src/generated/pick-pack.generated.ts sha256=eed285e7c3efcf75859414c8ad8c73a297c84e9fad9e411a546837a85894996f
+ok services/realtime-service/src/generated/stock-binding.generated.ts sha256=abf0270792434dab6c3f46dd32c6557b976394bbba01cc93e3780b3b487232d7
+exit=0
+
+$ docker build --tag mdd-f06-inventory-app:mutated mutation/services/inventory-service
+#17 exporting manifest sha256:ea54b912742731a609b25dadfe9933c00777e450e22746bfda2c001f9bc043a4 0.0s done
+#17 exporting config sha256:c70985f6815ee6b6836ef980df2c5ef6d6c96f1e0b337e251a6c1c0812e595fe 0.0s done
+#17 exporting attestation manifest sha256:d5aa17a0cc5ab7eb22fbfcf535fef2d7661543fcbd468b7ed5da8088555e7c8d
+#17 exporting attestation manifest sha256:d5aa17a0cc5ab7eb22fbfcf535fef2d7661543fcbd468b7ed5da8088555e7c8d 0.0s done
+#17 exporting manifest list sha256:acd1178a7cb5f8a590b7fb0af8384c939fe6bd376fb3328dbe3826ea2ff513fa 0.0s done
+#17 naming to docker.io/library/mdd-f06-inventory-app:mutated done
+#17 unpacking to docker.io/library/mdd-f06-inventory-app:mutated
+#17 unpacking to docker.io/library/mdd-f06-inventory-app:mutated 0.2s done
+#17 DONE 1.0s
+exit=0
+
+$ node inventory.mjs canonical ../canonical.json
+PASS F06-MUTACION-INV-04 · igualdad en servicio real
+PASS 1 casos reales de Inventory
+exit=0
+
+$ node compose.mjs activate mutated
+ Container mdd-f06-inventory-servicio-inventario-1 Recreated
+ Container mdd-f06-inventory-servicio-inventario-1 Starting
+ Container mdd-f06-inventory-servicio-inventario-1 Started
+ Container mdd-f06-inventory-servicio-inventario-1 Waiting
+ Container mdd-f06-inventory-servicio-inventario-1 Healthy
+{"image":"mutated","id":"sha256:acd1178a7cb5f8a590b7fb0af8384c939fe6bd376fb3328dbe3826ea2ff513fa"}
+exit=0
+
+$ node inventory.mjs mutated ../mutated.json
+PASS F06-MUTACION-INV-04 · igualdad en servicio real
+PASS 1 casos reales de Inventory
+exit=0
+
+$ node compose.mjs activate candidate [restauración]
+ Container mdd-f06-inventory-servicio-inventario-1 Recreated
+ Container mdd-f06-inventory-servicio-inventario-1 Starting
+ Container mdd-f06-inventory-servicio-inventario-1 Started
+ Container mdd-f06-inventory-servicio-inventario-1 Waiting
+ Container mdd-f06-inventory-servicio-inventario-1 Healthy
+{"image":"candidate","id":"sha256:95c26ca437828548def7618d36c1409137c0a2654e70b6118a66508959f14092"}
+exit=0
+
+$ node compose.mjs down [proyecto F06 y volúmenes propios]
+ Volume mdd-f06-inventory_auth_postgres_data Removed
+ Volume mdd-f06-inventory_inventory_postgres_data Removed
+ Volume mdd-f06-inventory_rabbitmq_data Removed
+ Network mdd-f06-inventory_edge Removed
+ Network mdd-f06-inventory_auth-data Removed
+ Network mdd-f06-inventory_events-internal Removed
+ Network mdd-f06-inventory_inventory-internal Removed
+ Network mdd-f06-inventory_auth-internal Removed
+ Network mdd-f06-inventory_inventory-data Removed
+{"before":{"principalVerificado":true,"principal":{"containers":24,"volumes":11,"networks":22},"aislado":{"containers":5,"volumes":3,"networks":6}},"after":{"principalVerificado":true,"principal":{"containers":24,"volumes":11,"networks":22},"aislado":{"containers":0,"volumes":0,"networks":0}}}
+exit=0
+
+$ docker image rm <cuatro etiquetas temporales F06>
+Untagged: mdd-f06-inventory-app:baseline
+Deleted: sha256:335e3f557a26d32f01e6dab7429202f8452f0d1a505ae9081d20651a5da1c1c5
+Untagged: mdd-f06-inventory-app:candidate
+Deleted: sha256:95c26ca437828548def7618d36c1409137c0a2654e70b6118a66508959f14092
+Untagged: mdd-f06-inventory-app:mutated
+Deleted: sha256:acd1178a7cb5f8a590b7fb0af8384c939fe6bd376fb3328dbe3826ea2ff513fa
+Untagged: mdd-f06-inventory-auth:baseline
+exit=0
+
+$ npm run mdd:test [candidato]
+> web@0.1.0 mdd:test
+> vitest run tests/mdd && tsc -p tests/mdd/tsconfig.json
+
+
+ RUN  v4.1.11 <repositorio>
+
+
+ Test Files  4 passed (4)
+      Tests  89 passed (89)
+   Start at  05:41:32
+   Duration  6.33s (transform 530ms, setup 0ms, import 2.21s, tests 4.66s, environment 1ms)
+exit=0
+
+$ npm run mdd:check [después de la mutación]
+> web@0.1.0 mdd:check
+> tsx scripts/mdd/cli.ts check
+
+ok models/psm/M-01.json sha256=9efcc6613e24f8059ff50b9e2496fb11f8157ba802cea9a7843c9b20836fbe1e
+ok models/psm/M-03.json sha256=4d9ca6668bdd369ee0723df401f14b4fbb0385b487a6aec1c39e34f61a2a85b5
+ok models/psm/M-05.json sha256=2e3cc52f2c5347eebb79dfcad14aad73d951bde839b2483093ebb35c7d72dfd0
+ok services/inventory-service/src/generated/stock-event.generated.ts sha256=803c9eababe464131d26787d3547376050f90e40ed2161bdde9dc85c7ce1959c
+ok services/inventory-service/src/generated/stock-rules.generated.ts sha256=db8327e1d285c22be898f197e807002a4dbe88bcc97cb25f6701e967147b6def
+ok services/logistics-service/src/generated/pick-pack.generated.ts sha256=eed285e7c3efcf75859414c8ad8c73a297c84e9fad9e411a546837a85894996f
+ok services/realtime-service/src/generated/stock-binding.generated.ts sha256=abf0270792434dab6c3f46dd32c6557b976394bbba01cc93e3780b3b487232d7
+exit=0
+
+$ git diff --exit-code -- models scripts/mdd services/logistics-service services/realtime-service services/inventory-service/src/generated services/inventory-service/migrations
+
+exit=0

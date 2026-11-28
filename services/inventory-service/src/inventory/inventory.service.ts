@@ -7,6 +7,7 @@ import type { AuthenticatedUser } from "../common/authenticated-request";
 import type { InventoryRuntimeConfig, Role } from "../config/environment";
 import { DatabaseService } from "../database/database.service";
 import { InventoryOutboxService } from "../events/outbox.service";
+import { availableStock, isLowStock } from "../generated/stock-rules.generated";
 import {
   cleanOptionalText,
   type CreateMovementDto,
@@ -783,7 +784,7 @@ export class InventoryService {
       correlationId,
       data,
     });
-    if (stock.reorderPoint !== null && stock.available <= stock.reorderPoint) {
+    if (isLowStock(stock.available, stock.reorderPoint)) {
       await this.outbox.enqueue(client, {
         eventType: "inventory.low-stock.v1",
         correlationId,
@@ -858,7 +859,7 @@ export class InventoryService {
       product: snapshot,
       onHand: row.on_hand,
       reserved: row.reserved,
-      available: row.on_hand - row.reserved,
+      available: availableStock(row.on_hand, row.reserved),
       reorderPoint: row.reorder_point,
       lastUpdatedAt: this.toIso(row.updated_at),
       revision: Number(row.revision),

@@ -12,6 +12,12 @@ import {
   ValidateNested,
 } from "class-validator";
 
+import {
+  QUANTITY_MAX,
+  QUANTITY_MIN,
+  REORDER_POINT_MAX,
+  REORDER_POINT_MIN,
+} from "../generated/stock-rules.generated";
 import { MOVEMENT_TYPES, type MovementType } from "./inventory.types";
 
 function normalizedText(value: unknown): unknown {
@@ -50,15 +56,15 @@ export class CreateMovementDto {
 
   @Type(() => Number)
   @IsInt()
-  @Min(1)
-  @Max(1_000_000)
+  @Min(QUANTITY_MIN)
+  @Max(QUANTITY_MAX)
   quantity!: number;
 
   @IsOptional()
   @Type(() => Number)
   @IsInt()
-  @Min(0)
-  @Max(1_000_000)
+  @Min(REORDER_POINT_MIN)
+  @Max(REORDER_POINT_MAX)
   reorderPoint?: number;
 
   @IsOptional()
@@ -85,8 +91,8 @@ export class CreateReservationDto {
 
   @Type(() => Number)
   @IsInt()
-  @Min(1)
-  @Max(1_000_000)
+  @Min(QUANTITY_MIN)
+  @Max(QUANTITY_MAX)
   quantity!: number;
 }
 

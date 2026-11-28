@@ -2082,3 +2082,475 @@ Ejecuta exclusivamente la fase 05.
 
 No avances a la fase 06 sin autorización.
 ````
+
+## P-MDD-06 · Integración del piloto estructural de Inventory
+
+**Fecha** 28 de noviembre de 2026, Ciudad de México. **Ejecutor** agente principal de Codex.
+
+````markdown
+# FASE 06 — Implementación e integración del piloto MDD estructural: Inventory
+
+## 1. Contexto
+
+Las fases 00 a 05 ya fueron realizadas.
+
+La fase 04 implementó la infraestructura MDD, los metamodelos, transformadores M2M, generadores M2T y cinco comandos npm.
+
+La fase 05 integró satisfactoriamente M-01 en Logistics, con:
+
+- 35 pruebas de Logistics aprobadas antes y después.
+- 89 pruebas MDD aprobadas.
+- Dos pruebas Playwright aprobadas antes y después.
+- Mutación comprobada sobre el servicio real.
+- Diagnóstico definitivo del HTTP 409 histórico.
+- Conservación de los contenedores principales.
+
+El último commit reportado es \`e5b6e2b\`, en la rama \`feature/mdd-fase-05-pick-pack\`, con árbol limpio.
+
+Lee:
+
+- AGENTS.md.
+- docs/mdd/ESTADO_PROYECTO.md.
+- docs/mdd/ARQUITECTURA_MDD.md.
+- docs/mdd/INFRAESTRUCTURA_MDD.md.
+- docs/mdd/MATRIZ_TRAZABILIDAD.md.
+- La ficha técnica y los modelos UML del piloto M-03.
+- Las evidencias relevantes de Inventory de la fase 01.
+
+Reutiliza la infraestructura y las metodologías verificadas durante las fases 04 y 05.
+
+No repitas la auditoría ni el diseño arquitectónico.
+
+## 2. Protección del proyecto
+
+Verifica el estado real de Git.
+
+Crea una rama local \`feature/mdd-fase-06-inventory\`, o equivalente no conflictivo, a partir de la revisión que contiene la fase 05.
+
+Conserva los commits, modelos, pruebas y entregables anteriores.
+
+No sobrescribas modificaciones ajenas.
+
+No realices push ni merge a main.
+
+## 3. Objetivo
+
+Actúa como ingeniero sénior especializado en:
+
+- Desarrollo Basado en Modelos.
+- Modelado estructural.
+- TypeScript.
+- NestJS.
+- PostgreSQL.
+- Gestión de inventarios.
+- Restricciones e invariantes.
+- Testing y equivalencia funcional.
+
+Implementa exclusivamente:
+
+- Piloto M-03.
+- Requisito RF-10.
+- Microservicio inventory-service.
+
+Integra los cálculos, predicados y restricciones generados por la infraestructura MDD dentro del flujo real de Inventory.
+
+Demuestra la cadena:
+
+RF-10 → Modelo UML estructural → Metamodelo → PIM → M2M → PSM → M2T → Código TypeScript generado → Inventory → Pruebas.
+
+## 4. Análisis del comportamiento original
+
+Inspecciona exclusivamente los archivos relevantes de:
+
+- services/inventory-service/src/inventory/
+- services/inventory-service/src/generated/stock-rules.generated.ts
+- DTO y tipos relacionados.
+- Repositorios.
+- Migraciones PostgreSQL.
+- Consultas SQL.
+- Pruebas existentes.
+- PIM y PSM de M-03.
+- Transformadores M2M y M2T correspondientes.
+
+Identifica los puntos exactos de integración establecidos en ARQUITECTURA_MDD.md.
+
+Determina cómo se calculan y validan actualmente:
+
+- Existencias físicas.
+- Cantidades reservadas.
+- Disponibilidad.
+- Punto de reorden.
+- Inventario bajo.
+- Inventario agotado.
+- Límites de cantidades.
+- Restricciones de integridad.
+
+Comprueba el comportamiento de TypeScript y PostgreSQL.
+
+Distingue las responsabilidades de:
+
+- Validaciones de entrada.
+- Reglas del dominio.
+- Restricciones de persistencia.
+- Transacciones.
+- Bloqueos y concurrencia.
+
+No asumas que todas estas responsabilidades deben trasladarse al código generado.
+
+## 5. Pruebas de caracterización previas
+
+Antes de modificar la implementación funcional, crea o reutiliza pruebas de caracterización independientes del código generado.
+
+Incluye, cuando corresponda:
+
+- Inventario suficiente.
+- Inventario bajo.
+- Inventario agotado.
+- Disponibilidad exacta en el umbral.
+- Disponibilidad inmediatamente superior al umbral.
+- Disponibilidad inmediatamente inferior al umbral.
+- Umbral nulo.
+- Umbral cero.
+- Reservas parciales.
+- Reservas iguales a las existencias.
+- Reservas superiores a las existencias.
+- Cantidades negativas.
+- Cantidades cero.
+- Cantidades no enteras.
+- Valores fuera del rango admitido.
+- Movimientos y ajustes de inventario.
+- Reservas y liberación de reservas.
+- Solicitudes concurrentes sobre las mismas existencias, cuando sean relevantes.
+
+Comprueba también los códigos HTTP, errores, respuestas, resultados SQL, cambios persistidos y efectos secundarios pertinentes.
+
+Utiliza datos sintéticos y un entorno aislado para las pruebas que requieran PostgreSQL.
+
+No modifiques las bases de datos del entorno principal.
+
+Ejecuta las pruebas contra el comportamiento original de Inventory antes de integrar M-03.
+
+Registra los comandos, expectativas y resultados reales.
+
+Conserva los oráculos de las pruebas para la comparación posterior.
+
+Si detectas una incidencia preexistente, caracterízala y documenta su naturaleza.
+
+No corrijas silenciosamente defectos funcionales ajenos a la integración MDD.
+
+## 6. Validación del modelo estructural
+
+Reutiliza el PIM y PSM de M-03 implementados durante la fase 04.
+
+Comprueba que representan correctamente las reglas reales del dominio, incluyendo:
+
+- Disponible = existencias menos reservas.
+- Umbral inclusivo cuando corresponda.
+- No negatividad.
+- Reservas menores o iguales a las existencias.
+- Semántica original de los umbrales nulos.
+- Restricciones de tipos y cantidades.
+- Predicados de inventario bajo.
+
+Verifica especialmente la correspondencia con las consultas y restricciones SQL.
+
+Considera diferencias semánticas entre TypeScript y PostgreSQL relativas a:
+
+- NULL.
+- Comparaciones.
+- Tipos numéricos.
+- Conversión de datos.
+- Valores límite.
+
+Si detectas discrepancias, realiza únicamente las modificaciones necesarias para conservar la semántica original y documenta su justificación.
+
+No inventes reglas comerciales.
+
+No elimines restricciones de PostgreSQL por el hecho de que existan validaciones generadas.
+
+## 7. Transformaciones M2M y M2T
+
+Utiliza la infraestructura existente para transformar el PIM de Inventory en su descriptor PSM y generar:
+
+\`services/inventory-service/src/generated/stock-rules.generated.ts\`
+
+Ejecuta:
+
+- npm run mdd:validate
+- npm run mdd:transform
+- npm run mdd:generate
+- npm run mdd:check
+- npm run mdd:test
+
+Verifica que los artefactos generados procedan efectivamente del modelo.
+
+No edites manualmente archivos generados.
+
+Si necesitas modificar un artefacto, realiza el cambio en la fuente correspondiente y regenera.
+
+Conserva la validez y el comportamiento de los otros dos pilotos.
+
+No rediseñes la infraestructura MDD salvo que exista un defecto técnico demostrado que impida la integración.
+
+## 8. Integración funcional de M-03
+
+Integra \`stock-rules.generated.ts\` en los puntos establecidos por ARQUITECTURA_MDD.md.
+
+Los cálculos o predicados generados deben participar efectivamente en el flujo real de Inventory.
+
+Adapta los consumidores existentes cuando sea necesario.
+
+Evita mantener una implementación TypeScript manual paralela que haga irrelevante el modelo generado.
+
+Conserva:
+
+- Contratos HTTP.
+- Códigos y mensajes de error.
+- Autorización.
+- DTO.
+- Tipos públicos.
+- Movimientos de inventario.
+- Reservas.
+- Auditoría.
+- Eventos.
+- Transacciones.
+- Bloqueos.
+- Consistencia de datos.
+- Persistencia.
+- Comportamiento observable.
+- Interfaz visual.
+
+No traslades operaciones atómicas de PostgreSQL a comprobaciones no atómicas en TypeScript.
+
+No elimines protecciones contra condiciones de carrera.
+
+Conserva las restricciones SQL y comprueba su equivalencia con los predicados generados.
+
+Documenta las reglas que necesariamente deben permanecer en PostgreSQL.
+
+No intervengas todavía en \`stock-event.generated.ts\`, \`stock-binding.generated.ts\` ni en la integración arquitectónica M-05.
+
+Esa intervención corresponde a la fase 07.
+
+## 9. Pruebas posteriores a la integración
+
+Ejecuta exactamente las mismas pruebas de caracterización utilizadas antes de la modificación.
+
+Compara:
+
+- Valores calculados.
+- Resultados de predicados.
+- Respuestas HTTP.
+- Errores.
+- Existencias físicas.
+- Reservas.
+- Disponibilidad.
+- Estado de persistencia.
+- Movimientos.
+- Eventos.
+- Efectos secundarios.
+- Comportamiento ante operaciones concurrentes, cuando corresponda.
+
+Utiliza condiciones, datos y expectativas equivalentes.
+
+Normaliza exclusivamente elementos no deterministas justificados.
+
+No modifiques las expectativas para ocultar regresiones.
+
+Investiga cualquier discrepancia.
+
+Si no puedes preservar el comportamiento requerido, revierte la intervención correspondiente y documenta el bloqueo.
+
+## 10. Comprobación de equivalencia con PostgreSQL
+
+Diseña pruebas dirigidas que comparen los predicados generados con las condiciones SQL originales.
+
+Incluye:
+
+- Disponibilidad superior, inferior e igual al punto de reorden.
+- Umbral nulo.
+- Umbral cero.
+- Inventario agotado.
+- Reservas parciales.
+- Valores límite admitidos.
+
+Cuando sea viable, utiliza una tabla parametrizada de casos o pruebas diferenciales.
+
+Ejecuta las comparaciones contra una instancia PostgreSQL real del entorno aislado.
+
+No presentes comprobaciones exclusivamente mediante mocks como equivalencia SQL demostrada.
+
+Documenta cualquier diferencia de semántica y su tratamiento.
+
+## 11. Demostración de mutación controlada
+
+Reproduce la metodología utilizada exitosamente en la fase 05.
+
+Utiliza una copia temporal e independiente.
+
+Modifica una regla válida del PIM de Inventory, preferentemente una condición de frontera del predicado de inventario bajo, siempre que sea compatible con el metamodelo y permita una demostración segura.
+
+Ejecuta las transformaciones M2M y M2T.
+
+Comprueba que:
+
+1. Cambia el modelo PSM.
+2. Cambia el código TypeScript generado.
+3. Cambia el resultado del predicado o cálculo.
+4. Un consumidor real de Inventory presenta el comportamiento derivado del modelo modificado.
+5. El comportamiento de los demás pilotos permanece intacto.
+
+Selecciona un escenario que permita observar claramente la diferencia entre el modelo original y el mutado.
+
+No debilites restricciones de integridad, autorización ni protecciones de concurrencia.
+
+No alteres definitivamente las reglas comerciales.
+
+Al finalizar, restaura o elimina exclusivamente la copia temporal y comprueba mediante mdd:check que los artefactos canónicos están intactos.
+
+Registra los hashes, comandos, datos, resultados y evidencias de la demostración.
+
+## 12. Validación técnica y de integración
+
+Ejecuta:
+
+- Las 89 pruebas MDD existentes y las adicionales necesarias.
+- Los cinco comandos npm MDD.
+- Las pruebas específicas de Inventory.
+- Las pruebas de caracterización.
+- Las pruebas de equivalencia SQL.
+- Lint.
+- Typecheck.
+- Build independiente de Inventory.
+- mdd:check.
+
+Ejecuta pruebas específicas de Logistics suficientes para verificar que M-01 no fue afectado si modificaste infraestructura compartida.
+
+Utiliza Docker Compose aislado para verificar la integración real con PostgreSQL y los recorridos funcionales pertinentes.
+
+Reutiliza la estrategia de aislamiento comprobada durante la fase 05.
+
+Verifica que los contenedores principales, redes y volúmenes existentes no sean alterados.
+
+Retira exclusivamente los recursos temporales creados por esta fase.
+
+No ejecutes suites completas de los diez microservicios salvo necesidad técnica justificada.
+
+Registra códigos de salida y resultados reales.
+
+## 13. Documentación y trazabilidad
+
+Genera:
+
+\`docs/mdd/PILOTO_M03_INVENTORY.md\`
+
+Incluye:
+
+- Objetivo.
+- Modelo UML estructural.
+- Metamodelo.
+- PIM.
+- PSM.
+- Transformaciones M2M y M2T.
+- Código generado.
+- Puntos de integración.
+- Invariantes y restricciones.
+- Relación entre reglas generadas y SQL.
+- Responsabilidades de persistencia y concurrencia.
+- Comparación antes y después.
+- Pruebas de caracterización.
+- Equivalencia SQL.
+- Demostración de mutación.
+- Resultados.
+- Limitaciones.
+- Mecanismo de reversión.
+
+Guarda las evidencias sanitizadas en:
+
+\`docs/mdd/evidencias/f06/\`
+
+Actualiza:
+
+- ESTADO_PROYECTO.md.
+- BITACORA.md.
+- PROMPTS.md.
+- DECISIONES.md.
+- MATRIZ_TRAZABILIDAD.md.
+- MATRIZ_CUMPLIMIENTO.md.
+
+Registra este prompt, comandos, decisiones y resultados reales.
+
+## 14. Conservación de pendientes
+
+Mantén documentada la ventana de concurrencia del tablero de Pick & Pack identificada durante la fase 05.
+
+No intentes corregirla como parte de Inventory.
+
+Mantén RNF-09 pendiente de aprobación y medición de sus objetivos cuantitativos.
+
+Mantén RNF-10 pendiente de la comparación completa V0/V1/V2.
+
+No declares equivalencia global a partir únicamente de las pruebas de M-03.
+
+## 15. Optimización del consumo de tokens
+
+- No repitas fases anteriores.
+- Reutiliza los modelos y transformadores existentes.
+- Reutiliza las estrategias de testing de la fase 05.
+- Inspecciona únicamente archivos relevantes.
+- No vuelvas a analizar los diez microservicios.
+- No rediseñes la arquitectura MDD.
+- No utilices subagentes innecesariamente.
+- Prioriza pruebas específicas y diferenciales.
+- Guarda logs extensos en archivos.
+- Evita documentación redundante.
+- No amplíes el alcance.
+
+## 16. Criterios de aceptación
+
+La fase se considerará completada únicamente cuando:
+
+1. Exista una línea base fiable del comportamiento original de Inventory.
+2. Los modelos PIM y PSM sean válidos.
+3. Las transformaciones M2M y M2T funcionen.
+4. El microservicio utilice efectivamente los artefactos generados.
+5. Las pruebas anteriores y posteriores produzcan resultados equivalentes.
+6. Se compruebe la equivalencia entre predicados generados y condiciones SQL relevantes.
+7. Se conserven las restricciones de integridad y concurrencia.
+8. Las pruebas MDD y las pruebas específicas de Inventory estén aprobadas.
+9. Lint, typecheck y build estén aprobados.
+10. Una mutación controlada demuestre que el modelo determina el comportamiento del código y su consumidor.
+11. Los artefactos canónicos permanezcan intactos.
+12. No se introduzcan regresiones comprobadas.
+13. Las verificaciones obligatorias de integración estén aprobadas.
+14. La documentación y trazabilidad estén actualizadas.
+
+Si un criterio obligatorio queda bloqueado, declara el estado real de la fase y documenta la evidencia disponible.
+
+## 17. Entrega
+
+Al finalizar, presenta:
+
+- Modelo estructural integrado.
+- Artefactos generados.
+- Funciones consumidoras.
+- Archivos modificados.
+- Pruebas antes y después.
+- Resultados de equivalencia SQL.
+- Resultados de integración.
+- Resultados de la mutación.
+- Estado de los demás pilotos.
+- Regresiones o bloqueos.
+- Estado de Git.
+- Preparación para la fase 07.
+
+Crea un commit local cuando los criterios de aceptación estén satisfechos.
+
+No incluyas cambios ajenos, secretos ni datos sensibles.
+
+No realices push ni merge.
+
+Ejecuta exclusivamente la fase 06.
+
+No avances a la fase 07 sin autorización.
+````

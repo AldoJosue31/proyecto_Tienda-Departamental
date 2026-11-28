@@ -50,3 +50,14 @@ Decisiones del agente principal dentro de [P-MDD-05](PROMPTS.md#p-mdd-05--integr
 | D-05-02 | Tratar el 409 como conflicto legítimo de versión disparado por la sincronización del caso histórico. | El navegador envió 1 y se persistió 2. El reenvío informó `SHIPMENT_VERSION_CONFLICT` y el recorrido sincronizado aprobó. Se espera la respuesta y el estado actualizado en la prueba. La ventana de concurrencia del cliente queda documentada para tratamiento independiente. [Diagnóstico](evidencias/f05/DIAGNOSTICO_HTTP_409.md) |
 | D-05-03 | Delegar únicamente la decisión operativa de `changeStatus` a la política generada. | Un mapa exhaustivo traduce los cinco motivos a HTTP con códigos y mensajes V0. Se preservan la reexportación de `allowedOperationalTransition`, la protección de asignación, la fila bloqueada y el UPDATE condicional. |
 | D-05-04 | Mantener los modelos canónicos y demostrar la mutación en dos imágenes de Logistics del stack desechable. | La sustitución temporal de PP-T02 cambió el PSM, el TS y el resultado de PATCH con efectos persistidos diferentes. RNF-09 y RNF-10 conservan sus criterios transversales pendientes. [Evidencia](evidencias/f05/resultado.json) |
+
+## Fase 06 · 28 de noviembre de 2026
+
+Decisiones del agente principal dentro del [encargo P-MDD-06](PROMPTS.md#p-mdd-06--integración-del-piloto-estructural-de-inventory).
+
+| ID | Decisión | Motivo y consecuencia |
+| --- | --- | --- |
+| D-06-01 | Partir de `e5b6e2b` y reconstruir Inventory original desde un worktree aislado. | El código funcional de Inventory coincide con V0. Para las pruebas se usan cinco contenedores, una imagen local de Auth fijada por ID y datos sintéticos. |
+| D-06-02 | Integrar `availableStock`, `isLowStock` y los límites de DTO en sus consumidores existentes. | El modelo describe las reglas estructurales. SQL sigue garantizando saldo, unicidad, revisión y actualizaciones concurrentes, y conserva el filtro inclusivo para la lectura. |
+| D-06-03 | Comparar el mismo oráculo HTTP y SQL antes y después, incluyendo efectos confirmados. | Los siete escenarios coincidieron y probaron nulabilidad, límites, reintentos, reservas y expiración. Los DTO aplican límites de entrada y los saldos acumulados siguen el dominio de PostgreSQL. |
+| D-06-04 | Demostrar `le → lt` mediante una imagen independiente y conservar la consulta SQL como contraste. | Solo el evento de bajo stock varía en igualdad. La mutación verifica el papel causal del modelo y los hashes de M-01 y M-05. [Evidencia](evidencias/f06/resultado.json) |

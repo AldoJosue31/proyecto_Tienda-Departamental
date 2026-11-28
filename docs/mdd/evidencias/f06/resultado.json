@@ -1,0 +1,1335 @@
+{
+  "phase": "06",
+  "pilot": "M-03",
+  "requirement": "RF-10",
+  "rules": [
+    "INV-01",
+    "INV-02",
+    "INV-03",
+    "INV-04",
+    "INV-05",
+    "INV-06",
+    "INV-07"
+  ],
+  "baseline": "e5b6e2b829954fe18908f572c5c93fdb2b939921",
+  "code": {
+    "services/inventory-service/src/inventory/inventory.service.ts": {
+      "baseBlob": "a01d755383fade9e6558cf1f1767b69edcbe6f8e",
+      "candidateBlob": "7f3f97a6ae8013c0c21f51e8a3078f17023e0ef7"
+    },
+    "services/inventory-service/src/inventory/inventory.dto.ts": {
+      "baseBlob": "0540bb34549e980eec3457e49d8c13b009448923",
+      "candidateBlob": "33b2be37e0a4e47d0063db74c7b0e08c26a35588"
+    }
+  },
+  "fixture": {
+    "path": "docs/mdd/evidencias/f06/reproduccion/inventory.mjs",
+    "sha256Before": "b69b2427c011d35163018db2f031c55fb5993341837915a42e5d26fd2f4b0629",
+    "sha256After": "b69b2427c011d35163018db2f031c55fb5993341837915a42e5d26fd2f4b0629"
+  },
+  "environment": {
+    "platform": "win32",
+    "node": "25.0.0",
+    "postgres": "16.16",
+    "docker": "29.9.3",
+    "compose": "5.7.1",
+    "isolation": {
+      "before": {
+        "principalVerificado": true,
+        "principal": {
+          "containers": 24,
+          "volumes": 11,
+          "networks": 22
+        },
+        "aislado": {
+          "containers": 5,
+          "volumes": 3,
+          "networks": 6
+        }
+      },
+      "after": {
+        "principalVerificado": true,
+        "principal": {
+          "containers": 24,
+          "volumes": 11,
+          "networks": 22
+        },
+        "aislado": {
+          "containers": 0,
+          "volumes": 0,
+          "networks": 0
+        }
+      },
+      "images": {
+        "mdd-f06-inventory-app:baseline": "sha256:335e3f557a26d32f01e6dab7429202f8452f0d1a505ae9081d20651a5da1c1c5",
+        "mdd-f06-inventory-auth:baseline": "sha256:a3f76c38f275c70a8a7c93bc293f51ca543f8ffd1e860cf3621b0f6a64b0499e",
+        "mdd-f06-inventory-app:candidate": "sha256:95c26ca437828548def7618d36c1409137c0a2654e70b6118a66508959f14092",
+        "mdd-f06-inventory-app:mutated": "sha256:acd1178a7cb5f8a590b7fb0af8384c939fe6bd376fb3328dbe3826ea2ff513fa",
+        "postgres:16-alpine": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+        "rabbitmq:4-management-alpine": "sha256:675e71f68c51d4b6c6f43272a0eb102202af3d80d0e8feb0589cdbe1a13178b9"
+      }
+    }
+  },
+  "tests": {
+    "inventoryBefore": 13,
+    "inventoryAfter": 13,
+    "integrationBefore": 7,
+    "integrationAfter": 7,
+    "sqlDifferential": 7,
+    "mdd": 89
+  },
+  "parity": {
+    "identical": true,
+    "beforeHash": "f35f5cdf664d7621e15f5fbef82d1a07ffb69df6550d1197009cf6be8a9092f2",
+    "afterHash": "f35f5cdf664d7621e15f5fbef82d1a07ffb69df6550d1197009cf6be8a9092f2",
+    "cases": {
+      "T-M-03-01 · matriz diferencial SQL, HTTP y TypeScript": [
+        {
+          "case": "above",
+          "balance": [
+            7,
+            2,
+            5,
+            4,
+            3
+          ],
+          "sql": [
+            5,
+            false
+          ],
+          "event": false,
+          "generated": [
+            5,
+            false
+          ],
+          "inLowStockHttp": false
+        },
+        {
+          "case": "equal",
+          "balance": [
+            7,
+            2,
+            5,
+            5,
+            3
+          ],
+          "sql": [
+            5,
+            true
+          ],
+          "event": true,
+          "generated": [
+            5,
+            true
+          ],
+          "inLowStockHttp": true
+        },
+        {
+          "case": "below",
+          "balance": [
+            7,
+            2,
+            5,
+            6,
+            3
+          ],
+          "sql": [
+            5,
+            true
+          ],
+          "event": true,
+          "generated": [
+            5,
+            true
+          ],
+          "inLowStockHttp": true
+        },
+        {
+          "case": "null",
+          "balance": [
+            7,
+            2,
+            5,
+            null,
+            3
+          ],
+          "sql": [
+            5,
+            false
+          ],
+          "event": false,
+          "generated": [
+            5,
+            false
+          ],
+          "inLowStockHttp": false
+        },
+        {
+          "case": "fullyReserved",
+          "balance": [
+            7,
+            7,
+            0,
+            0,
+            3
+          ],
+          "sql": [
+            0,
+            true
+          ],
+          "event": true,
+          "generated": [
+            0,
+            true
+          ],
+          "inLowStockHttp": true
+        },
+        {
+          "case": "zero",
+          "balance": [
+            0,
+            0,
+            0,
+            0,
+            3
+          ],
+          "sql": [
+            0,
+            true
+          ],
+          "event": true,
+          "generated": [
+            0,
+            true
+          ],
+          "inLowStockHttp": true
+        },
+        {
+          "case": "maximum",
+          "balance": [
+            1000000,
+            0,
+            1000000,
+            1000000,
+            2
+          ],
+          "sql": [
+            1000000,
+            true
+          ],
+          "event": true,
+          "generated": [
+            1000000,
+            true
+          ],
+          "inLowStockHttp": true
+        }
+      ],
+      "T-M-03-02 · DTO, roles y límites de persistencia": {
+        "responses": [
+          {
+            "quantity": -1,
+            "movement": {
+              "http": 400,
+              "code": "VALIDATION_ERROR",
+              "message": "Solicitud inválida"
+            },
+            "reservation": {
+              "http": 400,
+              "code": "VALIDATION_ERROR",
+              "message": "Solicitud inválida"
+            }
+          },
+          {
+            "quantity": 0,
+            "movement": {
+              "http": 400,
+              "code": "VALIDATION_ERROR",
+              "message": "Solicitud inválida"
+            },
+            "reservation": {
+              "http": 400,
+              "code": "VALIDATION_ERROR",
+              "message": "Solicitud inválida"
+            }
+          },
+          {
+            "quantity": 1.5,
+            "movement": {
+              "http": 400,
+              "code": "VALIDATION_ERROR",
+              "message": "Solicitud inválida"
+            },
+            "reservation": {
+              "http": 400,
+              "code": "VALIDATION_ERROR",
+              "message": "Solicitud inválida"
+            }
+          },
+          {
+            "quantity": 1000001,
+            "movement": {
+              "http": 400,
+              "code": "VALIDATION_ERROR",
+              "message": "Solicitud inválida"
+            },
+            "reservation": {
+              "http": 400,
+              "code": "VALIDATION_ERROR",
+              "message": "Solicitud inválida"
+            }
+          },
+          {
+            "quantity": null,
+            "movement": {
+              "http": 400,
+              "code": "VALIDATION_ERROR",
+              "message": "Solicitud inválida"
+            },
+            "reservation": {
+              "http": 400,
+              "code": "VALIDATION_ERROR",
+              "message": "Solicitud inválida"
+            }
+          },
+          {
+            "point": -1,
+            "movement": {
+              "http": 400,
+              "code": "VALIDATION_ERROR",
+              "message": "Solicitud inválida"
+            }
+          },
+          {
+            "point": 1.5,
+            "movement": {
+              "http": 400,
+              "code": "VALIDATION_ERROR",
+              "message": "Solicitud inválida"
+            }
+          },
+          {
+            "point": 1000001,
+            "movement": {
+              "http": 400,
+              "code": "VALIDATION_ERROR",
+              "message": "Solicitud inválida"
+            }
+          }
+        ],
+        "forbidden": {
+          "http": 403,
+          "code": "FORBIDDEN",
+          "message": "No tienes permisos para esta operación"
+        },
+        "unauthorized": {
+          "http": 401,
+          "code": "UNAUTHORIZED",
+          "message": "Servicio interno no autorizado"
+        },
+        "rejected": {
+          "http": 409,
+          "code": "OUT_OF_STOCK",
+          "message": "La variante ya no tiene disponibilidad"
+        },
+        "persisted": {
+          "balance": [
+            1000001,
+            1000000,
+            1,
+            1000000,
+            4
+          ],
+          "movements": [
+            [
+              "RECEIPT",
+              1000000,
+              1000000,
+              0,
+              "EMPLOYEE",
+              true
+            ],
+            [
+              "ADJUSTMENT_IN",
+              1,
+              1,
+              0,
+              "ADMIN",
+              true
+            ]
+          ],
+          "reservations": [
+            [
+              "RESERVED",
+              1000000,
+              "orders-service"
+            ]
+          ],
+          "operations": [],
+          "audit": [
+            [
+              "INVENTORY_MOVEMENT_CREATED",
+              "EMPLOYEE",
+              "SUCCEEDED",
+              true
+            ],
+            [
+              "RESERVATION_CREATED",
+              null,
+              "SUCCEEDED",
+              true
+            ],
+            [
+              "INVENTORY_MOVEMENT_CREATED",
+              "ADMIN",
+              "SUCCEEDED",
+              true
+            ]
+          ],
+          "events": [
+            [
+              "inventory.stock.changed.v1",
+              2,
+              1000000,
+              0,
+              1000000,
+              1000000,
+              true,
+              true
+            ],
+            [
+              "inventory.low-stock.v1",
+              2,
+              1000000,
+              0,
+              1000000,
+              1000000,
+              true,
+              true
+            ],
+            [
+              "inventory.stock.changed.v1",
+              3,
+              1000000,
+              1000000,
+              0,
+              1000000,
+              true,
+              true
+            ],
+            [
+              "inventory.low-stock.v1",
+              3,
+              1000000,
+              1000000,
+              0,
+              1000000,
+              true,
+              true
+            ],
+            [
+              "inventory.stock.changed.v1",
+              4,
+              1000001,
+              1000000,
+              1,
+              1000000,
+              true,
+              true
+            ],
+            [
+              "inventory.low-stock.v1",
+              4,
+              1000001,
+              1000000,
+              1,
+              1000000,
+              true,
+              true
+            ]
+          ]
+        }
+      },
+      "T-M-03-02 · movimientos, umbral nulo, liberación y commit": {
+        "down": [
+          6,
+          2,
+          4,
+          5,
+          4
+        ],
+        "up": [
+          7,
+          2,
+          5,
+          5,
+          5
+        ],
+        "released": [
+          7,
+          0,
+          7,
+          5,
+          6
+        ],
+        "commitReplay": true,
+        "persisted": {
+          "balance": [
+            6,
+            0,
+            6,
+            5,
+            8
+          ],
+          "movements": [
+            [
+              "RECEIPT",
+              7,
+              7,
+              0,
+              "EMPLOYEE",
+              true
+            ],
+            [
+              "ADJUSTMENT_OUT",
+              1,
+              -1,
+              0,
+              "EMPLOYEE",
+              true
+            ],
+            [
+              "ADJUSTMENT_IN",
+              1,
+              1,
+              0,
+              "EMPLOYEE",
+              true
+            ],
+            [
+              "RESERVATION_RELEASE",
+              2,
+              0,
+              -2,
+              null,
+              true
+            ],
+            [
+              "RESERVATION_COMMIT",
+              1,
+              -1,
+              -1,
+              null,
+              true
+            ]
+          ],
+          "reservations": [
+            [
+              "RELEASED",
+              2,
+              "orders-service"
+            ],
+            [
+              "COMMITTED",
+              1,
+              "orders-service"
+            ]
+          ],
+          "operations": [
+            [
+              "RELEASE",
+              "orders-service"
+            ],
+            [
+              "COMMIT",
+              "orders-service"
+            ]
+          ],
+          "audit": [
+            [
+              "INVENTORY_MOVEMENT_CREATED",
+              "EMPLOYEE",
+              "SUCCEEDED",
+              true
+            ],
+            [
+              "RESERVATION_CREATED",
+              null,
+              "SUCCEEDED",
+              true
+            ],
+            [
+              "INVENTORY_MOVEMENT_CREATED",
+              "EMPLOYEE",
+              "SUCCEEDED",
+              true
+            ],
+            [
+              "INVENTORY_MOVEMENT_CREATED",
+              "EMPLOYEE",
+              "SUCCEEDED",
+              true
+            ],
+            [
+              "RESERVATION_RELEASED",
+              null,
+              "SUCCEEDED",
+              true
+            ],
+            [
+              "RESERVATION_CREATED",
+              null,
+              "SUCCEEDED",
+              true
+            ],
+            [
+              "RESERVATION_COMMITTED",
+              null,
+              "SUCCEEDED",
+              true
+            ]
+          ],
+          "events": [
+            [
+              "inventory.stock.changed.v1",
+              2,
+              7,
+              0,
+              7,
+              5,
+              true,
+              true
+            ],
+            [
+              "inventory.stock.changed.v1",
+              3,
+              7,
+              2,
+              5,
+              5,
+              true,
+              true
+            ],
+            [
+              "inventory.low-stock.v1",
+              3,
+              7,
+              2,
+              5,
+              5,
+              true,
+              true
+            ],
+            [
+              "inventory.stock.changed.v1",
+              4,
+              6,
+              2,
+              4,
+              5,
+              true,
+              true
+            ],
+            [
+              "inventory.low-stock.v1",
+              4,
+              6,
+              2,
+              4,
+              5,
+              true,
+              true
+            ],
+            [
+              "inventory.stock.changed.v1",
+              5,
+              7,
+              2,
+              5,
+              5,
+              true,
+              true
+            ],
+            [
+              "inventory.low-stock.v1",
+              5,
+              7,
+              2,
+              5,
+              5,
+              true,
+              true
+            ],
+            [
+              "inventory.stock.changed.v1",
+              6,
+              7,
+              0,
+              7,
+              5,
+              true,
+              true
+            ],
+            [
+              "inventory.stock.changed.v1",
+              7,
+              7,
+              1,
+              6,
+              5,
+              true,
+              true
+            ],
+            [
+              "inventory.stock.changed.v1",
+              8,
+              6,
+              0,
+              6,
+              5,
+              true,
+              true
+            ]
+          ]
+        }
+      },
+      "T-M-03-02 · competencia real, reserva exacta y replay": {
+        "competition": [
+          201,
+          409
+        ],
+        "sameReservationOnReplay": true,
+        "rejectedMove": {
+          "http": 409,
+          "code": "OUT_OF_STOCK",
+          "message": "La variante ya no tiene disponibilidad"
+        },
+        "persisted": {
+          "balance": [
+            1,
+            1,
+            0,
+            0,
+            3
+          ],
+          "movements": [
+            [
+              "RECEIPT",
+              1,
+              1,
+              0,
+              "EMPLOYEE",
+              true
+            ]
+          ],
+          "reservations": [
+            [
+              "RESERVED",
+              1,
+              "orders-service"
+            ]
+          ],
+          "operations": [],
+          "audit": [
+            [
+              "INVENTORY_MOVEMENT_CREATED",
+              "EMPLOYEE",
+              "SUCCEEDED",
+              true
+            ],
+            [
+              "RESERVATION_CREATED",
+              null,
+              "SUCCEEDED",
+              true
+            ]
+          ],
+          "events": [
+            [
+              "inventory.stock.changed.v1",
+              2,
+              1,
+              0,
+              1,
+              0,
+              true,
+              true
+            ],
+            [
+              "inventory.stock.changed.v1",
+              3,
+              1,
+              1,
+              0,
+              0,
+              true,
+              true
+            ],
+            [
+              "inventory.low-stock.v1",
+              3,
+              1,
+              1,
+              0,
+              0,
+              true,
+              true
+            ]
+          ]
+        }
+      },
+      "T-M-03-02 · expiración confirmada antes de 409": {
+        "expired": {
+          "http": 409,
+          "code": "RESERVATION_EXPIRED",
+          "message": "La reserva ya venció"
+        },
+        "persisted": {
+          "balance": [
+            2,
+            0,
+            2,
+            0,
+            4
+          ],
+          "movements": [
+            [
+              "RECEIPT",
+              2,
+              2,
+              0,
+              "EMPLOYEE",
+              true
+            ],
+            [
+              "RESERVATION_EXPIRE",
+              1,
+              0,
+              -1,
+              null,
+              true
+            ]
+          ],
+          "reservations": [
+            [
+              "EXPIRED",
+              1,
+              "orders-service"
+            ]
+          ],
+          "operations": [],
+          "audit": [
+            [
+              "INVENTORY_MOVEMENT_CREATED",
+              "EMPLOYEE",
+              "SUCCEEDED",
+              true
+            ],
+            [
+              "RESERVATION_CREATED",
+              null,
+              "SUCCEEDED",
+              true
+            ],
+            [
+              "RESERVATION_EXPIRED",
+              null,
+              "SUCCEEDED",
+              true
+            ]
+          ],
+          "events": [
+            [
+              "inventory.stock.changed.v1",
+              2,
+              2,
+              0,
+              2,
+              0,
+              true,
+              true
+            ],
+            [
+              "inventory.stock.changed.v1",
+              3,
+              2,
+              1,
+              1,
+              0,
+              true,
+              true
+            ],
+            [
+              "inventory.stock.changed.v1",
+              4,
+              2,
+              0,
+              2,
+              0,
+              true,
+              true
+            ]
+          ]
+        }
+      },
+      "T-M-03-02 · CHECK, UNIQUE y revisión segura en PostgreSQL": {
+        "errors": [
+          [
+            "23514",
+            "inventory_stock_on_hand_nonnegative"
+          ],
+          [
+            "23514",
+            "inventory_stock_reserved_nonnegative"
+          ],
+          [
+            "23514",
+            "inventory_stock_reserved_not_greater_than_on_hand"
+          ],
+          [
+            "23514",
+            "inventory_stock_reorder_point_nonnegative"
+          ],
+          [
+            "23514",
+            "inventory_stock_revision_check"
+          ],
+          [
+            "22003",
+            "out of range"
+          ],
+          [
+            "23505",
+            "inventory_stock_variant_branch_key"
+          ],
+          [
+            "23514",
+            "inventory_stock_revision_check"
+          ]
+        ],
+        "http": [
+          2147483647,
+          0,
+          2147483647,
+          null,
+          9007199254740991
+        ],
+        "persisted": [
+          2147483647,
+          0,
+          2147483647,
+          null,
+          9007199254740991
+        ]
+      },
+      "T-M-03-02 · reposición y deduplicación mediante RabbitMQ real": {
+        "deliveriesConfirmed": 2,
+        "processedOnce": true,
+        "persisted": {
+          "balance": [
+            8,
+            0,
+            8,
+            2,
+            3
+          ],
+          "movements": [
+            [
+              "RECEIPT",
+              5,
+              5,
+              0,
+              "EMPLOYEE",
+              true
+            ],
+            [
+              "ORDER_CANCELLATION_RESTOCK",
+              3,
+              3,
+              0,
+              null,
+              true
+            ]
+          ],
+          "reservations": [],
+          "operations": [],
+          "audit": [
+            [
+              "INVENTORY_MOVEMENT_CREATED",
+              "EMPLOYEE",
+              "SUCCEEDED",
+              true
+            ],
+            [
+              "ORDER_CANCELLATION_RESTOCKED",
+              null,
+              "SUCCEEDED",
+              true
+            ]
+          ],
+          "events": [
+            [
+              "inventory.stock.changed.v1",
+              2,
+              5,
+              0,
+              5,
+              2,
+              true,
+              true
+            ],
+            [
+              "inventory.stock.changed.v1",
+              3,
+              8,
+              0,
+              8,
+              2,
+              true,
+              true
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "mutation": {
+    "rule": "INV-04",
+    "source": "low[1]",
+    "change": [
+      "le",
+      "lt"
+    ],
+    "hashes": {
+      "models/pim/M-03.json": {
+        "canonical": "f602562dcefba77481f5f10c88dcc39da109801ab5329066a7af992a8965de32",
+        "mutated": "d14032eaf20383c954dafbc0b11e1cfa839229ea59cab2fb764717158cb899e9"
+      },
+      "models/psm/M-03.json": {
+        "canonical": "4d9ca6668bdd369ee0723df401f14b4fbb0385b487a6aec1c39e34f61a2a85b5",
+        "mutated": "2dbf43685aaf4c6dfdf4d3c4fde3d016c6b123ec37499bc4e5c9e55870fcc26a"
+      },
+      "services/inventory-service/src/generated/stock-rules.generated.ts": {
+        "canonical": "db8327e1d285c22be898f197e807002a4dbe88bcc97cb25f6701e967147b6def",
+        "mutated": "84b8394643f0488083d157532073e2a075df05fd6a690de09ff9bfc6d8290173"
+      }
+    },
+    "unchanged": [
+      "models/pim/M-01.json",
+      "models/pim/M-05.json",
+      "models/psm/M-01.json",
+      "models/psm/M-05.json",
+      "services/logistics-service/src/generated/pick-pack.generated.ts",
+      "services/inventory-service/src/generated/stock-event.generated.ts",
+      "services/realtime-service/src/generated/stock-binding.generated.ts"
+    ],
+    "commands": [
+      {
+        "stage": "validate",
+        "exitCode": 0
+      },
+      {
+        "stage": "transform",
+        "exitCode": 0
+      },
+      {
+        "stage": "generate",
+        "exitCode": 0
+      },
+      {
+        "stage": "check",
+        "exitCode": 0
+      }
+    ],
+    "canonical": {
+      "http": 201,
+      "inSqlList": true,
+      "generated": true,
+      "lowStockEvents": 1,
+      "persisted": {
+        "balance": [
+          7,
+          2,
+          5,
+          5,
+          3
+        ],
+        "movements": [
+          [
+            "RECEIPT",
+            7,
+            7,
+            0,
+            "EMPLOYEE",
+            true
+          ]
+        ],
+        "reservations": [
+          [
+            "RESERVED",
+            2,
+            "orders-service"
+          ]
+        ],
+        "operations": [],
+        "audit": [
+          [
+            "INVENTORY_MOVEMENT_CREATED",
+            "EMPLOYEE",
+            "SUCCEEDED",
+            true
+          ],
+          [
+            "RESERVATION_CREATED",
+            null,
+            "SUCCEEDED",
+            true
+          ]
+        ],
+        "events": [
+          [
+            "inventory.stock.changed.v1",
+            2,
+            7,
+            0,
+            7,
+            5,
+            true,
+            true
+          ],
+          [
+            "inventory.stock.changed.v1",
+            3,
+            7,
+            2,
+            5,
+            5,
+            true,
+            true
+          ],
+          [
+            "inventory.low-stock.v1",
+            3,
+            7,
+            2,
+            5,
+            5,
+            true,
+            true
+          ]
+        ]
+      }
+    },
+    "mutated": {
+      "http": 201,
+      "inSqlList": true,
+      "generated": false,
+      "lowStockEvents": 0,
+      "persisted": {
+        "balance": [
+          7,
+          2,
+          5,
+          5,
+          3
+        ],
+        "movements": [
+          [
+            "RECEIPT",
+            7,
+            7,
+            0,
+            "EMPLOYEE",
+            true
+          ]
+        ],
+        "reservations": [
+          [
+            "RESERVED",
+            2,
+            "orders-service"
+          ]
+        ],
+        "operations": [],
+        "audit": [
+          [
+            "INVENTORY_MOVEMENT_CREATED",
+            "EMPLOYEE",
+            "SUCCEEDED",
+            true
+          ],
+          [
+            "RESERVATION_CREATED",
+            null,
+            "SUCCEEDED",
+            true
+          ]
+        ],
+        "events": [
+          [
+            "inventory.stock.changed.v1",
+            2,
+            7,
+            0,
+            7,
+            5,
+            true,
+            true
+          ],
+          [
+            "inventory.stock.changed.v1",
+            3,
+            7,
+            2,
+            5,
+            5,
+            true,
+            true
+          ]
+        ]
+      }
+    }
+  },
+  "commands": [
+    {
+      "command": "git worktree add --detach <temporal>/baseline e5b6e2b",
+      "exitCode": 0
+    },
+    {
+      "command": "node compose.mjs setup",
+      "exitCode": 0
+    },
+    {
+      "command": "node compose.mjs baseline [primer arranque]",
+      "exitCode": 1,
+      "note": "El Inventory de prueba rechaza el intervalo de barrido 0. Se fijaron 300 segundos según su configuración admitida."
+    },
+    {
+      "command": "node compose.mjs baseline [arranque con intervalo válido]",
+      "exitCode": 0
+    },
+    {
+      "command": "node inventory.mjs baseline [preflight inicial de puertos]",
+      "exitCode": 1,
+      "note": "Docker omitió los puertos en servicios conectados solo a redes internas. Se añadió una red de prueba y se conservó el enlace loopback."
+    },
+    {
+      "command": "node compose.mjs baseline [arranque definitivo]",
+      "exitCode": 0
+    },
+    {
+      "command": "npm test [Inventory antes]",
+      "exitCode": 0
+    },
+    {
+      "command": "node inventory.mjs baseline ../before.json",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run mdd:validate",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run mdd:transform",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run mdd:generate",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run mdd:check",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run mdd:test",
+      "exitCode": 0
+    },
+    {
+      "command": "npm test [Inventory candidato]",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run lint -- --max-warnings=0 [Inventory]",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run typecheck -- --incremental false [Inventory]",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run build -- --outDir <temporal>/inventory-dist --incremental false [Inventory]",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run lint -- --max-warnings=0 docs/mdd/evidencias/f06/reproduccion",
+      "exitCode": 0
+    },
+    {
+      "command": "docker build --tag mdd-f06-inventory-app:candidate services/inventory-service",
+      "exitCode": 0
+    },
+    {
+      "command": "node compose.mjs activate candidate",
+      "exitCode": 0
+    },
+    {
+      "command": "node inventory.mjs candidate ../candidate.json",
+      "exitCode": 0
+    },
+    {
+      "command": "Comparar en Node assert.deepEqual(before.cases, candidate.cases)",
+      "exitCode": 0,
+      "note": "Siete escenarios y siete filas de equivalencia SQL. Los dos SHA-256 de cases coincidieron."
+    },
+    {
+      "command": "node mutate-m03.mjs <repositorio> [copia inicial]",
+      "exitCode": 1,
+      "note": "Se eliminó de la lista de copias un archivo .dockerignore que no forma parte del paquete."
+    },
+    {
+      "command": "node mutate-m03.mjs <repositorio> [copia temporal]",
+      "exitCode": 0
+    },
+    {
+      "command": "docker build --tag mdd-f06-inventory-app:mutated mutation/services/inventory-service",
+      "exitCode": 0
+    },
+    {
+      "command": "node inventory.mjs canonical ../canonical.json",
+      "exitCode": 0
+    },
+    {
+      "command": "node compose.mjs activate mutated",
+      "exitCode": 0
+    },
+    {
+      "command": "node inventory.mjs mutated ../mutated.json",
+      "exitCode": 0
+    },
+    {
+      "command": "node compose.mjs activate candidate [restauración]",
+      "exitCode": 0
+    },
+    {
+      "command": "node compose.mjs down [proyecto F06 y volúmenes propios]",
+      "exitCode": 0
+    },
+    {
+      "command": "docker image rm <cuatro etiquetas temporales F06>",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run mdd:test [candidato]",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run mdd:check [después de la mutación]",
+      "exitCode": 0
+    },
+    {
+      "command": "git diff --exit-code -- models scripts/mdd services/logistics-service services/realtime-service services/inventory-service/src/generated services/inventory-service/migrations",
+      "exitCode": 0
+    }
+  ]
+}

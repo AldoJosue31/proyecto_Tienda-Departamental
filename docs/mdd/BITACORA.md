@@ -105,3 +105,19 @@ F04 conserva los adaptadores de V0 y sus puntos de publicación y consumo. El HT
 | `docker compose -p mdd-f05-pick-pack … down --volumes` y verificación por etiquetas | Código 0. Los 24 contenedores, 22 redes y 11 volúmenes aislados quedaron retirados. Los 24 IDs y estados de contenedores principales coincidieron con el inventario inicial. |
 
 La comparación se limita al piloto y a los recorridos ejecutados. F06 empieza por M-03 cuando se autorice. [Comandos y códigos](evidencias/f05/logs/verificaciones.log) · [Resultados](evidencias/f05/resultado.json)
+
+## Ejecución MDD-06-01
+
+**Fecha** 28 de noviembre de 2026, Ciudad de México. **Ejecutor** agente principal de Codex, sin subagentes. [Encargo P-MDD-06](PROMPTS.md#p-mdd-06--integración-del-piloto-estructural-de-inventory) · [Piloto M-03](PILOTO_M03_INVENTORY.md)
+
+| Acción o comando | Resultado observado |
+| --- | --- |
+| `git status`, `git switch -c feature/mdd-fase-06-inventory e5b6e2b` y worktree separado | Árbol F05 limpio y referencia preservada. Se construyó Inventory original desde la copia de `e5b6e2b`. |
+| Compose aislado y `npm test` de Inventory original | Auth, Inventory, PostgreSQL y RabbitMQ se levantaron en cinco contenedores. Tras ajustar el intervalo del barrido y el enlace loopback del entorno de prueba, Compose devolvió 0. Vitest 13/13. |
+| Suite `inventory.mjs baseline` | 7/7 escenarios antes de modificar el servicio. La matriz de siete filas cruzó SQL real, HTTP, módulo compilado y efectos publicados. Se registró el hash del oráculo antes del cambio. |
+| Cinco comandos MDD, Vitest, lint, typecheck y build de Inventory integrado | Los cinco comandos terminaron con código 0. MDD aprobó 89/89. Inventory aprobó 13/13 y las verificaciones del paquete. |
+| Suite `inventory.mjs candidate` y comparación de los objetos `cases` | 7/7 con las mismas expectativas. Los siete registros normalizados fueron iguales a la línea base. Hubo paridad incluso para límites, carrera, expiración, deduplicación y revisión segura. |
+| Mutación controlada `le → lt` y ensayos `canonical` y `mutated` | Éxito de las cuatro etapas de generación temporal y de ambos ensayos HTTP. En igualdad, `inventory.low-stock.v1` pasó de uno a cero. Se comprobó la permanencia del cambio de stock y la consulta SQL inclusiva. |
+| `mdd:check` final y cierre de Compose | Código 0. Se retiraron los cinco contenedores, tres volúmenes, seis redes y etiquetas temporales de F06. La verificación conservó los 24 contenedores, 11 volúmenes y 22 redes del proyecto principal. |
+
+No se observó una incidencia funcional preexistente en los escenarios ejecutados. La comparación se limita a M-03 y conserva los pendientes transversales. [Comandos y códigos de salida](evidencias/f06/logs/verificaciones.log) · [Resultados](evidencias/f06/resultado.json)
