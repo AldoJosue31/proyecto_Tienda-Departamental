@@ -14,7 +14,12 @@
     "test:accounts-browser": "playwright test --config playwright.accounts.config.ts",
     "test:phases-four-six-browser": "playwright test --config playwright.phases-four-six.config.ts",
     "test:phases-seven-browser": "playwright test --config playwright.phases-seven.config.ts",
-    "certify:release": "node scripts/certify-release.mjs"
+    "certify:release": "node scripts/certify-release.mjs",
+    "mdd:validate": "tsx scripts/mdd/cli.ts validate",
+    "mdd:transform": "tsx scripts/mdd/cli.ts transform",
+    "mdd:generate": "tsx scripts/mdd/cli.ts generate",
+    "mdd:check": "tsx scripts/mdd/cli.ts check",
+    "mdd:test": "vitest run tests/mdd && tsc -p tests/mdd/tsconfig.json"
   },
   "dependencies": {
     "@next/env": "16.3.8",

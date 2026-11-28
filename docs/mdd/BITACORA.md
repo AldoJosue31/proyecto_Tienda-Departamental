@@ -73,3 +73,19 @@ La suite adicional de Fase 01 mantiene su 409 en Pick & Pack. Las pruebas existe
 | `git diff --cached --check`, `git diff --cached --name-status` y cotejo contra `7d772a9` | Control de espacios de F03 aprobado. Un documento nuevo y seis actualizados. Diff vacío fuera de `docs/mdd/`. Se cotejó además el texto íntegro del prompt normalizado con el mensaje original. |
 
 El resultado de esta ejecución es documentación de fase 03. El 409 sigue abierto, RNF-09 requiere aprobación y medición y RNF-10 requiere revisiones candidatas. Las suites, los contenedores, la base de datos y la implementación funcional quedaron fuera de esta ejecución.
+
+## Ejecución MDD-04-01
+
+**Fecha** 28 de noviembre de 2026, Ciudad de México. **Ejecutor** agente principal de Codex, sin subagentes. [Encargo P-MDD-04](PROMPTS.md#p-mdd-04--implementación-de-la-infraestructura-mdd) · [Guía de infraestructura](INFRAESTRUCTURA_MDD.md)
+
+| Acción o comando | Resultado observado |
+| --- | --- |
+| `git status --short --branch`, `git show -s`, `git switch -c feature/mdd-fase-04-generadores` y `git merge-base --is-ancestor` | Ámbito Git en `web/`. Árbol inicial limpio en `0ba49d9`. Rama creada y ambos puntos de control confirmados con código 0. |
+| `npm run mdd:validate`, `npm run mdd:transform`, `npm run mdd:generate`, `npm run mdd:check`, `npm run mdd:test` | Cinco códigos 0 en la verificación final. Seis modelos validados, tres PSM y cuatro TS reproducidos, 89/89 pruebas MDD en cuatro archivos y typecheck dedicado aprobado. |
+| Repetición de `mdd:transform` y `mdd:generate`, y `mdd:check` desde copia limpia del índice con `core.autocrlf=true` | Códigos 0. Coincidieron los siete hashes de la primera generación, la segunda y la copia limpia. |
+| `mdd:check` con deriva y pruebas de mutación de los tres pilotos | Código 1 esperado, cinco diferencias en la copia alterada y hashes en disco intactos. Los tres PIM mutados temporalmente cambiaron cada PSM y su TS correspondiente. También se verificaron conflicto de propiedad, exclusión mutua, fallo de preparación y restauración de lote. |
+| ESLint de infraestructura y de los tres paquetes, `tsc` de la raíz y typecheck y build de Inventory, Logistics y Realtime | Códigos 0. Los builds emitieron en temporal JavaScript y declaraciones de los cuatro módulos. La prueba dirigida del consumidor Realtime V0 aprobó 1/1. |
+
+[Registro sanitizado con comandos y salidas](evidencias/f04/37b47e363a2142b6eec9e88261beeec88fb6cf2a/verificaciones.log) · [Resultado identificado por SHA del árbol evaluado](evidencias/f04/37b47e363a2142b6eec9e88261beeec88fb6cf2a/resultado.json)
+
+F04 conserva los adaptadores de V0 y sus puntos de publicación y consumo. El HTTP 409 sigue abierto como puerta previa a F05. RNF-09 requiere aprobación y medición, y RNF-10 requiere comparar las revisiones candidatas.

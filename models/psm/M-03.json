@@ -1,0 +1,71 @@
+{
+  "checks": {
+    "INV-01": [
+      "variant_id",
+      "branch_id"
+    ],
+    "INV-02": [
+      "nonnegativeOnHand",
+      "nonnegativeOrNullPoint",
+      "nonnegativeReserved",
+      "reservedAtMostOnHand"
+    ]
+  },
+  "columns": {
+    "branchId": "branch_id",
+    "onHand": "on_hand",
+    "reorderPoint": "reorder_point",
+    "reserved": "reserved",
+    "revision": "revision",
+    "variantId": "variant_id"
+  },
+  "dtoBounds": {
+    "quantity": [
+      1,
+      1000000
+    ],
+    "reorderPoint": [
+      0,
+      1000000
+    ]
+  },
+  "functions": {
+    "availableStock": [
+      "INV-03",
+      "subNumber",
+      [
+        "onHand",
+        "reserved"
+      ]
+    ],
+    "isLowStock": [
+      "INV-04",
+      "nullableLte",
+      [
+        "available",
+        "reorderPoint"
+      ]
+    ]
+  },
+  "id": "M-03",
+  "rf": "RF-10",
+  "schema": "psm/1",
+  "stockType": "InventoryStock",
+  "storage": {
+    "INV-05": [
+      "beforeUpdateIncrement",
+      1,
+      9007199254740991
+    ],
+    "INV-06": [
+      "reservationUniqueKeys",
+      [
+        "COMMITTED",
+        "EXPIRED",
+        "RELEASED",
+        "RESERVED"
+      ]
+    ],
+    "INV-07": "transactionalOutboxAndCancellationDedup"
+  }
+}

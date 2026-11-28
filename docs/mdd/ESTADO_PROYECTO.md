@@ -2,7 +2,9 @@
 
 **Actualización** 28 de noviembre de 2026, Ciudad de México.
 
-**Fases 00–03 cerradas. Fases 04–15 pendientes.** La [arquitectura MDD](ARQUITECTURA_MDD.md) fija las entradas, salidas y pruebas para implementar F04 por solicitud expresa.
+**Fases 00–04 cerradas. Fases 05–15 pendientes.** F04 entregó la [cadena MDD ejecutable](INFRAESTRUCTURA_MDD.md). F05 comienza por caracterizar el HTTP 409 de Pick & Pack cuando reciba autorización.
+
+**Rama de Fase 04** `feature/mdd-fase-04-generadores`, desde el punto de control local de F03 `0ba49d9`.
 
 **Rama de Fase 03** `feature/mdd-fase-03-arquitectura`, creada desde el punto de control local de F02 `7d772a9`.
 
@@ -24,15 +26,17 @@ Identidad comprobada en Fase 00 y cotejada contra los 829 blobs de la copia exac
 
 | Modelo | Requisito fuente | Fase de integración | Estado |
 | --- | --- | --- | --- |
-| M-01 · Pick & Pack en Logistics | RF-14 | 05 | UML verificado en F02. PIM, PSM y mapeos especificados en F03. Implementación pendiente. |
-| M-03 · Estructura de Inventory | RF-10 | 06 | UML verificado en F02. PIM, PSM y mapeos especificados en F03. Implementación pendiente. |
-| M-05 · Inventory → RabbitMQ → Realtime | RF-13 | 07 | UML verificado en F02. PIM, PSM y mapeos especificados en F03. Implementación pendiente. |
+| M-01 · Pick & Pack en Logistics | RF-14 | 05 | PIM, PSM y política generada verificados en F04. Integración pendiente de caracterizar el 409. |
+| M-03 · Estructura de Inventory | RF-10 | 06 | PIM, PSM, funciones y límites generados verificados en F04. Integración y paridad SQL pendientes. |
+| M-05 · Inventory → RabbitMQ → Realtime | RF-13 | 07 | PIM, PSM, contrato y binding generados verificados en F04. Integración y entrega real pendientes. |
 
 Fase 01 estableció la [línea base de regresión](evidencias/v0/README.md) con 364/364 pruebas web y de servicios, lint, tipos, compilación y seis validaciones Compose. El gate aislado aprobó 14/14 pasos, incluidos 15 casos de Playwright y 30 minutos de estabilidad con 1,080 solicitudes y cero errores. Son resultados registrados en Fase 01, separados de la [auditoría histórica](../../AUDITORIA_TECNICA.md#11-resultados-de-verificaciones-ejecutadas).
 
 La [suite adicional `principal`](evidencias/v0/README.md#suite-playwright-principal) reprodujo HTTP 409 donde Pick & Pack esperaba 200. Cada ejecución registró tres casos aprobados, uno fallido y tres sin ejecutar debido al modo serial. Esta diferencia queda en la referencia de regresión de V0. Se preservó el entorno principal y los cambios de coordinación quedan locales. El [plan maestro](PLAN_MAESTRO.md#fases-y-entregables) conserva el alcance de las fases posteriores.
 
-Fase 02 entregó [41 diagramas editables y sus SVG](../../models/uml/README.md), las tres fichas de piloto y la [trazabilidad documental](MATRIZ_TRAZABILIDAD.md#modelos-de-la-fase-02). Se conservó el HTTP 409 de la suite adicional como discrepancia de V0. F03 documentó tres pares completos PIM/PSM, cuatro módulos TypeScript previstos y los cinco comandos de infraestructura. Los generadores y las integraciones pertenecen a F04–07. El 409 debe caracterizarse antes de integrar M-01. Los objetivos de RNF-09 están propuestos y la comparación V0/V1/V2 de RNF-10 sigue pendiente.
+Fase 02 entregó [41 diagramas editables y sus SVG](../../models/uml/README.md), las tres fichas de piloto y la [trazabilidad documental](MATRIZ_TRAZABILIDAD.md#modelos-de-la-fase-02). Se conservó el HTTP 409 de la suite adicional como discrepancia de V0. F03 documentó tres pares completos PIM/PSM, cuatro módulos TypeScript previstos y los cinco comandos de infraestructura. F04 materializó los modelos y módulos, verificó los cinco comandos, aprobó 89/89 pruebas MDD y comprobó determinismo y deriva. Los adaptadores conservan la implementación de V0. [Evidencia F04](evidencias/f04/37b47e363a2142b6eec9e88261beeec88fb6cf2a/resultado.json)
+
+El 409 debe caracterizarse antes de integrar M-01. Los objetivos de RNF-09 están propuestos y la comparación V0/V1/V2 de RNF-10 sigue pendiente.
 
 ## Referencias de trabajo
 

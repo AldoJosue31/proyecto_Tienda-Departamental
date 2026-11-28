@@ -1,0 +1,5 @@
+models/psm/*.json text eol=lf
+services/logistics-service/src/generated/pick-pack.generated.ts text eol=lf
+services/inventory-service/src/generated/stock-rules.generated.ts text eol=lf
+services/inventory-service/src/generated/stock-event.generated.ts text eol=lf
+services/realtime-service/src/generated/stock-binding.generated.ts text eol=lf

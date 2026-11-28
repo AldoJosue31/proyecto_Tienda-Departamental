@@ -27,3 +27,15 @@ Decisiones del agente principal dentro del encargo P-MDD-03. La [arquitectura](A
 | D-03-03 | Materializar tres PSM versionados y cuatro módulos locales. | M2M y M2T se verifican por separado. Las salidas reproducibles permiten revisión de deriva antes de escribir. |
 | D-03-04 | Generar la política operativa de Logistics, los cálculos/límites de Inventory y los dos extremos locales del enlace de stock. | La precedencia de errores, SQL, locks, efectos y contrato heredado permanecen en sus fronteras. Un cambio de modelo tiene una prueba observable por piloto. |
 | D-03-05 | Caracterizar el 409 antes de F05 y reservar medición y comparación V0/V1/V2 para sus fases. | Un fallo previo, una meta propuesta y un resultado verificado tienen estados distintos en las matrices. |
+
+## Fase 04 · 28 de noviembre de 2026
+
+Decisiones del agente principal dentro de [P-MDD-04](PROMPTS.md#p-mdd-04--implementación-de-la-infraestructura-mdd). Los resultados se registran en la [evidencia F04](evidencias/f04/37b47e363a2142b6eec9e88261beeec88fb6cf2a/resultado.json).
+
+| ID | Decisión | Motivo y consecuencia |
+| --- | --- | --- |
+| D-04-01 | Partir de `0ba49d9` en `feature/mdd-fase-04-generadores` y preservar `7d772a9`. | Ambos puntos de control son ancestros y la rama de F03 tenía el árbol limpio. Se reutilizan Zod, TypeScript, tsx y Vitest de los locks existentes. |
+| D-04-02 | Aplicar el orden canónico de §9 al conjunto `checks["INV-02"]`. | El PSM de ejemplo de M-03 presenta ese conjunto en orden descriptivo. Se ordenan sus cuatro valores y la comparación con §8 conserva su igualdad como conjunto. |
+| D-04-03 | Rechazar claves JSON repetidas y propiedades ignoradas por Zod que incumplen el esquema cerrado. | Un ID en un registro debe aparecer una sola vez. El cargador comprueba claves incluso si una usa escapes y el validador informa una propiedad `__proto__` omitida por Zod. |
+| D-04-04 | Registrar la revisión de la evidencia con el SHA del árbol Git evaluado. | La copia limpia del índice identifica código, pruebas y artefactos antes de adjuntar el expediente al commit de la fase. La evidencia conserva también el commit base. |
+| D-04-05 | Verificar mutaciones y contratos en copias temporales y un canal instrumentado. | La evidencia mide la decisión generada de cada piloto y permite conservar los adaptadores de V0. El 409, RNF-09 y RNF-10 conservan sus pendientes. |

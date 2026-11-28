@@ -1,0 +1,86 @@
+{
+  "effects": {
+    "PP-T01": "packed_at",
+    "PP-T02": "shipped_at",
+    "PP-T03": "delivered_at"
+  },
+  "external": {
+    "PP-T04": [
+      "cancel",
+      [
+        "PACKING",
+        "PENDING"
+      ]
+    ],
+    "PP-T05": [
+      "assignTracking",
+      [
+        "PACKING",
+        "PENDING",
+        "SHIPPED"
+      ]
+    ],
+    "PP-T06": [
+      "recordCourierLocation",
+      [
+        "SHIPPED"
+      ]
+    ]
+  },
+  "guards": [
+    [
+      "employeeOtherCourier",
+      "otherCourier"
+    ],
+    [
+      "differentVersion",
+      "staleVersion"
+    ],
+    [
+      "employeeCannotDeliver",
+      "deliveryDenied"
+    ],
+    [
+      "missingDispatchData",
+      "trackingRequired"
+    ],
+    [
+      "missingPair",
+      "illegalEdge"
+    ]
+  ],
+  "id": "M-01",
+  "initialStatus": [
+    "PENDING",
+    "CANCELLED"
+  ],
+  "next": {
+    "CANCELLED": [],
+    "DELIVERED": [],
+    "PACKING": [
+      [
+        "SHIPPED",
+        "PP-T02"
+      ]
+    ],
+    "PENDING": [
+      [
+        "PACKING",
+        "PP-T01"
+      ]
+    ],
+    "SHIPPED": [
+      [
+        "DELIVERED",
+        "PP-T03"
+      ]
+    ]
+  },
+  "rf": "RF-14",
+  "roles": [
+    "ADMIN",
+    "EMPLOYEE"
+  ],
+  "schema": "psm/1",
+  "statusType": "ShipmentStatus"
+}

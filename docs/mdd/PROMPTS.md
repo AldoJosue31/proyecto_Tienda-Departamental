@@ -1279,3 +1279,387 @@ Al finalizar, presenta un resumen de las decisiones, archivos creados, estado de
 
 Ejecuta exclusivamente la fase 03.
 ````
+
+## P-MDD-04 · Implementación de la infraestructura MDD
+
+**Fecha** 28 de noviembre de 2026, Ciudad de México. **Ejecutor** agente principal de Codex.
+
+````markdown
+# FASE 04 — Implementación de la infraestructura MDD y generadores M2M/M2T
+
+## 1. Contexto
+
+Las fases 00, 01, 02 y 03 ya fueron realizadas.
+
+La fase 02 produjo 41 diagramas editables y sus correspondientes SVG.
+
+La fase 03 definió la arquitectura técnica para implementar los tres pilotos de Desarrollo Basado en Modelos.
+
+Los puntos de control existentes son:
+
+- 7d772a9: fase 02.
+- 0ba49d9: fase 03.
+
+La última rama reportada es feature/mdd-fase-03-arquitectura, con árbol limpio.
+
+Lee obligatoriamente:
+
+- AGENTS.md.
+- docs/mdd/ESTADO_PROYECTO.md.
+- docs/mdd/ARQUITECTURA_MDD.md.
+- docs/mdd/PLAN_MAESTRO.md.
+- docs/mdd/DECISIONES.md.
+- docs/mdd/MATRIZ_TRAZABILIDAD.md.
+- Los seis ejemplos JSON definidos en la fase 03.
+
+Utiliza ARQUITECTURA_MDD.md como especificación técnica principal.
+
+No repitas el análisis arquitectónico realizado por Astra.
+
+## 2. Protección del trabajo existente
+
+Verifica el estado real de Git y la disponibilidad de los commits anteriores.
+
+Crea una rama local denominada feature/mdd-fase-04-generadores, o equivalente no conflictivo, que conserve todos los entregables previos.
+
+No sobrescribas modificaciones del usuario.
+
+No realices push ni merge a main.
+
+## 3. Objetivo
+
+Actúa como ingeniero especializado en TypeScript, metamodelado y transformaciones de modelos.
+
+Implementa la infraestructura MDD diseñada en la fase 03 utilizando preferentemente las tecnologías existentes:
+
+- Node.js.
+- TypeScript.
+- Zod.
+- JSON.
+- npm.
+- Vitest.
+
+Establece una cadena funcional y reproducible:
+
+PIM → Validación → M2M → PSM → Validación → M2T → Código TypeScript generado.
+
+Implementa el diseño existente sin introducir modificaciones arquitectónicas innecesarias.
+
+Si detectas una contradicción técnica en la especificación, documenta el problema y aplica únicamente la adaptación mínima necesaria.
+
+## 4. Metamodelos y validadores
+
+Implementa los metamodelos y esquemas definidos en ARQUITECTURA_MDD.md.
+
+Incluye los correspondientes a:
+
+- M-01: Pick & Pack.
+- M-03: Inventory.
+- M-05: Inventory → RabbitMQ → Realtime.
+
+Implementa validaciones sintácticas y semánticas.
+
+Comprueba, según corresponda:
+
+- Tipos de datos.
+- Campos obligatorios.
+- Identificadores únicos.
+- Referencias válidas.
+- Cardinalidades.
+- Estados y transiciones.
+- Restricciones.
+- Invariantes.
+- Versiones de modelos.
+- Compatibilidad entre elementos.
+- Trazabilidad.
+
+Los modelos inválidos deben rechazarse mediante errores claros, sin generar artefactos inconsistentes.
+
+No introduzcas abstracciones que no estén justificadas por los tres pilotos.
+
+## 5. Modelos PIM y PSM
+
+Implementa los formatos y archivos de modelos definidos en la fase 03.
+
+Reutiliza los seis ejemplos JSON ya verificados.
+
+Distingue claramente:
+
+- Modelos PIM editables.
+- Esquemas y metamodelos.
+- Modelos PSM generados.
+- Artefactos TypeScript generados.
+
+Respeta los identificadores y reglas definidos previamente.
+
+Los PSM deben contener adaptaciones específicas de plataforma, no ser simples copias de los PIM.
+
+## 6. Transformaciones M2M
+
+Implementa las transformaciones PIM → PSM para los tres pilotos.
+
+Cada transformación deberá:
+
+- Recibir un PIM válido.
+- Aplicar las reglas de mapeo establecidas.
+- Generar un PSM independiente.
+- Validar el PSM resultante.
+- Conservar los identificadores de trazabilidad.
+- Rechazar entradas incompatibles.
+- Producir resultados deterministas.
+
+Implementa las reglas de transformación definidas en ARQUITECTURA_MDD.md.
+
+Evita implementar reglas comerciales duplicadas fuera de los modelos cuando deban proceder del modelo.
+
+## 7. Transformaciones M2T
+
+Implementa los generadores de código TypeScript previstos en la arquitectura.
+
+Genera los cuatro módulos establecidos:
+
+1. Política de transición de Logistics.
+2. Cálculos y límites de Inventory.
+3. Contrato de publicación de Inventory.
+4. Binding de Realtime.
+
+Respeta los nombres, rutas, interfaces y responsabilidades especificados en ARQUITECTURA_MDD.md.
+
+Los archivos generados deberán incluir:
+
+- Identificación de su origen.
+- Referencia al modelo correspondiente.
+- Advertencia de código generado.
+- Identificadores de trazabilidad cuando corresponda.
+
+No utilices timestamps, UUID aleatorios ni información dependiente de la máquina en los artefactos generados.
+
+Garantiza la compatibilidad con Windows, macOS y Linux, evitando rutas absolutas y dependencias específicas del sistema operativo.
+
+Mantén la independencia de compilación y despliegue de los microservicios.
+
+## 8. Comandos npm
+
+Implementa los cinco comandos establecidos:
+
+- npm run mdd:validate
+- npm run mdd:transform
+- npm run mdd:generate
+- npm run mdd:check
+- npm run mdd:test
+
+Respeta la semántica concreta definida en ARQUITECTURA_MDD.md.
+
+Los comandos deben permitir validar modelos, transformar PIM a PSM, generar TypeScript, detectar artefactos desactualizados y ejecutar las pruebas MDD.
+
+Utiliza códigos de salida adecuados.
+
+El comando de comprobación debe detectar diferencias sin sobrescribir silenciosamente los artefactos existentes.
+
+Restringe las escrituras del generador a los directorios y archivos autorizados.
+
+No modifiques los scripts npm existentes salvo para incorporar los comandos necesarios.
+
+## 9. Pruebas automatizadas
+
+Implementa y ejecuta pruebas mediante Vitest para comprobar:
+
+### Validación
+
+- Aceptación de modelos válidos.
+- Rechazo de modelos inválidos.
+- Campos obligatorios.
+- Referencias inexistentes.
+- Identificadores duplicados.
+- Restricciones semánticas.
+
+### Transformación M2M
+
+- Generación correcta de PSM.
+- Aplicación de las reglas de mapeo.
+- Preservación de identificadores.
+- Rechazo de entradas incompatibles.
+
+### Transformación M2T
+
+- Generación de los cuatro módulos previstos.
+- Sintaxis TypeScript válida.
+- Correspondencia entre modelos y artefactos.
+- Compatibilidad de tipos.
+
+### Determinismo
+
+- Dos generaciones consecutivas con las mismas entradas producen resultados idénticos.
+- La generación no depende de rutas absolutas, timestamps ni datos aleatorios.
+
+### Detección de deriva
+
+- Detectar artefactos generados desactualizados.
+- Detectar modificaciones manuales.
+- Detectar diferencias entre PIM, PSM y código generado.
+
+### Mutación controlada
+
+Modifica temporalmente modelos de prueba para comprobar que cambios semánticos producen diferencias verificables en sus correspondientes artefactos generados.
+
+Utiliza copias temporales o fixtures aislados.
+
+No alteres las reglas comerciales definitivas.
+
+## 10. Verificaciones
+
+Ejecuta realmente los cinco comandos MDD.
+
+Comprueba:
+
+- Validez de los modelos.
+- Generación de los PSM.
+- Generación de los cuatro módulos TypeScript.
+- Determinismo.
+- Detección de deriva.
+- Pruebas automatizadas.
+- Lint y typecheck de los archivos afectados.
+- Compatibilidad de compilación con los paquetes correspondientes.
+
+No ejecutes innecesariamente las suites completas de los diez microservicios.
+
+No levantes nuevos contenedores para verificar operaciones que pueden comprobarse mediante pruebas locales.
+
+Registra comandos, códigos de salida y resultados reales.
+
+## 11. Límites de la fase
+
+En esta fase debes implementar la infraestructura generadora, pero todavía NO integrar sus artefactos en la lógica funcional de los microservicios.
+
+Puedes generar los módulos TypeScript en las ubicaciones previstas y verificar su compilación aislada.
+
+No reemplaces aún las políticas o cálculos originales ni introduzcas cambios en los puntos de publicación y consumo de eventos.
+
+Las integraciones corresponden a:
+
+- Fase 05: Logistics.
+- Fase 06: Inventory.
+- Fase 07: RabbitMQ y Realtime.
+
+No modifiques:
+
+- Interfaz visual.
+- Contratos HTTP.
+- Reglas comerciales.
+- Autorización.
+- SQL.
+- Migraciones.
+- Bases de datos.
+- Configuraciones de Docker.
+- Topología RabbitMQ.
+- Comportamiento funcional existente.
+
+## 12. Pendientes anteriores
+
+Conserva documentada la incidencia HTTP 409 de Pick & Pack.
+
+Su investigación y caracterización deberá realizarse antes de integrar M-01 en la fase 05.
+
+No intentes corregirla dentro de esta fase.
+
+Mantén pendientes los objetivos cuantitativos RNF-09 sujetos a aprobación y medición.
+
+No declares verificada la equivalencia RNF-10 entre versiones.
+
+## 13. Documentación y trazabilidad
+
+Documenta la infraestructura implementada en:
+
+docs/mdd/INFRAESTRUCTURA_MDD.md
+
+Incluye:
+
+- Arquitectura implementada.
+- Metamodelos.
+- Esquemas.
+- Modelos PIM.
+- Modelos PSM.
+- Transformadores M2M.
+- Generadores M2T.
+- Archivos generados.
+- Comandos npm.
+- Instrucciones de reproducción.
+- Resultados de pruebas.
+- Evidencias de determinismo.
+- Evidencias de detección de deriva.
+- Limitaciones.
+- Instrucciones para integrar cada piloto.
+
+Actualiza:
+
+- docs/mdd/ESTADO_PROYECTO.md.
+- docs/mdd/BITACORA.md.
+- docs/mdd/PROMPTS.md.
+- docs/mdd/DECISIONES.md.
+- docs/mdd/MATRIZ_TRAZABILIDAD.md.
+- docs/mdd/MATRIZ_CUMPLIMIENTO.md.
+
+Registra este prompt y las decisiones realmente tomadas.
+
+Diferencia los artefactos generados y verificados de aquellos todavía no integrados en el software funcional.
+
+## 14. Optimización del consumo de tokens
+
+- No repitas la auditoría.
+- No rediseñes la arquitectura definida por Astra.
+- No vuelvas a analizar los 41 diagramas completos.
+- Inspecciona únicamente archivos relevantes.
+- Reutiliza los seis ejemplos JSON.
+- Utiliza las dependencias existentes.
+- No utilices subagentes innecesariamente.
+- Ejecuta pruebas específicas.
+- Guarda logs extensos en archivos.
+- No amplíes el alcance.
+- No generes documentación redundante.
+
+## 15. Criterios de aceptación
+
+La fase se considerará completada únicamente cuando:
+
+1. Los metamodelos y validadores estén implementados.
+2. Los modelos PIM sean válidos.
+3. Los PSM se generen mediante M2M.
+4. Los cuatro módulos TypeScript se generen mediante M2T.
+5. Los cinco comandos npm funcionen según su especificación.
+6. Las pruebas MDD obligatorias estén aprobadas.
+7. El determinismo esté comprobado.
+8. La detección de deriva esté comprobada.
+9. Los artefactos sean compatibles con TypeScript.
+10. La trazabilidad esté actualizada.
+11. El comportamiento funcional original permanezca intacto.
+12. La documentación permita continuar con la fase 05.
+
+Si existe un bloqueo, registra su causa y no declares satisfecho el criterio correspondiente.
+
+## 16. Entrega
+
+Al finalizar, presenta un resumen que incluya:
+
+- Metamodelos implementados.
+- Modelos PIM y PSM.
+- Transformadores implementados.
+- Archivos TypeScript generados.
+- Comandos npm disponibles.
+- Número de pruebas ejecutadas y aprobadas.
+- Resultados de determinismo.
+- Resultados de detección de deriva.
+- Archivos creados y modificados.
+- Estado de Git.
+- Pendientes.
+- Preparación para la fase 05.
+
+Crea un commit local de la fase cuando sus criterios estén satisfechos y puedas identificar con certeza los cambios correspondientes.
+
+No incluyas modificaciones ajenas ni secretos.
+
+No realices push ni merge.
+
+Ejecuta exclusivamente la fase 04.
+
+No avances a la fase 05 sin autorización.
+````

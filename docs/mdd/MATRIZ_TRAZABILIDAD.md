@@ -1,6 +1,6 @@
 # Matriz de trazabilidad
 
-Los RF, RN y RNF proceden de la [auditoría, §8](../../AUDITORIA_TECNICA.md#8-requisitos-funcionales-y-no-funcionales). Los IDs `T-M-*` identifican grupos de casos previstos. Los oráculos se fijarán frente a V0. Las rutas indican puntos existentes de referencia, y la columna de salida indica trabajo futuro.
+Los RF, RN y RNF proceden de la [auditoría, §8](../../AUDITORIA_TECNICA.md#8-requisitos-funcionales-y-no-funcionales). Los IDs `T-M-*` identifican grupos de casos previstos. Los oráculos de integración se fijarán frente a V0. Las rutas iniciales indican puntos de referencia de V0. La sección de F04 documenta los artefactos generados y su evidencia.
 
 | Requisito y modelo | Regla o frontera | Punto existente en V0 | Salida generada prevista | Caso previsto y oráculo | Fase |
 | --- | --- | --- | --- | --- | --- |
@@ -67,7 +67,7 @@ Las asociaciones de actores operativos, nombres conceptuales de clases y límite
 
 ## Cadena de los tres pilotos · Fase 03
 
-Las columnas de UML y de consumidores V0 de la tabla de F02 corresponden a archivos existentes. La [especificación de F03](ARQUITECTURA_MDD.md) contiene los seis ejemplos y fija las relaciones siguientes. Los scripts, modelos ejecutables, módulos, invocaciones y resultados son **previstos**. Para cada ID de piloto `M`, el recorrido en F04 será `models/metamodels/M.ts#pimSchema` → `models/pim/M.json` → `models/transformations/M.m2m.ts#toPsm` → `models/psm/M.json` (`M.ts#psmSchema`) → `models/transformations/M.m2t.ts#emit`. Sustituir M por el ID literal de la fila.
+Las columnas de UML y de consumidores V0 de la tabla de F02 corresponden a archivos existentes. La [especificación de F03](ARQUITECTURA_MDD.md) contiene los seis ejemplos y fija las relaciones siguientes. Los scripts, modelos ejecutables, módulos e invocaciones de esta sección fueron previstos en F03. Para cada ID de piloto `M`, el recorrido materializado en F04 es `models/metamodels/M.ts#pimSchema` → `models/pim/M.json` → `models/transformations/M.m2m.ts#toPsm` → `models/psm/M.json` (`M.ts#psmSchema`) → `models/transformations/M.m2t.ts#emit`. Sustituir M por el ID literal de la fila.
 
 | Requisito, regla y UML actuales | Selector PIM → selector PSM previsto | Código generado → consumidor futuro | Casos y evidencia pendiente |
 | --- | --- | --- | --- |
@@ -79,3 +79,15 @@ Las columnas de UML y de consumidores V0 de la tabla de F02 corresponden a archi
 | RF-13 · RN-06 · M-05, ACT-03 · EVT-C01/C02/C03 | processing/projection/view → consume/socket/dashboard | Mismo módulo local de Realtime → `isEnvelope/isNewer/broadcastStockUpdated`; dashboard es observador del contrato | T-M-05-02, F07, registrar revisión, autorización y actualización visible. |
 
 Cada grupo apunta en el futuro a `docs/mdd/evidencias/fNN/<sha>/resultado.json`, con caso, IDs, fixture y hashes según §14 de la arquitectura. F04 cubrirá las tres transformaciones y mutaciones, F08 y F12 enlazarán los contrastes transversales. **RNF-09** tiene objetivos candidatos y metodología en §15, con valores históricos y V0 diferenciados. **RNF-10** tiene protocolo para comparar las tres revisiones; faltan los candidatos y la ejecución.
+
+## Cadena ejecutable · Fase 04
+
+Los casos F04 acreditan esquemas, transformaciones, contratos estáticos y diferencias en las salidas. Los T-M-* de integración de F05–07 conservan su estado planificado. [Catálogo ejecutable y reproducción](INFRAESTRUCTURA_MDD.md#modelos-y-transformaciones)
+
+| RF y UML | Trazas PIM → PSM | Emisión verificada | Evidencia F04 y consumo futuro |
+| --- | --- | --- | --- |
+| RF-14 · M-01 · RN-04 | [PP-T01–06](../../models/pim/M-01.json) → [`next`, `guards`, `effects`, `external`](../../models/psm/M-01.json) | [`allowedOperationalTransition`, `evaluateChangeStatus`](../../services/logistics-service/src/generated/pick-pack.generated.ts) | [Casos M-01](../../tests/mdd/M-01.test.ts) · F04-MUTACION-M-01. F05 conectará `changeStatus` tras caracterizar el 409 y ejecutará T-M-01-01/02. |
+| RF-10 · M-03 · RN-01/03 | [INV-01–07](../../models/pim/M-03.json) → [`columns`, `checks`, `functions`, `dtoBounds`, `storage`](../../models/psm/M-03.json) | [`availableStock`, `isLowStock`, límites de DTO](../../services/inventory-service/src/generated/stock-rules.generated.ts) | [Casos M-03](../../tests/mdd/M-03.test.ts) · F04-MUTACION-M-03. F06 conectará funciones y límites y ejecutará T-M-03-01/02. |
+| RF-13 · M-05 · RN-01/06 | [EVT-P01, EVT-B01–03, EVT-C01–03](../../models/pim/M-05.json) → [sobre, `publish`, `bindings`, `consume`, `socket`](../../models/psm/M-05.json) | [`StockChangedData` y constantes](../../services/inventory-service/src/generated/stock-event.generated.ts) · [`STOCK_BINDING`](../../services/realtime-service/src/generated/stock-binding.generated.ts) | [Casos M-05](../../tests/mdd/M-05.test.ts) · F04-MUTACION-M-05. F07 conectará el outbox, el consumidor y el gateway y ejecutará T-M-05-01/02. |
+
+[Pruebas de la cadena](../../tests/mdd/pipeline.test.ts) · [Contratos TS](../../tests/mdd/contracts.ts) · [Resultados, hashes y deriva](evidencias/f04/37b47e363a2142b6eec9e88261beeec88fb6cf2a/resultado.json)

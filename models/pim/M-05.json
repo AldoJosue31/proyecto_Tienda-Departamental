@@ -1,0 +1,11 @@
+{
+  "schema":"pim/1","id":"M-05","rf":"RF-13",
+  "components":["Inventory","Realtime"],
+  "event":{"name":"inventory.stock.changed","version":1,"envelope":"stockEnvelope","data":{"variantId":"uuid","branchId":"uuid","branchName":"text","onHand":"natural","reserved":"natural","available":"natural","reorderPoint":"nullableNatural","lastUpdatedAt":"iso","revision":"positive"}},
+  "publication":["EVT-P01","Inventory","atomicConfirmedRetry"],
+  "delivery":["EVT-B01","persistent"],"subscription":["EVT-B02","Realtime","inventory-stock"],
+  "rejection":["EVT-B03","isolateInvalid"],
+  "processing":["EVT-C01","newerStock","acceptMissingRevision"],
+  "projection":["EVT-C02","stock.updated","activeOperators"],
+  "view":["EVT-C03","snapshotMerge"]
+}
