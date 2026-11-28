@@ -1,0 +1,21 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+title REU-02 · Promoción y precio histórico (memoria, figura 9)
+actor Administrador
+participant "Web / Kong" as W
+participant Pricing as P
+database "Pricing PostgreSQL" as DB
+participant Orders as O
+Administrador -> W : definir descuento, zona horaria y vigencia
+W -> P : guardar promoción
+P -> DB : persistir regla y alcance
+opt Cambio de estado detectado por ejecución programada
+ P -> DB : guardar cambio y evento en outbox
+end
+O -> P : solicitar cotización vigente
+P -> DB : leer promociones candidatas vigentes
+P -> P : evaluar alcance, vigencia y prioridad
+P --> O : precio y descuento aplicables
+O -> O : conservar precio histórico en la orden
+@enduml

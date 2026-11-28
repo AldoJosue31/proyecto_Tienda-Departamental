@@ -1,0 +1,41 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+title ARQ-02 · Comunicación privada entre microservicios
+skinparam componentStyle uml2
+left to right direction
+component "Auth" as Auth
+component "Catalog" as Catalog
+component "Inventory" as Inventory
+component "Pricing" as Pricing
+component "Orders" as Orders
+component "Realtime" as Realtime
+component "Analytics" as Analytics
+component "Logistics" as Logistics
+component "CRM" as CRM
+component "Notification" as Notification
+Orders --> Catalog : variantes
+Orders --> Inventory : reserva y liquidación
+Orders --> Pricing : cotización y cupón
+Orders --> Logistics : cancelación predespacho
+Pricing --> Catalog : resolver alcance
+Pricing --> Orders : estado de orden de cupón
+Analytics --> Inventory : snapshot para reconciliación
+Analytics --> Orders : snapshots de venta
+Analytics --> Catalog : categorías
+CRM --> Orders : actividad e historial
+CRM --> Pricing : emitir derecho de cupón
+CRM --> Auth : directorio
+Logistics --> Auth : directorio de repartidores
+Notification --> Auth : contacto y autorización de alta
+Realtime --> Auth : identidad activa
+note bottom of Auth
+ Además existe verificación de identidad por Auth
+ desde Catalog, Inventory, Pricing, Orders,
+ Analytics, Logistics y CRM.
+end note
+legend bottom
+ Todas las flechas representan HTTP síncrono.
+ Los clientes usan los contratos privados o las rutas de catálogo indicadas por la implementación.
+endlegend
+@enduml

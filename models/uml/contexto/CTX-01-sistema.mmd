@@ -1,0 +1,9 @@
+flowchart LR
+  V["Visitante y cliente pendiente"] -->|HTTP · catálogo y alta| P
+  C["Cliente autenticado"] -->|HTTP · compra y pedidos propios| P
+  O["Operación: caja, inventario, preparación y reparto"] -->|HTTP · ventas y operación| P
+  A["Administración"] -->|HTTP · gestión, CRM e indicadores| P
+  P["Plataforma departamental"] -->|Correo transaccional y comercial| E["Transporte SMTP / Mailpit universitario"]
+  P -->|Teselas o rutas según configuración| M["Servicios cartográficos"]
+  P -->|Socket.IO · cambios de stock y ubicación| O
+  P -->|Socket.IO · Dashboard| A

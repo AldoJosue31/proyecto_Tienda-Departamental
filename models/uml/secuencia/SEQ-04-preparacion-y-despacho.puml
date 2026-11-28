@@ -1,0 +1,31 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+title SEQ-04 · Preparación y despacho
+actor "Operador" as U
+participant "Next.js / Kong" as W
+queue RabbitMQ as R
+participant Logistics as L
+participant "Auth · directorio" as A
+database "Logistics PostgreSQL" as DB
+R ->> L : order.completed.v1 [ONLINE]
+L -> DB : deduplicar y proyectar PENDING si no hay cancelación
+U -> W : marcar PACKING con versión actual
+W -> L : PATCH /shipments/:id/status
+L -> DB : bloquear fila y validar actor, versión y transición
+L -> DB : PACKING, version + 1, historial y outbox
+L --> U : envío actualizado vía web y Kong
+U -> W : asignar dirección y repartidor
+W -> L : PATCH /shipments/:id/tracking
+L -> A : comprobar empleado habilitado
+L -> DB : validar asignación y versión, persistir y auditar
+L --> U : versión nueva vía web y Kong
+U -> W : despachar con última versión
+W -> L : PATCH status = SHIPPED
+alt Versión, actor, dirección y repartidor válidos
+ L -> DB : SHIPPED, version + 1, historial y outbox
+ L ->> R : shipment.status.changed.v1 desde outbox
+else Guarda incumplida
+ L --> W : 403, 409 o 422 según guardia
+end
+@enduml

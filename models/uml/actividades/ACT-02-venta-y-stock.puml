@@ -1,0 +1,26 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+title ACT-02 · Confirmación de venta e inventario
+start
+:Seleccionar canal, sucursal y líneas;
+:Validar actor, clave y datos de compra;
+if (¿Reintento con la misma intención?) then (sí)
+ :Recuperar pedido y continuar desde el estado persistido;
+else (no)
+ :Crear pedido y preparar snapshots de precio y producto;
+endif
+if (¿Confirmado en un intento anterior?) then (sí)
+ :Devolver el pedido persistido;
+else (no)
+ if (¿Precio vigente y stock reservable?) then (sí)
+  :Confirmar reservas;
+  :Persistir confirmación, auditoría y outbox de Orders;
+  :Responder con pedido o ticket;
+ else (no)
+  :Responder precio cambiado o agotado según el caso;
+  :Liberar reservas parciales en la ruta de agotado;
+ endif
+endif
+stop
+@enduml

@@ -1,0 +1,28 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+title M-05 · Binding Inventory → RabbitMQ → Realtime
+top to bottom direction
+component "InventoryService" as I
+database "inventory_outbox_events" as O
+component "InventoryOutboxService" as P
+rectangle "RabbitMQ" {
+ queue "departamental.events\ntopic durable" as E
+ queue "realtime.inventory-stock.v1\ndurable · ACK manual" as Q
+ queue "departamental.events.dlx\ntopic durable" as DLX
+ queue "realtime.inventory-stock.v1.dlq\ndurable" as DLQ
+}
+component "InventoryStockConsumer" as C
+component "RealtimeGateway" as G
+actor "ADMIN / EMPLOYEE\ncon identidad activa" as U
+I -down-> O : cambio y evento en transacción
+P -left-> O : reclamar lote y registrar resultado
+P .down.> E : AMQP persistente / confirm
+E .down.> Q : inventory.stock.changed.v1
+Q .down.> C : entregar
+C .up.> Q : ack o nack sin requeue
+Q .right.> DLX : dead-letter al rechazar
+DLX .down.> DLQ : inventory.stock.changed.v1
+C -down-> G : evento válido, nuevo y vigente
+G .down.> U : stock.updated por Socket.IO vía Kong
+@enduml

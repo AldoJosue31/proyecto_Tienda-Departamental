@@ -1,0 +1,107 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+hide circle
+skinparam linetype ortho
+title ER-03 · PostgreSQL Inventory
+legend bottom
+* Requerido o parte de clave primaria. PK compuesta cuando se marca en varias columnas.
+Las aristas muestran claves foráneas locales de las migraciones.
+endlegend
+entity "inventory_branches" as T1 {
+  * id : UUID <<PK>>
+  * name : VARCHAR(160)
+  * created_at : TIMESTAMPTZ
+  * updated_at : TIMESTAMPTZ
+}
+entity "inventory_variant_snapshots" as T2 {
+  * variant_id : UUID <<PK>>
+  * product_name : VARCHAR(200)
+  * sku : VARCHAR(64)
+  * variant_label : VARCHAR(360)
+  * updated_at : TIMESTAMPTZ
+}
+entity "inventory_stock" as T3 {
+  * id : UUID <<PK>>
+  * variant_id : UUID
+  * branch_id : UUID <<FK>>
+  * on_hand : INTEGER
+  * reserved : INTEGER
+    reorder_point : INTEGER
+  * created_at : TIMESTAMPTZ
+  * updated_at : TIMESTAMPTZ
+  * revision : BIGINT
+}
+entity "inventory_reservations" as T4 {
+  * id : UUID <<PK>>
+  * stock_id : UUID <<FK>>
+  * variant_id : UUID
+  * branch_id : UUID
+  * order_id : UUID
+  * actor : VARCHAR(80)
+  * idempotency_key : VARCHAR(200)
+  * quantity : INTEGER
+  * status : inventory_reservation_status
+  * expires_at : TIMESTAMPTZ
+    committed_at : TIMESTAMPTZ
+    released_at : TIMESTAMPTZ
+  * created_at : TIMESTAMPTZ
+  * updated_at : TIMESTAMPTZ
+}
+entity "inventory_reservation_operations" as T5 {
+  * id : UUID <<PK>>
+  * reservation_id : UUID <<FK>>
+  * actor : VARCHAR(80)
+  * idempotency_key : VARCHAR(200)
+  * operation : VARCHAR(16)
+  * created_at : TIMESTAMPTZ
+}
+entity "inventory_movements" as T6 {
+  * id : UUID <<PK>>
+  * stock_id : UUID <<FK>>
+  * type : inventory_movement_type
+  * quantity : INTEGER
+  * on_hand_delta : INTEGER
+  * reserved_delta : INTEGER
+    reason : VARCHAR(500)
+    actor_id : UUID
+    actor_role : VARCHAR(16)
+    correlation_id : VARCHAR(128)
+  * created_at : TIMESTAMPTZ
+}
+entity "inventory_audit_log" as T7 {
+  * id : UUID <<PK>>
+    actor_id : UUID
+    actor_role : VARCHAR(16)
+  * action : VARCHAR(80)
+    stock_id : UUID <<FK>>
+    correlation_id : VARCHAR(128)
+  * result : VARCHAR(32)
+  * created_at : TIMESTAMPTZ
+}
+entity "inventory_outbox_events" as T8 {
+  * id : UUID <<PK>>
+  * event_type : VARCHAR(120)
+  * occurred_at : TIMESTAMPTZ
+    correlation_id : VARCHAR(128)
+  * payload : JSONB
+  * delivery_attempts : INTEGER
+  * available_at : TIMESTAMPTZ
+    locked_by : VARCHAR(96)
+    locked_until : TIMESTAMPTZ
+    published_at : TIMESTAMPTZ
+    last_error : VARCHAR(500)
+  * created_at : TIMESTAMPTZ
+}
+entity "inventory_processed_events" as T9 {
+  * event_id : UUID <<PK>>
+  * event_type : VARCHAR(120)
+  * producer : VARCHAR(80)
+  * processed_at : TIMESTAMPTZ
+}
+T1 ||--o{ T3 : branch_id
+T3 ||--o{ T4 : stock_id
+T4 ||--o{ T5 : reservation_id
+T3 ||--o{ T6 : stock_id
+T3 |o--o{ T7 : stock_id
+@enduml

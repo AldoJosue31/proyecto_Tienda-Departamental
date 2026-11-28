@@ -1,0 +1,29 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+title SEQ-02 · Venta física
+actor "Cajero" as C
+participant "Next.js / Kong" as W
+participant Orders as O
+participant Catalog as Cat
+participant Pricing as P
+participant Inventory as I
+database "Orders PostgreSQL" as DB
+queue RabbitMQ as R
+participant Logistics as L
+C -> W : seleccionar sucursal, artículos y cliente opcional
+W -> O : POST /orders PHYSICAL + Idempotency-Key
+O -> O : comprobar ADMIN o EMPLOYEE y replay
+O -> Cat : resolver variantes
+O -> P : cotizar líneas
+O -> I : reservar y confirmar en el stock compartido
+I --> O : reservas confirmadas
+O -> DB : pedido CONFIRMED + snapshots + outbox
+O --> W : pedido confirmado
+W --> C : ticket
+DB <- O : leer outbox para publicación
+O ->> R : AMQP order.completed.v1 [PHYSICAL]
+R ->> L : entregar evento
+L -> L : deduplicar, omitir alta de envío
+ref over I,R : SEQ-06 · Cambios de inventario
+@enduml

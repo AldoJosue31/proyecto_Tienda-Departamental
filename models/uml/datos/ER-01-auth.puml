@@ -1,0 +1,101 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+hide circle
+skinparam linetype ortho
+title ER-01 · PostgreSQL Auth
+legend bottom
+* Requerido o parte de clave primaria. PK compuesta cuando se marca en varias columnas.
+Las aristas muestran claves foráneas locales de las migraciones.
+endlegend
+entity "auth_users" as T1 {
+  * id : UUID <<PK>>
+  * email : VARCHAR(320)
+  * name : VARCHAR(120)
+    password_hash : VARCHAR(255)
+  * role : auth_role
+  * is_active : BOOLEAN
+  * created_at : TIMESTAMPTZ
+  * updated_at : TIMESTAMPTZ
+  * onboarding_status : VARCHAR(24)
+    email_verified_at : TIMESTAMPTZ
+    verification_source : VARCHAR(24)
+    created_by : UUID <<FK>>
+  * auth_version : INTEGER
+}
+entity "auth_refresh_tokens" as T2 {
+  * id : UUID <<PK>>
+  * user_id : UUID <<FK>>
+  * token_hash : CHAR(64) <<UQ>>
+  * family_id : UUID
+  * expires_at : TIMESTAMPTZ
+    revoked_at : TIMESTAMPTZ
+    replaced_by_token_id : UUID
+    user_agent : VARCHAR(512)
+    ip_address : VARCHAR(64)
+  * created_at : TIMESTAMPTZ
+    last_used_at : TIMESTAMPTZ
+}
+entity "auth_onboarding_audit" as T3 {
+  * id : UUID <<PK>>
+    actor_id : UUID <<FK>>
+  * user_id : UUID <<FK>>
+  * action : VARCHAR(64)
+    correlation_id : VARCHAR(128)
+  * created_at : TIMESTAMPTZ
+}
+entity "auth_onboarding_challenges" as T4 {
+  * id : UUID <<PK>>
+  * user_id : UUID <<FK>>
+  * purpose : VARCHAR(24)
+  * generation : INTEGER
+  * token_hash : CHAR(64) <<UQ>>
+    browser_nonce_hash : CHAR(64)
+  * return_path : VARCHAR(512)
+  * expires_at : TIMESTAMPTZ
+    consumed_at : TIMESTAMPTZ
+    revoked_at : TIMESTAMPTZ
+  * delivery_status : VARCHAR(24)
+  * delivery_attempt : INTEGER
+  * delivery_terminal : BOOLEAN
+  * created_at : TIMESTAMPTZ
+}
+entity "auth_onboarding_outbox" as T5 {
+  * event_id : UUID <<PK>>
+  * challenge_id : UUID <<FK>>
+  * routing_key : VARCHAR(64)
+  * payload : JSONB
+    published_at : TIMESTAMPTZ
+  * publish_attempts : INTEGER
+  * next_attempt_at : TIMESTAMPTZ
+  * created_at : TIMESTAMPTZ
+}
+entity "auth_onboarding_received_events" as T6 {
+  * event_id : UUID <<PK>>
+  * received_at : TIMESTAMPTZ
+}
+entity "auth_onboarding_rate_limits" as T7 {
+  * scope : VARCHAR(32) <<PK>>
+  * subject_hash : CHAR(64) <<PK>>
+  * bucket_start : TIMESTAMPTZ <<PK>>
+  * attempts : INTEGER
+}
+entity "auth_onboarding_email_limits" as T8 {
+  * email_hash : CHAR(64) <<PK>>
+  * last_sent_at : TIMESTAMPTZ
+}
+entity "auth_employee_invitation_requests" as T9 {
+  * actor_id : UUID <<PK>> <<FK>>
+  * idempotency_key : VARCHAR(128) <<PK>>
+  * request_hash : CHAR(64)
+  * response : JSONB
+  * created_at : TIMESTAMPTZ
+}
+T1 |o--o{ T1 : created_by
+T1 ||--o{ T2 : user_id
+T1 |o--o{ T3 : actor_id
+T1 ||--o{ T3 : user_id
+T1 ||--o{ T4 : user_id
+T4 ||--o{ T5 : challenge_id
+T1 ||--o{ T9 : actor_id
+@enduml

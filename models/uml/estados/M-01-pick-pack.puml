@@ -1,0 +1,30 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+title M-01 · Ciclo de vida del envío
+state "PENDING" as P
+state "PACKING" as K
+state "SHIPPED" as S
+state "DELIVERED" as D
+state "CANCELLED" as X
+state Inicio <<choice>>
+[*] --> Inicio : order.completed.v1 [ONLINE y envío nuevo]
+Inicio --> P : [sin marca de cancelación]
+Inicio --> X : [con marca de cancelación]
+P --> K : PP-T01 changeStatus [operador y V]\n/ packed_at
+K --> S : PP-T02 changeStatus [operador, V, repartidor y dirección]\n/ shipped_at
+S --> D : PP-T03 changeStatus [ADMIN o EMPLOYEE asignado, V]\n/ delivered_at
+P --> X : PP-T04 cancelación interna o evento\n/ cancelled_at
+K --> X : PP-T04 cancelación interna o evento\n/ cancelled_at
+P : PP-T05 assignTracking [asignación y V] / conserva estado
+K : PP-T05 assignTracking [asignación y V] / conserva estado
+S : PP-T05 assignTracking [asignación y V] / conserva estado
+S : PP-T06 recordCourierLocation [asignado y timestamp nuevo]
+legend bottom
+ V = versión solicitada igual a la persistida.
+ Operador = ADMIN o EMPLOYEE cuando el envío no tiene repartidor o es el suyo.
+ Asignación = operador, repartidor habilitado y dirección válida.
+ EMPLOYEE solo puede asignarse a sí mismo.
+ DELIVERED y CANCELLED son terminales. Véase la ficha del piloto.
+endlegend
+@enduml

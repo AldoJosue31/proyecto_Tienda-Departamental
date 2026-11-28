@@ -1,0 +1,43 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+title CL-07 · crm
+skinparam classAttributeIconSize 0
+
+class PerfilCliente {
+ customerId : UUID
+ completedOrders
+ lifetimeTotal
+ lastPurchaseAt
+}
+class CompraProyectada {
+ orderId : UUID
+ customerId : UUID
+ status
+}
+class Campana {
+ segmentMonths
+ referenceAt
+ cutoffAt
+ targetCount
+}
+class Destinatario {
+ customerId : UUID
+ segmentGroup
+ status
+ attempts
+}
+class CrmService {
+ customerProfile()
+ inactiveSegment()
+ crearCampana()
+}
+PerfilCliente ..> CompraProyectada : mismo customerId
+Campana "1" -- "0..*" Destinatario
+CrmService ..> PerfilCliente
+CrmService ..> Campana
+note bottom of Campana
+ Destinatarios fijados al confirmar campaña.
+ La comprobación de actividad usa Orders y Auth.
+end note
+@enduml

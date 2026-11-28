@@ -1,0 +1,78 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+title DEP-01 · Despliegue local de Docker Compose
+left to right direction
+node "Equipo cliente" {
+ artifact "Navegador" as B
+}
+node "Host con Docker Desktop" {
+ node "Docker Compose · proyecto web" {
+  node "Red edge" {
+   node "aplicacion-web\nNext.js :3000" as W
+   node "pasarela-api\nKong :8000" as K
+  }
+  node "Redes internas de servicio" {
+   node "servicio-autenticacion\nAuth · NestJS" as Auth
+   node "servicio-catalogo\nCatalog · NestJS" as Catalog
+   node "servicio-inventario\nInventory · NestJS" as Inventory
+   node "servicio-precios\nPricing · NestJS" as Pricing
+   node "servicio-pedidos\nOrders · NestJS" as Orders
+   node "servicio-tiempo-real\nRealtime · NestJS" as Realtime
+   node "servicio-analitica\nAnalytics · NestJS" as Analytics
+   node "servicio-logistica\nLogistics · NestJS" as Logistics
+   node "servicio-clientes\nCRM · NestJS" as CRM
+   node "servicio-notificaciones\nNotification · NestJS" as Notification
+  }
+  node "Redes de datos privadas por dominio" {
+   database "Auth PostgreSQL" as DBAuth
+   database "Catalog PostgreSQL" as DBCatalog
+   database "Inventory PostgreSQL" as DBInventory
+   database "Pricing PostgreSQL" as DBPricing
+   database "Orders PostgreSQL" as DBOrders
+   database "Analytics PostgreSQL" as DBAnalytics
+   database "Logistics PostgreSQL" as DBLogistics
+   database "CRM PostgreSQL" as DBCRM
+   database "Notification PostgreSQL" as DBNotification
+   database "catalog-redis" as Redis
+  }
+  node "events-internal" {
+   queue "rabbitmq :5672" as MQ
+  }
+  node "notification-egress (overlay universitario)" {
+   node "smtp-capture · Mailpit\nSMTP :1025 · UI :8025" as Mail
+  }
+ }
+}
+B --> W : HTTP 3000 por defecto
+B --> K : HTTP / Socket.IO 8000
+B ..> Mail : UI local 127.0.0.1:18000
+W --> K : HTTP
+K --> Realtime : Socket.IO
+note right of K : HTTP a los otros servicios publicados\nsegún ARQ-01
+Auth --> DBAuth : SQL
+Catalog --> DBCatalog : SQL
+Inventory --> DBInventory : SQL
+Pricing --> DBPricing : SQL
+Orders --> DBOrders : SQL
+Analytics --> DBAnalytics : SQL
+Logistics --> DBLogistics : SQL
+CRM --> DBCRM : SQL
+Notification --> DBNotification : SQL
+Catalog --> Redis : caché
+Auth .. MQ
+Inventory .. MQ
+Pricing .. MQ
+Orders .. MQ
+Realtime .. MQ
+Analytics .. MQ
+Logistics .. MQ
+CRM .. MQ
+Notification .. MQ
+Notification --> Mail : SMTP
+legend bottom
+ Nueve PostgreSQL de dominio con volúmenes propios. Realtime carece de base.
+ Las redes se agrupan por propósito; Compose declara las membresías exactas.
+ PostgreSQL y Redis del perfil legacy quedan fuera del despliegue representado.
+endlegend
+@enduml

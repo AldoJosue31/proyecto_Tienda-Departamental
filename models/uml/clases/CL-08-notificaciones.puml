@@ -1,0 +1,39 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+title CL-08 · notificaciones
+skinparam classAttributeIconSize 0
+
+class EntregaCupon {
+ campaignId
+ customerId
+ status
+ attempts
+}
+class EntregaAlta {
+ challengeId
+ generation
+ purpose
+ status
+ attempts
+}
+class ResultadoEntrega {
+ eventType
+ attempt
+}
+interface TransporteCorreo {
+ enviar()
+}
+class ProcesadorCampanas
+class ProcesadorAlta
+ProcesadorCampanas ..> EntregaCupon
+ProcesadorAlta ..> EntregaAlta
+ProcesadorCampanas ..> TransporteCorreo
+ProcesadorAlta ..> TransporteCorreo
+EntregaCupon ..> ResultadoEntrega : publica
+EntregaAlta ..> ResultadoEntrega : publica
+note right of TransporteCorreo
+ SMTP registra resultado del transporte.
+ El proveedor de registro simula envío.
+end note
+@enduml

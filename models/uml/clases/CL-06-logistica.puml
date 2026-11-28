@@ -1,0 +1,45 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+title CL-06 · logistica
+skinparam classAttributeIconSize 0
+
+class Envio {
+ orderId : UUID
+ customerId : UUID
+ status : ShipmentStatus
+ version
+ courierId [0..1]
+ deliveryAddress [0..1]
+}
+class TransicionAuditada {
+ fromStatus [0..1]
+ toStatus
+ actorId [0..1]
+ source
+}
+class Repartidor {
+ id : UUID
+ displayName
+}
+class UltimaUbicacion {
+ latitude
+ longitude
+ recordedAt
+ source : DEVICE | DEMO | MANUAL
+}
+class ShipmentsService {
+ changeStatus()
+ assignTracking()
+ cancelForOrder()
+ recordCourierLocation()
+}
+Repartidor "0..1" -- "0..*" Envio
+Envio "1" -- "0..*" TransicionAuditada
+Repartidor "1" *-- "0..1" UltimaUbicacion
+ShipmentsService ..> Envio
+note bottom of Envio
+ orderId único. Las referencias a
+ Orders y Auth son identificadores lógicos.
+end note
+@enduml

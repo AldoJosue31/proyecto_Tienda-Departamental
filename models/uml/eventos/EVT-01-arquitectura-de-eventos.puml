@@ -1,0 +1,43 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+title EVT-01 · Arquitectura orientada a eventos
+left to right direction
+rectangle "Productores y outbox local" {
+ component Orders as PO
+ component Inventory as PI
+ component Logistics as PL
+ component Pricing as PP
+ component Auth as PA
+ component CRM as PC
+ component Notification as PN
+}
+queue "departamental.events\nRabbitMQ · topic durable" as E
+rectangle "Consumidores con binding" {
+ component "Inventory · reposición" as CI
+ component "Analytics · indicadores" as CAN
+ component "CRM · compras y correo" as CC
+ component "Logistics · envíos" as CL
+ component "Realtime · stock y ubicación" as CR
+ component "Notification · alta y cupón" as CN
+ component "Auth · resultado de alta" as CA
+}
+PO ..> E
+PI ..> E
+PL ..> E
+PP ..> E
+PA ..> E
+PC ..> E
+PN ..> E
+E ..> CI : order.cancelled
+E ..> CAN : ventas y stock
+E ..> CC : ventas y resultado de cupón
+E ..> CL : ventas completadas y canceladas
+E ..> CR : stock y ubicación
+E ..> CN : solicitudes de correo
+E ..> CA : resultado de alta
+CR ..> "Socket.IO · operación"
+legend bottom
+ Flechas punteadas: entrega asíncrona. Claves completas y colas en el mapa de eventos.
+endlegend
+@enduml

@@ -466,3 +466,279 @@ No realices push ni merge.
 
 Ejecuta exclusivamente la fase 01. No avances a la fase 02.
 ````
+
+## P-MDD-02 · Modelado funcional, estructural y arquitectónico
+
+**Fecha** 27 de noviembre de 2026 (Ciudad de México). **Origen** instrucción del usuario en Codex. **Ejecutor** agente principal, sin subagentes. **Resultado** [ejecución MDD-02-01](BITACORA.md#ejecución-mdd-02-01) y [catálogo de modelos](../../models/uml/README.md).
+
+````markdown
+# FASE 02 — Modelado funcional, estructural y arquitectónico del sistema
+
+## Contexto
+
+Las fases 00 y 01 fueron ejecutadas en otra computadora. El proyecto se transfirió mediante GitHub a esta nueva computadora, donde ya se encuentra funcionando mediante Docker Desktop.
+
+Lee los siguientes archivos:
+
+- AGENTS.md
+- AUDITORIA_TECNICA.md
+- docs/mdd/PLAN_MAESTRO.md
+- docs/mdd/ESTADO_PROYECTO.md
+- docs/mdd/BITACORA.md
+- docs/mdd/MATRIZ_TRAZABILIDAD.md
+- docs/mdd/MATRIZ_CUMPLIMIENTO.md
+- docs/arquitectura.md
+- docs/Proyecto_Universitario_Tienda_Departamental_Final.docx
+
+Verifica el estado actual de Git, la rama activa y la disponibilidad de los entregables de las fases anteriores.
+
+Conserva la rama main como referencia y utiliza una rama de trabajo independiente para esta fase, según las instrucciones persistentes del proyecto.
+
+No repitas las fases 00 y 01. Si detectas algún criterio pendiente, documéntalo sin declarar que fue satisfecho.
+
+## Objetivo
+
+Actúa como analista de sistemas, arquitecto de software y especialista en modelado UML y Desarrollo Basado en Modelos.
+
+Elabora los modelos funcionales, estructurales, arquitectónicos y de comportamiento de la plataforma departamental existente.
+
+Estos modelos servirán como fundamento para las posteriores transformaciones M2M y M2T.
+
+## 1. Reutilización de modelos existentes
+
+Analiza los diagramas y modelos previamente elaborados en la documentación universitaria.
+
+Reutiliza aquellos que sean correctos y estén actualizados.
+
+No generes modelos redundantes ni repitas la auditoría técnica completa.
+
+Contrasta los modelos con los archivos relevantes de la implementación real.
+
+## 2. Modelado funcional
+
+Genera:
+
+- Diagrama de contexto del sistema.
+- Diagrama general de casos de uso.
+- Diagramas específicos de casos de uso para los procesos principales.
+- Especificaciones de casos de uso relevantes.
+- Matriz de actores, roles y permisos.
+
+Considera los siguientes actores y perfiles:
+
+- Visitante.
+- Cliente pendiente de verificación.
+- Cliente autenticado.
+- Administrador.
+- Empleado.
+- Cajero.
+- Encargado de inventario.
+- Preparador de pedidos.
+- Repartidor.
+- Servicios internos.
+
+Diferencia los roles reales de autorización de los perfiles operativos.
+
+## 3. Modelado estructural
+
+Genera diagramas de clases de los dominios relevantes:
+
+- Autenticación y usuarios.
+- Catálogo.
+- Inventario.
+- Precios y promociones.
+- Pedidos.
+- Logística.
+- CRM.
+- Notificaciones.
+- Analítica.
+- Tiempo real.
+
+Prioriza las entidades, objetos de dominio, responsabilidades, relaciones y restricciones relevantes.
+
+Genera los modelos entidad-relación de las nueve bases de datos PostgreSQL.
+
+No inventes relaciones ni llaves foráneas entre bases de datos independientes.
+
+No es necesario representar exhaustivamente cada clase técnica, controlador o utilidad del proyecto.
+
+## 4. Modelado de comportamiento
+
+Genera diagramas de secuencia para:
+
+- Compra en línea.
+- Venta física.
+- Reserva y actualización de inventario.
+- Preparación y despacho de pedidos.
+- Seguimiento y entrega.
+- Comunicación Inventory → RabbitMQ → Realtime.
+
+Genera diagramas de actividades para los procesos seleccionados.
+
+Genera una máquina de estados detallada de Pick & Pack, considerando los estados, transiciones, restricciones y permisos comprobados en la implementación.
+
+## 5. Modelado arquitectónico
+
+Genera:
+
+- Diagrama de componentes.
+- Diagrama de despliegue.
+- Diagrama de comunicación entre microservicios.
+- Diagrama de arquitectura orientada a eventos.
+- Mapa de productores y consumidores de eventos relevantes.
+
+Representa correctamente:
+
+- Next.js.
+- NestJS.
+- Los diez microservicios.
+- Las nueve bases PostgreSQL.
+- Redis.
+- RabbitMQ.
+- Kong.
+- Socket.IO.
+- Docker Compose.
+- Mailpit.
+
+Distingue comunicación síncrona mediante HTTP y comunicación asíncrona mediante eventos.
+
+## 6. Modelos prioritarios para las siguientes fases
+
+Presta especial atención a los tres pilotos seleccionados:
+
+### M-01 — Pick & Pack
+
+Modela estados, transiciones, actores, permisos, restricciones y guardias.
+
+### M-03 — Inventory
+
+Modela existencias, reservas, disponibilidad, puntos de reorden, restricciones e invariantes.
+
+### M-05 — Inventory → RabbitMQ → Realtime
+
+Modela productores, consumidores, eventos, contratos, bindings y relaciones arquitectónicas relevantes.
+
+Estos tres modelos deben tener suficiente precisión para servir posteriormente como fundamento de los modelos PIM y PSM.
+
+Todavía no implementes las transformaciones ni los generadores de código.
+
+## 7. Formatos y organización
+
+Crea una estructura organizada dentro de:
+
+- models/uml/contexto/
+- models/uml/casos-de-uso/
+- models/uml/clases/
+- models/uml/secuencia/
+- models/uml/actividades/
+- models/uml/estados/
+- models/uml/componentes/
+- models/uml/despliegue/
+- models/uml/datos/
+- models/uml/eventos/
+
+Adapta esta estructura si existen convenciones más apropiadas.
+
+Utiliza Mermaid para diagramas compatibles y PlantUML cuando sea necesario para representar correctamente la semántica UML.
+
+Conserva los archivos fuente editables.
+
+Genera versiones renderizadas en SVG o PNG cuando las herramientas disponibles lo permitan.
+
+Verifica la sintaxis y legibilidad de los diagramas. No declares que fueron renderizados si no ejecutaste dicha operación.
+
+## 8. Trazabilidad
+
+Reutiliza los identificadores RF-01 a RF-17, RNF y reglas de negocio existentes en AUDITORIA_TECNICA.md.
+
+Asigna identificadores únicos a los modelos.
+
+Relaciona cada modelo con:
+
+- Requisitos.
+- Actores.
+- Reglas de negocio.
+- Microservicios.
+- Archivos de implementación.
+- Casos de prueba existentes, cuando corresponda.
+
+Actualiza docs/mdd/MATRIZ_TRAZABILIDAD.md.
+
+Diferencia los elementos comprobados mediante código de aquellos inferidos o propuestos.
+
+## 9. Documentación
+
+Genera:
+
+- models/uml/README.md
+- docs/mdd/MODELADO_UML.md
+
+Explica:
+
+- Propósito de cada modelo.
+- Alcance.
+- Elementos representados.
+- Fuente de información.
+- Relación con el software existente.
+- Relación con las siguientes fases MDD.
+- Limitaciones identificadas.
+
+Actualiza:
+
+- ESTADO_PROYECTO.md
+- BITACORA.md
+- PROMPTS.md
+- MATRIZ_TRAZABILIDAD.md
+- MATRIZ_CUMPLIMIENTO.md
+- DECISIONES.md, cuando corresponda.
+
+Registra este prompt como evidencia real del proceso de desarrollo mediante IA.
+
+## 10. Restricciones
+
+- No modificar el código funcional.
+- No modificar la interfaz visual.
+- No alterar bases de datos.
+- No modificar los contenedores existentes.
+- No repetir las pruebas completas de la fase 01.
+- No instalar dependencias innecesarias.
+- No implementar nuevas funcionalidades.
+- No implementar todavía metamodelos ejecutables ni transformaciones M2M o M2T.
+- No inventar diagramas, entidades, relaciones o evidencias.
+- No realizar push ni merge.
+- No repetir la auditoría técnica.
+- No utilizar subagentes innecesariamente.
+- Optimizar el consumo de tokens.
+- Priorizar calidad y precisión sobre cantidad de diagramas.
+
+## 11. Criterios de aceptación
+
+La fase se considerará completada cuando:
+
+- Existan modelos funcionales, estructurales, arquitectónicos y de comportamiento.
+- Los diagramas sean editables y versionables.
+- Los modelos representen correctamente la implementación existente.
+- Los tres pilotos MDD estén suficientemente modelados.
+- Exista trazabilidad entre requisitos, modelos y código.
+- Se hayan validado los formatos de los diagramas.
+- La documentación y el estado del proyecto estén actualizados.
+- El código funcional permanezca intacto.
+
+## 12. Entrega
+
+Al finalizar, presenta:
+
+- Cantidad de diagramas creados y reutilizados.
+- Modelos organizados por categoría.
+- Archivos creados y modificados.
+- Resultados de validación.
+- Estado de trazabilidad.
+- Limitaciones.
+- Estado de Git.
+- Confirmación de que el código funcional permanece intacto.
+- Estado de preparación para la fase 03.
+
+Ejecuta exclusivamente la fase 02.
+
+No avances a la fase 03 hasta recibir instrucciones.
+````

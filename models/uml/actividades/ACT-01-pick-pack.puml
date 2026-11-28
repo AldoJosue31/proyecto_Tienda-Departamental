@@ -1,0 +1,33 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+title ACT-01 · Preparación, despacho y entrega
+start
+:Recibir order.completed.v1 y reclamar eventId;
+if (¿ONLINE y envío nuevo?) then (sí)
+ if (¿Orden marcada como cancelada?) then (sí)
+  :Proyectar envío CANCELLED;
+  stop
+ else (no)
+  :Proyectar envío PENDING;
+ endif
+else (no)
+ :Conservar proyección existente;
+ stop
+endif
+:Marcar PACKING con la versión actual;
+if (¿Cancelación aceptada antes del despacho?) then (sí)
+ :Marcar CANCELLED;
+else (no)
+ :Asignar repartidor habilitado y dirección;
+ :Validar actor, versión y requisitos de despacho;
+ if (¿Guardias satisfechas?) then (sí)
+  :Marcar SHIPPED;
+  :Publicar ubicación en tránsito cuando exista una señal nueva;
+  :Confirmar DELIVERED por ADMIN o repartidor asignado;
+ else (no)
+  :Responder con error y conservar estado;
+ endif
+endif
+stop
+@enduml

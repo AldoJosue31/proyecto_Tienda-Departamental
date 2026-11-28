@@ -1,0 +1,33 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+title UC-02 · Cuentas, compra y caja
+left to right direction
+actor Visitante as V
+actor "Cliente pendiente" as P
+actor "Cliente autenticado" as C
+actor "Cajero\n(perfil operativo)" as E
+actor Administrador as A
+rectangle "Identidad y ventas" {
+ usecase "Registrar cliente" as R
+ usecase "Confirmar correo" as Conf
+ usecase "Reenviar verificación" as Re
+ usecase "Invitar o gestionar empleados" as Inv
+ usecase "Comprar ONLINE" as W
+ usecase "Registrar venta PHYSICAL" as F
+ usecase "Validar precio y reservar stock" as S
+ usecase "Aplicar cupón propio" as Cup
+ usecase "Consultar o cancelar pedido propio" as O
+}
+V -- R
+P -- Conf
+P -- Re
+A -- Inv
+C -- W
+C -- O
+E -- F
+A -- F
+W ..> S : <<include>>
+F ..> S : <<include>>
+Cup ..> W : <<extend>>\n[cupón solicitado]
+@enduml

@@ -1,0 +1,67 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+hide circle
+skinparam linetype ortho
+title ER-09 · PostgreSQL Analytics
+legend bottom
+* Requerido o parte de clave primaria. PK compuesta cuando se marca en varias columnas.
+Las aristas muestran claves foráneas locales de las migraciones.
+endlegend
+entity "analytics_processed_events" as T1 {
+  * event_id : UUID <<PK>>
+  * event_type : TEXT
+  * occurred_at : TIMESTAMPTZ
+    correlation_id : TEXT
+  * projected_at : TIMESTAMPTZ
+}
+entity "analytics_branches" as T2 {
+  * branch_id : UUID <<PK>>
+  * branch_name : TEXT
+  * created_at : TIMESTAMPTZ
+  * updated_at : TIMESTAMPTZ
+}
+entity "analytics_order_projection" as T3 {
+  * order_id : UUID <<PK>>
+  * branch_id : UUID <<FK>>
+  * currency : CHAR(3)
+  * total : NUMERIC(14,2)
+  * completed_at : TIMESTAMPTZ
+  * status : TEXT
+    cancelled_at : TIMESTAMPTZ
+}
+entity "analytics_order_item_projection" as T4 {
+  * order_id : UUID <<PK>> <<FK>>
+  * product_id : UUID
+  * variant_id : UUID <<PK>>
+  * product_name : TEXT
+  * quantity : INTEGER
+  * line_total : NUMERIC(14,2)
+    category_id : UUID
+    category_checked_at : TIMESTAMPTZ
+}
+entity "analytics_cancelled_orders" as T5 {
+  * order_id : UUID <<PK>>
+  * cancelled_at : TIMESTAMPTZ
+}
+entity "analytics_inventory_projection" as T6 {
+  * variant_id : UUID <<PK>>
+  * branch_id : UUID <<PK>> <<FK>>
+  * on_hand : INTEGER
+  * reserved : INTEGER
+  * available : INTEGER
+  * last_updated_at : TIMESTAMPTZ
+  * revision : BIGINT
+}
+entity "analytics_inventory_sync" as T7 {
+  * id : BOOLEAN <<PK>>
+    started_at : TIMESTAMPTZ
+    completed_at : TIMESTAMPTZ
+  * imported_rows : INTEGER
+  * expected_rows : INTEGER
+    last_error : TEXT
+}
+T2 ||--o{ T3 : branch_id
+T3 ||--o{ T4 : order_id
+T2 ||--o{ T6 : branch_id
+@enduml

@@ -1,0 +1,50 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+title SEQ-01 · Compra en línea
+actor Cliente
+participant "Next.js BFF" as Web
+participant Kong
+participant Orders
+participant Catalog
+participant Pricing
+participant Inventory
+database "Orders PostgreSQL" as DB
+Cliente -> Web : confirmar bolsa, sucursal y precio mostrado
+Web -> Kong : POST /orders + Idempotency-Key
+Kong -> Orders : ONLINE e identidad
+Orders -> DB : reclamar intención por actor y clave
+alt Pedido confirmado con misma intención
+ Orders --> Web : pedido existente vía Kong
+else Pedido por completar
+ loop Por variante agrupada
+  Orders -> Catalog : resolver variante y datos vigentes
+  Orders -> Pricing : cotizar precio aplicable
+ end
+ opt Cupón propio solicitado
+  Orders -> Pricing : reservar derecho y aplicar descuento
+ end
+ alt Cotización cambió
+  Orders -> DB : registrar PRICE_CHANGED
+  Orders --> Web : conflicto vía Kong
+ else Precio válido
+  Orders -> DB : guardar snapshots
+  loop Por línea
+   Orders -> Inventory : reserva con clave estable
+   Inventory --> Orders : reserva o agotado
+  end
+  alt Stock suficiente
+   Orders -> Inventory : confirmar cada reserva
+   Orders -> DB : CONFIRMED + auditoría + outbox
+   opt Cupón aplicado
+    Orders -> Pricing : intentar confirmar derecho
+   end
+   Orders --> Web : pedido confirmado vía Kong
+  else Agotado
+   Orders -> Inventory : liberar reservas parciales
+   Orders --> Web : 409 OUT_OF_STOCK vía Kong
+  end
+ end
+end
+Web --> Cliente : resultado del checkout
+@enduml

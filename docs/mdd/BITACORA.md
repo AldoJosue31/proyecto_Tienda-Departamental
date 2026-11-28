@@ -41,3 +41,19 @@ Anotar fecha, fase, SHA y árbol de entrada, perfil del entorno, prompt, ejecuto
 | Cotejar integridad y retirar los recursos desechables. | Se conservaron logs sanitizados, resultados por revisión y tres capturas. La verificación confirmó código V0 y recursos principales preservados. La ejecución se limitó a Fase 01. |
 
 Se verificaron las huellas del paquete de evidencia, los conteos de los 104 comandos registrados y 18 reportes actualizados, los enlaces, la transcripción del prompt y la ausencia de credenciales generadas en los logs exportados. `git diff --check` aprobó y la huella de la auditoría original coincide con la registrada en Fase 00.
+
+## Ejecución MDD-02-01
+
+**Fecha** 27 de noviembre de 2026, Ciudad de México. **Ejecutor** agente principal de Codex, sin subagentes. **Encargo** [P-MDD-02](PROMPTS.md#p-mdd-02--modelado-funcional-estructural-y-arquitectónico). **Salida** [catálogo](../../models/uml/README.md) e [informe](MODELADO_UML.md).
+
+| Acción | Resultado observado |
+| --- | --- |
+| `git status --short --branch`, `git branch -avv`, `git log` y `git switch -c feature/mdd-fase-02-modelado`. | Árbol inicial limpio. Rama creada desde `0604c20ad27a9c3b999f953e146fee71154f5c62`, árbol `3c01a0606bdd5421888a6c0c72e888218ec067ed`. `main` en `34ebd81` y `origin/main` en `fc297e3`. |
+| Comparar recursos de entrada y expediente de V0. | 125 archivos en el expediente, con tres SHA-256 de capturas verificados. El blob de auditoría y la copia con LF reproducen la huella de Fase 00. La copia de Windows difiere en sus finales CRLF. |
+| `docker ps` en modo de lectura. | 24 contenedores del proyecto `web` en ejecución con estado healthy en la consulta inicial, incluidos los 10 servicios, las nueve bases y Mailpit. |
+| Revisar OOXML de la memoria, sus 11 figuras, fuentes Mermaid anteriores, migraciones, controladores, servicios y contratos. | Fuente de cada modelo registrada. Figuras 8 y 9 reutilizadas en forma editable. Las discrepancias detectadas constan en el informe. |
+| `java -jar … -charset UTF-8 -checkonly` y `-tsvg`; `mmdc -p … -i … -o …`. | Tras corregir sintaxis de la máquina de estados, validación PlantUML y render con salida 0 para los 40 archivos. Mermaid CLI renderizó el contexto con salida 0. Se abrieron los 41 SVG en Chrome y se revisaron capturas de las vistas, incluidas las versiones corregidas. |
+| Cotejar ER con `CREATE TABLE` y `ALTER TABLE` mediante lectura estática y comparación local de metadatos. | Nueve bases, 61 tablas, 519 columnas y 30 claves foráneas locales conciliadas. |
+| Cotejar fuentes, referencias y alcance con Git. | `git diff --check` aprobado. Se verificaron 442 enlaces locales, 41 IDs y trazas, y la cobertura de RF-01 a RF-17. Los cambios de trabajo se limitan a `models/uml/` y `docs/mdd/`. La comparación de las fuentes funcionales con V0 y HEAD devuelve 0. |
+
+La suite adicional de Fase 01 mantiene su 409 en Pick & Pack. Las pruebas existentes se enlazaron sin ejecutar de nuevo las suites del producto. Los renderizadores se prepararon en el directorio temporal de Windows. Los cambios permanecen locales, sin commit, push ni merge. La definición de PIM y PSM requiere el inicio de Fase 03.

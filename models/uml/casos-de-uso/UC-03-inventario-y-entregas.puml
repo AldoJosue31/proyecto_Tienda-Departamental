@@ -1,0 +1,39 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+title UC-03 · Inventario, preparación y reparto
+left to right direction
+actor "Encargado de inventario" as I
+actor Preparador as P
+actor Repartidor as R
+actor Administrador as A
+actor "Cliente autenticado" as C
+actor "Orders (privado)" as O
+rectangle "Operación y seguimiento" {
+ usecase "Consultar stock y mínimos" as Q
+ usecase "Registrar movimiento" as M
+ usecase "Empacar pedido" as Pack
+ usecase "Asignar repartidor y dirección" as Assign
+ usecase "Despachar" as Ship
+ usecase "Publicar ubicación" as Loc
+ usecase "Confirmar entrega" as D
+ usecase "Consultar estado propio" as T
+ usecase "Autorizar cancelación predespacho" as X
+}
+I -- Q
+I -- M
+P -- Pack
+P -- Assign
+P -- Ship
+A -- Q
+A -- M
+A -- Pack
+A -- Assign
+A -- Ship
+A -- D
+A -- Loc
+R -- Loc
+R -- D
+C -- T
+O -- X
+@enduml

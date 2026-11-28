@@ -1,0 +1,29 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+title SEQ-03 · Reserva y mutación de existencias
+participant "Orders A" as A
+participant "Orders B" as B
+actor "Operador" as O
+participant Inventory as I
+database "Inventory PostgreSQL" as DB
+A -> I : reservar q [clave A]
+I -> DB : lock de clave, liberar vencidas y UPDATE condicional
+I -> DB : RESERVED + auditoría + outbox en transacción
+I --> A : reserva confirmada como RESERVED
+B -> I : reservar última unidad [clave B]
+I -> DB : UPDATE si disponible >= q
+DB --> I : cero filas en el escenario de última unidad
+I --> B : 409 OUT_OF_STOCK
+alt Commit de reserva vigente
+ A -> I : COMMIT con clave de operación
+ I -> DB : bloquear reserva; on_hand -= q; reserved -= q
+ I -> DB : COMMITTED + movimiento + auditoría + outbox
+else Liberación o vencimiento
+ I -> DB : reserved -= q; RELEASED o EXPIRED
+ I -> DB : movimiento + auditoría + outbox
+end
+O -> I : movimiento manual vía web y Kong
+I -> DB : variar on_hand sin atravesar reserved
+I -> DB : auditar y guardar outbox si se acepta
+@enduml
