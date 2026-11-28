@@ -5,6 +5,7 @@ import { IconMapPin, IconPlayerPlay, IconPlayerStop } from "@tabler/icons-react"
 import type { PickPackShipment } from "@/lib/logistics/pick-pack-types";
 type AssignedShipment=PickPackShipment & {deliveryAddress:string|null};
 type Point={latitude:number;longitude:number;recordedAt:string;source:"DEVICE"|"DEMO"};
+const deliveryConfirmedMessage = "Entrega confirmada. El cliente puede consultar su estado actualizado.";
 async function assigned():Promise<{shipments:AssignedShipment[];refreshedAt:string}> {
   const response=await fetch("/api/delivery/shipments",{cache:"no-store"});const body=await response.json();if (!response.ok) throw new Error(body.message ?? "No se pudieron consultar tus envíos.");return body;
 }
@@ -56,7 +57,7 @@ export function CourierWorkspace() {
   async function delivered() {
     if(!selected || !window.confirm("¿Confirmas que entregaste este paquete al cliente?"))return;
     stop();setDelivering(true);setError(null);
-    try {const response=await fetch(`/api/operations/shipments/${selected.id}/status`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({status:"DELIVERED",version:selected.version})});const body=await response.json();if(!response.ok)throw new Error(body.message ?? "No se pudo confirmar la entrega.");setMessage("Entrega confirmada. El cliente puede consultar su estado actualizado.");await list.refetch();}
+    try {const response=await fetch(`/api/operations/shipments/${selected.id}/status`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({status:"DELIVERED",version:selected.version})});const body=await response.json();if(!response.ok)throw new Error(body.message ?? "No se pudo confirmar la entrega.");setMessage(deliveryConfirmedMessage);await list.refetch();}
     catch(failure){setError(failure instanceof Error ? failure.message : "No se pudo confirmar la entrega.");await list.refetch();}finally{setDelivering(false);}
   }
   return <section className="mx-auto max-w-3xl" aria-labelledby="delivery-title"><header><h1 id="delivery-title" className="text-3xl font-semibold tracking-tight">Tus entregas, paso a paso.</h1><p className="mt-3 text-sm leading-6 text-[var(--muted)]">Solo aparecen envíos asignados a tu cuenta. La ubicación acompaña el recorrido; confirmar la entrega siempre requiere tu acción.</p></header>
@@ -68,5 +69,6 @@ export function CourierWorkspace() {
       {error ? <p role="alert" className="rounded-xl bg-[var(--warning-surface)] p-4 text-sm">{error}</p> : null}
       <button onClick={()=>void delivered()} disabled={delivering || selected.status!=="SHIPPED"} className="min-h-12 w-full rounded-xl border border-[var(--line)] bg-[var(--surface)] px-4 font-semibold disabled:opacity-50">{delivering ? "Confirmando entrega…" : "Confirmar paquete entregado"}</button>
     </div>}
+    {!selected && message === deliveryConfirmedMessage && <p role="status" className="mt-4 text-sm">{message}</p>}
   </section>;
 }
