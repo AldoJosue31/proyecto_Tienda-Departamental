@@ -57,3 +57,19 @@ Se verificaron las huellas del paquete de evidencia, los conteos de los 104 coma
 | Cotejar fuentes, referencias y alcance con Git. | `git diff --check` aprobado. Se verificaron 442 enlaces locales, 41 IDs y trazas, y la cobertura de RF-01 a RF-17. Los cambios de trabajo se limitan a `models/uml/` y `docs/mdd/`. La comparación de las fuentes funcionales con V0 y HEAD devuelve 0. |
 
 La suite adicional de Fase 01 mantiene su 409 en Pick & Pack. Las pruebas existentes se enlazaron sin ejecutar de nuevo las suites del producto. Los renderizadores se prepararon en el directorio temporal de Windows. Los cambios permanecen locales, sin commit, push ni merge. La definición de PIM y PSM requiere el inicio de Fase 03.
+
+## Ejecución MDD-03-01
+
+**Fecha** 28 de noviembre de 2026, Ciudad de México. **Ejecutor** agente principal de Codex, sin subagentes. [Encargo P-MDD-03](PROMPTS.md#p-mdd-03--diseño-de-la-infraestructura-mdd) · [Arquitectura entregada](ARQUITECTURA_MDD.md)
+
+| Acción o comando | Resultado observado |
+| --- | --- |
+| `git status --short --branch --untracked-files=all` y `git log` | Se localizó la raíz Git en `web/`. F02 estaba en `feature/mdd-fase-02-modelado` desde `0604c20`. Se identificaron seis documentos modificados y 90 archivos nuevos. |
+| `git diff -U0`, inventario y revisión local con Node del texto añadido y archivos nuevos | Los cambios correspondían a F02. El cribado de claves privadas, tokens, asignaciones de credenciales, URI con contraseña, correos, rutas de usuario e imágenes embebidas no arrojó coincidencias. |
+| `git add --` con rutas explícitas, `git diff --cached --shortstat` y `git diff --cached --check` | 96 archivos del modelado. El control de espacios devolvió 1 por una línea vacía final en el índice UML y espacios finales en CL-02 y SEQ-06. Se preservaron los tres tal como se recibieron. |
+| `git commit` y `git switch -c feature/mdd-fase-03-arquitectura` | Punto de control local `7d772a9` en la rama F02. La rama F03 partió con árbol limpio desde ese commit. |
+| Lectura con `rg` y `Get-Content` | Se contrastaron las tres fichas y modelos con las funciones de decisión, DTO, SQL local, outbox, binding, gateway, herramientas npm y registros V0 pertinentes. Se consultó el caso de navegador del 409. |
+| Revisión documental local con Node (JSON.parse, assert y rutas de archivo) | Se comprobaron 17 secciones, seis JSON completos, correspondencia de IDs de los tres pares, aristas/hitos, límites, claves y destinos de bindings, cinco comandos especificados y los 20 apartados del prompt. Se cotejó la existencia de las 41 parejas UML/SVG. Este control opera sobre los ejemplos de diseño. |
+| `git diff --cached --check`, `git diff --cached --name-status` y cotejo contra `7d772a9` | Control de espacios de F03 aprobado. Un documento nuevo y seis actualizados. Diff vacío fuera de `docs/mdd/`. Se cotejó además el texto íntegro del prompt normalizado con el mensaje original. |
+
+El resultado de esta ejecución es documentación de fase 03. El 409 sigue abierto, RNF-09 requiere aprobación y medición y RNF-10 requiere revisiones candidatas. Las suites, los contenedores, la base de datos y la implementación funcional quedaron fuera de esta ejecución.

@@ -742,3 +742,540 @@ Ejecuta exclusivamente la fase 02.
 
 No avances a la fase 03 hasta recibir instrucciones.
 ````
+
+## P-MDD-03 · Diseño de la infraestructura MDD
+
+**Fecha** 28 de noviembre de 2026, Ciudad de México. **Origen** mensaje del usuario en este chat de Codex. **Ejecutor** agente principal, sin subagentes. Se conserva el texto completo, con los escapes de presentación Markdown normalizados. [Ejecución MDD-03-01](BITACORA.md#ejecución-mdd-03-01) · [Especificación](ARQUITECTURA_MDD.md)
+
+````markdown
+# FASE 03 — Diseño de la infraestructura de Desarrollo Basado en Modelos
+
+## 1. Contexto
+
+Las fases 00, 01 y 02 del proyecto académico ya fueron realizadas.
+
+La fase 02 produjo 41 diagramas editables y sus correspondientes SVG, incluyendo modelos funcionales, estructurales, arquitectónicos y de comportamiento.
+
+Los tres pilotos seleccionados cuentan con fichas técnicas que servirán como fundamento para el diseño de modelos PIM y PSM.
+
+Lee:
+
+- AGENTS.md
+- AUDITORIA_TECNICA.md
+- docs/mdd/PLAN_MAESTRO.md
+- docs/mdd/ESTADO_PROYECTO.md
+- docs/mdd/MODELADO_UML.md
+- docs/mdd/MATRIZ_TRAZABILIDAD.md
+- docs/mdd/MATRIZ_CUMPLIMIENTO.md
+- models/uml/README.md
+- Las fichas de los pilotos M-01, M-03 y M-05.
+
+Inspecciona exclusivamente los modelos y archivos de código necesarios para tomar decisiones arquitectónicas.
+
+No repitas la auditoría técnica ni el modelado UML.
+
+## 2. Protección del trabajo existente
+
+Verifica el estado actual de Git.
+
+La fase anterior quedó en la rama feature/mdd-fase-02-modelado con modificaciones locales sin commit.
+
+Conserva íntegramente sus entregables y cualquier cambio ajeno del usuario.
+
+Establece un punto de control mediante un commit local de la fase 02 si puedes identificar con certeza sus archivos y verificar que no contienen secretos ni datos sensibles.
+
+Si existen cambios ajenos mezclados, no los incluyas.
+
+Continúa en una rama que conserve todos los entregables de las fases anteriores.
+
+No realices push ni merge a main.
+
+## 3. Rol y objetivo
+
+Actúa como arquitecto sénior especializado en:
+
+- Model-Driven Development (MDD).
+- Model-Driven Engineering (MDE).
+- Model-Driven Architecture (MDA).
+- Metamodelado.
+- Transformaciones M2M.
+- Transformaciones M2T.
+- Generación determinista de código.
+- TypeScript y NestJS.
+- Microservicios.
+- Arquitecturas orientadas a eventos.
+
+Diseña una infraestructura técnica ligera, formal, reproducible y mantenible para establecer la cadena:
+
+Requisito → PIM → M2M → PSM → M2T → Código TypeScript → Microservicio → Pruebas → Evidencias.
+
+Tu objetivo es entregar una especificación suficientemente precisa para que otro modelo pueda implementar la infraestructura en la fase 04 sin repetir el análisis ni tomar nuevamente las decisiones arquitectónicas.
+
+## 4. Alcance obligatorio
+
+Limita la infraestructura MDD a los tres pilotos seleccionados:
+
+- M-01: Pick & Pack de Logistics, relacionado con RF-14.
+- M-03: restricciones y predicados de Inventory, relacionado con RF-10.
+- M-05: comunicación Inventory → RabbitMQ → Realtime, relacionado con RF-13.
+
+No propongas transformar los diez microservicios completos.
+
+No agregues funcionalidades comerciales innecesarias.
+
+## 5. Selección tecnológica
+
+Evalúa las tecnologías existentes:
+
+- Node.js.
+- TypeScript.
+- JSON.
+- Zod.
+- npm.
+- Vitest.
+- NestJS.
+
+Selecciona la combinación más sencilla que permita implementar:
+
+- Metamodelos.
+- Validación formal.
+- Modelos PIM.
+- Modelos PSM.
+- Transformaciones M2M.
+- Transformaciones M2T.
+- Generación reproducible.
+- Trazabilidad.
+- Pruebas automatizadas.
+
+Prioriza las dependencias existentes.
+
+Evita introducir Eclipse EMF, ATL, Acceleo, motores complejos de plantillas u otros frameworks externos salvo que exista una necesidad académica o técnica demostrable.
+
+Justifica la selección y sus limitaciones frente a otras alternativas.
+
+No presentes JSON por sí solo como un metamodelo formal: especifica los esquemas, restricciones semánticas y mecanismos de validación necesarios.
+
+## 6. Diseño de metamodelos
+
+Define los metamodelos necesarios para los tres pilotos.
+
+Especifica para cada uno:
+
+- Propósito.
+- Entidades.
+- Atributos.
+- Tipos.
+- Cardinalidades.
+- Relaciones.
+- Restricciones.
+- Invariantes.
+- Identificadores.
+- Reglas de validación sintáctica.
+- Reglas de validación semántica.
+- Estrategia de versionado.
+- Ejemplos válidos e inválidos.
+
+Diferencia claramente:
+
+- Metamodelo.
+- Modelo.
+- Instancia.
+- Artefacto generado.
+
+Determina qué elementos pueden compartir una estructura común y cuáles necesitan metamodelos especializados.
+
+Evita crear abstracciones innecesarias.
+
+## 7. Diseño de modelos PIM
+
+Define la estructura de modelos independientes de plataforma para cada piloto.
+
+### M-01 — Pick & Pack
+
+Utiliza los modelos UML y la ficha técnica de Logistics.
+
+Representa:
+
+- Estados reales.
+- Transiciones.
+- Actores.
+- Permisos.
+- Guardias.
+- Precondiciones.
+- Restricciones.
+- Estados terminales.
+- Resultados esperados.
+
+No introduzcas dependencias específicas de NestJS en el PIM.
+
+### M-03 — Inventory
+
+Representa:
+
+- Existencias.
+- Reservas.
+- Disponibilidad.
+- Punto de reorden.
+- Restricciones de cantidades.
+- No negatividad.
+- Invariantes.
+- Predicados.
+- Condiciones de frontera.
+
+Conserva las reglas reales del dominio.
+
+### M-05 — Comunicación mediante eventos
+
+Representa:
+
+- Componentes productores.
+- Componentes consumidores.
+- Eventos.
+- Versiones.
+- Contratos.
+- Relaciones.
+- Requisitos de entrega y procesamiento.
+
+Mantén el modelo PIM independiente de los detalles específicos de configuración de RabbitMQ.
+
+## 8. Diseño de modelos PSM
+
+Define cómo se adaptará cada modelo PIM a las tecnologías reales del proyecto.
+
+### Logistics
+
+Especifica cómo representar:
+
+- Estados TypeScript.
+- Tablas de transición.
+- Guardias.
+- Políticas de autorización.
+- Contratos y tipos existentes.
+- Integración con NestJS.
+
+### Inventory
+
+Especifica cómo representar:
+
+- Tipos TypeScript.
+- Predicados puros.
+- Funciones de cálculo.
+- Validaciones.
+- Compatibilidad con los DTO y tipos existentes.
+- Equivalencia con las restricciones SQL.
+
+### Inventory y Realtime
+
+Especifica cómo representar:
+
+- Exchanges.
+- Routing keys.
+- Colas.
+- Bindings.
+- Durabilidad.
+- Reintentos.
+- DLQ.
+- Contratos de eventos.
+- Constantes TypeScript.
+
+Conserva la independencia de compilación y despliegue de los microservicios.
+
+No propongas dependencias entre servicios que contradigan la arquitectura actual.
+
+## 9. Diseño de transformaciones M2M
+
+Especifica reglas concretas de transformación PIM → PSM.
+
+Para cada transformación define:
+
+- Modelo de entrada.
+- Esquema de entrada.
+- Validaciones.
+- Reglas de mapeo.
+- Modelo de salida.
+- Esquema de salida.
+- Restricciones semánticas.
+- Manejo de errores.
+- Preservación de identificadores.
+- Ejemplo completo de entrada y salida.
+
+La transformación debe producir un PSM independiente, verificable y reproducible.
+
+Evita limitarte a copiar el PIM con otro nombre.
+
+Demuestra mediante ejemplos de diseño cómo los conceptos independientes de plataforma se adaptan a TypeScript, NestJS o RabbitMQ.
+
+## 10. Diseño de transformaciones M2T
+
+Especifica cómo convertir los PSM en código TypeScript real.
+
+Determina:
+
+- Archivos que serán generados.
+- Ubicación de los archivos.
+- Responsabilidad de cada artefacto.
+- Formato de salida.
+- Estrategia de plantillas o generación.
+- Reglas de ordenamiento.
+- Manejo de valores inválidos.
+- Encabezados de código generado.
+- Prevención de modificaciones manuales.
+- Detección de artefactos desactualizados.
+
+Los artefactos deberán utilizarse posteriormente en el flujo real de los microservicios.
+
+No generes código meramente demostrativo que no tenga una integración funcional prevista.
+
+Especifica cómo garantizar que dos generaciones con las mismas entradas produzcan archivos idénticos.
+
+Evita timestamps, UUID aleatorios u otros elementos no deterministas en los archivos generados.
+
+## 11. Diseño de estructura del repositorio
+
+Propón una organización compatible con el proyecto, considerando:
+
+- models/metamodels/
+- models/pim/
+- models/psm/
+- models/transformations/
+- models/uml/
+- scripts/mdd/
+- tests/mdd/
+- Directorios de código generado dentro de los microservicios correspondientes.
+
+Define rutas y nombres concretos de archivos.
+
+Identifica cuáles serán:
+
+- Fuentes editables.
+- Configuraciones.
+- Esquemas.
+- Transformadores.
+- Modelos generados.
+- Código generado.
+- Pruebas.
+- Evidencias.
+
+Establece qué artefactos deben versionarse en Git y cuáles deben regenerarse.
+
+Evita duplicaciones y dependencias innecesarias.
+
+## 12. Diseño de comandos
+
+Especifica los siguientes comandos o equivalentes compatibles con npm:
+
+- npm run mdd:validate
+- npm run mdd:transform
+- npm run mdd:generate
+- npm run mdd:check
+- npm run mdd:test
+
+Para cada comando documenta:
+
+- Objetivo.
+- Entradas.
+- Salidas.
+- Archivos involucrados.
+- Dependencias.
+- Orden de ejecución.
+- Comportamiento esperado.
+- Códigos de salida.
+- Tratamiento de errores.
+
+Define cómo comprobar la generación determinista y detectar diferencias entre los modelos y los artefactos versionados.
+
+## 13. Estrategia de integración funcional
+
+Identifica los puntos exactos donde deberá integrarse el código generado durante las fases 05, 06 y 07.
+
+Inspecciona únicamente los archivos relevantes de:
+
+- services/logistics-service/
+- services/inventory-service/
+- services/realtime-service/
+
+Identifica funciones, clases, políticas, tipos y contratos concretos que consumirán los artefactos generados.
+
+Conserva:
+
+- Contratos HTTP.
+- Mensajes de error.
+- Autorización.
+- Eventos.
+- SQL.
+- Transacciones.
+- Bloqueos.
+- Auditoría.
+- Interfaz visual.
+- Comportamiento funcional.
+
+Define estrategias de reversión para cada piloto.
+
+No modifiques todavía estos puntos de integración.
+
+## 14. Estrategia de testing
+
+Diseña pruebas para verificar:
+
+- Modelos válidos.
+- Modelos inválidos.
+- Restricciones semánticas.
+- Transformaciones M2M.
+- Transformaciones M2T.
+- Determinismo.
+- Trazabilidad.
+- Compatibilidad de tipos.
+- Artefactos desactualizados.
+- Integración real del código generado.
+- Equivalencia del comportamiento original.
+
+Define pruebas de mutación controlada de modelos que demuestren que modificar una regla produce un cambio verificable en el código generado y en su comportamiento.
+
+Estas mutaciones deberán realizarse en entornos temporales y no alterar las reglas comerciales definitivas.
+
+Utiliza preferentemente Vitest y las herramientas de pruebas existentes.
+
+## 15. Tratamiento de pendientes anteriores
+
+Considera expresamente:
+
+### Incidencia HTTP 409 de Pick & Pack
+
+La fase 01 registró una incidencia HTTP 409 que continúa abierta.
+
+No la ignores ni la declares resuelta.
+
+Determina qué información disponible debe considerarse para diseñar M-01.
+
+Define como requisito previo a la integración de la fase 05 investigar y caracterizar esta incidencia, distinguiendo un conflicto esperado de negocio, un problema de fixtures o un defecto real.
+
+No corrijas todavía el código funcional.
+
+### RNF-09
+
+Define una propuesta de objetivos cuantitativos verificables y una metodología de medición.
+
+Diferencia valores propuestos, valores históricos y mediciones realmente comprobadas.
+
+No inventes métricas ni establezcas umbrales arbitrarios como si hubieran sido aprobados.
+
+### RNF-10
+
+Define cómo se verificará la equivalencia del comportamiento y apariencia entre V0, V1 y V2.
+
+Establece qué pruebas, contratos, estados, eventos y evidencias deberán compararse.
+
+La ejecución de estas verificaciones corresponde a las fases posteriores.
+
+## 16. Trazabilidad
+
+Define una estrategia reproducible para relacionar:
+
+- Requisito.
+- Regla de negocio.
+- Modelo UML.
+- Metamodelo.
+- PIM.
+- Transformación M2M.
+- PSM.
+- Transformación M2T.
+- Artefacto generado.
+- Archivo consumidor.
+- Caso de prueba.
+- Evidencia.
+
+Conserva los identificadores ya establecidos.
+
+Evita crear sistemas paralelos de trazabilidad innecesarios.
+
+Actualiza la matriz existente diferenciando relaciones actuales de integraciones futuras.
+
+## 17. Entregables
+
+Genera como documento principal:
+
+docs/mdd/ARQUITECTURA_MDD.md
+
+Debe incluir:
+
+1. Resumen ejecutivo.
+2. Alcance.
+3. Decisiones tecnológicas.
+4. Arquitectura general MDD.
+5. Diseño de metamodelos.
+6. Diseño de modelos PIM.
+7. Diseño de modelos PSM.
+8. Reglas de transformación M2M.
+9. Reglas de transformación M2T.
+10. Estructura de archivos.
+11. Especificación de comandos.
+12. Puntos de integración.
+13. Estrategia de testing.
+14. Trazabilidad.
+15. Riesgos y pendientes.
+16. Criterios de aceptación.
+17. Instrucciones precisas para implementar la fase 04.
+
+Puedes crear ejemplos de diseño y esquemas ilustrativos en archivos adicionales cuando aporten claridad.
+
+No implementes todavía los generadores definitivos.
+
+Actualiza:
+
+- ESTADO_PROYECTO.md
+- BITACORA.md
+- PROMPTS.md
+- DECISIONES.md
+- MATRIZ_TRAZABILIDAD.md
+- MATRIZ_CUMPLIMIENTO.md
+
+Registra este prompt y las decisiones arquitectónicas realmente tomadas.
+
+## 18. Optimización del consumo de tokens
+
+- No repitas la auditoría completa.
+- No vuelvas a analizar los diez microservicios.
+- Reutiliza los 41 diagramas existentes y las fichas de los tres pilotos.
+- Inspecciona únicamente archivos relevantes.
+- No utilices subagentes salvo necesidad técnica demostrada.
+- No ejecutes suites completas.
+- No levantes nuevos contenedores.
+- No generes documentación duplicada.
+- Guarda las decisiones detalladas en los archivos del repositorio.
+- Mantén concisa la respuesta final.
+
+## 19. Restricciones
+
+- No modificar el código funcional.
+- No implementar todavía los generadores M2M o M2T definitivos.
+- No modificar la interfaz.
+- No alterar bases de datos.
+- No cambiar dependencias.
+- No modificar contenedores.
+- No alterar reglas de negocio.
+- No inventar resultados.
+- No realizar push ni merge a main.
+- No comenzar la fase 04.
+
+## 20. Criterios de aceptación
+
+La fase estará completada cuando exista una especificación técnica suficientemente precisa para que GPT-6.2 Sol pueda implementar la infraestructura MDD durante la fase 04 sin repetir el análisis arquitectónico.
+
+Deben quedar definidos:
+
+- Metamodelos.
+- Esquemas.
+- Modelos PIM y PSM.
+- Reglas M2M y M2T.
+- Archivos previstos.
+- Comandos.
+- Integraciones.
+- Pruebas.
+- Trazabilidad.
+- Riesgos.
+- Criterios de aceptación.
+
+Al finalizar, presenta un resumen de las decisiones, archivos creados, estado de Git, pendientes y preparación para la fase 04.
+
+Ejecuta exclusivamente la fase 03.
+````

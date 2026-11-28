@@ -15,3 +15,15 @@ Las decisiones de Fase 00 se adoptaron para preparar el proyecto local. Las deci
 | D-02-02 | Mantener un modelo canónico por piloto, con guardias, invariantes y bindings identificables. | Las vistas auxiliares apuntan al modelo principal y a su ficha. Fase 03 podrá referenciar esos IDs y caracterizar la compatibilidad observada. |
 | D-02-03 | Reutilizar las figuras universitarias 8 y 9 en fuentes PlantUML. | Conservan el recorrido verificado de búsqueda y promoción. Las demás figuras aportan conceptos a vistas ampliadas. Véase [revisión](MODELADO_UML.md#reutilización-de-la-memoria-universitaria). |
 | D-02-04 | Resolver diferencias documentales con migraciones, guardias y bindings del árbol V0. | Se registran, entre otras, la audiencia de Realtime y la emisión de derechos en CRM. Los ER se organizan por base con FK locales. |
+
+## Fase 03 · 28 de noviembre de 2026
+
+Decisiones del agente principal dentro del encargo P-MDD-03. La [arquitectura](ARQUITECTURA_MDD.md) contiene sus contratos y límites.
+
+| ID | Decisión | Motivo y consecuencia |
+| --- | --- | --- |
+| D-03-01 | Preservar F02 en `7d772a9` y abrir `feature/mdd-fase-03-arquitectura` desde ese commit local. | Los 96 archivos pertenecían al expediente de modelado. Se conservaron también tres observaciones de espacios del diff original. |
+| D-03-02 | Usar tres esquemas especializados por nivel, cabecera mínima, JSON, Zod, TS, tsx, npm y Vitest existentes. | La herramienta verifica integridad y semántica y los servicios siguen compilando por separado. |
+| D-03-03 | Materializar tres PSM versionados y cuatro módulos locales. | M2M y M2T se verifican por separado. Las salidas reproducibles permiten revisión de deriva antes de escribir. |
+| D-03-04 | Generar la política operativa de Logistics, los cálculos/límites de Inventory y los dos extremos locales del enlace de stock. | La precedencia de errores, SQL, locks, efectos y contrato heredado permanecen en sus fronteras. Un cambio de modelo tiene una prueba observable por piloto. |
+| D-03-05 | Caracterizar el 409 antes de F05 y reservar medición y comparación V0/V1/V2 para sus fases. | Un fallo previo, una meta propuesta y un resultado verificado tienen estados distintos en las matrices. |
