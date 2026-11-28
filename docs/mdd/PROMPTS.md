@@ -1663,3 +1663,422 @@ Ejecuta exclusivamente la fase 04.
 
 No avances a la fase 05 sin autorización.
 ````
+
+## P-MDD-05 · Integración del piloto Pick & Pack
+
+**Fecha** 28 de noviembre de 2026, Ciudad de México. **Ejecutor** agente principal de Codex.
+
+````markdown
+# FASE 05 — Implementación e integración del piloto MDD funcional: Pick & Pack
+
+## 1. Contexto
+
+Las fases 00 a 04 ya fueron realizadas.
+
+La fase 04 implementó correctamente la infraestructura MDD, con:
+
+- Tres metamodelos y validadores Zod.
+- Tres PIM editables.
+- Tres PSM generados.
+- Tres transformadores M2M.
+- Tres emisores M2T.
+- Cuatro módulos TypeScript generados.
+- Cinco comandos npm funcionales.
+- 89 pruebas MDD aprobadas.
+- Determinismo, detección de deriva y mutaciones comprobados.
+
+El último commit reportado es \`8e31fdc\`, en la rama \`feature/mdd-fase-04-generadores\`, con árbol limpio.
+
+Lee:
+
+- AGENTS.md.
+- docs/mdd/ESTADO_PROYECTO.md.
+- docs/mdd/ARQUITECTURA_MDD.md.
+- docs/mdd/INFRAESTRUCTURA_MDD.md.
+- docs/mdd/MATRIZ_TRAZABILIDAD.md.
+- La ficha técnica del piloto M-01.
+- Las evidencias relacionadas con Pick & Pack de la fase 01.
+
+No repitas la auditoría, el modelado UML ni el diseño de la infraestructura.
+
+## 2. Protección del proyecto
+
+Verifica el estado real del repositorio.
+
+Crea una rama local \`feature/mdd-fase-05-pick-pack\`, o equivalente no conflictivo, a partir de la revisión que contiene la fase 04.
+
+Conserva los commits y entregables anteriores.
+
+No realices push ni merge a main.
+
+No sobrescribas modificaciones ajenas.
+
+## 3. Objetivo
+
+Actúa como ingeniero sénior especializado en Desarrollo Basado en Modelos, NestJS, TypeScript, máquinas de estados y testing.
+
+Implementa exclusivamente el piloto:
+
+- M-01: Pick & Pack.
+- Requisito: RF-14.
+- Microservicio: logistics-service.
+
+Integra el código generado por la infraestructura MDD dentro del flujo real de preparación, despacho y entrega de pedidos.
+
+Demuestra la cadena:
+
+RF-14 → Modelo UML → PIM → M2M → PSM → M2T → Política TypeScript generada → Servicio Logistics → Pruebas.
+
+## 4. Investigación obligatoria del HTTP 409
+
+Antes de modificar cualquier lógica funcional, investiga la incidencia HTTP 409 registrada en las pruebas adicionales de la fase 01.
+
+Localiza:
+
+- Caso de prueba afectado.
+- Endpoint.
+- Petición realizada.
+- Estado inicial del envío.
+- Actor utilizado.
+- Permisos.
+- Dirección.
+- Asignación de repartidor.
+- Datos y fixtures.
+- Respuesta HTTP.
+- Código de error de dominio.
+- Logs disponibles.
+- Guardias y restricciones involucradas.
+
+Reproduce el escenario utilizando un entorno Docker Compose aislado y datos sintéticos.
+
+No ejecutes pruebas destructivas sobre los contenedores principales.
+
+Contrasta el resultado con el código, contratos, reglas de negocio y modelos existentes.
+
+Determina si corresponde a:
+
+A. Conflicto esperado y legítimo de negocio.
+
+B. Error en la preparación de fixtures o en la prueba.
+
+C. Defecto funcional preexistente.
+
+D. Problema del entorno.
+
+E. Incidencia no reproducible o insuficientemente caracterizada.
+
+Cuando sea necesario, compara contra V0 mediante una copia aislada de la revisión original.
+
+Si corresponde a un conflicto esperado, documenta y comprueba la regla que lo justifica.
+
+Si corresponde a fixtures incorrectos, corrige exclusivamente la preparación de la prueba, conservando sus expectativas legítimas y documentando la modificación.
+
+Si corresponde a un defecto funcional real, documenta la causa, evidencia y propuesta de corrección independiente. No alteres silenciosamente el comportamiento original.
+
+No confundas una corrección funcional con una integración equivalente de MDD.
+
+Si la incidencia impide establecer una línea base fiable para M-01, detén la integración y declara la fase bloqueada, conservando el diagnóstico realizado.
+
+Genera un informe en:
+
+\`docs/mdd/evidencias/f05/DIAGNOSTICO_HTTP_409.md\`
+
+## 5. Análisis del código existente
+
+Inspecciona exclusivamente los archivos relevantes de Logistics, particularmente:
+
+- services/logistics-service/src/shipments/shipments.service.ts
+- services/logistics-service/src/generated/pick-pack.generated.ts
+- Los tipos y controladores relacionados.
+- Los repositorios correspondientes.
+- Las pruebas existentes.
+- El modelo PIM de M-01.
+- El PSM generado.
+- Los transformadores M2M y M2T asociados.
+
+Identifica los puntos exactos de integración definidos en ARQUITECTURA_MDD.md.
+
+No rediseñes la infraestructura implementada en la fase 04.
+
+## 6. Pruebas de caracterización previas
+
+Antes de sustituir la política original, crea o reutiliza pruebas de caracterización independientes del código generado.
+
+Establece resultados esperados a partir de los contratos y comportamiento comprobado.
+
+Cubre, cuando corresponda:
+
+- Transiciones permitidas.
+- Transiciones prohibidas.
+- Estados iniciales.
+- Estados terminales.
+- Repetición de comandos.
+- Ausencia de dirección.
+- Ausencia de repartidor.
+- Empleado autorizado.
+- Administrador autorizado.
+- Repartidor asignado.
+- Repartidor no asignado.
+- Usuarios sin permisos.
+- Cancelación elegible.
+- Conflictos HTTP 409.
+- Historial de transiciones.
+- Eventos publicados.
+- Efectos de persistencia.
+
+Ejecuta estas pruebas contra la implementación original todavía activa.
+
+Registra las expectativas, resultados, condiciones y evidencias.
+
+Conserva los casos de prueba sin modificar sus oráculos después de integrar el código generado.
+
+## 7. Validación de modelos
+
+Reutiliza los modelos PIM y PSM implementados durante la fase 04.
+
+Verifica que representan fielmente:
+
+- PENDING.
+- PACKING.
+- SHIPPED.
+- DELIVERED.
+- Cualquier estado adicional comprobado.
+- Transiciones.
+- Actores.
+- Permisos.
+- Guardias.
+- Restricciones.
+- Precondiciones.
+
+Comprueba su correspondencia con la política original.
+
+Si detectas discrepancias, determina cuál es la fuente normativa según los contratos y decisiones existentes.
+
+No alteres reglas de negocio para facilitar la generación.
+
+Realiza modificaciones mínimas a los modelos únicamente cuando sean necesarias para preservar el comportamiento original.
+
+Documenta cualquier diferencia.
+
+## 8. Regeneración de artefactos
+
+Ejecuta los comandos MDD correspondientes:
+
+- npm run mdd:validate
+- npm run mdd:transform
+- npm run mdd:generate
+- npm run mdd:check
+- npm run mdd:test
+
+Comprueba que \`pick-pack.generated.ts\` se obtiene realmente del modelo mediante las transformaciones existentes.
+
+No edites manualmente el archivo generado.
+
+Si una modificación es necesaria, debe proceder del PIM, metamodelo o transformación correspondiente.
+
+Conserva la validez de los tres pilotos, aunque solamente se integre M-01.
+
+## 9. Integración funcional
+
+Integra:
+
+\`services/logistics-service/src/generated/pick-pack.generated.ts\`
+
+en los puntos establecidos por ARQUITECTURA_MDD.md.
+
+La política generada deberá participar efectivamente en las decisiones de transición del servicio.
+
+Adapta los consumidores existentes cuando sea necesario.
+
+Conserva:
+
+- Contratos HTTP.
+- Estados.
+- Códigos y mensajes de error.
+- Orden de validaciones cuando sea observable.
+- Autorización.
+- Asignación de repartidores.
+- Historial.
+- Eventos.
+- Correlation IDs.
+- Transacciones.
+- Persistencia.
+- Interfaz visual.
+
+No mantengas una implementación manual paralela que haga irrelevante la política generada.
+
+No elimines validaciones independientes de seguridad o persistencia que deban seguir bajo responsabilidad del servicio.
+
+No modifiques la interfaz gráfica.
+
+No intervengas todavía en Inventory ni Realtime.
+
+## 10. Pruebas posteriores a la integración
+
+Ejecuta exactamente las mismas pruebas de caracterización utilizadas antes de modificar la implementación.
+
+Compara los resultados:
+
+- Estado anterior.
+- Estado posterior.
+- Permisos.
+- Respuestas HTTP.
+- Códigos y mensajes.
+- Historial.
+- Eventos.
+- Efectos de negocio.
+
+Verifica que las diferencias se limiten a elementos no deterministas debidamente justificados.
+
+No cambies las expectativas de las pruebas para obtener resultados favorables.
+
+Si detectas regresiones, investiga y corrige la integración.
+
+Si no puedes conservar el comportamiento requerido, revierte la intervención correspondiente y documenta el bloqueo.
+
+## 11. Demostración de transformación efectiva
+
+Realiza una demostración aislada que pruebe que el modelo controla el comportamiento de la política.
+
+Utiliza una copia temporal o fixture independiente.
+
+Modifica una regla válida del modelo PIM.
+
+Ejecuta M2M y M2T.
+
+Comprueba que:
+
+1. Cambia el PSM correspondiente.
+2. Cambia el artefacto TypeScript generado.
+3. Cambia de manera observable el resultado de la política.
+4. El adaptador consumidor utiliza la política generada.
+
+Registra los resultados anteriores y posteriores.
+
+No apliques el cambio demostrativo a las reglas comerciales definitivas ni debilites controles de seguridad.
+
+Verifica al finalizar que el modelo y código canónicos conservan su estado correcto.
+
+## 12. Validación técnica y de integración
+
+Ejecuta:
+
+- Las pruebas MDD existentes.
+- Las nuevas pruebas de caracterización.
+- Las suites específicas de Logistics.
+- Lint de archivos afectados.
+- Typecheck de Logistics.
+- Build independiente de Logistics.
+- mdd:check.
+
+Cuando el entorno lo permita, ejecuta los casos de integración y E2E relevantes de Pick & Pack mediante Docker Compose aislado y Playwright.
+
+Comprueba el flujo real de preparación y despacho, incluyendo las guardias pertinentes.
+
+No ejecutes las suites completas de los diez microservicios si no son necesarias para esta intervención.
+
+No presentes resultados obtenidos mediante mocks como pruebas completas de integración.
+
+Registra los comandos, códigos de salida y resultados reales.
+
+## 13. Documentación y evidencias
+
+Genera:
+
+\`docs/mdd/PILOTO_M01_PICK_PACK.md\`
+
+Incluye:
+
+- Objetivo.
+- Diagnóstico del HTTP 409.
+- Modelo UML relacionado.
+- Metamodelo.
+- PIM.
+- PSM.
+- Transformaciones.
+- Código generado.
+- Punto de integración.
+- Diferencias entre implementación anterior y posterior.
+- Pruebas de caracterización.
+- Pruebas posteriores.
+- Demostración de mutación.
+- Resultados.
+- Limitaciones.
+- Mecanismo de reversión.
+
+Almacena las evidencias sanitizadas en:
+
+\`docs/mdd/evidencias/f05/\`
+
+Actualiza:
+
+- ESTADO_PROYECTO.md.
+- BITACORA.md.
+- PROMPTS.md.
+- DECISIONES.md.
+- MATRIZ_TRAZABILIDAD.md.
+- MATRIZ_CUMPLIMIENTO.md.
+
+Registra este prompt y las decisiones realmente tomadas.
+
+Mantén RNF-09 pendiente de aprobación y medición cuando corresponda.
+
+No declares completamente verificado RNF-10 antes de las pruebas de regresión entre V0, V1 y V2.
+
+## 14. Optimización de tokens
+
+- No repitas las fases anteriores.
+- No vuelvas a analizar los diez microservicios.
+- No rediseñes la infraestructura MDD.
+- Reutiliza las 89 pruebas MDD existentes.
+- Prioriza pruebas específicas.
+- Inspecciona únicamente archivos relevantes.
+- Guarda logs extensos en archivos.
+- Evita subagentes innecesarios.
+- Limita los intentos repetitivos ante bloqueos.
+- No amplíes el alcance.
+
+## 15. Criterios de aceptación
+
+La fase estará completada únicamente cuando:
+
+1. La incidencia HTTP 409 esté suficientemente caracterizada.
+2. Exista una línea base fiable del comportamiento original.
+3. El modelo PIM y el PSM sean válidos.
+4. Las transformaciones M2M y M2T funcionen.
+5. El servicio Logistics utilice efectivamente el código generado.
+6. Las pruebas anteriores y posteriores produzcan resultados equivalentes.
+7. Las pruebas MDD y de Logistics estén aprobadas.
+8. El código compile correctamente.
+9. No existan regresiones comprobadas.
+10. La mutación controlada demuestre que el modelo determina el comportamiento.
+11. Las verificaciones de integración requeridas estén aprobadas.
+12. La documentación y trazabilidad estén actualizadas.
+
+Si algún criterio obligatorio permanece bloqueado, declara el estado real de la fase.
+
+## 16. Entrega
+
+Presenta:
+
+- Diagnóstico definitivo o provisional del HTTP 409.
+- Archivos modificados.
+- Modelo integrado.
+- Artefacto generado.
+- Funciones consumidoras.
+- Pruebas antes y después.
+- Resultados de integración.
+- Regresiones detectadas.
+- Evidencias de mutación.
+- Estado de Git.
+- Pendientes.
+- Preparación para la fase 06.
+
+Crea un commit local cuando los criterios de aceptación estén satisfechos.
+
+No realices push ni merge.
+
+Ejecuta exclusivamente la fase 05.
+
+No avances a la fase 06 sin autorización.
+````

@@ -39,3 +39,14 @@ Decisiones del agente principal dentro de [P-MDD-04](PROMPTS.md#p-mdd-04--implem
 | D-04-03 | Rechazar claves JSON repetidas y propiedades ignoradas por Zod que incumplen el esquema cerrado. | Un ID en un registro debe aparecer una sola vez. El cargador comprueba claves incluso si una usa escapes y el validador informa una propiedad `__proto__` omitida por Zod. |
 | D-04-04 | Registrar la revisión de la evidencia con el SHA del árbol Git evaluado. | La copia limpia del índice identifica código, pruebas y artefactos antes de adjuntar el expediente al commit de la fase. La evidencia conserva también el commit base. |
 | D-04-05 | Verificar mutaciones y contratos en copias temporales y un canal instrumentado. | La evidencia mide la decisión generada de cada piloto y permite conservar los adaptadores de V0. El 409, RNF-09 y RNF-10 conservan sus pendientes. |
+
+## Fase 05 · 28 de noviembre de 2026
+
+Decisiones del agente principal dentro de [P-MDD-05](PROMPTS.md#p-mdd-05--integración-del-piloto-pick--pack).
+
+| ID | Decisión | Motivo y consecuencia |
+| --- | --- | --- |
+| D-05-01 | Ejecutar desde `8e31fdc` en `feature/mdd-fase-05-pick-pack` y usar una copia separada de `fc297e3` para V0. | El Compose de F05 fijó imágenes de soporte por ID y usó sus propios puertos, redes, volúmenes y secretos. Web y Logistics se reconstruyeron desde V0. [Aislamiento](evidencias/f05/resultado.json) |
+| D-05-02 | Tratar el 409 como conflicto legítimo de versión disparado por la sincronización del caso histórico. | El navegador envió 1 y se persistió 2. El reenvío informó `SHIPMENT_VERSION_CONFLICT` y el recorrido sincronizado aprobó. Se espera la respuesta y el estado actualizado en la prueba. La ventana de concurrencia del cliente queda documentada para tratamiento independiente. [Diagnóstico](evidencias/f05/DIAGNOSTICO_HTTP_409.md) |
+| D-05-03 | Delegar únicamente la decisión operativa de `changeStatus` a la política generada. | Un mapa exhaustivo traduce los cinco motivos a HTTP con códigos y mensajes V0. Se preservan la reexportación de `allowedOperationalTransition`, la protección de asignación, la fila bloqueada y el UPDATE condicional. |
+| D-05-04 | Mantener los modelos canónicos y demostrar la mutación en dos imágenes de Logistics del stack desechable. | La sustitución temporal de PP-T02 cambió el PSM, el TS y el resultado de PATCH con efectos persistidos diferentes. RNF-09 y RNF-10 conservan sus criterios transversales pendientes. [Evidencia](evidencias/f05/resultado.json) |

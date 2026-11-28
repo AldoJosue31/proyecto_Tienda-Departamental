@@ -2,7 +2,9 @@
 
 **Actualización** 28 de noviembre de 2026, Ciudad de México.
 
-**Fases 00–04 cerradas. Fases 05–15 pendientes.** F04 entregó la [cadena MDD ejecutable](INFRAESTRUCTURA_MDD.md). F05 comienza por caracterizar el HTTP 409 de Pick & Pack cuando reciba autorización.
+**Fases 00–05 cerradas. Fases 06–15 pendientes.** F05 caracterizó el 409 e integró M-01 en Logistics con [evidencia anterior y posterior](PILOTO_M01_PICK_PACK.md).
+
+**Rama de Fase 05** `feature/mdd-fase-05-pick-pack`, desde el punto de control local de F04 `8e31fdc`.
 
 **Rama de Fase 04** `feature/mdd-fase-04-generadores`, desde el punto de control local de F03 `0ba49d9`.
 
@@ -26,7 +28,7 @@ Identidad comprobada en Fase 00 y cotejada contra los 829 blobs de la copia exac
 
 | Modelo | Requisito fuente | Fase de integración | Estado |
 | --- | --- | --- | --- |
-| M-01 · Pick & Pack en Logistics | RF-14 | 05 | PIM, PSM y política generada verificados en F04. Integración pendiente de caracterizar el 409. |
+| M-01 · Pick & Pack en Logistics | RF-14 | 05 | Política generada conectada en `ShipmentsService.changeStatus`. Paridad de los escenarios dirigidos y mutación HTTP verificadas en F05. |
 | M-03 · Estructura de Inventory | RF-10 | 06 | PIM, PSM, funciones y límites generados verificados en F04. Integración y paridad SQL pendientes. |
 | M-05 · Inventory → RabbitMQ → Realtime | RF-13 | 07 | PIM, PSM, contrato y binding generados verificados en F04. Integración y entrega real pendientes. |
 
@@ -34,9 +36,11 @@ Fase 01 estableció la [línea base de regresión](evidencias/v0/README.md) con 
 
 La [suite adicional `principal`](evidencias/v0/README.md#suite-playwright-principal) reprodujo HTTP 409 donde Pick & Pack esperaba 200. Cada ejecución registró tres casos aprobados, uno fallido y tres sin ejecutar debido al modo serial. Esta diferencia queda en la referencia de regresión de V0. Se preservó el entorno principal y los cambios de coordinación quedan locales. El [plan maestro](PLAN_MAESTRO.md#fases-y-entregables) conserva el alcance de las fases posteriores.
 
-Fase 02 entregó [41 diagramas editables y sus SVG](../../models/uml/README.md), las tres fichas de piloto y la [trazabilidad documental](MATRIZ_TRAZABILIDAD.md#modelos-de-la-fase-02). Se conservó el HTTP 409 de la suite adicional como discrepancia de V0. F03 documentó tres pares completos PIM/PSM, cuatro módulos TypeScript previstos y los cinco comandos de infraestructura. F04 materializó los modelos y módulos, verificó los cinco comandos, aprobó 89/89 pruebas MDD y comprobó determinismo y deriva. Los adaptadores conservan la implementación de V0. [Evidencia F04](evidencias/f04/37b47e363a2142b6eec9e88261beeec88fb6cf2a/resultado.json)
+Fase 02 entregó [41 diagramas editables y sus SVG](../../models/uml/README.md), las tres fichas de piloto y la [trazabilidad documental](MATRIZ_TRAZABILIDAD.md#modelos-de-la-fase-02). Se conservó el HTTP 409 de la suite adicional como discrepancia de V0. F03 documentó tres pares completos PIM/PSM, cuatro módulos TypeScript previstos y los cinco comandos de infraestructura. F04 materializó los modelos y módulos, verificó los cinco comandos, aprobó 89/89 pruebas MDD y comprobó determinismo y deriva. Ese punto de control conserva los adaptadores de V0. [Evidencia F04](evidencias/f04/37b47e363a2142b6eec9e88261beeec88fb6cf2a/resultado.json)
 
-El 409 debe caracterizarse antes de integrar M-01. Los objetivos de RNF-09 están propuestos y la comparación V0/V1/V2 de RNF-10 sigue pendiente.
+F05 confirmó `SHIPMENT_VERSION_CONFLICT` por una versión anterior a la asignación y sincronizó el caso histórico. Logistics aprobó 35/35 pruebas antes y después. Los dos casos dirigidos de Compose y Playwright conservaron los resultados persistidos. La mutación de PP-T02 cambió la respuesta HTTP en el servicio real. [Expediente F05](evidencias/f05/README.md)
+
+F06 queda pendiente de autorización para integrar M-03. Los objetivos de RNF-09 están propuestos y la comparación V0/V1/V2 de RNF-10 sigue pendiente.
 
 ## Referencias de trabajo
 

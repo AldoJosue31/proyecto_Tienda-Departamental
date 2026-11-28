@@ -82,12 +82,20 @@ Cada grupo apunta en el futuro a `docs/mdd/evidencias/fNN/<sha>/resultado.json`,
 
 ## Cadena ejecutable · Fase 04
 
-Los casos F04 acreditan esquemas, transformaciones, contratos estáticos y diferencias en las salidas. Los T-M-* de integración de F05–07 conservan su estado planificado. [Catálogo ejecutable y reproducción](INFRAESTRUCTURA_MDD.md#modelos-y-transformaciones)
+Los casos F04 acreditan esquemas, transformaciones, contratos estáticos y diferencias en las salidas. Los T-M-* de M-01 se ejecutaron en F05. La integración de M-03 y M-05 conserva su estado planificado. [Catálogo ejecutable y reproducción](INFRAESTRUCTURA_MDD.md#modelos-y-transformaciones)
 
 | RF y UML | Trazas PIM → PSM | Emisión verificada | Evidencia F04 y consumo futuro |
 | --- | --- | --- | --- |
-| RF-14 · M-01 · RN-04 | [PP-T01–06](../../models/pim/M-01.json) → [`next`, `guards`, `effects`, `external`](../../models/psm/M-01.json) | [`allowedOperationalTransition`, `evaluateChangeStatus`](../../services/logistics-service/src/generated/pick-pack.generated.ts) | [Casos M-01](../../tests/mdd/M-01.test.ts) · F04-MUTACION-M-01. F05 conectará `changeStatus` tras caracterizar el 409 y ejecutará T-M-01-01/02. |
+| RF-14 · M-01 · RN-04 | [PP-T01–06](../../models/pim/M-01.json) → [`next`, `guards`, `effects`, `external`](../../models/psm/M-01.json) | [`allowedOperationalTransition`, `evaluateChangeStatus`](../../services/logistics-service/src/generated/pick-pack.generated.ts) | [Casos M-01](../../tests/mdd/M-01.test.ts) · F04-MUTACION-M-01. F05 conectó `changeStatus` y ejecutó T-M-01-01/02 tras caracterizar el 409. |
 | RF-10 · M-03 · RN-01/03 | [INV-01–07](../../models/pim/M-03.json) → [`columns`, `checks`, `functions`, `dtoBounds`, `storage`](../../models/psm/M-03.json) | [`availableStock`, `isLowStock`, límites de DTO](../../services/inventory-service/src/generated/stock-rules.generated.ts) | [Casos M-03](../../tests/mdd/M-03.test.ts) · F04-MUTACION-M-03. F06 conectará funciones y límites y ejecutará T-M-03-01/02. |
 | RF-13 · M-05 · RN-01/06 | [EVT-P01, EVT-B01–03, EVT-C01–03](../../models/pim/M-05.json) → [sobre, `publish`, `bindings`, `consume`, `socket`](../../models/psm/M-05.json) | [`StockChangedData` y constantes](../../services/inventory-service/src/generated/stock-event.generated.ts) · [`STOCK_BINDING`](../../services/realtime-service/src/generated/stock-binding.generated.ts) | [Casos M-05](../../tests/mdd/M-05.test.ts) · F04-MUTACION-M-05. F07 conectará el outbox, el consumidor y el gateway y ejecutará T-M-05-01/02. |
 
 [Pruebas de la cadena](../../tests/mdd/pipeline.test.ts) · [Contratos TS](../../tests/mdd/contracts.ts) · [Resultados, hashes y deriva](evidencias/f04/37b47e363a2142b6eec9e88261beeec88fb6cf2a/resultado.json)
+
+## Consumo real · Fase 05
+
+| Requisito y traza | Consumidor y fronteras | Caso, oráculo y resultado |
+| --- | --- | --- |
+| RF-14 · RN-04 · [M-01](../../models/uml/estados/pick-pack.md) · PP-T01–03 → [PIM](../../models/pim/M-01.json) → [PSM](../../models/psm/M-01.json) → [política](../../services/logistics-service/src/generated/pick-pack.generated.ts) | [`ShipmentsService.changeStatus`](../../services/logistics-service/src/shipments/shipments.service.ts) aplica `evaluateChangeStatus` y reexporta `allowedOperationalTransition`. | T-M-01-01. Pares, precedencia, roles, versión, datos de despacho, HTTP, hitos, historial y outbox. Las [pruebas de servicio](../../services/logistics-service/test/pick-pack-characterization.test.ts) y el [recorrido real](../../e2e/mdd/pick-pack.spec.ts) conservaron los resultados V0. |
+| RF-14 · RN-04 · PP-T04–06 | `project`, `cancelForOrder`, `assignTracking` y `recordCourierLocation` siguen ejecutando sus contratos. | T-M-01-02. Proyección, terminales, asignación, cancelación y dos comandos simultáneos verificados. La protección de identidad para ubicación se ejercitó en la suite de Logistics. [Diagnóstico del 409](evidencias/f05/DIAGNOSTICO_HTTP_409.md) |
+| RF-14 · PP-T02 | Mismo adaptador, dos TS obtenidos por M2M y M2T. | F05-MUTACION-PP-T02. Con versión vigente y seguimiento completo, PACKING → SHIPPED obtuvo 200 con el PIM canónico y 409 con el origen PENDING en la copia. [Hashes, API y persistencia](evidencias/f05/resultado.json) |

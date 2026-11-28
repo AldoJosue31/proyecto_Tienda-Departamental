@@ -89,3 +89,19 @@ El resultado de esta ejecución es documentación de fase 03. El 409 sigue abier
 [Registro sanitizado con comandos y salidas](evidencias/f04/37b47e363a2142b6eec9e88261beeec88fb6cf2a/verificaciones.log) · [Resultado identificado por SHA del árbol evaluado](evidencias/f04/37b47e363a2142b6eec9e88261beeec88fb6cf2a/resultado.json)
 
 F04 conserva los adaptadores de V0 y sus puntos de publicación y consumo. El HTTP 409 sigue abierto como puerta previa a F05. RNF-09 requiere aprobación y medición, y RNF-10 requiere comparar las revisiones candidatas.
+
+## Ejecución MDD-05-01
+
+**Fecha** 28 de noviembre de 2026, Ciudad de México. **Ejecutor** agente principal de Codex, sin subagentes. [Encargo P-MDD-05](PROMPTS.md#p-mdd-05--integración-del-piloto-pick--pack) · [Piloto M-01](PILOTO_M01_PICK_PACK.md)
+
+| Acción o comando | Resultado observado |
+| --- | --- |
+| `git status`, `git switch -c feature/mdd-fase-05-pick-pack 8e31fdc`, `git worktree add --detach … fc297e3` | Árbol F04 limpio y ancestro verificado. Se creó la rama local y una copia exacta de V0 fuera de la raíz del proyecto. |
+| `docker compose config/build/up` y Playwright del caso original con instrumentación | Compose aislado aprobado. El subconjunto histórico produjo 3/4 y código 1 por HTTP 409. El navegador envió versión 1 mientras la asignación persistía 2. El reenvío directo devolvió `SHIPMENT_VERSION_CONFLICT` y el cotejo SQL confirmó ausencia de efectos del rechazo. |
+| Repetición histórica sincronizada y pruebas previas a la integración | 4/4 en el subconjunto histórico sincronizado de V0 y 2/2 en Playwright dirigido. Vitest de Logistics 35/35, con 17 casos nuevos. En la preparación del oráculo se cotejó que el POST de cancelación por la web responde 201. |
+| `npm run mdd:validate`, `mdd:transform`, `mdd:generate`, `mdd:check`, `mdd:test` | Todos con código 0, 89/89 pruebas MDD, artefactos canónicos identificados por hash. |
+| Lint, typecheck, build, Vitest y Playwright dirigidos del candidato | Todos con código 0. Logistics 35/35 y Playwright 2/2. Los dos informes de persistencia normalizados fueron idénticos antes y después. |
+| Mutación temporal de PP-T02 y ensayos HTTP con imágenes canónica y mutada | Ambos ensayos aprobaron. El flujo canónico devolvió 200 y SHIPPED/4. El mutado devolvió 409 por arista inválida y mantuvo PACKING/3. `mdd:check` canónico final devolvió 0. |
+| `docker compose -p mdd-f05-pick-pack … down --volumes` y verificación por etiquetas | Código 0. Los 24 contenedores, 22 redes y 11 volúmenes aislados quedaron retirados. Los 24 IDs y estados de contenedores principales coincidieron con el inventario inicial. |
+
+La comparación se limita al piloto y a los recorridos ejecutados. F06 empieza por M-03 cuando se autorice. [Comandos y códigos](evidencias/f05/logs/verificaciones.log) · [Resultados](evidencias/f05/resultado.json)

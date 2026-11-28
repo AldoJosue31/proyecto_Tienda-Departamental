@@ -5,6 +5,7 @@ import { ApiException } from "../common/api-exception";
 import type { Role } from "../config/environment";
 import { DatabaseService } from "../database/database.service";
 import { LogisticsOutboxService } from "../events/outbox.service";
+import { evaluateChangeStatus, type PolicyFailure } from "../generated/pick-pack.generated";
 import { LogisticsDirectoryService } from "./directory.service";
 import type {
   CancelledOrderEvent,
@@ -73,18 +74,16 @@ interface TransitionRow extends QueryResultRow {
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const BOARD_STATUSES: ShipmentStatus[] = ["PENDING", "PACKING", "SHIPPED"];
-const OPERATION_TRANSITIONS: Record<ShipmentStatus, ShipmentStatus[]> = {
-  PENDING: ["PACKING"],
-  PACKING: ["SHIPPED"],
-  SHIPPED: ["DELIVERED"],
-  DELIVERED: [],
-  CANCELLED: [],
+const CHANGE_STATUS_ERRORS: Record<PolicyFailure, readonly [status: number, code: string, message: string]> = {
+  otherCourier: [403, "SHIPMENT_NOT_ASSIGNED", "Este envío pertenece a otro repartidor."],
+  staleVersion: [409, "SHIPMENT_VERSION_CONFLICT", "El envío fue actualizado por otra sesión. Actualiza el tablero e inténtalo de nuevo."],
+  deliveryDenied: [403, "SHIPMENT_NOT_ASSIGNED", "Solo el repartidor asignado puede confirmar esta entrega."],
+  trackingRequired: [422, "TRACKING_REQUIRED", "Asigna un repartidor y una dirección antes de enviar."],
+  illegalEdge: [409, "INVALID_SHIPMENT_TRANSITION", "La transición de estado solicitada no está permitida"],
 };
 const TRACKING_STALE_AFTER_MILLISECONDS = 5 * 60 * 1_000;
 
-export function allowedOperationalTransition(from: ShipmentStatus, to: ShipmentStatus): boolean {
-  return OPERATION_TRANSITIONS[from].includes(to);
-}
+export { allowedOperationalTransition } from "../generated/pick-pack.generated";
 
 export function trackingFreshness(recordedAt: string | null, now = Date.now()): TrackingFreshness {
   if (!recordedAt) return "UNAVAILABLE";
@@ -186,11 +185,17 @@ export class ShipmentsService {
       const result = await client.query<ShipmentRow>("SELECT * FROM logistics_shipments WHERE id = $1 FOR UPDATE", [shipmentId]);
       const current = result.rows[0];
       if (!current) throw new ApiException(404, "SHIPMENT_NOT_FOUND", "Envío no encontrado");
-      this.assertCanOperate(current,actor);
-      if (current.version !== version) throw new ApiException(409, "SHIPMENT_VERSION_CONFLICT", "El envío fue actualizado por otra sesión. Actualiza el tablero e inténtalo de nuevo.");
-      if (desired === "DELIVERED" && actor.role === "EMPLOYEE" && current.courier_id !== actor.id) throw new ApiException(403,"SHIPMENT_NOT_ASSIGNED","Solo el repartidor asignado puede confirmar esta entrega.");
-      if (desired === "SHIPPED" && (!current.courier_id || !current.delivery_address)) throw new ApiException(422,"TRACKING_REQUIRED","Asigna un repartidor y una dirección antes de enviar.");
-      if (!allowedOperationalTransition(current.status, desired)) throw new ApiException(409, "INVALID_SHIPMENT_TRANSITION", "La transición de estado solicitada no está permitida");
+      const failure = evaluateChangeStatus({
+        from: current.status,
+        to: desired,
+        actorRole: actor.role,
+        actorId: actor.id,
+        courierId: current.courier_id,
+        deliveryAddress: current.delivery_address,
+        expectedVersion: version,
+        actualVersion: current.version,
+      });
+      if (failure) throw new ApiException(...CHANGE_STATUS_ERRORS[failure]);
       const updated = await client.query<ShipmentRow>([
         "UPDATE logistics_shipments SET status = $1, version = version + 1,",
         "packed_at = CASE WHEN $2 THEN NOW() ELSE packed_at END,",
@@ -198,7 +203,7 @@ export class ShipmentsService {
         "WHERE id = $4 AND version = $5 RETURNING *",
       ].join("\n"), [desired, desired === "PACKING", desired === "SHIPPED", shipmentId, version, desired === "DELIVERED"]);
       const row = updated.rows[0];
-      if (!row) throw new ApiException(409, "SHIPMENT_VERSION_CONFLICT", "El envío fue actualizado por otra sesión. Actualiza el tablero e inténtalo de nuevo.");
+      if (!row) throw new ApiException(...CHANGE_STATUS_ERRORS.staleVersion);
       await this.audit(client, row.id, current.status, desired, actor.id, actor.role, actor.correlationId, "OPERATIONS");
       await this.enqueueStatusChanged(client, row, actor.correlationId, current.status);
       return row;

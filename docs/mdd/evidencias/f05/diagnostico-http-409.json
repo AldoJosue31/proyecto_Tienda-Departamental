@@ -1,0 +1,87 @@
+{
+  "fixture": {
+    "order": "pedido-original-01",
+    "shipment": "envio-original-01",
+    "actor": "ADMIN",
+    "assignee": "EMPLOYEE habilitado"
+  },
+  "browser": [
+    {
+      "stage": "initial",
+      "actor": "ADMIN",
+      "status": "PENDING",
+      "version": 1,
+      "assignment": null
+    },
+    {
+      "stage": "request",
+      "operation": "tracking",
+      "version": 1,
+      "courierIsFixture": true,
+      "address": "Destino ficticio universitario, Centro CDMX"
+    },
+    {
+      "stage": "request",
+      "operation": "status",
+      "version": 1,
+      "desired": "PACKING"
+    },
+    {
+      "stage": "response",
+      "operation": "tracking",
+      "status": 200,
+      "persistedStatus": "PENDING",
+      "version": 2,
+      "assigned": true,
+      "transitions": [
+        [
+          "PENDING",
+          "PENDING",
+          "ADMIN",
+          "OPERATIONS"
+        ],
+        [
+          null,
+          "PENDING",
+          null,
+          "ORDER_EVENT"
+        ]
+      ]
+    },
+    {
+      "stage": "response",
+      "operation": "status",
+      "status": 409,
+      "code": "LOGISTICS_UNAVAILABLE",
+      "message": "No fue posible consultar Logistics."
+    }
+  ],
+  "persisted": {
+    "status": "PENDING",
+    "version": 2,
+    "assigned": true,
+    "directoryMatch": true,
+    "address": "Destino ficticio universitario, Centro CDMX",
+    "history": [
+      [
+        null,
+        "PENDING",
+        null,
+        "ORDER_EVENT"
+      ],
+      [
+        "PENDING",
+        "PENDING",
+        "ADMIN",
+        "OPERATIONS"
+      ]
+    ],
+    "outbox": 1
+  },
+  "directReplay": {
+    "http": 409,
+    "code": "SHIPMENT_VERSION_CONFLICT",
+    "message": "El envío fue actualizado por otra sesión. Actualiza el tablero e inténtalo de nuevo.",
+    "correlationPreserved": true
+  }
+}

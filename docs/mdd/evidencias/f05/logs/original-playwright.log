@@ -1,0 +1,5 @@
+PASS principal CUSTOMER registers and explicitly confirms email accepted by local SMTP
+PASS principal CUSTOMER buys online, views tracking and cancels a second purchase through UI
+PASS principal EMPLOYEE completes a physical ticket with no customer selected
+FAIL principal ADMIN assigns a courier and advances Pendiente to Empacando and Enviado (EXPECTED_200_RECEIVED_409)
+Browser result: failed. Detailed errors are omitted to keep credentials and invitation links private.
