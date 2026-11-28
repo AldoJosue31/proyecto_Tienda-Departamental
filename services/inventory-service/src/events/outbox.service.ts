@@ -7,6 +7,8 @@ import { INVENTORY_RUNTIME_CONFIG } from "../auth/token.service";
 import type { InventoryRuntimeConfig } from "../config/environment";
 import { DatabaseService } from "../database/database.service";
 
+import { INVENTORY_PRODUCER, type STOCK_CHANGED_TYPE } from "../generated/stock-event.generated";
+
 const EVENTS_EXCHANGE = "departamental.events";
 const DEAD_LETTER_EXCHANGE = "departamental.events.dlx";
 const BATCH_SIZE = 25;
@@ -20,7 +22,7 @@ interface OutboxRow extends QueryResultRow {
 }
 
 export interface InventoryDomainEvent {
-  eventType: "inventory.stock.changed.v1" | "inventory.low-stock.v1";
+  eventType: typeof STOCK_CHANGED_TYPE | "inventory.low-stock.v1";
   correlationId: string | null;
   data: Record<string, unknown>;
 }
@@ -119,7 +121,7 @@ export class InventoryOutboxService implements OnModuleInit, OnModuleDestroy {
         eventType: event.event_type,
         occurredAt: this.iso(event.occurred_at),
         correlationId: event.correlation_id,
-        producer: "inventory-service",
+        producer: INVENTORY_PRODUCER,
         data: event.payload,
       })),
       {

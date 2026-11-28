@@ -2554,3 +2554,607 @@ Ejecuta exclusivamente la fase 06.
 
 No avances a la fase 07 sin autorización.
 ````
+
+## P-MDD-07 · Inventory, RabbitMQ y Realtime
+
+Encargo recibido por el agente principal.
+
+````text
+\# FASE 07 — Implementación e integración del piloto MDD arquitectónico: Inventory → RabbitMQ → Realtime\
+\
+\## 1. Contexto\
+\
+Las fases 00 a 06 ya fueron realizadas.\
+\
+La infraestructura MDD implementada durante la fase 04 cuenta con tres metamodelos, tres PIM, tres PSM, tres transformadores M2M, tres emisores M2T, cuatro módulos TypeScript generados y cinco comandos npm.\
+\
+La fase 05 integró M-01 en Logistics y comprobó la equivalencia funcional antes y después, incluyendo una mutación sobre el servicio real.\
+\
+La fase 06 integró M-03 en Inventory con:\
+\
+\- 13/13 pruebas Vitest aprobadas antes y después.\
+\- 7/7 pruebas de integración con PostgreSQL y RabbitMQ reales.\
+\- 7/7 casos de equivalencia SQL–TypeScript.\
+\- 89/89 pruebas MDD aprobadas.\
+\- Cinco comandos MDD funcionales.\
+\- Lint, typecheck y build independiente aprobados.\
+\- Mutación del modelo comprobada sobre el servicio real.\
+\
+El último commit reportado es \`d8083ea\`, en la rama \`feature/mdd-fase-06-inventory\`, con árbol limpio.\
+\
+Lee obligatoriamente:\
+\
+\- AGENTS.md.\
+\- AUDITORIA_TECNICA.md, únicamente las secciones relevantes.\
+\- docs/mdd/ESTADO_PROYECTO.md.\
+\- docs/mdd/PLAN_MAESTRO.md.\
+\- docs/mdd/ARQUITECTURA_MDD.md.\
+\- docs/mdd/INFRAESTRUCTURA_MDD.md.\
+\- docs/mdd/PILOTO_M03_INVENTORY.md.\
+\- docs/mdd/MATRIZ_TRAZABILIDAD.md.\
+\- La ficha técnica y modelos UML de M-05.\
+\- Las evidencias pertinentes de las fases 01, 04 y 06.\
+\
+No repitas la auditoría, el modelado UML ni el diseño de infraestructura.\
+\
+\## 2. Protección del proyecto\
+\
+Verifica el estado real de Git y la disponibilidad de los commits anteriores.\
+\
+Crea una rama local \`feature/mdd-fase-07-rabbitmq-realtime\`, o equivalente no conflictivo, que conserve todos los entregables de las fases anteriores.\
+\
+No sobrescribas modificaciones ajenas.\
+\
+No realices push ni merge a main.\
+\
+Conserva la independencia de compilación y despliegue de los microservicios.\
+\
+\## 3. Rol y objetivo\
+\
+Actúa como arquitecto sénior especializado en:\
+\
+\- Desarrollo Basado en Modelos.\
+\- Modelado arquitectónico.\
+\- Arquitecturas orientadas a eventos.\
+\- RabbitMQ.\
+\- NestJS.\
+\- TypeScript.\
+\- Socket.IO.\
+\- Transactional Outbox.\
+\- Contratos distribuidos.\
+\- Pruebas de integración.\
+\
+Implementa exclusivamente:\
+\
+\- Piloto M-05.\
+\- Requisito RF-13.\
+\- Productor: Inventory.\
+\- Consumidor: Realtime.\
+\- Evento: inventory.stock.changed.v1.\
+\
+Integra los artefactos generados por MDD dentro de los puntos reales de publicación y consumo.\
+\
+Demuestra la cadena:\
+\
+RF-13 → UML arquitectónico → Metamodelo → PIM → M2M → PSM → M2T → Contrato y binding TypeScript → Inventory → RabbitMQ → Realtime → Socket.IO → Pruebas.\
+\
+\## 4. Análisis de la arquitectura existente\
+\
+Inspecciona exclusivamente los archivos relevantes de:\
+\
+\- services/inventory-service/.\
+\- services/realtime-service/.\
+\- services/inventory-service/src/generated/stock-event.generated.ts.\
+\- services/realtime-service/src/generated/stock-binding.generated.ts.\
+\- Configuraciones pertinentes de RabbitMQ.\
+\- Contratos y tipos de eventos.\
+\- Publicadores y consumidores.\
+\- Implementación del outbox.\
+\- Configuración de Socket.IO.\
+\- Modelos PIM y PSM de M-05.\
+\- Transformadores M2M y M2T asociados.\
+\
+Identifica los puntos de integración definidos en ARQUITECTURA_MDD.md.\
+\
+Determina mediante código y configuración reales:\
+\
+\- Productor.\
+\- Consumidor.\
+\- Nombre y versión del evento.\
+\- Esquema del mensaje.\
+\- Envelope del evento.\
+\- Exchange y tipo.\
+\- Routing key.\
+\- Cola.\
+\- Binding.\
+\- Durabilidad.\
+\- Confirmaciones de publicación.\
+\- Acknowledgements.\
+\- Reintentos.\
+\- Dead-letter exchange y dead-letter queue.\
+\- Políticas de recuperación.\
+\- Tratamiento de eventos duplicados.\
+\- Validación de mensajes.\
+\- Correlation IDs.\
+\- Autorización y distribución mediante Socket.IO.\
+\
+Diferencia características realmente implementadas de aquellas no disponibles.\
+\
+No inventes garantías de entrega, orden, deduplicación o recuperación.\
+\
+\## 5. Pruebas de caracterización previas\
+\
+Antes de modificar los puntos de publicación y consumo, crea o reutiliza pruebas independientes del código generado.\
+\
+Caracteriza, según corresponda:\
+\
+\- Nombre y versión del evento.\
+\- Estructura del mensaje.\
+\- Tipos y campos obligatorios.\
+\- Exchange.\
+\- Routing key.\
+\- Binding.\
+\- Cola.\
+\- Durabilidad.\
+\- DLQ.\
+\- Reintentos.\
+\- Publicación desde Inventory.\
+\- Persistencia y procesamiento del outbox.\
+\- Confirmación del broker.\
+\- Consumo por Realtime.\
+\- Propagación mediante Socket.IO.\
+\- Eventos repetidos.\
+\- Eventos inválidos.\
+\- Eventos de versiones incompatibles.\
+\- Comportamiento ante fallos controlados.\
+\- Recuperación según las políticas realmente implementadas.\
+\- Autorización de clientes suscritos.\
+\
+Establece los resultados esperados a partir de los contratos y comportamiento comprobado, no del código generado.\
+\
+Ejecuta las pruebas contra la implementación original todavía activa.\
+\
+Utiliza Docker Compose aislado, PostgreSQL, RabbitMQ y clientes Socket.IO reales cuando corresponda.\
+\
+Reutiliza las estrategias de aislamiento verificadas en las fases 05 y 06.\
+\
+No utilices las bases de datos ni el broker del proyecto principal para pruebas destructivas.\
+\
+Conserva los casos y sus oráculos para la comparación posterior.\
+\
+Registra comandos, códigos de salida y resultados reales.\
+\
+\## 6. Validación del modelo arquitectónico\
+\
+Reutiliza el PIM y PSM de M-05 implementados en la fase 04.\
+\
+Verifica que representen fielmente la arquitectura original.\
+\
+Comprueba:\
+\
+\- Identificadores de componentes.\
+\- Productores y consumidores.\
+\- Evento y versión.\
+\- Contratos.\
+\- Relaciones arquitectónicas.\
+\- Exchange y routing key.\
+\- Cola y bindings.\
+\- Durabilidad.\
+\- Reintentos.\
+\- DLQ.\
+\- Compatibilidad de plataforma.\
+\
+Distingue los conceptos independientes de plataforma del PIM y los elementos específicos de RabbitMQ del PSM.\
+\
+No conviertas el PIM en una copia directa de la configuración RabbitMQ.\
+\
+Si detectas discrepancias, determina su causa y realiza únicamente las adaptaciones necesarias para preservar la arquitectura y el comportamiento original.\
+\
+Documenta cualquier modificación.\
+\
+\## 7. Transformaciones M2M y M2T\
+\
+Utiliza la infraestructura MDD existente para generar:\
+\
+\- Descriptor PSM de M-05.\
+\- services/inventory-service/src/generated/stock-event.generated.ts.\
+\- services/realtime-service/src/generated/stock-binding.generated.ts.\
+\
+Ejecuta:\
+\
+\- npm run mdd:validate\
+\- npm run mdd:transform\
+\- npm run mdd:generate\
+\- npm run mdd:check\
+\- npm run mdd:test\
+\
+Comprueba que ambos módulos TypeScript procedan realmente del modelo mediante M2M y M2T.\
+\
+Verifica la compatibilidad entre los artefactos del productor y consumidor.\
+\
+No edites manualmente los archivos generados.\
+\
+Cualquier modificación necesaria deberá efectuarse en el modelo, metamodelo o transformación correspondiente.\
+\
+Conserva los artefactos canónicos de M-01 y M-03.\
+\
+\## 8. Integración en Inventory\
+\
+Integra \`stock-event.generated.ts\` en los puntos de publicación previstos en ARQUITECTURA_MDD.md.\
+\
+El contrato generado debe utilizarse efectivamente en la construcción, identificación o publicación del evento real.\
+\
+Conserva:\
+\
+\- Nombre y versión del evento.\
+\- Estructura del mensaje.\
+\- Tipos públicos.\
+\- Routing key.\
+\- Correlation IDs.\
+\- Transactional Outbox.\
+\- Atomicidad de las operaciones.\
+\- Persistencia.\
+\- Confirmaciones de publicación.\
+\- Mecanismos de recuperación.\
+\- Comportamiento existente del piloto M-03.\
+\
+No cambies los cálculos de existencias ni los predicados de stock bajo integrados en la fase 06.\
+\
+No alteres las transacciones ni introduzcas publicaciones directas que eviten el outbox existente.\
+\
+Evita duplicar manualmente constantes o contratos que deban proceder del código generado.\
+\
+\## 9. Integración en Realtime\
+\
+Integra \`stock-binding.generated.ts\` en los puntos de configuración y consumo previstos por ARQUITECTURA_MDD.md.\
+\
+Los elementos generados deben participar efectivamente en la configuración del consumidor o su binding.\
+\
+Conserva:\
+\
+\- Exchange.\
+\- Routing key.\
+\- Cola.\
+\- Durabilidad.\
+\- Argumentos de declaración.\
+\- DLQ.\
+\- Reintentos.\
+\- Confirmaciones y acknowledgements.\
+\- Validación del evento.\
+\- Autorización.\
+\- Distribución mediante Socket.IO.\
+\- Nombres de eventos públicos.\
+\- Rooms o canales existentes.\
+\- Comportamiento observable de los clientes.\
+\
+No mantengas configuraciones manuales paralelas que hagan irrelevante el artefacto generado.\
+\
+No elimines controles independientes de seguridad, infraestructura o resiliencia.\
+\
+No introduzcas dependencias de compilación directa entre Inventory y Realtime.\
+\
+\## 10. Compatibilidad entre productor y consumidor\
+\
+Comprueba que ambos servicios continúen siendo compatibles respecto a:\
+\
+\- Nombre del evento.\
+\- Versión.\
+\- Estructura del mensaje.\
+\- Tipos de datos.\
+\- Exchange.\
+\- Routing key.\
+\- Binding.\
+\- Configuración de RabbitMQ.\
+\
+Diseña pruebas que rechacen modelos o contratos incompatibles según las restricciones de la arquitectura.\
+\
+Verifica que los servicios puedan compilarse independientemente.\
+\
+No introduzcas un paquete compartido obligatorio que contradiga el diseño aprobado en la fase 03.\
+\
+No cambies la topología canónica de RabbitMQ.\
+\
+\## 11. Pruebas posteriores a la integración\
+\
+Ejecuta exactamente las mismas pruebas de caracterización utilizadas antes de integrar los artefactos generados.\
+\
+Compara:\
+\
+\- Mensajes publicados.\
+\- Contratos.\
+\- Metadatos.\
+\- Eventos.\
+\- Routing keys.\
+\- Bindings.\
+\- Configuración del broker.\
+\- Procesamiento del outbox.\
+\- Consumo.\
+\- Efectos observables.\
+\- Notificaciones mediante Socket.IO.\
+\- Respuestas ante errores.\
+\- Recuperación.\
+\- Eventos duplicados, cuando corresponda.\
+\
+Utiliza condiciones, datos y expectativas equivalentes.\
+\
+Normaliza únicamente valores no deterministas debidamente justificados, como timestamps o identificadores aleatorios.\
+\
+No elimines diferencias relevantes durante la normalización.\
+\
+No modifiques expectativas para ocultar defectos.\
+\
+Investiga cualquier regresión.\
+\
+Si no puedes preservar el comportamiento original, revierte la intervención correspondiente y documenta el bloqueo.\
+\
+\## 12. Integración real con RabbitMQ y Socket.IO\
+\
+En un entorno Docker Compose aislado, verifica el recorrido completo:\
+\
+1\. Ejecutar una operación legítima de Inventory que produzca un cambio de stock.\
+2\. Comprobar la persistencia de la operación.\
+3\. Comprobar la creación y procesamiento del registro correspondiente del outbox.\
+4\. Confirmar la publicación del evento en RabbitMQ.\
+5\. Verificar su enrutamiento.\
+6\. Comprobar su consumo por Realtime.\
+7\. Verificar la emisión correspondiente mediante Socket.IO.\
+8\. Comprobar la recepción desde un cliente autorizado.\
+9\. Comprobar las restricciones de acceso cuando sean pertinentes.\
+\
+Utiliza datos sintéticos y mecanismos verificables de sincronización.\
+\
+Evita depender exclusivamente de esperas arbitrarias para coordinar operaciones asíncronas.\
+\
+Comprueba las condiciones reales de publicación y consumo mediante logs, estados, resultados del broker y observaciones del cliente.\
+\
+No consideres suficiente una prueba que invoque directamente el consumidor sin pasar por RabbitMQ.\
+\
+No consideres suficiente una prueba que invoque directamente el gateway sin comprobar el recorrido previo.\
+\
+No declares aprobada una integración real basándote exclusivamente en mocks.\
+\
+\## 13. Demostración de mutación arquitectónica controlada\
+\
+Reproduce la metodología utilizada en las fases 05 y 06.\
+\
+Selecciona una modificación válida, reversible y segura de un elemento arquitectónico permitido por el metamodelo.\
+\
+Preferentemente utiliza una variación controlada del nombre de la cola y su DLQ, cuya generación ya fue comprobada en la fase 04.\
+\
+Utiliza una copia temporal e independiente del proyecto y un broker aislado.\
+\
+Si dicha modificación no permite demostrar un efecto observable seguro, selecciona otro elemento arquitectónico válido y justifica la decisión.\
+\
+Ejecuta M2M y M2T.\
+\
+Comprueba:\
+\
+1\. Cambio efectivo del PIM.\
+2\. Cambio correspondiente del PSM.\
+3\. Cambio del TypeScript generado.\
+4\. Utilización efectiva de los artefactos por los adaptadores reales.\
+5\. Cambio observable en la topología, configuración o comportamiento del broker.\
+6\. Compatibilidad entre productor y consumidor cuando la mutación deba preservarla.\
+7\. Conservación de los demás pilotos.\
+\
+Comprueba el resultado mediante RabbitMQ real y no exclusivamente mediante inspección del código generado.\
+\
+Si resulta viable, demuestra también que el evento continúa llegando al consumidor y al cliente Socket.IO bajo la configuración mutada compatible.\
+\
+No apliques permanentemente la modificación demostrativa.\
+\
+No debilites políticas de seguridad, recuperación, autorización o integridad.\
+\
+No modifiques las reglas comerciales definitivas.\
+\
+No alteres el broker principal.\
+\
+Registra modelos, hashes, comandos, configuración observada y resultados.\
+\
+Al finalizar, retira los recursos temporales y ejecuta mdd:check sobre los artefactos canónicos.\
+\
+\## 14. Validación técnica\
+\
+Ejecuta:\
+\
+\- Las pruebas MDD existentes.\
+\- Los cinco comandos npm MDD.\
+\- Pruebas específicas de Inventory.\
+\- Pruebas específicas de Realtime.\
+\- Pruebas de contratos.\
+\- Pruebas de caracterización.\
+\- Pruebas de integración real.\
+\- Lint.\
+\- Typecheck de ambos servicios.\
+\- Build independiente de Inventory.\
+\- Build independiente de Realtime.\
+\- mdd:check.\
+\
+Comprueba mediante pruebas dirigidas que M-01 y M-03 no hayan sido afectados si se modificó infraestructura compartida.\
+\
+No ejecutes todavía las suites completas de los diez microservicios, salvo necesidad técnica justificada.\
+\
+La validación integral de V1 corresponde a la fase 08.\
+\
+Registra códigos de salida, cantidades de pruebas y resultados reales.\
+\
+\## 15. Protección de Docker y recursos\
+\
+Antes de crear el entorno aislado, registra el estado de los contenedores, redes y volúmenes principales.\
+\
+En la fase 06 se reportaron:\
+\
+\- 24 contenedores.\
+\- 11 volúmenes.\
+\- 22 redes.\
+\
+Utiliza estas cifras como referencia histórica, no como sustituto de una comprobación actual.\
+\
+Utiliza nombres, puertos, redes, volúmenes y credenciales independientes para el entorno temporal.\
+\
+Al finalizar:\
+\
+\- Retira exclusivamente los recursos temporales creados durante esta fase.\
+\- Comprueba que los recursos principales permanezcan intactos.\
+\- Verifica que no se hayan modificado datos del entorno principal.\
+\- Registra las comprobaciones realizadas.\
+\
+No utilices comandos globales de limpieza destructiva de Docker.\
+\
+\## 16. Documentación y evidencias\
+\
+Genera:\
+\
+\`docs/mdd/PILOTO_M05_RABBITMQ_REALTIME.md\`\
+\
+Incluye:\
+\
+\- Objetivo.\
+\- Alcance.\
+\- Modelo UML arquitectónico.\
+\- Metamodelo.\
+\- PIM.\
+\- PSM.\
+\- Transformaciones M2M y M2T.\
+\- Contrato generado.\
+\- Binding generado.\
+\- Puntos de integración.\
+\- Topología original y resultante.\
+\- Compatibilidad entre servicios.\
+\- Comparación antes y después.\
+\- Recorrido completo del evento.\
+\- Pruebas.\
+\- Mutación arquitectónica.\
+\- Resultados.\
+\- Limitaciones.\
+\- Riesgos.\
+\- Estrategia de reversión.\
+\
+Guarda evidencias sanitizadas en:\
+\
+\`docs/mdd/evidencias/f07/\`\
+\
+Incluye, cuando corresponda:\
+\
+\- Logs relevantes.\
+\- Comandos ejecutados.\
+\- Códigos de salida.\
+\- Hashes.\
+\- Contratos observados.\
+\- Configuraciones del broker.\
+\- Resultados de publicación y consumo.\
+\- Resultados de Socket.IO.\
+\- Comparación normalizada.\
+\- Evidencias de mutación.\
+\- Estado de los recursos Docker.\
+\
+Actualiza:\
+\
+\- ESTADO_PROYECTO.md.\
+\- BITACORA.md.\
+\- PROMPTS.md.\
+\- DECISIONES.md.\
+\- MATRIZ_TRAZABILIDAD.md.\
+\- MATRIZ_CUMPLIMIENTO.md.\
+\
+Registra el prompt realmente utilizado y las decisiones tomadas.\
+\
+\## 17. Conservación de pendientes\
+\
+Mantén documentados:\
+\
+\- La ventana de concurrencia del tablero de Pick & Pack.\
+\- Los objetivos cuantitativos RNF-09 pendientes de aprobación y medición.\
+\- La comparación completa V0/V1/V2 correspondiente a RNF-10.\
+\
+No corrijas defectos preexistentes ajenos al piloto M-05.\
+\
+No declares equivalencia global a partir únicamente de las pruebas de los tres pilotos.\
+\
+No declares V1 completamente validada antes de ejecutar la fase 08.\
+\
+\## 18. Optimización del consumo de tokens\
+\
+\- No repitas las fases anteriores.\
+\- No rediseñes la arquitectura MDD.\
+\- No vuelvas a analizar los 41 diagramas completos.\
+\- Inspecciona únicamente archivos relevantes.\
+\- Reutiliza las 89 pruebas MDD existentes.\
+\- Reutiliza las estrategias de aislamiento de las fases 05 y 06.\
+\- Evita dependencias nuevas innecesarias.\
+\- No utilices subagentes salvo necesidad técnica demostrada.\
+\- Guarda logs extensos en archivos.\
+\- Evita documentación redundante.\
+\- Limita intentos repetitivos ante bloqueos.\
+\- No amplíes el alcance.\
+\
+\## 19. Restricciones\
+\
+\- No modificar la interfaz visual.\
+\- No modificar contratos públicos.\
+\- No cambiar reglas comerciales.\
+\- No alterar permanentemente la topología RabbitMQ.\
+\- No debilitar controles de autorización.\
+\- No eliminar mecanismos de recuperación.\
+\- No modificar innecesariamente PostgreSQL.\
+\- No modificar los pilotos M-01 y M-03.\
+\- No editar manualmente código generado.\
+\- No alterar los datos principales.\
+\- No inventar pruebas ni evidencias.\
+\- No realizar push ni merge a main.\
+\- No comenzar la fase 08.\
+\
+\## 20. Criterios de aceptación\
+\
+La fase estará completada únicamente cuando:\
+\
+1\. Exista una línea base fiable del comportamiento arquitectónico original.\
+2\. Los modelos PIM y PSM sean válidos.\
+3\. Las transformaciones M2M y M2T funcionen.\
+4\. Inventory utilice efectivamente el contrato generado.\
+5\. Realtime utilice efectivamente el binding generado.\
+6\. Ambos microservicios conserven su independencia.\
+7\. Las pruebas anteriores y posteriores produzcan resultados equivalentes.\
+8\. Los contratos y la topología canónica permanezcan compatibles.\
+9\. El recorrido real Inventory → RabbitMQ → Realtime → Socket.IO esté comprobado.\
+10\. Una mutación controlada demuestre que el modelo determina elementos arquitectónicos utilizados en ejecución.\
+11\. Las pruebas MDD y específicas de ambos servicios estén aprobadas.\
+12\. Lint, typecheck y builds estén aprobados.\
+13\. Los otros pilotos permanezcan funcionales.\
+14\. No existan regresiones comprobadas.\
+15\. Los recursos principales de Docker permanezcan intactos.\
+16\. Los artefactos canónicos estén actualizados.\
+17\. La documentación y trazabilidad estén completas.\
+\
+Si algún criterio obligatorio está bloqueado, informa el estado real y conserva las evidencias obtenidas.\
+\
+\## 21. Entrega\
+\
+Al finalizar, presenta:\
+\
+\- Modelo arquitectónico integrado.\
+\- Artefactos generados.\
+\- Puntos de integración.\
+\- Archivos modificados.\
+\- Pruebas antes y después.\
+\- Resultados de compatibilidad.\
+\- Resultados del recorrido completo del evento.\
+\- Resultados de RabbitMQ y Socket.IO.\
+\- Resultados de la mutación arquitectónica.\
+\- Estado de M-01 y M-03.\
+\- Estado de los recursos Docker.\
+\- Regresiones, limitaciones y bloqueos.\
+\- Estado de Git.\
+\- Preparación para la fase 08.\
+\
+Crea un commit local cuando los criterios de aceptación estén satisfechos.\
+\
+No incluyas modificaciones ajenas, secretos ni datos sensibles.\
+\
+No realices push ni merge.\
+\
+Ejecuta exclusivamente la fase 07.\
+\
+No avances a la fase 08 sin autorización.
+
+````

@@ -3,6 +3,8 @@ import path from "node:path";
 
 import { describe, expect, it } from "vitest";
 
+import { STOCK_CHANGED_TYPE } from "../services/inventory-service/src/generated/stock-event.generated";
+
 const webRoot = path.resolve(import.meta.dirname, "..");
 const read = (relativePath: string) => readFileSync(path.join(webRoot, relativePath), "utf8");
 
@@ -48,7 +50,8 @@ describe("eventos confiables de la fase 6", () => {
     const inventory = read("services/inventory-service/src/inventory/inventory.service.ts");
     const pricing = read("services/pricing-service/src/pricing/pricing.service.ts");
 
-    expect(inventory).toContain('eventType: "inventory.stock.changed.v1"');
+    expect(STOCK_CHANGED_TYPE).toBe("inventory.stock.changed.v1");
+    expect(inventory).toContain("eventType: STOCK_CHANGED_TYPE");
     expect(inventory).toContain('eventType: "inventory.low-stock.v1"');
     expect(pricing).toContain('eventType: "promotion.activated.v1"');
     expect(pricing).toContain('eventType: "promotion.expired.v1"');

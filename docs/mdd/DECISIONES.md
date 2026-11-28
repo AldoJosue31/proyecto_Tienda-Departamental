@@ -61,3 +61,12 @@ Decisiones del agente principal dentro del [encargo P-MDD-06](PROMPTS.md#p-mdd-0
 | D-06-02 | Integrar `availableStock`, `isLowStock` y los límites de DTO en sus consumidores existentes. | El modelo describe las reglas estructurales. SQL sigue garantizando saldo, unicidad, revisión y actualizaciones concurrentes, y conserva el filtro inclusivo para la lectura. |
 | D-06-03 | Comparar el mismo oráculo HTTP y SQL antes y después, incluyendo efectos confirmados. | Los siete escenarios coincidieron y probaron nulabilidad, límites, reintentos, reservas y expiración. Los DTO aplican límites de entrada y los saldos acumulados siguen el dominio de PostgreSQL. |
 | D-06-04 | Demostrar `le → lt` mediante una imagen independiente y conservar la consulta SQL como contraste. | Solo el evento de bajo stock varía en igualdad. La mutación verifica el papel causal del modelo y los hashes de M-01 y M-05. [Evidencia](evidencias/f06/resultado.json) |
+
+## Fase 07 · 28 de noviembre de 2026
+
+| ID | Decisión | Comprobación |
+| --- | --- | --- |
+| D-07-01 | Reutilizar el PIM, el perfil AMQP y los dos TS de F04. Mantener el tipo persistido como routing key para filas antiguas. | El contrato canónico coincide con el original. Pasaron ambos órdenes de despliegue. |
+| D-07-02 | Congelar el oráculo contra las imágenes originales y probar con Auth real y dos sockets. | Se cotejaron la fila, el mensaje independiente de la cola observadora y la proyección autorizada, con rechazo y recuperación. |
+| D-07-03 | Conservar los conteos de intentos del ensayo ordinario. Añadir un control temporal equivalente en las dos versiones. | Con el barrido de 15 s ambas tuvieron dos intentos. Se mantuvo el intervalo ordinario en el código y en la prueba principal. |
+| D-07-04 | Cambiar únicamente el nombre lógico de la suscripción en una copia y construir las imágenes locales. | El broker mostró ambas colas derivadas y el productor conservó su contrato. Se retiraron los recursos de la copia. [Evidencia](evidencias/f07/README.md) |

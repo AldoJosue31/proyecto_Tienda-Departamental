@@ -7,6 +7,7 @@ import type { AuthenticatedUser } from "../common/authenticated-request";
 import type { InventoryRuntimeConfig, Role } from "../config/environment";
 import { DatabaseService } from "../database/database.service";
 import { InventoryOutboxService } from "../events/outbox.service";
+import { STOCK_CHANGED_TYPE, type StockChangedData } from "../generated/stock-event.generated";
 import { availableStock, isLowStock } from "../generated/stock-rules.generated";
 import {
   cleanOptionalText,
@@ -778,9 +779,9 @@ export class InventoryService {
       reorderPoint: stock.reorderPoint,
       lastUpdatedAt: stock.lastUpdatedAt,
       revision: stock.revision,
-    };
+    } satisfies StockChangedData;
     await this.outbox.enqueue(client, {
-      eventType: "inventory.stock.changed.v1",
+      eventType: STOCK_CHANGED_TYPE,
       correlationId,
       data,
     });

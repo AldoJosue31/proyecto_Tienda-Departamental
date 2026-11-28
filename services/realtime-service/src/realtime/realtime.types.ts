@@ -1,3 +1,5 @@
+import type { STOCK_BINDING } from "../generated/stock-binding.generated";
+
 export interface StockUpdatedEvent {
   eventId: string;
   occurredAt: string;
@@ -14,10 +16,10 @@ export interface StockUpdatedEvent {
 
 export interface RealtimeEventEnvelope {
   eventId: string;
-  eventType: "inventory.stock.changed.v1";
+  eventType: typeof STOCK_BINDING.routingKey;
   occurredAt: string;
   correlationId: string | null;
-  producer: "inventory-service";
+  producer: typeof STOCK_BINDING.producer;
   data: Record<string, unknown>;
 }
 

@@ -6,6 +6,7 @@ import { TokenService, type AccessTokenClaims } from "../auth/token.service";
 import { AuthStatusClient } from "../auth/auth-status.client";
 import { REALTIME_RUNTIME_CONFIG } from "../auth/token.service";
 import type { RealtimeRuntimeConfig } from "../config/environment";
+import { STOCK_BINDING } from "../generated/stock-binding.generated";
 import type { CourierLocationUpdatedEvent, StockUpdatedEvent } from "./realtime.types";
 
 const accessTokenCookie = "departamental_access";
@@ -90,8 +91,8 @@ export class RealtimeGateway implements OnGatewayConnection, OnGatewayDisconnect
   }
 
   broadcastStockUpdated(event: StockUpdatedEvent): void {
-    this.server.emit("stock.updated", event);
-    this.logger.debug("Published stock.updated to authenticated dashboard clients.");
+    this.server.emit(STOCK_BINDING.socketEvent, event);
+    this.logger.debug(`Published ${STOCK_BINDING.socketEvent} to authenticated dashboard clients.`);
   }
 
   broadcastCourierLocationUpdated(event: CourierLocationUpdatedEvent): void {

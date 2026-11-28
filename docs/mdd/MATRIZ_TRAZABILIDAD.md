@@ -13,7 +13,7 @@ Los RF, RN y RNF proceden de la [auditoría, §8](../../AUDITORIA_TECNICA.md#8-r
 
 ## Evidencia por incorporar
 
-Cada grupo queda **planificado**. Al ejecutar, vincular cada caso concreto con el ID de elemento PIM, elemento PSM, artefacto y consumidor, fixture, oráculo, SHA, comando, código de salida y referencia al resultado. Conservar la diferencia entre resultados históricos y ejecuciones realizadas para V0, candidato, prerrefactor o posrefactor. La evidencia transversal de equivalencia se registra en F08 y F12.
+Los grupos se definieron como plan en F02–03. Las secciones de consumo real registran sus ejecuciones en F05–07. Al ejecutar, vincular cada caso concreto con el ID de elemento PIM, elemento PSM, artefacto y consumidor, fixture, oráculo, SHA, comando, código de salida y referencia al resultado. Conservar la diferencia entre resultados históricos y ejecuciones realizadas para V0, candidato, prerrefactor o posrefactor. La evidencia transversal de equivalencia se registra en F08 y F12.
 
 ## Modelos de la Fase 02
 
@@ -82,13 +82,13 @@ Cada grupo apunta en el futuro a `docs/mdd/evidencias/fNN/<sha>/resultado.json`,
 
 ## Cadena ejecutable · Fase 04
 
-Los casos F04 acreditan esquemas, transformaciones, contratos estáticos y diferencias en las salidas. Los grupos T-M-* de M-01 y M-03 se ejecutaron en F05 y F06. La integración de M-05 conserva su estado planificado. [Catálogo ejecutable y reproducción](INFRAESTRUCTURA_MDD.md#modelos-y-transformaciones)
+Los casos F04 acreditan esquemas, transformaciones, contratos estáticos y diferencias en las salidas. Los grupos T-M-* de M-01 y M-03 se ejecutaron en F05 y F06. F07 completó la integración de M-05. [Catálogo ejecutable y reproducción](INFRAESTRUCTURA_MDD.md#modelos-y-transformaciones)
 
 | RF y UML | Trazas PIM → PSM | Emisión verificada | Evidencia F04 y consumo futuro |
 | --- | --- | --- | --- |
 | RF-14 · M-01 · RN-04 | [PP-T01–06](../../models/pim/M-01.json) → [`next`, `guards`, `effects`, `external`](../../models/psm/M-01.json) | [`allowedOperationalTransition`, `evaluateChangeStatus`](../../services/logistics-service/src/generated/pick-pack.generated.ts) | [Casos M-01](../../tests/mdd/M-01.test.ts) · F04-MUTACION-M-01. F05 conectó `changeStatus` y ejecutó T-M-01-01/02 tras caracterizar el 409. |
 | RF-10 · M-03 · RN-01/03 | [INV-01–07](../../models/pim/M-03.json) → [`columns`, `checks`, `functions`, `dtoBounds`, `storage`](../../models/psm/M-03.json) | [`availableStock`, `isLowStock`, límites de DTO](../../services/inventory-service/src/generated/stock-rules.generated.ts) | [Casos M-03](../../tests/mdd/M-03.test.ts) · F04-MUTACION-M-03. F06 conectó funciones y límites y ejecutó T-M-03-01/02. |
-| RF-13 · M-05 · RN-01/06 | [EVT-P01, EVT-B01–03, EVT-C01–03](../../models/pim/M-05.json) → [sobre, `publish`, `bindings`, `consume`, `socket`](../../models/psm/M-05.json) | [`StockChangedData` y constantes](../../services/inventory-service/src/generated/stock-event.generated.ts) · [`STOCK_BINDING`](../../services/realtime-service/src/generated/stock-binding.generated.ts) | [Casos M-05](../../tests/mdd/M-05.test.ts) · F04-MUTACION-M-05. F07 conectará el outbox, el consumidor y el gateway y ejecutará T-M-05-01/02. |
+| RF-13 · M-05 · RN-01/06 | [EVT-P01, EVT-B01–03, EVT-C01–03](../../models/pim/M-05.json) → [sobre, `publish`, `bindings`, `consume`, `socket`](../../models/psm/M-05.json) | [`StockChangedData` y constantes](../../services/inventory-service/src/generated/stock-event.generated.ts) · [`STOCK_BINDING`](../../services/realtime-service/src/generated/stock-binding.generated.ts) | [Casos M-05](../../tests/mdd/M-05.test.ts) · F04-MUTACION-M-05. F07 conectó ambos servicios y ejecutó T-M-05-01/02. |
 
 [Pruebas de la cadena](../../tests/mdd/pipeline.test.ts) · [Contratos TS](../../tests/mdd/contracts.ts) · [Resultados, hashes y deriva](evidencias/f04/37b47e363a2142b6eec9e88261beeec88fb6cf2a/resultado.json)
 
@@ -107,3 +107,11 @@ Los casos F04 acreditan esquemas, transformaciones, contratos estáticos y difer
 | RF-10 · RN-01 · [M-03](../../models/uml/clases/inventario.md) · INV-03/04 → [PIM](../../models/pim/M-03.json) → [PSM](../../models/psm/M-03.json) → [reglas generadas](../../services/inventory-service/src/generated/stock-rules.generated.ts) | `InventoryService.toStock` calcula disponible y `enqueueStockEvents` decide si encola bajo stock. `listLowStock` conserva el filtro SQL. | T-M-03-01. Matriz de siete filas. SQL, TypeScript, disponibilidad HTTP, listado y publicación coinciden en la política canónica. [Resultados](evidencias/f06/resultado.json) |
 | RF-10 · RN-01/03 · INV-01/02/05–07 | [DTO](../../services/inventory-service/src/inventory/inventory.dto.ts), [servicio](../../services/inventory-service/src/inventory/inventory.service.ts) y [restricciones PostgreSQL](../../services/inventory-service/migrations/001_inventory_schema.sql). | T-M-03-02. Casos reales de límites y errores, movimientos, umbrales, concurrencia, replay, expiración, cancelación deduplicada y revisión. [Oráculos y reproducción](evidencias/f06/README.md) |
 | RF-10 · INV-04 · F06-MUTACION-INV-04 | Mismo consumidor `enqueueStockEvents`, dos TS de M2T. | Con `available=5` y `reorderPoint=5` la revisión con `le` publicó bajo stock. En la copia con `lt` se confirmó solo el cambio de stock. El listado siguió incluyendo la igualdad por SQL. [Hashes y resultados](evidencias/f06/resultado.json) |
+
+## Consumo real · Fase 07
+
+| Requisito y traza | Adaptador real | Oráculo y evidencia |
+| --- | --- | --- |
+| RF-13 · EVT-P01/B01/B02/B03 · T-M-05-01 | StockChangedData y constantes → enqueueStockEvents y publish → binding de connect | Fila SQL, confirm, envelope, propiedades AMQP, ambas colas y rechazo de mensajes incompatibles. [Antes y después](evidencias/f07/comparacion.json) |
+| RF-13 · EVT-C01/C02/C03 · T-M-05-02 | consume y gateway → dos clientes Socket.IO → lectura de snapshot | Seis ACK, filtro de duplicados y revisión, dos rechazos a DLQ, autorización y reconexión. EVT-C03 se observó a nivel de cliente y snapshot HTTP. [Resultados](evidencias/f07/candidate.json) |
+| RF-13 · EVT-B02/B03 · F07-MUTACION | Nombre lógico → PSM y TS → declaraciones, bindings y consumidor efectivo | Solo cambian los nombres de las dos colas en el diferencial con el candidato. [Mutación](evidencias/f07/mutated.json) · [Cadena completa](PILOTO_M05_RABBITMQ_REALTIME.md) |

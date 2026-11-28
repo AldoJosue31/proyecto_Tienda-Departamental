@@ -1,0 +1,251 @@
+28-11-2026 · F07 · Extractos de salida, UTF-8. AREA y OUT denotan rutas temporales.
+Git inicial: d8083ea99e005fd6b3794c490c79014e027cd9b5, feature/mdd-fase-06-inventory, árbol limpio.
+git switch -c feature/mdd-fase-07-rabbitmq-realtime -> exit=0
+Docker 29.9.3, Compose v5.7.1, Node v25.0.0, npm 9.7.1.
+node scripts/setup-integration.mjs (cwd nuevo en TEMP) -> exit=0
+node isolation.mjs docker-antes.json -> exit=0; proyecto web: 24 contenedores, 11 volúmenes, 22 redes.
+
+stack.ps1 baseline build AREA (Dockerfiles de d8083ea)
+#17 naming to docker.io/library/mdd-f07-inventory:baseline 0.0s done
+#14 naming to docker.io/library/mdd-f07-realtime:baseline done
+exit=0
+
+stack.ps1 baseline up AREA
+exit=0
+
+npm --prefix services/inventory-service test
+Test Files  3 passed (3)
+Tests  13 passed (13)
+exit=0
+
+npm --prefix services/realtime-service test
+Test Files  4 passed (4)
+Tests  16 passed (16)
+exit=0
+
+node node_modules/vitest/vitest.mjs run tests/phase-seven-realtime.test.ts tests/phase-six-eventing.test.ts tests/physical-sales-contract.test.ts
+Test Files  3 passed (3)
+Tests  9 passed (9)
+exit=0
+
+node characterize.mjs AREA baseline OUT (diagnóstico previo a congelar el oráculo)
++   'x-queue-type': 'classic'
+exit=-1073740791
+
+node characterize.mjs AREA baseline baseline.json (antes de editar adaptadores)
+PASS topología, autorización, persistencia, reintento, contrato AMQP, proyección Socket.IO, filtros/DLQ y snapshot
+exit=0
+
+stack.ps1 baseline down AREA
+exit=0
+
+cinco comandos npm MDD
+npm run mdd:validate
+valid models/pim/M-01.json
+valid models/pim/M-03.json
+valid models/pim/M-05.json
+valid models/psm/M-01.json
+valid models/psm/M-03.json
+valid models/psm/M-05.json
+exit=0
+npm run mdd:transform
+unchanged models/psm/M-01.json
+unchanged models/psm/M-03.json
+unchanged models/psm/M-05.json
+exit=0
+npm run mdd:generate
+unchanged services/inventory-service/src/generated/stock-event.generated.ts
+unchanged services/inventory-service/src/generated/stock-rules.generated.ts
+unchanged services/logistics-service/src/generated/pick-pack.generated.ts
+unchanged services/realtime-service/src/generated/stock-binding.generated.ts
+exit=0
+npm run mdd:check
+ok models/psm/M-01.json sha256=9efcc6613e24f8059ff50b9e2496fb11f8157ba802cea9a7843c9b20836fbe1e
+ok models/psm/M-03.json sha256=4d9ca6668bdd369ee0723df401f14b4fbb0385b487a6aec1c39e34f61a2a85b5
+ok models/psm/M-05.json sha256=2e3cc52f2c5347eebb79dfcad14aad73d951bde839b2483093ebb35c7d72dfd0
+ok services/inventory-service/src/generated/stock-event.generated.ts sha256=803c9eababe464131d26787d3547376050f90e40ed2161bdde9dc85c7ce1959c
+ok services/inventory-service/src/generated/stock-rules.generated.ts sha256=db8327e1d285c22be898f197e807002a4dbe88bcc97cb25f6701e967147b6def
+ok services/logistics-service/src/generated/pick-pack.generated.ts sha256=eed285e7c3efcf75859414c8ad8c73a297c84e9fad9e411a546837a85894996f
+ok services/realtime-service/src/generated/stock-binding.generated.ts sha256=abf0270792434dab6c3f46dd32c6557b976394bbba01cc93e3780b3b487232d7
+exit=0
+npm run mdd:test
+Test Files  4 passed (4)
+Tests  89 passed (89)
+exit=0
+exit=0
+
+stack.ps1 candidate build AREA
+#17 naming to docker.io/library/mdd-f07-inventory:candidate
+#17 naming to docker.io/library/mdd-f07-inventory:candidate 0.0s done
+#14 naming to docker.io/library/mdd-f07-realtime:candidate done
+exit=0
+
+mismo comando de baseline-contracts sobre los adaptadores integrados, antes de migrar las referencias estáticas
+AssertionError: expected 'import { Inject, Injectable, Logger, …' to contain '"inventory.stock.changed.v1"'
+AssertionError: expected 'import { Inject, Injectable, Logger, …' to contain '"stock.updated"'
+AssertionError: expected 'import { Inject, Injectable } from "@…' to contain 'eventType: "inventory.stock.changed.v…'
+Test Files  2 failed | 1 passed (3)
+Tests  3 failed | 6 passed (9)
+exit=1
+
+comprobaciones del paquete Inventory
+npm --prefix services/inventory-service run test
+Test Files  3 passed (3)
+Tests  13 passed (13)
+exit=0
+npm --prefix services/inventory-service run lint
+exit=0
+npm --prefix services/inventory-service run typecheck
+exit=0
+npm --prefix services/inventory-service run build
+exit=0
+exit=0
+
+comprobaciones del paquete Realtime
+npm --prefix services/realtime-service run test
+Test Files  4 passed (4)
+Tests  16 passed (16)
+exit=0
+npm --prefix services/realtime-service run lint
+exit=0
+npm --prefix services/realtime-service run typecheck
+exit=0
+npm --prefix services/realtime-service run build
+exit=0
+exit=0
+
+mismo comando de baseline-contracts tras migrar las tres inspecciones estáticas
+Test Files  3 passed (3)
+Tests  9 passed (9)
+exit=0
+
+npm run mdd:test (incluye dos negativos nuevos y tsc)
+Test Files  4 passed (4)
+Tests  91 passed (91)
+exit=0
+
+node node_modules/eslint/bin/eslint.js tests/mdd/M-05.test.ts tests/phase-six-eventing.test.ts tests/phase-seven-realtime.test.ts
+exit=0
+
+npm --prefix services/logistics-service test -- test/pick-pack-characterization.test.ts
+Test Files  1 passed (1)
+Tests  17 passed (17)
+exit=0
+
+node mutate.mjs AREA mutation-hashes.json; stack.ps1 mutated build AREA
+valid models/pim/M-01.json
+valid models/pim/M-03.json
+valid models/pim/M-05.json
+valid models/psm/M-01.json
+valid models/psm/M-03.json
+valid models/psm/M-05.json
+unchanged models/psm/M-01.json
+unchanged models/psm/M-03.json
+written models/psm/M-05.json
+unchanged services/inventory-service/src/generated/stock-event.generated.ts
+unchanged services/inventory-service/src/generated/stock-rules.generated.ts
+unchanged services/logistics-service/src/generated/pick-pack.generated.ts
+written services/realtime-service/src/generated/stock-binding.generated.ts
+ok models/psm/M-01.json sha256=9efcc6613e24f8059ff50b9e2496fb11f8157ba802cea9a7843c9b20836fbe1e
+ok models/psm/M-03.json sha256=4d9ca6668bdd369ee0723df401f14b4fbb0385b487a6aec1c39e34f61a2a85b5
+ok models/psm/M-05.json sha256=299539a9dba811aecc72e8864b02f61fbbb8204d885a0c9f94fb9d143e01742e
+ok services/inventory-service/src/generated/stock-event.generated.ts sha256=803c9eababe464131d26787d3547376050f90e40ed2161bdde9dc85c7ce1959c
+ok services/inventory-service/src/generated/stock-rules.generated.ts sha256=db8327e1d285c22be898f197e807002a4dbe88bcc97cb25f6701e967147b6def
+ok services/logistics-service/src/generated/pick-pack.generated.ts sha256=eed285e7c3efcf75859414c8ad8c73a297c84e9fad9e411a546837a85894996f
+ok services/realtime-service/src/generated/stock-binding.generated.ts sha256=797ea207063eab296b46673ab210c22e5fe21f0c87a9389c2a48cc98a988b224
+#17 naming to docker.io/library/mdd-f07-inventory:mutated done
+#14 naming to docker.io/library/mdd-f07-realtime:mutated
+#14 naming to docker.io/library/mdd-f07-realtime:mutated done
+exit=0
+
+stack.ps1 STAGE up AREA; node characterize.mjs AREA STAGE STAGE.json; stack.ps1 STAGE down AREA (volúmenes nuevos)
+stack.ps1 candidate up
+up exit=0
+characterize.mjs candidate
+PASS topología, autorización, persistencia, reintento, contrato AMQP, proyección Socket.IO, filtros/DLQ y snapshot
+characterize exit=0
+down exit=0
+stack.ps1 oldProducer up
+up exit=0
+characterize.mjs oldProducer
+PASS topología, autorización, persistencia, reintento, contrato AMQP, proyección Socket.IO, filtros/DLQ y snapshot
+characterize exit=0
+down exit=0
+stack.ps1 oldReader up
+up exit=0
+characterize.mjs oldReader
+PASS topología, autorización, persistencia, reintento, contrato AMQP, proyección Socket.IO, filtros/DLQ y snapshot
+characterize exit=0
+down exit=0
+stack.ps1 mutated up
+up exit=0
+characterize.mjs mutated
+PASS topología, autorización, persistencia, reintento, contrato AMQP, proyección Socket.IO, filtros/DLQ y snapshot
+characterize exit=0
+down exit=0
+exit=0
+
+mismo ciclo, stack.ps1 STAGE up AREA -IntervalMs 15000; resultados STAGE-controlled.json
+stack.ps1 baseline up -IntervalMs 15000
+up exit=0
+characterize.mjs baseline (controlled)
+PASS topología, autorización, persistencia, reintento, contrato AMQP, proyección Socket.IO, filtros/DLQ y snapshot
+characterize exit=0
+[Nest] 1  - 11/28/2026, 12:25:04 PM    WARN [InventoryOutboxService] An Inventory outbox event will be retried.
+[Nest] 1  - 11/28/2026, 12:25:00 PM    WARN [InventoryStockConsumer] Realtime event consumer is reconnecting after RabbitMQ becomes available.
+[Nest] 1  - 11/28/2026, 12:25:01 PM    WARN [InventoryStockConsumer] Realtime event consumer is reconnecting after RabbitMQ becomes available.
+[Nest] 1  - 11/28/2026, 12:25:02 PM    WARN [InventoryStockConsumer] Realtime event consumer is reconnecting after RabbitMQ becomes available.
+[Nest] 1  - 11/28/2026, 12:25:03 PM    WARN [InventoryStockConsumer] Realtime event consumer is reconnecting after RabbitMQ becomes available.
+[Nest] 1  - 11/28/2026, 12:25:04 PM    WARN [InventoryStockConsumer] Realtime event consumer is reconnecting after RabbitMQ becomes available.
+[Nest] 1  - 11/28/2026, 12:25:05 PM    WARN [InventoryStockConsumer] Realtime event consumer is reconnecting after RabbitMQ becomes available.
+[Nest] 1  - 11/28/2026, 12:25:06 PM    WARN [InventoryStockConsumer] Realtime event consumer is reconnecting after RabbitMQ becomes available.
+[Nest] 1  - 11/28/2026, 12:25:07 PM    WARN [InventoryStockConsumer] Realtime event consumer is reconnecting after RabbitMQ becomes available.
+[Nest] 1  - 11/28/2026, 12:25:20 PM    WARN [InventoryStockConsumer] An invalid inventory event was sent to the Realtime DLQ.
+[Nest] 1  - 11/28/2026, 12:25:20 PM    WARN [InventoryStockConsumer] An invalid inventory event was sent to the Realtime DLQ.
+down exit=0
+stack.ps1 candidate up -IntervalMs 15000
+up exit=0
+characterize.mjs candidate (controlled)
+PASS topología, autorización, persistencia, reintento, contrato AMQP, proyección Socket.IO, filtros/DLQ y snapshot
+characterize exit=0
+[Nest] 1  - 11/28/2026, 12:25:57 PM    WARN [InventoryOutboxService] An Inventory outbox event will be retried.
+[Nest] 1  - 11/28/2026, 12:25:52 PM    WARN [InventoryStockConsumer] Realtime event consumer is reconnecting after RabbitMQ becomes available.
+[Nest] 1  - 11/28/2026, 12:25:53 PM    WARN [InventoryStockConsumer] Realtime event consumer is reconnecting after RabbitMQ becomes available.
+[Nest] 1  - 11/28/2026, 12:25:54 PM    WARN [InventoryStockConsumer] Realtime event consumer is reconnecting after RabbitMQ becomes available.
+[Nest] 1  - 11/28/2026, 12:25:55 PM    WARN [InventoryStockConsumer] Realtime event consumer is reconnecting after RabbitMQ becomes available.
+[Nest] 1  - 11/28/2026, 12:25:56 PM    WARN [InventoryStockConsumer] Realtime event consumer is reconnecting after RabbitMQ becomes available.
+[Nest] 1  - 11/28/2026, 12:25:57 PM    WARN [InventoryStockConsumer] Realtime event consumer is reconnecting after RabbitMQ becomes available.
+[Nest] 1  - 11/28/2026, 12:25:58 PM    WARN [InventoryStockConsumer] Realtime event consumer is reconnecting after RabbitMQ becomes available.
+[Nest] 1  - 11/28/2026, 12:25:59 PM    WARN [InventoryStockConsumer] Realtime event consumer is reconnecting after RabbitMQ becomes available.
+[Nest] 1  - 11/28/2026, 12:26:13 PM    WARN [InventoryStockConsumer] An invalid inventory event was sent to the Realtime DLQ.
+[Nest] 1  - 11/28/2026, 12:26:13 PM    WARN [InventoryStockConsumer] An invalid inventory event was sent to the Realtime DLQ.
+down exit=0
+exit=0
+
+node compare.mjs
+exit=0
+
+node isolation.mjs docker-despues.json docker-antes.json
+web 24 11 22 huella Inventory 6d1378386e709ca054d77bb515c95c710e4ef11145ced942d2aac7ab47615e52
+exit=0
+
+docker image rm de las seis etiquetas temporales verificadas contra los IDs observados
+Untagged: mdd-f07-inventory:baseline
+Untagged: mdd-f07-realtime:baseline
+Untagged: mdd-f07-inventory:candidate
+Untagged: mdd-f07-realtime:candidate
+Untagged: mdd-f07-inventory:mutated
+Untagged: mdd-f07-realtime:mutated
+exit=0
+
+npm run mdd:check (tras retirar la copia y las etiquetas)
+ok models/psm/M-01.json sha256=9efcc6613e24f8059ff50b9e2496fb11f8157ba802cea9a7843c9b20836fbe1e
+ok models/psm/M-03.json sha256=4d9ca6668bdd369ee0723df401f14b4fbb0385b487a6aec1c39e34f61a2a85b5
+ok models/psm/M-05.json sha256=2e3cc52f2c5347eebb79dfcad14aad73d951bde839b2483093ebb35c7d72dfd0
+ok services/inventory-service/src/generated/stock-event.generated.ts sha256=803c9eababe464131d26787d3547376050f90e40ed2161bdde9dc85c7ce1959c
+ok services/inventory-service/src/generated/stock-rules.generated.ts sha256=db8327e1d285c22be898f197e807002a4dbe88bcc97cb25f6701e967147b6def
+ok services/logistics-service/src/generated/pick-pack.generated.ts sha256=eed285e7c3efcf75859414c8ad8c73a297c84e9fad9e411a546837a85894996f
+ok services/realtime-service/src/generated/stock-binding.generated.ts sha256=abf0270792434dab6c3f46dd32c6557b976394bbba01cc93e3780b3b487232d7
+exit=0
+
+Limpieza local verificada por manifiesto. Se retiraron los archivos de la copia y .env.integration; Test-Path del directorio temporal devolvió False.

@@ -1,0 +1,393 @@
+{
+  "containers": [
+    {
+      "id": "845c21ede7980b2c6d772112db720cd84106c770c5e3e03abfac039cf5cde739",
+      "name": "/web-analytics-postgres-1",
+      "running": true,
+      "started": "2026-11-28T04:57:24.938771614Z",
+      "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "mounts": [
+        "8069185130cfb08bcec405e77e48fcecc43528b2f5f14b20c4b188ab1f62e2a8"
+      ],
+      "networks": [
+        "bc720356aa25e98c31ba917ee9ab34d4721a0adc062375ce3f20d6f8216a895b"
+      ]
+    },
+    {
+      "id": "f04194bf8a97c23142044c64c180b2ee0452e36c4f57f468d61022c9ef82791e",
+      "name": "/web-aplicacion-web-1",
+      "running": true,
+      "started": "2026-11-28T04:58:03.051179621Z",
+      "image": "sha256:3668ebe7d2c2d9749b3dbd1e5f5a1d1a25871f23b9581b91f46a66588051760a",
+      "mounts": [],
+      "networks": [
+        "40e4aad38157faba7b8dfa5aed37aa867cc52689c62fd9e008efe7d70afef506"
+      ]
+    },
+    {
+      "id": "4eef08cd9acd3341fa79eed1e2f2db61726534374dd5222924c58079ee0f1c3c",
+      "name": "/web-auth-postgres-1",
+      "running": true,
+      "started": "2026-11-28T04:57:25.407701225Z",
+      "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "mounts": [
+        "7c78caf393329b04a35c1fd811e1cacc1263127ac04e3c3747434bbd7f1ef7b9"
+      ],
+      "networks": [
+        "5e2d6565cb974b50c1e82403ee9a1f56d0378e5891e8a57bf12f8b580b462521"
+      ]
+    },
+    {
+      "id": "23aad0c2cb1371ee8aa5a0498b9de5a32317cf6e0c86cd332a21663058267826",
+      "name": "/web-catalog-postgres-1",
+      "running": true,
+      "started": "2026-11-28T04:57:26.579935548Z",
+      "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "mounts": [
+        "82cb34adea797c2f86ee8c9bcf88c7fd5d925835b40d5a2d629137b65cd8b9bd"
+      ],
+      "networks": [
+        "72d7bbe1a495cfd6df6a8ee54a5743270b545cbbf6ceac5c2b026b560359425c"
+      ]
+    },
+    {
+      "id": "dd17905fb40606e9eaeb8ad365472fa2666011826e89e0a6f5cd3a798d936fb6",
+      "name": "/web-catalog-redis-1",
+      "running": true,
+      "started": "2026-11-28T04:57:28.006146276Z",
+      "image": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+      "mounts": [
+        "63b3a16249f60c3a343588ab9fc3238594db1ec12bad3631e675cbc7b83bd56f"
+      ],
+      "networks": [
+        "72d7bbe1a495cfd6df6a8ee54a5743270b545cbbf6ceac5c2b026b560359425c"
+      ]
+    },
+    {
+      "id": "c83044abd24654703af135562458f115859844acb390c4c9bb7ec74a07ae4195",
+      "name": "/web-crm-postgres-1",
+      "running": true,
+      "started": "2026-11-28T04:57:25.948287235Z",
+      "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "mounts": [
+        "82fd5a4f10d7ca4ce5ce464dd49a4c4aeddddc1f08af51490126f90a5c8091df"
+      ],
+      "networks": [
+        "c3735af832d3a0147eb5f9f5c0f5778127b561f1253cd229f834e5b86a9b7ad5"
+      ]
+    },
+    {
+      "id": "af2d0c67bc9f9c6caabff68d11e04c85ce103abe634ef1af2b1e61a32462ccc5",
+      "name": "/web-inventory-postgres-1",
+      "running": true,
+      "started": "2026-11-28T04:57:27.21019116Z",
+      "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "mounts": [
+        "5ed5efd2842a171698a3882747332487e38b9903f5fa9b95895422d85ba2a817"
+      ],
+      "networks": [
+        "5fbba26a7371926f980858aec490ecaf2ca1fa7ebd934bafd2f3da8b6db49c64"
+      ]
+    },
+    {
+      "id": "2ef2115c4a7ec68fc345fa92fc3dec656984913bc56c7ab97f2599a6b1a4d921",
+      "name": "/web-logistics-postgres-1",
+      "running": true,
+      "started": "2026-11-28T04:57:29.684139309Z",
+      "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "mounts": [
+        "ae849de1107ad6671f22fccba850bf29946f0ee54d72a5ebe75b24a141b014c0"
+      ],
+      "networks": [
+        "ee0d74e2b53e0b0b2708e79ae4c1e4c7684fdeb82133d9d50fb8c24cf26d4a92"
+      ]
+    },
+    {
+      "id": "9f3236391535a00503a9ae70bdc55a9d72a902783577eba90d70ad2461af790d",
+      "name": "/web-notification-postgres-1",
+      "running": true,
+      "started": "2026-11-28T04:57:28.790765191Z",
+      "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "mounts": [
+        "3f7e9bdaa26876b4f21716c91a54a0529936664659e0462191aae620e5104c3e"
+      ],
+      "networks": [
+        "3d858bef94e381c3aa5aa225b8887182c5c87713819a2ed859040d71f1d84aa7"
+      ]
+    },
+    {
+      "id": "1a85d00e82eef613f44794dbc80af63e79da40b7966d76473bd5c0b2f622f83b",
+      "name": "/web-orders-postgres-1",
+      "running": true,
+      "started": "2026-11-28T04:57:30.488426024Z",
+      "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "mounts": [
+        "265dc90c64f2a3229d24f860bf0a26cee8275de5696f51a0381bb439da73ca63"
+      ],
+      "networks": [
+        "e279c87168102dafaf769ea66a3995855e61f5a1a7951a71ed9a3fe4886e5bbd"
+      ]
+    },
+    {
+      "id": "c75e56d66f47a8027a42095ce4f00584b086781930b64d59f9ecc00fe03cab66",
+      "name": "/web-pasarela-api-1",
+      "running": true,
+      "started": "2026-11-28T04:57:56.666712298Z",
+      "image": "sha256:3e281b352f620e61d47d75f5979ac7e165a5cc61b8df3585c56fe7ecf1c2cd68",
+      "mounts": [],
+      "networks": [
+        "02c65378d3a005540ac9e724a7fa8278520bc5f4059a19d85426be10962a3b65",
+        "1ce34b0e94db296f3d1f3628b0c98168397d412366f81c3d3192a3b087bbb865",
+        "40e4aad38157faba7b8dfa5aed37aa867cc52689c62fd9e008efe7d70afef506",
+        "47a35bfb7575a1932dbf69931dadd394281435e37df28c175c70850019650e2f",
+        "8a0acd8252dc7a0eef9403f65e472edf5bf322b5ab1d9a110ac106df416c704d",
+        "a01a6dd08f18aa248692041da85ac94d3970da7d8383dedc939d1dc9d337d7a7",
+        "ce7d2fd865b6673e0a9aa07048b84d867df95e4fdfea76d46308c2681a483cc2",
+        "d29470b68cc922ac7887cc8de5f3368b9454d9bf4637e0ee7b465c210f520a58",
+        "e9f762b9a5ecdc98602554104f815ddd86960f6c502f729264cb270e10b78389",
+        "f1276afff3a8de6e503b66582a18d0ebc3c8362da0f4007195fab5bf69fbb18a"
+      ]
+    },
+    {
+      "id": "e7d4d0fbcbb76177a06f57327d7efe72ce2a5637a3375808c1066b871160e757",
+      "name": "/web-pricing-postgres-1",
+      "running": true,
+      "started": "2026-11-28T04:57:23.851299571Z",
+      "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "mounts": [
+        "75b5dcd3bbffac8b298a8e7ff3974c43e62952865ea5d6a0f3f4420e3e81544c"
+      ],
+      "networks": [
+        "f2a0177ced3969086c48df98fcfc98298fe9d6ff939bfcd74c109e8b1c0265c3"
+      ]
+    },
+    {
+      "id": "494bcbe96d74ba7b9f2724a9db0a06d816b7e28ed696c0ca3220e9a0919d8031",
+      "name": "/web-rabbitmq-1",
+      "running": true,
+      "started": "2026-11-28T04:57:23.223860746Z",
+      "image": "sha256:675e71f68c51d4b6c6f43272a0eb102202af3d80d0e8feb0589cdbe1a13178b9",
+      "mounts": [
+        "a959af7c0b1471a90826323d440198d95b0bc98c43daf8f7b86fed3cc8dc4ff9"
+      ],
+      "networks": [
+        "80c0255d93d258ce3a587b2cb6cf8de5d891ffeeb2ee3ed163a0a3aa03da0d59"
+      ]
+    },
+    {
+      "id": "6847bba41bc92ccdb6e3d73ca8f07d71735dd5f75c4b1913572a1f1916844967",
+      "name": "/web-servicio-analitica-1",
+      "running": true,
+      "started": "2026-11-28T04:57:41.258249303Z",
+      "image": "sha256:5bcb45e92188a404297b4f8f1bde4ed8916c1934107a77abe42c7e6257bed3ec",
+      "mounts": [],
+      "networks": [
+        "02c65378d3a005540ac9e724a7fa8278520bc5f4059a19d85426be10962a3b65",
+        "47a35bfb7575a1932dbf69931dadd394281435e37df28c175c70850019650e2f",
+        "80c0255d93d258ce3a587b2cb6cf8de5d891ffeeb2ee3ed163a0a3aa03da0d59",
+        "bc720356aa25e98c31ba917ee9ab34d4721a0adc062375ce3f20d6f8216a895b",
+        "ce7d2fd865b6673e0a9aa07048b84d867df95e4fdfea76d46308c2681a483cc2",
+        "d29470b68cc922ac7887cc8de5f3368b9454d9bf4637e0ee7b465c210f520a58",
+        "f1276afff3a8de6e503b66582a18d0ebc3c8362da0f4007195fab5bf69fbb18a"
+      ]
+    },
+    {
+      "id": "5fe0b6f137f1d2f19c21de2ae70db7b4b5618ae77c483cd0b5948fea703de4b2",
+      "name": "/web-servicio-autenticacion-1",
+      "running": true,
+      "started": "2026-11-28T04:57:42.490904623Z",
+      "image": "sha256:a3f76c38f275c70a8a7c93bc293f51ca543f8ffd1e860cf3621b0f6a64b0499e",
+      "mounts": [],
+      "networks": [
+        "47a35bfb7575a1932dbf69931dadd394281435e37df28c175c70850019650e2f",
+        "5e2d6565cb974b50c1e82403ee9a1f56d0378e5891e8a57bf12f8b580b462521",
+        "80c0255d93d258ce3a587b2cb6cf8de5d891ffeeb2ee3ed163a0a3aa03da0d59"
+      ]
+    },
+    {
+      "id": "a5f7767a920f03ab1c676523459391418b1ad3dae25f3f732212922a7e406aad",
+      "name": "/web-servicio-catalogo-1",
+      "running": true,
+      "started": "2026-11-28T04:57:43.632247142Z",
+      "image": "sha256:17780e5091d34775786915ab06a0270102affd570243bcbc3abe7a7fcf3b92dd",
+      "mounts": [],
+      "networks": [
+        "47a35bfb7575a1932dbf69931dadd394281435e37df28c175c70850019650e2f",
+        "72d7bbe1a495cfd6df6a8ee54a5743270b545cbbf6ceac5c2b026b560359425c",
+        "f1276afff3a8de6e503b66582a18d0ebc3c8362da0f4007195fab5bf69fbb18a"
+      ]
+    },
+    {
+      "id": "fbc15a25cc9b0b2f562fd2a1411c169f1e0859b0ca662b46e127f0dbee350c52",
+      "name": "/web-servicio-clientes-1",
+      "running": true,
+      "started": "2026-11-28T04:57:42.957103131Z",
+      "image": "sha256:31c96a6f4e9759971e1e776813c0c793bb1e2faa611605e64e87a9d5e458038e",
+      "mounts": [],
+      "networks": [
+        "02c65378d3a005540ac9e724a7fa8278520bc5f4059a19d85426be10962a3b65",
+        "47a35bfb7575a1932dbf69931dadd394281435e37df28c175c70850019650e2f",
+        "80c0255d93d258ce3a587b2cb6cf8de5d891ffeeb2ee3ed163a0a3aa03da0d59",
+        "8a0acd8252dc7a0eef9403f65e472edf5bf322b5ab1d9a110ac106df416c704d",
+        "c3735af832d3a0147eb5f9f5c0f5778127b561f1253cd229f834e5b86a9b7ad5",
+        "e9f762b9a5ecdc98602554104f815ddd86960f6c502f729264cb270e10b78389"
+      ]
+    },
+    {
+      "id": "114bea9db8f3c43d7577e61b4b1e9d8259997915fff32d9b2e57b6fbab47d8db",
+      "name": "/web-servicio-inventario-1",
+      "running": true,
+      "started": "2026-11-28T04:57:44.12201275Z",
+      "image": "sha256:d77860a09d9fc7d7a01c42086d3e936b1bbff42b02b7ced5e986929ec33dcfb2",
+      "mounts": [],
+      "networks": [
+        "47a35bfb7575a1932dbf69931dadd394281435e37df28c175c70850019650e2f",
+        "5fbba26a7371926f980858aec490ecaf2ca1fa7ebd934bafd2f3da8b6db49c64",
+        "80c0255d93d258ce3a587b2cb6cf8de5d891ffeeb2ee3ed163a0a3aa03da0d59",
+        "ce7d2fd865b6673e0a9aa07048b84d867df95e4fdfea76d46308c2681a483cc2"
+      ]
+    },
+    {
+      "id": "03e58cb9cad76dee1b4f087e5d25a5dc73b46c7cae27afc3440200e0afcce5ea",
+      "name": "/web-servicio-logistica-1",
+      "running": true,
+      "started": "2026-11-28T04:57:45.900517379Z",
+      "image": "sha256:45ee1ac7b48b4907d7ecbcd29696471eb04f645eb4d99976851dd5b001df9d56",
+      "mounts": [],
+      "networks": [
+        "47a35bfb7575a1932dbf69931dadd394281435e37df28c175c70850019650e2f",
+        "80c0255d93d258ce3a587b2cb6cf8de5d891ffeeb2ee3ed163a0a3aa03da0d59",
+        "a01a6dd08f18aa248692041da85ac94d3970da7d8383dedc939d1dc9d337d7a7",
+        "ee0d74e2b53e0b0b2708e79ae4c1e4c7684fdeb82133d9d50fb8c24cf26d4a92"
+      ]
+    },
+    {
+      "id": "d73f56aeedab4db88e59de576ef98bf118ae174300147be951fbdd11f81fbc9b",
+      "name": "/web-servicio-notificaciones-1",
+      "running": true,
+      "started": "2026-11-28T04:57:48.512096922Z",
+      "image": "sha256:fea703102111e1530c567bc0e02a573a0fba68af8cbb5da6e798ccdb6fca968f",
+      "mounts": [],
+      "networks": [
+        "3d858bef94e381c3aa5aa225b8887182c5c87713819a2ed859040d71f1d84aa7",
+        "3ef2e38aebbcd96a17d67da517cb525d28cc745e2519a4134ee177ad2240e685",
+        "47a35bfb7575a1932dbf69931dadd394281435e37df28c175c70850019650e2f",
+        "80c0255d93d258ce3a587b2cb6cf8de5d891ffeeb2ee3ed163a0a3aa03da0d59",
+        "a4d6ec498409123e805a97f32f05110db730f733db2d6b55b2302718ecae5ad8"
+      ]
+    },
+    {
+      "id": "3c5c8d933c42e34c794bab1e9611a06eff7b78a4befe33a57ede8efd1cc31645",
+      "name": "/web-servicio-pedidos-1",
+      "running": true,
+      "started": "2026-11-28T04:57:50.205628356Z",
+      "image": "sha256:e3bd9e085d84f19a69f2b261e5cdb27e843698958c096e47f9627d268f115ebf",
+      "mounts": [],
+      "networks": [
+        "02c65378d3a005540ac9e724a7fa8278520bc5f4059a19d85426be10962a3b65",
+        "47a35bfb7575a1932dbf69931dadd394281435e37df28c175c70850019650e2f",
+        "80c0255d93d258ce3a587b2cb6cf8de5d891ffeeb2ee3ed163a0a3aa03da0d59",
+        "8a0acd8252dc7a0eef9403f65e472edf5bf322b5ab1d9a110ac106df416c704d",
+        "a01a6dd08f18aa248692041da85ac94d3970da7d8383dedc939d1dc9d337d7a7",
+        "ce7d2fd865b6673e0a9aa07048b84d867df95e4fdfea76d46308c2681a483cc2",
+        "e279c87168102dafaf769ea66a3995855e61f5a1a7951a71ed9a3fe4886e5bbd",
+        "f1276afff3a8de6e503b66582a18d0ebc3c8362da0f4007195fab5bf69fbb18a"
+      ]
+    },
+    {
+      "id": "c08cda39641f37fbd993a1da5738dc4f8b6ff0691cf407ce9fbc0056632f3f5e",
+      "name": "/web-servicio-precios-1",
+      "running": true,
+      "started": "2026-11-28T04:57:39.818662496Z",
+      "image": "sha256:b4540c180ca0c9c53f8ff5ac21945f725f782978a9706d097022c47499361833",
+      "mounts": [],
+      "networks": [
+        "02c65378d3a005540ac9e724a7fa8278520bc5f4059a19d85426be10962a3b65",
+        "47a35bfb7575a1932dbf69931dadd394281435e37df28c175c70850019650e2f",
+        "80c0255d93d258ce3a587b2cb6cf8de5d891ffeeb2ee3ed163a0a3aa03da0d59",
+        "8a0acd8252dc7a0eef9403f65e472edf5bf322b5ab1d9a110ac106df416c704d",
+        "f1276afff3a8de6e503b66582a18d0ebc3c8362da0f4007195fab5bf69fbb18a",
+        "f2a0177ced3969086c48df98fcfc98298fe9d6ff939bfcd74c109e8b1c0265c3"
+      ]
+    },
+    {
+      "id": "f0fad703d362c3c380978cfe006a35360bb63f1540a25eb3a7f2f5d355152458",
+      "name": "/web-servicio-tiempo-real-1",
+      "running": true,
+      "started": "2026-11-28T04:57:33.941035377Z",
+      "image": "sha256:19c482c6060857275d1d2d9faecef69a1d3515c99b9049606e1d6d825ee92358",
+      "mounts": [],
+      "networks": [
+        "1ce34b0e94db296f3d1f3628b0c98168397d412366f81c3d3192a3b087bbb865",
+        "47a35bfb7575a1932dbf69931dadd394281435e37df28c175c70850019650e2f",
+        "80c0255d93d258ce3a587b2cb6cf8de5d891ffeeb2ee3ed163a0a3aa03da0d59"
+      ]
+    },
+    {
+      "id": "1a6f4b164849e7d44a0b3b967828dc006162031011614c530b31a7eb47b020b2",
+      "name": "/web-smtp-capture-1",
+      "running": true,
+      "started": "2026-11-28T04:57:24.527583098Z",
+      "image": "sha256:b1f1be18af530d939a11ee8820b379e0c88eeec204d904bfad68862adced3a5a",
+      "mounts": [],
+      "networks": [
+        "3ef2e38aebbcd96a17d67da517cb525d28cc745e2519a4134ee177ad2240e685"
+      ]
+    }
+  ],
+  "networks": [
+    "02c65378d3a005540ac9e724a7fa8278520bc5f4059a19d85426be10962a3b65 web_orders-internal",
+    "1ce34b0e94db296f3d1f3628b0c98168397d412366f81c3d3192a3b087bbb865 web_realtime-internal",
+    "3d858bef94e381c3aa5aa225b8887182c5c87713819a2ed859040d71f1d84aa7 web_notification-data",
+    "3ef2e38aebbcd96a17d67da517cb525d28cc745e2519a4134ee177ad2240e685 web_notification-egress",
+    "40e4aad38157faba7b8dfa5aed37aa867cc52689c62fd9e008efe7d70afef506 web_edge",
+    "47a35bfb7575a1932dbf69931dadd394281435e37df28c175c70850019650e2f web_auth-internal",
+    "5e2d6565cb974b50c1e82403ee9a1f56d0378e5891e8a57bf12f8b580b462521 web_auth-data",
+    "5fbba26a7371926f980858aec490ecaf2ca1fa7ebd934bafd2f3da8b6db49c64 web_inventory-data",
+    "72d7bbe1a495cfd6df6a8ee54a5743270b545cbbf6ceac5c2b026b560359425c web_catalog-data",
+    "80c0255d93d258ce3a587b2cb6cf8de5d891ffeeb2ee3ed163a0a3aa03da0d59 web_events-internal",
+    "8a0acd8252dc7a0eef9403f65e472edf5bf322b5ab1d9a110ac106df416c704d web_pricing-internal",
+    "a01a6dd08f18aa248692041da85ac94d3970da7d8383dedc939d1dc9d337d7a7 web_logistics-internal",
+    "a4d6ec498409123e805a97f32f05110db730f733db2d6b55b2302718ecae5ad8 web_notification-internal",
+    "bc720356aa25e98c31ba917ee9ab34d4721a0adc062375ce3f20d6f8216a895b web_analytics-data",
+    "c3735af832d3a0147eb5f9f5c0f5778127b561f1253cd229f834e5b86a9b7ad5 web_crm-data",
+    "ce7d2fd865b6673e0a9aa07048b84d867df95e4fdfea76d46308c2681a483cc2 web_inventory-internal",
+    "d29470b68cc922ac7887cc8de5f3368b9454d9bf4637e0ee7b465c210f520a58 web_analytics-internal",
+    "e279c87168102dafaf769ea66a3995855e61f5a1a7951a71ed9a3fe4886e5bbd web_orders-data",
+    "e9f762b9a5ecdc98602554104f815ddd86960f6c502f729264cb270e10b78389 web_crm-internal",
+    "ee0d74e2b53e0b0b2708e79ae4c1e4c7684fdeb82133d9d50fb8c24cf26d4a92 web_logistics-data",
+    "f1276afff3a8de6e503b66582a18d0ebc3c8362da0f4007195fab5bf69fbb18a web_catalog-internal",
+    "f2a0177ced3969086c48df98fcfc98298fe9d6ff939bfcd74c109e8b1c0265c3 web_pricing-data"
+  ],
+  "volumes": [
+    "web_analytics_postgres_data",
+    "web_auth_postgres_data",
+    "web_catalog_postgres_data",
+    "web_catalog_redis_data",
+    "web_crm_postgres_data",
+    "web_inventory_postgres_data",
+    "web_logistics_postgres_data",
+    "web_notification_postgres_data",
+    "web_orders_postgres_data",
+    "web_pricing_postgres_data",
+    "web_rabbitmq_data"
+  ],
+  "inventoryDigest": "6d1378386e709ca054d77bb515c95c710e4ef11145ced942d2aac7ab47615e52",
+  "tables": [
+    "inventory_audit_log",
+    "inventory_branches",
+    "inventory_movements",
+    "inventory_outbox_events",
+    "inventory_processed_events",
+    "inventory_reservation_operations",
+    "inventory_reservations",
+    "inventory_schema_migrations",
+    "inventory_stock",
+    "inventory_variant_snapshots"
+  ],
+  "temporary": [
+    [],
+    [],
+    []
+  ]
+}

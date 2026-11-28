@@ -39,6 +39,8 @@ describe("M-05 · publicación de Inventory y binding Realtime", () => {
     ["DLX omitido", { ...psm, queues: [{ ...psm.queues[0], dlx: undefined }, psm.queues[1]] }, /\/queues\/0\/dlx/],
     ["DLX de otra cola", { ...psm, queues: [{ ...psm.queues[0], dlx: "invalid.dlx" }, psm.queues[1]] }, /\/queues\/0\/dlx \[exchange_ref\]/],
     ["sufijo ajeno a la versión", { ...psm, version: 2 }, /\/wireType \[version_suffix\]/],
+    ["publicador con otra clave", { ...psm, publish: { ...psm.publish, key: "inventory.stock.changed.v2" } }, /\/publish\/key \[routing_key\]/],
+    ["lector con otra clave", { ...psm, bindings: [[...psm.bindings[0].slice(0, -1), "inventory.stock.changed.v2"], psm.bindings[1]] }, /\/bindings\/0\/4 \[routing_key\]/],
     ["binding con comodín", { ...psm, bindings: [psm.bindings[0], [...psm.bindings[1].slice(0, -1), "inventory.*"]] }, /\/bindings\/1\/4/],
     ["clave de DLQ distinta", { ...psm, bindings: [psm.bindings[0], [...psm.bindings[1].slice(0, -1), "inventory.stock.changed.v2"]] }, /\/bindings\/1\/4 \[routing_key\]/],
     ["referencia de cola inexistente", { ...psm, bindings: [[...psm.bindings[0].slice(0, 2), "realtime.other.v1", ...psm.bindings[0].slice(3)], psm.bindings[1]] }, /\/bindings\/0\/2 \[queue_ref\]/],

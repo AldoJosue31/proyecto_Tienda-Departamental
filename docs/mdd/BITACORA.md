@@ -121,3 +121,11 @@ La comparación se limita al piloto y a los recorridos ejecutados. F06 empieza p
 | `mdd:check` final y cierre de Compose | Código 0. Se retiraron los cinco contenedores, tres volúmenes, seis redes y etiquetas temporales de F06. La verificación conservó los 24 contenedores, 11 volúmenes y 22 redes del proyecto principal. |
 
 No se observó una incidencia funcional preexistente en los escenarios ejecutados. La comparación se limita a M-03 y conserva los pendientes transversales. [Comandos y códigos de salida](evidencias/f06/logs/verificaciones.log) · [Resultados](evidencias/f06/resultado.json)
+
+## Ejecución MDD-07-01
+
+28 de noviembre de 2026, Ciudad de México. Agente principal, desde `d8083ea`, con árbol limpio. [Encargo](PROMPTS.md#p-mdd-07--inventory-rabbitmq-y-realtime)
+
+Se ejecutó la caracterización en las imágenes F06 antes de integrar M-05. Se conectaron los cinco adaptadores y se repitió el mismo oráculo contra imágenes F07 y dos pares mixtos. Se conservaron los tres fallos de inspección estática y se actualizaron sus referencias a los contratos. Inventory obtuvo 13/13 y Realtime 16/16 antes y después. MDD pasó de 89 pruebas existentes a 91 aprobadas. Lint, tipos y compilaciones independientes aprobaron.
+
+La variación de tres a dos intentos con el barrido de 1 s quedó registrada. Con el control de 15 s ambas versiones publicaron al segundo intento y el diferencial quedó vacío. La mutación cambió las dos colas en el broker y llegó a los dos sockets. Se retiraron los recursos temporales, las seis etiquetas y la copia con secretos sintéticos. El inventario Docker principal y la huella SQL de Inventory coincidieron con la toma inicial. [Informe](PILOTO_M05_RABBITMQ_REALTIME.md) · [Comandos y códigos](evidencias/f07/verificaciones.log)

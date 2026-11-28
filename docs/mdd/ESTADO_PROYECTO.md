@@ -2,7 +2,9 @@
 
 **Actualización** 28 de noviembre de 2026, Ciudad de México.
 
-**Fases 00–06 cerradas. Fases 07–15 pendientes.** F06 integró M-03 en Inventory y verificó la [paridad SQL y funcional](PILOTO_M03_INVENTORY.md).
+**Fases 00–07 cerradas. Fases 08–15 pendientes.** F07 integró RF-13 y verificó el [recorrido hasta Socket.IO](PILOTO_M05_RABBITMQ_REALTIME.md).
+
+**Rama de Fase 07** `feature/mdd-fase-07-rabbitmq-realtime`, desde `d8083ea`.
 
 **Rama de Fase 06** `feature/mdd-fase-06-inventory`, desde el punto de control local de F05 `e5b6e2b`.
 
@@ -32,7 +34,7 @@ Identidad comprobada en Fase 00 y cotejada contra los 829 blobs de la copia exac
 | --- | --- | --- | --- |
 | M-01 · Pick & Pack en Logistics | RF-14 | 05 | Política generada conectada en `ShipmentsService.changeStatus`. Paridad de los escenarios dirigidos y mutación HTTP verificadas en F05. |
 | M-03 · Estructura de Inventory | RF-10 | 06 | Cálculo, predicado y límites generados integrados en Inventory. Matriz SQL, escenarios reales y mutación verificados en F06. |
-| M-05 · Inventory → RabbitMQ → Realtime | RF-13 | 07 | PIM, PSM, contrato y binding generados verificados en F04. Integración y entrega real pendientes. |
+| M-05 · Inventory → RabbitMQ → Realtime | RF-13 | 07 | Contrato y binding en los adaptadores reales. Entrega, DLQ, despliegues mixtos y mutación verificados en F07. |
 
 Fase 01 estableció la [línea base de regresión](evidencias/v0/README.md) con 364/364 pruebas web y de servicios, lint, tipos, compilación y seis validaciones Compose. El gate aislado aprobó 14/14 pasos, incluidos 15 casos de Playwright y 30 minutos de estabilidad con 1,080 solicitudes y cero errores. Son resultados registrados en Fase 01, separados de la [auditoría histórica](../../AUDITORIA_TECNICA.md#11-resultados-de-verificaciones-ejecutadas).
 
@@ -44,7 +46,7 @@ F05 confirmó `SHIPMENT_VERSION_CONFLICT` por una versión anterior a la asignac
 
 F06 aprobó 13/13 pruebas de Inventory y 7/7 casos reales antes y después. La matriz diferencial SQL y TypeScript coincidió en sus siete filas. La mutación temporal de INV-04 cambió el evento de bajo stock observado en el outbox real. [Expediente F06](evidencias/f06/README.md)
 
-F07 queda pendiente de autorización para integrar M-05. La [ventana de concurrencia del tablero de Pick & Pack](evidencias/f05/DIAGNOSTICO_HTTP_409.md#clasificación-y-puerta-de-integración) queda documentada para tratamiento independiente. RNF-09 sigue sujeto a aprobación y medición. RNF-10 requiere la comparación completa V0/V1/V2.
+F07 aprobó 91 pruebas MDD, las suites de ambos servicios y el control comparativo de reintentos. Los tres pilotos están integrados. F08 queda pendiente de autorización para validar V1 de forma integral. [Expediente F07](evidencias/f07/README.md) La [ventana de concurrencia del tablero de Pick & Pack](evidencias/f05/DIAGNOSTICO_HTTP_409.md#clasificación-y-puerta-de-integración) queda documentada para tratamiento independiente. RNF-09 sigue sujeto a aprobación y medición. RNF-10 requiere la comparación completa V0/V1/V2.
 
 ## Referencias de trabajo
 

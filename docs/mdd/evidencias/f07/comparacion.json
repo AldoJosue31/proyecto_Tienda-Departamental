@@ -1,0 +1,61 @@
+[
+  {
+    "left": "baseline",
+    "right": "candidate",
+    "oracle": "8cecf4fa34237b4d2fe51d64a2a297c566fe8bf74c4ebf954f35bedd622377fb",
+    "differences": [
+      {
+        "field": "/recovery/confirmedAttempts",
+        "before": 3,
+        "after": 2
+      }
+    ]
+  },
+  {
+    "left": "baseline",
+    "right": "oldProducer",
+    "oracle": "8cecf4fa34237b4d2fe51d64a2a297c566fe8bf74c4ebf954f35bedd622377fb",
+    "differences": [
+      {
+        "field": "/recovery/confirmedAttempts",
+        "before": 3,
+        "after": 2
+      }
+    ]
+  },
+  {
+    "left": "baseline",
+    "right": "oldReader",
+    "oracle": "8cecf4fa34237b4d2fe51d64a2a297c566fe8bf74c4ebf954f35bedd622377fb",
+    "differences": [
+      {
+        "field": "/recovery/confirmedAttempts",
+        "before": 3,
+        "after": 2
+      }
+    ]
+  },
+  {
+    "left": "candidate",
+    "right": "mutated",
+    "oracle": "8cecf4fa34237b4d2fe51d64a2a297c566fe8bf74c4ebf954f35bedd622377fb",
+    "differences": [
+      {
+        "field": "/topology/bindings/0/queue",
+        "before": "realtime.inventory-stock.v1",
+        "after": "realtime.inventory-stock-prueba.v1"
+      },
+      {
+        "field": "/topology/bindings/1/queue",
+        "before": "realtime.inventory-stock.v1.dlq",
+        "after": "realtime.inventory-stock-prueba.v1.dlq"
+      }
+    ]
+  },
+  {
+    "left": "baseline-controlled",
+    "right": "candidate-controlled",
+    "oracle": "8cecf4fa34237b4d2fe51d64a2a297c566fe8bf74c4ebf954f35bedd622377fb",
+    "differences": []
+  }
+]
