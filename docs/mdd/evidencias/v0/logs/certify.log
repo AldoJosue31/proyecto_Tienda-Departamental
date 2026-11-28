@@ -1,0 +1,206 @@
+Inicio UTC: 2026-11-28T01:33:19Z
+Comando: npm run certify:release
+PASS compatible Auth identity contracts and roles
+PASS CORS rejects GET POST OPTIONS without 500 and permits valid preflight
+PASS cookie BFF rejects missing, forged and cross-site Origin before mutation
+PASS PostgreSQL data networks are restricted to domain owners
+PASS batch quote uses Catalog prices and rejects forged browser amounts
+PASS catalog details and cart show the same effective price
+PASS changed displayed total rejects before any stock reservation
+PASS new confirmation charges displayed amount and replay preserves snapshot
+PASS Pricing process survives PostgreSQL interruption and reconnects
+PASS Docker restart policy restores a crashed Pricing process
+PASS sales persist outbox during broker outage and publish after recovery
+PASS unavailable Analytics and Notification do not stop catalog or sales
+PASS valid Analytics event retries a database outage and projects once
+PASS retired Next scheduler is absent and legacy has no active consumer
+CHECK integration isolation and loopback database bindings
+PASS integration isolation and loopback database bindings
+CHECK existing accounts, refresh rotation and legacy JWT version zero remain valid
+PASS existing accounts, refresh rotation and legacy JWT version zero remain valid
+CHECK BFF requires origin and CSRF and rejects caller-assigned role
+PASS BFF requires origin and CSRF and rejects caller-assigned role
+CHECK BFF customer registration stays pending until same-browser explicit confirmation
+PASS BFF customer registration stays pending until same-browser explicit confirmation
+CHECK cross-browser confirmation requires a new password and sanitizes administrative return destinations
+PASS cross-browser confirmation requires a new password and sanitizes administrative return destinations
+CHECK untrusted browser and Gateway IP headers cannot create forged rate-limit identities
+PASS untrusted browser and Gateway IP headers cannot create forged rate-limit identities
+CHECK duplicate email and concurrent registration cannot replace credentials or create two identities
+PASS duplicate email and concurrent registration cannot replace credentials or create two identities
+CHECK resend cooldown persists and new generation invalidates the previous link
+PASS resend cooldown persists and new generation invalidates the previous link
+CHECK ADMIN employee invitation is idempotent and preserves role and null password until acceptance
+PASS ADMIN employee invitation is idempotent and preserves role and null password until acceptance
+CHECK EMPLOYEE and CUSTOMER cannot list invite resend or modify employee state directly or through BFF
+PASS EMPLOYEE and CUSTOMER cannot list invite resend or modify employee state directly or through BFF
+CHECK employee chooses a password with one-use concurrent acceptance and cannot use the verification endpoint
+PASS employee chooses a password with one-use concurrent acceptance and cannot use the verification endpoint
+CHECK private identity and email authorization APIs require purpose credentials and are absent from Kong
+PASS private identity and email authorization APIs require purpose credentials and are absent from Kong
+CHECK deactivation revokes refresh and every protected business API and open socket within 35 seconds
+PASS deactivation revokes refresh and every protected business API and open socket within 35 seconds
+CHECK reactivation requires new login and keeps previous access and refresh tokens revoked
+PASS reactivation requires new login and keeps previous access and refresh tokens revoked
+CHECK employee resend retires old invitation and disabling then enabling does not revive it
+PASS employee resend retires old invitation and disabling then enabling does not revive it
+CHECK expired verification cannot activate an account
+PASS expired verification cannot activate an account
+CHECK Rabbit outage preserves encrypted outbox atomically with pending identities
+PASS Rabbit outage preserves encrypted outbox atomically with pending identities
+CHECK simulation remains unverified and SMTP retry attempts are bounded in isolated delivery workers
+PASS simulation remains unverified and SMTP retry attempts are bounded in isolated delivery workers
+CHECK outbox and SMTP recover after Rabbit and Notification restart without duplicate messages
+PASS outbox and SMTP recover after Rabbit and Notification restart without duplicate messages
+CHECK public request limits remain atomic and survive Auth service restart
+PASS public request limits remain atomic and survive Auth service restart
+CHECK terminal ciphertext is removed, audit and service logs exclude secrets, and previous identities remain intact
+PASS terminal ciphertext is removed, audit and service logs exclude secrets, and previous identities remain intact
+PASS private snapshot requires service credential and is absent from Gateway
+PASS initial inventory reconciliation covers all authoritative stock
+PASS branches without stock and sales keep their authoritative name
+PASS duplicates, reversed revisions and legacy events cannot regress projection
+PASS real PostgreSQL ranking sums two variants into one product
+PASS Pricing applies midnight and expiration before its scheduler catches up
+PASS API rejects ambiguous promotion dates and unauthorized writes
+PASS administrative BFF creates and edits a promotion with cookie authentication
+PASS only one of two simultaneous physical orders buys the last unit
+PASS reservation expiry releases stock without another purchase
+PASS a disconnected client reads the current version when it reconnects
+PASS campaign preview and confirmation recalculate recipients and deduplicate
+PASS CRM APIs reject one- and two-month campaigns
+PASS final reconciliation still matches stock after sales and expiry
+PASS CRM confirmation persists explicit coupon definition and request idempotency
+PASS coupon right exists before real SMTP capture and accepted status reaches CRM
+PASS public clients cannot issue rights or impersonate a coupon owner
+PASS concurrent orders cannot consume a customer's coupon twice
+PASS accepted pre-dispatch cancellation restores the original right
+PASS checkout BFF verifies the coupon and replays the same confirmed order
+PASS stock failure releases the reserved coupon without a second use
+PASS API recovery completes an interrupted coupon settlement
+PASS temporary and persistent delivery failures use bounded retries
+PASS simulation and expired delivery never report SMTP acceptance
+PASS delivery survives a Notification service restart without duplicate SMTP messages
+PASS logistics tracks packing, courier location, dispatch and delivery with role restrictions
+PASS CRM history retains the customer's confirmed price snapshot
+PASS discounted checkout rejects a changed price and recovers a lost confirmation without duplicate charge
+CHECK anonymous selection and safe checkout return
+CHECK validation and customer-only registration
+CHECK opening the mail does not consume the token and explicit confirmation does
+CHECK login merges the guest bag once and checkout creates an owned order
+PASS customer registers from checkout, confirms by SMTP, signs in and buys without losing the guest bag
+CHECK admin invitation retry preserves one operation
+CHECK cooldown and resend replace the original invitation
+CHECK employee sets a password, signs in, and cannot access Users
+CHECK native confirmation supports cancellation and revokes access on approval
+PASS ADMIN invites with safe retry, resends, and disables then enables an employee who chose a password
+CHECK confirmation is explicit and fragment is removed
+CHECK reused challenge gives an actionable recovery message
+PASS confirmation in another browser requires a new password and reused links show recovery
+CHECK missing invitation and verification provide recovery
+CHECK offline registration preserves the form and validates with keyboard focus
+PASS mobile forms handle missing links, keyboard validation, offline retry and generic resends
+Browser result: passed. Detailed errors are omitted to keep credentials and invitation links private.
+PASS resend racing with acceptance leaves one activation and never revives the retired challenge
+PASS disabling racing with refresh revokes every token even if rotation finishes first
+PASS active containers running and healthy
+PASS public catalog JSON via Gateway with allowed CORS (HTTP 200)
+PASS unlisted origin does not receive CORS permission or server error (HTTP 403)
+PASS JWT required /auth/me (HTTP 401)
+PASS JWT required /inventory (HTTP 401)
+PASS JWT required /analytics/sales/today (HTTP 401)
+PASS JWT required /customers (HTTP 401)
+PASS JWT required /shipments (HTTP 401)
+PASS JWT required /promotions (HTTP 401)
+PASS admin login (HTTP 200)
+PASS admin access /auth/me (HTTP 200)
+PASS admin access /inventory (HTTP 200)
+PASS admin access /analytics/sales/today (HTTP 200)
+PASS admin access /promotions (HTTP 200)
+PASS admin access /orders (HTTP 200)
+PASS admin access /shipments (HTTP 200)
+PASS admin access /customers (HTTP 200)
+PASS admin access /auth/users (HTTP 200)
+PASS customer login (HTTP 200)
+PASS customer access /inventory (HTTP 403)
+PASS customer access /analytics/sales/today (HTTP 403)
+PASS customer access /customers (HTTP 403)
+PASS customer access /auth/users (HTTP 403)
+PASS Redis contains search responses with TTL
+PASS domain DLQ logistics.order-events.v1 valid 0, invalid retained 0, replayed 0
+PASS domain DLQ crm.order-projections.v1 valid 0, invalid retained 0, replayed 0
+PASS domain DLQ crm.campaign-delivery-status.v1 valid 0, invalid retained 0, replayed 0
+PASS domain DLQ notification.coupon-emails.v1 valid 0, invalid retained 0, replayed 0
+WAIT independent suite respects the Gateway login quota window
+PASS new public operations require JWT and private directories/reports stay behind purpose credentials
+PASS rankings aggregate 6+6 variants and compare units versus revenue for all CDMX periods
+PASS inventory bar and pie data match every authoritative branch and BFF exposes categories
+PASS legacy category identity is recovered through the private Orders batch API
+PASS repeated cancellation adjusts sales, categories and ticket average exactly once
+PASS inactive preview includes separate old purchasers and old registrations without purchases
+PASS campaign excludes a newly completed purchase even while its CRM event is delayed
+PASS RabbitMQ, coupon rights and actual SMTP capture deliver to an old customer without purchases
+PASS BFF coupon purchase keeps the authoritative discounted snapshot in CRM history
+PASS courier selection uses enabled employee identities and ignores a forged display name
+PASS another employee cannot publish, take ownership or advance someone else's shipment
+PASS location sources are explicit, stale positions cannot overwrite fresh ones and customer GPS stays private
+PASS concurrent delivery has one audited actor/time and one stale-version conflict
+WAIT independent suite respects the Gateway login quota window
+PASS Dashboard renders real pie, both ranking metrics and accessible data on desktop and mobile
+PASS CRM presents names, separate inactivity cohorts and the historical coupon discount
+PASS Employee selector uses accounts and the interactive OpenStreetMap marks demo coordinates
+CHECK courier explains loss of network
+CHECK courier resumes with a fresh browser GPS position
+PASS Mobile courier starts and stops demo publication, explains permission denial and recovers offline GPS
+Browser result: passed. Detailed errors are omitted to keep credentials and invitation links private.
+WAIT independent suite respects the Gateway login quota window
+PASS 12 independent size/color/material SKUs with branch-specific stock and inclusive reorder alerts
+PASS six physical/physical last-unit races confirm exactly once in real PostgreSQL
+PASS six physical/online last-unit races confirm exactly once with no negative stock
+PASS Redis HIT serves the same search with Catalog PostgreSQL stopped, then TTL expires
+PASS Catalog edit invalidates cached variants and Redis outage falls back to PostgreSQL
+PASS cancellation before the delayed Logistics projection cannot later be dispatched or restore twice
+PASS the absent-shipment cancellation and late completion share a transaction lock
+PASS dispatch/cancel races leave stock consistent with the winner
+PASS Realtime can stop while sales continue, then reconnects to the official stock snapshot
+WAIT independent suite respects the Gateway login quota window
+PASS ADMIN creates a product and variant, edits attributes and navigates by keyboard
+PASS EMPLOYEE records receipts and inclusive reorder points from desktop and mobile
+PASS EMPLOYEE completes a physical ticket with current price and optional customer, without shipment
+PASS CUSTOMER keeps catalog filters after return and buys an exact variant then cancels through UI
+PASS Dashboard receives 12 physical sales, reconnects and shows AGOTADO without revision regression
+PASS CUSTOMER bags stay separate when the same browser changes accounts
+Browser result: passed. Detailed errors are omitted to keep credentials and invitation links private.
+WAIT independent suite respects the Gateway login quota window
+PASS stability minute 0, requests 6
+PASS stability minute 1, requests 42
+PASS stability minute 2, requests 78
+PASS stability minute 3, requests 114
+PASS stability minute 4, requests 150
+PASS stability minute 5, requests 186
+PASS stability minute 6, requests 222
+PASS stability minute 7, requests 258
+PASS stability minute 8, requests 294
+PASS stability minute 9, requests 330
+PASS stability minute 10, requests 366
+PASS stability minute 11, requests 402
+PASS stability minute 12, requests 438
+PASS stability minute 13, requests 474
+PASS stability minute 14, requests 510
+PASS stability minute 15, requests 546
+PASS stability minute 16, requests 582
+PASS stability minute 17, requests 618
+PASS stability minute 18, requests 654
+PASS stability minute 19, requests 690
+PASS stability minute 20, requests 726
+PASS stability minute 21, requests 762
+PASS stability minute 22, requests 798
+PASS stability minute 23, requests 834
+PASS stability minute 24, requests 870
+PASS stability minute 25, requests 906
+PASS stability minute 26, requests 942
+PASS stability minute 27, requests 978
+PASS stability minute 28, requests 1014
+PASS stability minute 29, requests 1050
+Código de salida: 0
+Fin UTC: 2026-11-28T02:15:01Z

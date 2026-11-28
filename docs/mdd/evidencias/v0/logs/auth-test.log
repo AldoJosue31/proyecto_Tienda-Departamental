@@ -1,0 +1,24 @@
+Inicio UTC: 2026-11-28T01:21:20Z
+Comando: npm run test --prefix services/auth-service
+
+> @departamental/auth-service@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.7 <copia-v0>/services/auth-service
+
+ ✓ test/optional-jwt-auth.guard.spec.ts (3 tests) 27ms
+ ✓ test/roles.guard.spec.ts (3 tests) 19ms
+ ✓ test/auth.service.spec.ts (10 tests) 91ms
+ ✓ test/onboarding.service.spec.ts (8 tests) 163ms
+ ✓ test/token.service.spec.ts (4 tests) 37ms
+ ✓ test/onboarding.security.spec.ts (8 tests) 30ms
+
+ Test Files  6 passed (6)
+      Tests  36 passed (36)
+   Start at  19:21:26
+   Duration  3.57s (transform 1.30s, setup 0ms, collect 11.67s, tests 367ms, environment 2ms, prepare 1.94s)
+
+
+Código de salida: 0
+Fin UTC: 2026-11-28T01:21:30Z

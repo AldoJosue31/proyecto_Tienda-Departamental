@@ -1,0 +1,21 @@
+Inicio UTC: 2026-11-28T01:21:19Z
+Comando: npm run test --prefix services/inventory-service
+
+> @departamental/inventory-service@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.7 <copia-v0>/services/inventory-service
+
+ ✓ test/identity-guard.spec.ts (2 tests) 30ms
+ ✓ test/auth-status.client.spec.ts (7 tests) 59ms
+ ✓ test/inventory.service.spec.ts (4 tests) 9ms
+
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+   Start at  19:21:22
+   Duration  1.61s (transform 229ms, setup 0ms, collect 2.02s, tests 99ms, environment 1ms, prepare 569ms)
+
+
+Código de salida: 0
+Fin UTC: 2026-11-28T01:21:24Z

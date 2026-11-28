@@ -1,0 +1,9 @@
+Inicio UTC: 2026-11-28T01:23:18Z
+Comando: npm run typecheck --prefix services/analytics-service
+
+> @departamental/analytics-service@0.1.0 typecheck
+> tsc --noEmit
+
+
+Código de salida: 0
+Fin UTC: 2026-11-28T01:23:29Z

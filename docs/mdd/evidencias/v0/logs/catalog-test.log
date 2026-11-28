@@ -1,0 +1,30 @@
+Inicio UTC: 2026-11-28T01:21:21Z
+Comando: npm run test --prefix services/catalog-service
+
+> @departamental/catalog-service@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.7 <copia-v0>/services/catalog-service
+
+ ✓ test/origin-policy.spec.ts (3 tests) 16ms
+[Nest] 33451  - 11/27/2026, 7:21:29 PM   ERROR [HttpExceptionFilter] Unhandled error. correlationId=catalog-proof
+[Nest] 33451  - 11/27/2026, 7:21:29 PM   ERROR [HttpExceptionFilter] Unhandled error. correlationId=catalog-proof
+[Nest] 33451  - 11/27/2026, 7:21:29 PM   ERROR [HttpExceptionFilter] Unhandled error. correlationId=catalog-proof
+[Nest] 33451  - 11/27/2026, 7:21:29 PM   ERROR [HttpExceptionFilter] Unhandled error. correlationId=catalog-proof
+[Nest] 33451  - 11/27/2026, 7:21:29 PM   ERROR [HttpExceptionFilter] Unhandled error. correlationId=8fb21eec-ada7-4ebb-83ea-863ca3cdb39a
+ ✓ test/database-unavailable.spec.ts (5 tests) 30ms
+ ✓ test/roles.guard.spec.ts (4 tests) 10ms
+ ✓ test/jwt-auth.guard.spec.ts (2 tests) 19ms
+ ✓ test/identity-guard.spec.ts (2 tests) 28ms
+ ✓ test/auth-status.client.spec.ts (7 tests) 49ms
+ ✓ test/catalog.service.spec.ts (7 tests) 28ms
+
+ Test Files  7 passed (7)
+      Tests  30 passed (30)
+   Start at  19:21:27
+   Duration  2.76s (transform 745ms, setup 0ms, collect 6.56s, tests 180ms, environment 6ms, prepare 3.84s)
+
+
+Código de salida: 0
+Fin UTC: 2026-11-28T01:21:30Z

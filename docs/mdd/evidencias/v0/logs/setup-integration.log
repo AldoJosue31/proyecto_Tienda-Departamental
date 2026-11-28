@@ -1,0 +1,6 @@
+Inicio UTC: 2026-11-28T01:21:20Z
+Comando: node scripts/setup-integration.mjs
+Isolated integration configuration created; secrets were not printed.
+
+Código de salida: 0
+Fin UTC: 2026-11-28T01:21:20Z

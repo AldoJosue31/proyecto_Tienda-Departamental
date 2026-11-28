@@ -1,0 +1,9 @@
+Inicio UTC: 2026-11-28T01:21:24Z
+Comando: npm run lint -- src tests scripts e2e playwright.accounts.config.ts playwright.phases-four-six.config.ts playwright.phases-seven.config.ts playwright.principal.config.ts
+
+> web@0.1.0 lint
+> eslint src tests scripts e2e playwright.accounts.config.ts playwright.phases-four-six.config.ts playwright.phases-seven.config.ts playwright.principal.config.ts
+
+
+Código de salida: 0
+Fin UTC: 2026-11-28T01:22:15Z

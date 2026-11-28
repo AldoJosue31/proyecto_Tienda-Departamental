@@ -1,0 +1,82 @@
+Inicio UTC: 2026-11-28T01:24:06Z
+Comando: npm test
+
+> web@0.1.0 test
+> vitest run && node --test scripts/web-client-ip.test.mjs scripts/web-mutation-origin.test.mjs
+
+
+ RUN  v4.1.11 <copia-v0>
+
+
+ Test Files  32 passed (32)
+      Tests  135 passed (135)
+   Start at  19:24:14
+   Duration  28.86s (transform 4.01s, setup 0ms, import 10.19s, tests 4.43s, environment 12ms)
+
+TAP version 13
+# Subtest: normalizes socket addresses and rejects malformed addresses
+ok 1 - normalizes socket addresses and rejects malformed addresses
+  ---
+  duration_ms: 38.063883
+  type: 'test'
+  ...
+# Subtest: ignores forwarding claims when the actual peer is not a configured proxy
+ok 2 - ignores forwarding claims when the actual peer is not a configured proxy
+  ---
+  duration_ms: 10.75917
+  type: 'test'
+  ...
+# Subtest: walks trusted proxies from the socket side and stops before an attacker-controlled prefix
+ok 3 - walks trusted proxies from the socket side and stops before an attacker-controlled prefix
+  ---
+  duration_ms: 1.532872
+  type: 'test'
+  ...
+# Subtest: supports explicit IPv6 trust and fails closed on oversized, malformed or ambiguous chains
+ok 4 - supports explicit IPv6 trust and fails closed on oversized, malformed or ambiguous chains
+  ---
+  duration_ms: 1.229441
+  type: 'test'
+  ...
+# Subtest: rejects proxy-CIDR typos rather than accidentally trusting every address
+ok 5 - rejects proxy-CIDR typos rather than accidentally trusting every address
+  ---
+  duration_ms: 2.832298
+  type: 'test'
+  ...
+# Subtest: replaces forged authentication headers with the signed socket identity
+ok 6 - replaces forged authentication headers with the signed socket identity
+  ---
+  duration_ms: 2.062847
+  type: 'test'
+  ...
+# Subtest: never retains user-supplied authentication headers when signing is unavailable
+ok 7 - never retains user-supplied authentication headers when signing is unavailable
+  ---
+  duration_ms: 0.744387
+  type: 'test'
+  ...
+# Subtest: a cross-site cookie purchase cannot cross the BFF boundary
+ok 8 - a cross-site cookie purchase cannot cross the BFF boundary
+  ---
+  duration_ms: 19.136462
+  type: 'test'
+  ...
+# Subtest: the same protection covers staff writes while public reads and server callers remain valid
+ok 9 - the same protection covers staff writes while public reads and server callers remain valid
+  ---
+  duration_ms: 3.94726
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 876.707696
+
+Código de salida: 0
+Fin UTC: 2026-11-28T01:24:45Z

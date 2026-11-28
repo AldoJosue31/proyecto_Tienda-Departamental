@@ -1,0 +1,8 @@
+Inicio UTC: 2026-11-28T01:22:28Z
+Comando: npm ci --no-audit --no-fund --prefix services/analytics-service
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 294 packages in 30s
+
+Código de salida: 0
+Fin UTC: 2026-11-28T01:22:59Z

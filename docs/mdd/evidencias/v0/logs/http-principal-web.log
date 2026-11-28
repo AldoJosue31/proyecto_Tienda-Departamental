@@ -1,0 +1,6 @@
+Inicio UTC: 2026-11-28T02:18:17Z
+Comando: curl -q --noproxy \* --fail --silent --show-error --retry 3 --max-time 20 --output /dev/null --write-out HTTP\ %\{http_code\}\\n http://127.0.0.1:3005/login
+HTTP 200
+
+Código de salida: 0
+Fin UTC: 2026-11-28T02:18:17Z

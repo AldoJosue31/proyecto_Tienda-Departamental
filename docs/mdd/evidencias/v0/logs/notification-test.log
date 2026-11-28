@@ -1,0 +1,24 @@
+Inicio UTC: 2026-11-28T01:25:13Z
+Comando: npm run test --prefix services/notification-service
+
+> @departamental/notification-service@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.7 <copia-v0>/services/notification-service
+
+ ✓ test/notification-delivery.test.ts (5 tests) 18ms
+ ✓ test/auth-onboarding.client.test.ts (3 tests) 46ms
+ ✓ test/onboarding-delivery.test.ts (8 tests) 104ms
+ ✓ test/onboarding.crypto.test.ts (5 tests) 89ms
+[Nest] 38983  - 11/27/2026, 7:25:27 PM     LOG [EmailProvider] Coupon delivery simulated. notificationId=a77c82dc-1b70-452b-b92d-d7bfc2640c6c
+ ✓ test/email.provider.test.ts (3 tests) 84ms
+
+ Test Files  5 passed (5)
+      Tests  24 passed (24)
+   Start at  19:25:22
+   Duration  5.53s (transform 2.26s, setup 0ms, collect 8.79s, tests 341ms, environment 3ms, prepare 6.73s)
+
+
+Código de salida: 0
+Fin UTC: 2026-11-28T01:25:28Z

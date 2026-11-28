@@ -1,0 +1,15 @@
+node	scripts/verify-close-first-three.mjs	0
+node	scripts/verify-accounts-first-five.mjs	0
+node	scripts/verify-five-phases.mjs	0
+node	scripts/verify-final-phases.mjs	0
+npx	playwright test --config playwright.accounts.config.ts	0
+node	scripts/verify-accounts-races.mjs	0
+node	scripts/audit-requirements.mjs	0
+node	scripts/audit-projection-dlq.mjs --recover-valid	0
+node	scripts/audit-domain-dlq.mjs --recover-valid	0
+node	scripts/verify-close-four-six.mjs	0
+npx	playwright test --config playwright.phases-four-six.config.ts	0
+node	scripts/verify-close-seven.mjs	0
+npx	playwright test --config playwright.phases-seven.config.ts	0
+node	scripts/verify-stability.mjs	0
+node	scripts/certify-release.mjs	0

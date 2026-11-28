@@ -1,0 +1,9 @@
+Inicio UTC: 2026-11-28T01:23:58Z
+Comando: npm run typecheck --prefix services/crm-service
+
+> @departamental/crm-service@0.1.0 typecheck
+> tsc --noEmit
+
+
+Código de salida: 0
+Fin UTC: 2026-11-28T01:24:10Z

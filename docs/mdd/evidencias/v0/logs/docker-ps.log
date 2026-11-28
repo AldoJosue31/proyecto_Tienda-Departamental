@@ -1,0 +1,30 @@
+Inicio UTC: 2026-11-28T01:33:17Z
+Comando: run/compose ps
+NAME                                                  IMAGE                                                   COMMAND                  SERVICE                   CREATED              STATUS                        PORTS
+departamental-five-phases-analytics-postgres-1        postgres:16-alpine                                      "docker-entrypoint.s…"   analytics-postgres        About a minute ago   Up About a minute (healthy)   127.0.0.1:55437->5432/tcp
+departamental-five-phases-aplicacion-web-1            mdd-v0-fc297e3-pak7cg5f-aplicacion-web:local            "docker-entrypoint.s…"   aplicacion-web            About a minute ago   Up 6 seconds (healthy)        127.0.0.1:3105->3000/tcp
+departamental-five-phases-auth-postgres-1             postgres:16-alpine                                      "docker-entrypoint.s…"   auth-postgres             About a minute ago   Up About a minute (healthy)   127.0.0.1:55431->5432/tcp
+departamental-five-phases-catalog-postgres-1          postgres:16-alpine                                      "docker-entrypoint.s…"   catalog-postgres          About a minute ago   Up About a minute (healthy)   5432/tcp
+departamental-five-phases-catalog-redis-1             redis:7-alpine                                          "docker-entrypoint.s…"   catalog-redis             About a minute ago   Up About a minute (healthy)   6379/tcp
+departamental-five-phases-crm-postgres-1              postgres:16-alpine                                      "docker-entrypoint.s…"   crm-postgres              About a minute ago   Up About a minute (healthy)   127.0.0.1:55439->5432/tcp
+departamental-five-phases-inventory-postgres-1        postgres:16-alpine                                      "docker-entrypoint.s…"   inventory-postgres        About a minute ago   Up About a minute (healthy)   127.0.0.1:55433->5432/tcp
+departamental-five-phases-logistics-postgres-1        postgres:16-alpine                                      "docker-entrypoint.s…"   logistics-postgres        About a minute ago   Up About a minute (healthy)   127.0.0.1:55438->5432/tcp
+departamental-five-phases-notification-postgres-1     postgres:16-alpine                                      "docker-entrypoint.s…"   notification-postgres     About a minute ago   Up About a minute (healthy)   127.0.0.1:55440->5432/tcp
+departamental-five-phases-orders-postgres-1           postgres:16-alpine                                      "docker-entrypoint.s…"   orders-postgres           About a minute ago   Up About a minute (healthy)   127.0.0.1:55435->5432/tcp
+departamental-five-phases-pasarela-api-1              mdd-v0-fc297e3-pak7cg5f-pasarela-api:local              "/usr/local/bin/depa…"   pasarela-api              About a minute ago   Up 18 seconds (healthy)       127.0.0.1:8005->8000/tcp
+departamental-five-phases-pricing-postgres-1          postgres:16-alpine                                      "docker-entrypoint.s…"   pricing-postgres          About a minute ago   Up About a minute (healthy)   127.0.0.1:55434->5432/tcp
+departamental-five-phases-rabbitmq-1                  rabbitmq:4-management-alpine                            "docker-entrypoint.s…"   rabbitmq                  About a minute ago   Up About a minute (healthy)   127.0.0.1:55672->5672/tcp
+departamental-five-phases-servicio-analitica-1        mdd-v0-fc297e3-pak7cg5f-servicio-analitica:local        "./docker-entrypoint…"   servicio-analitica        About a minute ago   Up 30 seconds (healthy)       3007/tcp
+departamental-five-phases-servicio-autenticacion-1    mdd-v0-fc297e3-pak7cg5f-servicio-autenticacion:local    "./docker-entrypoint…"   servicio-autenticacion    About a minute ago   Up About a minute (healthy)   127.0.0.1:3301->3001/tcp
+departamental-five-phases-servicio-catalogo-1         mdd-v0-fc297e3-pak7cg5f-servicio-catalogo:local         "./docker-entrypoint…"   servicio-catalogo         About a minute ago   Up About a minute (healthy)   3002/tcp
+departamental-five-phases-servicio-clientes-1         mdd-v0-fc297e3-pak7cg5f-servicio-clientes:local         "./docker-entrypoint…"   servicio-clientes         About a minute ago   Up 33 seconds (healthy)       3009/tcp
+departamental-five-phases-servicio-inventario-1       mdd-v0-fc297e3-pak7cg5f-servicio-inventario:local       "./docker-entrypoint…"   servicio-inventario       About a minute ago   Up 31 seconds (healthy)       127.0.0.1:3303->3003/tcp
+departamental-five-phases-servicio-logistica-1        mdd-v0-fc297e3-pak7cg5f-servicio-logistica:local        "./docker-entrypoint…"   servicio-logistica        About a minute ago   Up 32 seconds (healthy)       3008/tcp
+departamental-five-phases-servicio-notificaciones-1   mdd-v0-fc297e3-pak7cg5f-servicio-notificaciones:local   "./docker-entrypoint…"   servicio-notificaciones   About a minute ago   Up 29 seconds (healthy)       3010/tcp
+departamental-five-phases-servicio-pedidos-1          mdd-v0-fc297e3-pak7cg5f-servicio-pedidos:local          "./docker-entrypoint…"   servicio-pedidos          About a minute ago   Up 24 seconds (healthy)       127.0.0.1:3305->3005/tcp
+departamental-five-phases-servicio-precios-1          mdd-v0-fc297e3-pak7cg5f-servicio-precios:local          "./docker-entrypoint…"   servicio-precios          About a minute ago   Up 32 seconds (healthy)       127.0.0.1:3304->3004/tcp
+departamental-five-phases-servicio-tiempo-real-1      mdd-v0-fc297e3-pak7cg5f-servicio-tiempo-real:local      "docker-entrypoint.s…"   servicio-tiempo-real      About a minute ago   Up 29 seconds (healthy)       3006/tcp
+departamental-five-phases-smtp-capture-1              axllent/mailpit:v1.27.10                                "/mailpit"               smtp-capture              About a minute ago   Up About a minute (healthy)   127.0.0.1:18025->8025/tcp
+
+Código de salida: 0
+Fin UTC: 2026-11-28T01:33:18Z

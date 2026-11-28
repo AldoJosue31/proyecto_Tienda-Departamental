@@ -1,0 +1,25 @@
+Inicio UTC: 2026-11-28T01:23:29Z
+Comando: npm run test --prefix services/analytics-service
+
+> @departamental/analytics-service@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.7 <copia-v0>/services/analytics-service
+
+ ✓ test/consumer-recovery.test.ts (3 tests) 64ms
+ ✓ test/analytics.service.test.ts (2 tests) 172ms
+[Nest] 37352  - 11/27/2026, 7:23:46 PM    WARN [InventoryReconciliationService] Inventory reconciliation will be retried.
+[Nest] 37352  - 11/27/2026, 7:23:46 PM    WARN [InventoryReconciliationService] Inventory reconciliation will be retried.
+ ✓ test/inventory-reconciliation.test.ts (3 tests) 129ms
+ ✓ test/identity-guard.test.ts (2 tests) 192ms
+ ✓ test/auth-status.client.test.ts (7 tests) 373ms
+
+ Test Files  5 passed (5)
+      Tests  17 passed (17)
+   Start at  19:23:40
+   Duration  6.58s (transform 2.24s, setup 0ms, collect 14.63s, tests 930ms, environment 15ms, prepare 3.65s)
+
+
+Código de salida: 0
+Fin UTC: 2026-11-28T01:23:49Z

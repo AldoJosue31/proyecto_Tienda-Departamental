@@ -1,0 +1,30 @@
+Inicio UTC: 2026-11-28T02:16:22Z
+Comando: run/compose-principal ps
+NAME                                         IMAGE                                                   COMMAND                  SERVICE                   CREATED          STATUS                    PORTS
+mdd-v0-principal-analytics-postgres-1        postgres:16-alpine                                      "docker-entrypoint.s…"   analytics-postgres        39 seconds ago   Up 34 seconds (healthy)   5432/tcp
+mdd-v0-principal-aplicacion-web-1            mdd-v0-fc297e3-pak7cg5f-aplicacion-web:local            "docker-entrypoint.s…"   aplicacion-web            37 seconds ago   Up 5 seconds (healthy)    127.0.0.1:3005->3000/tcp
+mdd-v0-principal-auth-postgres-1             postgres:16-alpine                                      "docker-entrypoint.s…"   auth-postgres             39 seconds ago   Up 36 seconds (healthy)   5432/tcp
+mdd-v0-principal-catalog-postgres-1          postgres:16-alpine                                      "docker-entrypoint.s…"   catalog-postgres          39 seconds ago   Up 33 seconds (healthy)   5432/tcp
+mdd-v0-principal-catalog-redis-1             redis:7-alpine                                          "docker-entrypoint.s…"   catalog-redis             39 seconds ago   Up 36 seconds (healthy)   6379/tcp
+mdd-v0-principal-crm-postgres-1              postgres:16-alpine                                      "docker-entrypoint.s…"   crm-postgres              39 seconds ago   Up 35 seconds (healthy)   5432/tcp
+mdd-v0-principal-inventory-postgres-1        postgres:16-alpine                                      "docker-entrypoint.s…"   inventory-postgres        39 seconds ago   Up 36 seconds (healthy)   5432/tcp
+mdd-v0-principal-logistics-postgres-1        postgres:16-alpine                                      "docker-entrypoint.s…"   logistics-postgres        39 seconds ago   Up 33 seconds (healthy)   5432/tcp
+mdd-v0-principal-notification-postgres-1     postgres:16-alpine                                      "docker-entrypoint.s…"   notification-postgres     39 seconds ago   Up 35 seconds (healthy)   5432/tcp
+mdd-v0-principal-orders-postgres-1           postgres:16-alpine                                      "docker-entrypoint.s…"   orders-postgres           39 seconds ago   Up 34 seconds (healthy)   5432/tcp
+mdd-v0-principal-pasarela-api-1              mdd-v0-fc297e3-pak7cg5f-pasarela-api:local              "/usr/local/bin/depa…"   pasarela-api              37 seconds ago   Up 11 seconds (healthy)   127.0.0.1:28005->8000/tcp
+mdd-v0-principal-pricing-postgres-1          postgres:16-alpine                                      "docker-entrypoint.s…"   pricing-postgres          39 seconds ago   Up 33 seconds (healthy)   5432/tcp
+mdd-v0-principal-rabbitmq-1                  rabbitmq:4-management-alpine                            "docker-entrypoint.s…"   rabbitmq                  39 seconds ago   Up 35 seconds (healthy)   4369/tcp, 5671-5672/tcp, 15671-15672/tcp, 15691-15692/tcp, 25672/tcp
+mdd-v0-principal-servicio-analitica-1        mdd-v0-fc297e3-pak7cg5f-servicio-analitica:local        "./docker-entrypoint…"   servicio-analitica        38 seconds ago   Up 25 seconds (healthy)   3007/tcp
+mdd-v0-principal-servicio-autenticacion-1    mdd-v0-fc297e3-pak7cg5f-servicio-autenticacion:local    "./docker-entrypoint…"   servicio-autenticacion    38 seconds ago   Up 30 seconds (healthy)   3001/tcp
+mdd-v0-principal-servicio-catalogo-1         mdd-v0-fc297e3-pak7cg5f-servicio-catalogo:local         "./docker-entrypoint…"   servicio-catalogo         38 seconds ago   Up 27 seconds (healthy)   3002/tcp
+mdd-v0-principal-servicio-clientes-1         mdd-v0-fc297e3-pak7cg5f-servicio-clientes:local         "./docker-entrypoint…"   servicio-clientes         38 seconds ago   Up 24 seconds (healthy)   3009/tcp
+mdd-v0-principal-servicio-inventario-1       mdd-v0-fc297e3-pak7cg5f-servicio-inventario:local       "./docker-entrypoint…"   servicio-inventario       38 seconds ago   Up 23 seconds (healthy)   3003/tcp
+mdd-v0-principal-servicio-logistica-1        mdd-v0-fc297e3-pak7cg5f-servicio-logistica:local        "./docker-entrypoint…"   servicio-logistica        38 seconds ago   Up 25 seconds (healthy)   3008/tcp
+mdd-v0-principal-servicio-notificaciones-1   mdd-v0-fc297e3-pak7cg5f-servicio-notificaciones:local   "./docker-entrypoint…"   servicio-notificaciones   38 seconds ago   Up 23 seconds (healthy)   3010/tcp
+mdd-v0-principal-servicio-pedidos-1          mdd-v0-fc297e3-pak7cg5f-servicio-pedidos:local          "./docker-entrypoint…"   servicio-pedidos          38 seconds ago   Up 17 seconds (healthy)   3005/tcp
+mdd-v0-principal-servicio-precios-1          mdd-v0-fc297e3-pak7cg5f-servicio-precios:local          "./docker-entrypoint…"   servicio-precios          38 seconds ago   Up 24 seconds (healthy)   3004/tcp
+mdd-v0-principal-servicio-tiempo-real-1      mdd-v0-fc297e3-pak7cg5f-servicio-tiempo-real:local      "docker-entrypoint.s…"   servicio-tiempo-real      38 seconds ago   Up 23 seconds (healthy)   3006/tcp
+mdd-v0-principal-smtp-capture-1              axllent/mailpit:v1.27.10                                "/mailpit"               smtp-capture              39 seconds ago   Up 34 seconds (healthy)   127.0.0.1:18000->8025/tcp
+
+Código de salida: 0
+Fin UTC: 2026-11-28T02:16:22Z

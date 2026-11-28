@@ -1,0 +1,2176 @@
+{
+  "commit": "fc297e3c514cd2f0134bfc637f2a018aa6565f75",
+  "arbol": "abf1f8b5b6d6940bf5f6999b59a99a5a15783437",
+  "registradoUTC": "2026-11-28T02:19:25Z",
+  "comandos": [
+    {
+      "id": "analytics-build",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:23:49Z",
+      "finUTC": "2026-11-28T01:24:02Z",
+      "comando": "npm run build --prefix services/analytics-service",
+      "log": "logs/analytics-build.log",
+      "sha256Log": "967af51dc06438a79cd6290b3f59e051d445f77898b39eb1d8568966331f3cb9"
+    },
+    {
+      "id": "analytics-lint",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:22:59Z",
+      "finUTC": "2026-11-28T01:23:18Z",
+      "comando": "npm run lint --prefix services/analytics-service",
+      "log": "logs/analytics-lint.log",
+      "sha256Log": "99f8df031e279f5b2711b8268e266f9f305c0c88c5690e671930bd8c1aed9603"
+    },
+    {
+      "id": "analytics-test",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:23:29Z",
+      "finUTC": "2026-11-28T01:23:49Z",
+      "comando": "npm run test --prefix services/analytics-service",
+      "log": "logs/analytics-test.log",
+      "sha256Log": "9454edfa8e63d780fed54cb8137b53034902df512f47eccb40929bb471feaa71",
+      "vitest": "17 passed (17)",
+      "archivosVitest": "5 passed (5)"
+    },
+    {
+      "id": "analytics-typecheck",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:23:18Z",
+      "finUTC": "2026-11-28T01:23:29Z",
+      "comando": "npm run typecheck --prefix services/analytics-service",
+      "log": "logs/analytics-typecheck.log",
+      "sha256Log": "a11794bd4d5e3101868144f351bfc7e44b90eefe8702f569dd7379d7402db1ef"
+    },
+    {
+      "id": "auth-build",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:21:30Z",
+      "finUTC": "2026-11-28T01:21:34Z",
+      "comando": "npm run build --prefix services/auth-service",
+      "log": "logs/auth-build.log",
+      "sha256Log": "26d8870250688c1d46314501b14df93831f47d111d7af51e4e2ea9a4a7da1bb4"
+    },
+    {
+      "id": "auth-lint",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:21:12Z",
+      "finUTC": "2026-11-28T01:21:16Z",
+      "comando": "npm run lint --prefix services/auth-service",
+      "log": "logs/auth-lint.log",
+      "sha256Log": "ef865c6a6569c145f2406ebd472f8b60c62698c0f65db0af05ab4ff6a32ed802"
+    },
+    {
+      "id": "auth-test",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:21:20Z",
+      "finUTC": "2026-11-28T01:21:30Z",
+      "comando": "npm run test --prefix services/auth-service",
+      "log": "logs/auth-test.log",
+      "sha256Log": "777b3d1f5e71b57f4ba821db1099994b2ffcbeb429c45726fad4ff6c967f0ceb",
+      "vitest": "36 passed (36)",
+      "archivosVitest": "6 passed (6)"
+    },
+    {
+      "id": "auth-typecheck",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:21:16Z",
+      "finUTC": "2026-11-28T01:21:20Z",
+      "comando": "npm run typecheck --prefix services/auth-service",
+      "log": "logs/auth-typecheck.log",
+      "sha256Log": "420258b935867c58eda3c81e654b17eb3084ef5252f5ba328a2f72a251dedf27"
+    },
+    {
+      "id": "browser-local",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:24:05Z",
+      "finUTC": "2026-11-28T01:24:18Z",
+      "comando": "node --input-type=module -e import\\ \\{chromium\\}\\ from\\ \\\"@playwright/test\\\"\\;\\ const\\ browser=await\\ chromium.launch\\(\\)\\;\\ const\\ page=await\\ browser.newPage\\(\\)\\;\\ await\\ page.goto\\(\\\"data:text/html\\,\\<title\\>V0\\</title\\>\\\"\\)\\;\\ if\\(await\\ page.title\\(\\)\\!==\\\"V0\\\"\\)throw\\ Error\\(\\\"BROWSER_SMOKE_FAILED\\\"\\)\\;\\ console.log\\(\\\"Chromium\\\"\\,browser.version\\(\\)\\)\\;\\ await\\ browser.close\\(\\)\\;",
+      "log": "logs/browser-local.log",
+      "sha256Log": "3d33cdd4b8410ee8160afd84a083153b6aec6fbb5318d39f78c92f85cf043c44"
+    },
+    {
+      "id": "catalog-build",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:21:30Z",
+      "finUTC": "2026-11-28T01:21:35Z",
+      "comando": "npm run build --prefix services/catalog-service",
+      "log": "logs/catalog-build.log",
+      "sha256Log": "4937f3a85d022169b4abbb68b05f9de8a7cad86b7db990573dadc5fc6c502861"
+    },
+    {
+      "id": "catalog-lint",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:21:12Z",
+      "finUTC": "2026-11-28T01:21:16Z",
+      "comando": "npm run lint --prefix services/catalog-service",
+      "log": "logs/catalog-lint.log",
+      "sha256Log": "ca63cca0a21025d42c198fca7747a54294543d6b81a99e6c2ef7a7190318c405"
+    },
+    {
+      "id": "catalog-test",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:21:21Z",
+      "finUTC": "2026-11-28T01:21:30Z",
+      "comando": "npm run test --prefix services/catalog-service",
+      "log": "logs/catalog-test.log",
+      "sha256Log": "446759487ed24c5c13618d3ce25f8d5dfae63862202ceb3eb0efc8cf9f6be59b",
+      "vitest": "30 passed (30)",
+      "archivosVitest": "7 passed (7)"
+    },
+    {
+      "id": "catalog-typecheck",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:21:16Z",
+      "finUTC": "2026-11-28T01:21:21Z",
+      "comando": "npm run typecheck --prefix services/catalog-service",
+      "log": "logs/catalog-typecheck.log",
+      "sha256Log": "0c2156505f8dd41909ec45fa90d8dffed39187d4ff7b2374e56aa55e688ce67f"
+    },
+    {
+      "id": "certify",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:33:19Z",
+      "finUTC": "2026-11-28T02:15:01Z",
+      "comando": "npm run certify:release",
+      "log": "logs/certify.log",
+      "sha256Log": "7a8fef1ffd314b81557385845d238cd8cfb415fd236ab5225191f01165b57008"
+    },
+    {
+      "id": "compose-base",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:21:51Z",
+      "finUTC": "2026-11-28T01:21:52Z",
+      "comando": "env -i PATH=\"$PATH\" HOME=\"$HOME\" docker compose -p departamental-five-phases --env-file .env.integration -f compose.yaml config --quiet",
+      "log": "logs/compose-base.log",
+      "sha256Log": "539421695ba6a75ef4e6b5dd70b0902e27623edca4be8677d8192f6857f63df1"
+    },
+    {
+      "id": "compose-integration",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:21:21Z",
+      "finUTC": "2026-11-28T01:21:22Z",
+      "comando": "run/compose config --quiet",
+      "log": "logs/compose-integration.log",
+      "sha256Log": "4e29f86793b365194f93b5326f0014e7f45a4b2c0c74c5b22d80d092472f895a"
+    },
+    {
+      "id": "compose-principal-attempt1",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T02:15:12Z",
+      "finUTC": "2026-11-28T02:15:12Z",
+      "comando": "run/compose-principal config --quiet",
+      "log": "logs/compose-principal-attempt1.log",
+      "sha256Log": "d53ba19d3b1bec7aed0f8c042ac7ee5aa2a06afab6277b742c001858cb89f58c"
+    },
+    {
+      "id": "compose-principal",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T02:17:38Z",
+      "finUTC": "2026-11-28T02:17:38Z",
+      "comando": "run/compose-principal config --quiet",
+      "log": "logs/compose-principal.log",
+      "sha256Log": "4a7c6fe7efa5a5a080585c11f35b0be2baf178f7fd51ed5cac14cfc57328d5af"
+    },
+    {
+      "id": "compose-release-fases-4-6",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:21:53Z",
+      "finUTC": "2026-11-28T01:21:53Z",
+      "comando": "env -i PATH=\"$PATH\" HOME=\"$HOME\" docker compose -p departamental-five-phases --env-file .env.integration -f compose.yaml -f compose.release-fases-4-6.yaml config --quiet",
+      "log": "logs/compose-release-fases-4-6.log",
+      "sha256Log": "3a8448ba21e01bf49451762677576598b8e830114a034a93441b2e9cd281c552"
+    },
+    {
+      "id": "compose-release-fases-7-9",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:21:53Z",
+      "finUTC": "2026-11-28T01:21:53Z",
+      "comando": "env -i PATH=\"$PATH\" HOME=\"$HOME\" docker compose -p departamental-five-phases --env-file .env.integration -f compose.yaml -f compose.university.yaml -f compose.release-fases-7-9.yaml config --quiet",
+      "log": "logs/compose-release-fases-7-9.log",
+      "sha256Log": "f84a0282bff8713b3dcaa92d4a40342db6b396357594fe9d508cee978c96a1d2"
+    },
+    {
+      "id": "compose-release",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:21:52Z",
+      "finUTC": "2026-11-28T01:21:53Z",
+      "comando": "env -i PATH=\"$PATH\" HOME=\"$HOME\" docker compose -p departamental-five-phases --env-file .env.integration -f compose.yaml -f compose.release.yaml config --quiet",
+      "log": "logs/compose-release.log",
+      "sha256Log": "585bfad03085d1805ce6525953d128bed09131dd70c4149db3ae8264bc1f37e4"
+    },
+    {
+      "id": "compose-university",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:21:52Z",
+      "finUTC": "2026-11-28T01:21:52Z",
+      "comando": "env -i PATH=\"$PATH\" HOME=\"$HOME\" docker compose -p departamental-five-phases --env-file .env.integration -f compose.yaml -f compose.university.yaml config --quiet",
+      "log": "logs/compose-university.log",
+      "sha256Log": "902f5840519319445db3ae75a33f13140b876125a470fc1785cf07b28a6c4421"
+    },
+    {
+      "id": "credentials-isolation-initial",
+      "estado": "fallido",
+      "exitCode": 1,
+      "inicioUTC": "2026-11-28T01:53:09Z",
+      "finUTC": "2026-11-28T01:53:09Z",
+      "comando": "python3 run/verify-credentials.py",
+      "log": "logs/credentials-isolation-initial.log",
+      "sha256Log": "949785b37bc58392965102da9d00e1525bfc6526cab0a478afc450df49295b04"
+    },
+    {
+      "id": "credentials-isolation",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:53:18Z",
+      "finUTC": "2026-11-28T01:53:18Z",
+      "comando": "python3 run/verify-credentials.py",
+      "log": "logs/credentials-isolation.log",
+      "sha256Log": "c8037b4284367b63eab3e46506148d7b424e3063ccd6866ce4e38bbed52a689c"
+    },
+    {
+      "id": "crm-build",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:24:29Z",
+      "finUTC": "2026-11-28T01:24:42Z",
+      "comando": "npm run build --prefix services/crm-service",
+      "log": "logs/crm-build.log",
+      "sha256Log": "b653186ef99aa0a26b21bc726d8c50e7791147d6744922f26a3718e4c373fe78"
+    },
+    {
+      "id": "crm-lint",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:23:28Z",
+      "finUTC": "2026-11-28T01:23:58Z",
+      "comando": "npm run lint --prefix services/crm-service",
+      "log": "logs/crm-lint.log",
+      "sha256Log": "f619a8d0a968455aba295eae222e4851b73372fc2342b0e9ea737a0ce9dcb71e"
+    },
+    {
+      "id": "crm-test",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:24:10Z",
+      "finUTC": "2026-11-28T01:24:28Z",
+      "comando": "npm run test --prefix services/crm-service",
+      "log": "logs/crm-test.log",
+      "sha256Log": "f82036e96f52925e0eedceac7efe80ce1e489ecc744842541d44b805d9deb3f5",
+      "vitest": "19 passed (19)",
+      "archivosVitest": "5 passed (5)"
+    },
+    {
+      "id": "crm-typecheck",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:23:58Z",
+      "finUTC": "2026-11-28T01:24:10Z",
+      "comando": "npm run typecheck --prefix services/crm-service",
+      "log": "logs/crm-typecheck.log",
+      "sha256Log": "65e85878397240be36c26593cb3bef074bad572b5139f8d6d24a0ae5aa2db0f8"
+    },
+    {
+      "id": "docker-build",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:21:22Z",
+      "finUTC": "2026-11-28T01:31:26Z",
+      "comando": "run/compose build",
+      "log": "logs/docker-build.log",
+      "sha256Log": "d18b24050a06e2079915b10f59e0ff32dc1917c6d9644d2bd026515ee2d768fe"
+    },
+    {
+      "id": "docker-down-integration",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T02:15:22Z",
+      "finUTC": "2026-11-28T02:15:26Z",
+      "comando": "run/compose down --volumes",
+      "log": "logs/docker-down-integration.log",
+      "sha256Log": "bd44342bf1b42ea922a960ee69c5babb905601799274e4d5205169e97fcd9e32"
+    },
+    {
+      "id": "docker-down-principal-first",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T02:17:28Z",
+      "finUTC": "2026-11-28T02:17:37Z",
+      "comando": "run/compose-principal down --volumes",
+      "log": "logs/docker-down-principal-first.log",
+      "sha256Log": "7c90bc2f4d4e171b60ba96c2c31fe9df459b74a4af1cf17bf5460a8fa13821cb"
+    },
+    {
+      "id": "docker-down-principal",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T02:19:14Z",
+      "finUTC": "2026-11-28T02:19:23Z",
+      "comando": "run/compose-principal down --volumes",
+      "log": "logs/docker-down-principal.log",
+      "sha256Log": "9b5c2fb4a89c56f5525148bc4709b9cd533f906ae08508f423a773c3aeaa3980"
+    },
+    {
+      "id": "docker-final-isolation",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T02:19:23Z",
+      "finUTC": "2026-11-28T02:19:23Z",
+      "comando": "bash -c $'\\nset -e\\nfor project in departamental-five-phases mdd-v0-principal; do\\n  test -z \"$(docker ps -aq --filter label=com.docker.compose.project=\"$project\")\"\\n  test -z \"$(docker volume ls -q --filter label=com.docker.compose.project=\"$project\")\"\\n  test -z \"$(docker network ls -q --filter label=com.docker.compose.project=\"$project\")\"\\n  printf \"%s: sin contenedores, redes ni volúmenes\\\\n\" \"$project\"\\ndone\\ndocker ps -a --filter label=com.docker.compose.project=proyecto_tienda-departamental --format \"{{.ID}} {{.Names}} {{.State}}\" | sort > run/principal-after.txt\\ncmp run/principal-before.txt run/principal-after.txt\\nprintf \"Proyecto principal: %s registros de contenedor con los mismos IDs, nombres y estados.\\\\n\" \"$(wc -l < run/principal-after.txt | tr -d \" \")\"\\n'",
+      "log": "logs/docker-final-isolation.log",
+      "sha256Log": "0136dee609858e6b143541235bee1a09454d3396a13249c213f2a84389d3add6"
+    },
+    {
+      "id": "docker-ps-principal-attempt1",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T02:16:22Z",
+      "finUTC": "2026-11-28T02:16:22Z",
+      "comando": "run/compose-principal ps",
+      "log": "logs/docker-ps-principal-attempt1.log",
+      "sha256Log": "24463812958ad06ecc52b71f54a3b5cf8124ce38011543dc08cbc8d9ea8c2130"
+    },
+    {
+      "id": "docker-ps-principal",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T02:18:16Z",
+      "finUTC": "2026-11-28T02:18:16Z",
+      "comando": "run/compose-principal ps",
+      "log": "logs/docker-ps-principal.log",
+      "sha256Log": "dbc5a3dd748f062e6767e3b61d8e2b054e26c2f88ab7cd92e607a02495d24215"
+    },
+    {
+      "id": "docker-ps",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:33:17Z",
+      "finUTC": "2026-11-28T01:33:18Z",
+      "comando": "run/compose ps",
+      "log": "logs/docker-ps.log",
+      "sha256Log": "61f01b84f0ff691673f8f090e793f1d45985c24ed9d7ab99d6063f7e5b72d0fe"
+    },
+    {
+      "id": "docker-stop-integration",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T02:15:03Z",
+      "finUTC": "2026-11-28T02:15:11Z",
+      "comando": "run/compose stop",
+      "log": "logs/docker-stop-integration.log",
+      "sha256Log": "c3f609da2f4c21f732f7b67e6c2103587f8bc22bf145d47e488035d94b4cf9e6"
+    },
+    {
+      "id": "docker-up-principal-attempt1",
+      "estado": "fallido",
+      "exitCode": 1,
+      "inicioUTC": "2026-11-28T02:15:12Z",
+      "finUTC": "2026-11-28T02:15:13Z",
+      "comando": "run/compose-principal up -d --no-build --wait --wait-timeout 300",
+      "log": "logs/docker-up-principal-attempt1.log",
+      "sha256Log": "fab4c29410c06bc96ac13b817b87bdd56adb1acc2a62496228f52c9f899db01b"
+    },
+    {
+      "id": "docker-up-principal-retry-attempt1",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T02:15:43Z",
+      "finUTC": "2026-11-28T02:16:22Z",
+      "comando": "run/compose-principal up -d --no-build --wait --wait-timeout 300",
+      "log": "logs/docker-up-principal-retry-attempt1.log",
+      "sha256Log": "2235a211f69ed0a74ab11bf34639a7d310e733335a268ba438cd4d1ff1faee83"
+    },
+    {
+      "id": "docker-up-principal",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T02:17:38Z",
+      "finUTC": "2026-11-28T02:18:16Z",
+      "comando": "run/compose-principal up -d --no-build --wait --wait-timeout 300",
+      "log": "logs/docker-up-principal.log",
+      "sha256Log": "d29abb9443333c7427d10d44c8ac95bd6c8a776c73bbb3466e623a9d95f5f0a8"
+    },
+    {
+      "id": "docker-up-retry",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:32:42Z",
+      "finUTC": "2026-11-28T01:33:17Z",
+      "comando": "run/compose up -d --no-build --wait --wait-timeout 300",
+      "log": "logs/docker-up-retry.log",
+      "sha256Log": "4192773cf67c081848a694aaaa5f5485305447de0b439920bfdcfadbc035028f"
+    },
+    {
+      "id": "docker-up",
+      "estado": "fallido",
+      "exitCode": 1,
+      "inicioUTC": "2026-11-28T01:31:31Z",
+      "finUTC": "2026-11-28T01:32:08Z",
+      "comando": "run/compose up -d --no-build --wait --wait-timeout 300",
+      "log": "logs/docker-up.log",
+      "sha256Log": "94b0f90b16209e6caeda9b3feb46c541632b65254f785feee7b2d8c4bf472a21"
+    },
+    {
+      "id": "fixture-principal-attempt1",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T02:16:23Z",
+      "finUTC": "2026-11-28T02:16:25Z",
+      "comando": "node run/prepare-principal-isolated.mjs",
+      "log": "logs/fixture-principal-attempt1.log",
+      "sha256Log": "31f98510402b4d11510e3767733f002f42d24dc7f73589e9075b800ef47e0dc0"
+    },
+    {
+      "id": "fixture-principal",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T02:18:17Z",
+      "finUTC": "2026-11-28T02:18:19Z",
+      "comando": "node run/prepare-principal-isolated.mjs",
+      "log": "logs/fixture-principal.log",
+      "sha256Log": "def79b3d344360915016ed6991d326668bec535a4ca722071ec8e567958a104c"
+    },
+    {
+      "id": "http-gateway",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:33:18Z",
+      "finUTC": "2026-11-28T01:33:19Z",
+      "comando": "curl -q --noproxy \\* --fail --silent --show-error --retry 3 --max-time 20 --output /dev/null --write-out HTTP\\ %\\{http_code\\}\\\\n http://127.0.0.1:8005/health",
+      "log": "logs/http-gateway.log",
+      "sha256Log": "3dfa8a4a4b200c15b72b68b6ec50cff2870cb2388de77ab4e96759e8ee6c269d"
+    },
+    {
+      "id": "http-mailpit",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:33:19Z",
+      "finUTC": "2026-11-28T01:33:19Z",
+      "comando": "curl -q --noproxy \\* --fail --silent --show-error --retry 3 --max-time 20 --output /dev/null --write-out HTTP\\ %\\{http_code\\}\\\\n http://127.0.0.1:18025/api/v1/messages",
+      "log": "logs/http-mailpit.log",
+      "sha256Log": "6c741f1fb0fe7f09e5ff889bf93e4dd3d0b06e2b3245720b256fde8552c9d2b6"
+    },
+    {
+      "id": "http-principal-gateway-attempt1",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T02:16:23Z",
+      "finUTC": "2026-11-28T02:16:23Z",
+      "comando": "curl -q --noproxy \\* --fail --silent --show-error --retry 3 --max-time 20 --output /dev/null --write-out HTTP\\ %\\{http_code\\}\\\\n http://127.0.0.1:28005/health",
+      "log": "logs/http-principal-gateway-attempt1.log",
+      "sha256Log": "7a6e43b85ec5c7f618792448a1c6b8aaacdb7a7f0fb6b1d21a3e070e8eaf630a"
+    },
+    {
+      "id": "http-principal-gateway",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T02:18:17Z",
+      "finUTC": "2026-11-28T02:18:17Z",
+      "comando": "curl -q --noproxy \\* --fail --silent --show-error --retry 3 --max-time 20 --output /dev/null --write-out HTTP\\ %\\{http_code\\}\\\\n http://127.0.0.1:28005/health",
+      "log": "logs/http-principal-gateway.log",
+      "sha256Log": "35ddacc10977351921c71e2e7234726df66be1eaaf6a0ac0a58c2b9b37155553"
+    },
+    {
+      "id": "http-principal-mailpit-attempt1",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T02:16:23Z",
+      "finUTC": "2026-11-28T02:16:23Z",
+      "comando": "curl -q --noproxy \\* --fail --silent --show-error --retry 3 --max-time 20 --output /dev/null --write-out HTTP\\ %\\{http_code\\}\\\\n http://127.0.0.1:18000/api/v1/messages",
+      "log": "logs/http-principal-mailpit-attempt1.log",
+      "sha256Log": "8efa5607da3116afd870d54fb57c9663e50472d59ca2a07a707ae017f4cf8ca3"
+    },
+    {
+      "id": "http-principal-mailpit",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T02:18:17Z",
+      "finUTC": "2026-11-28T02:18:17Z",
+      "comando": "curl -q --noproxy \\* --fail --silent --show-error --retry 3 --max-time 20 --output /dev/null --write-out HTTP\\ %\\{http_code\\}\\\\n http://127.0.0.1:18000/api/v1/messages",
+      "log": "logs/http-principal-mailpit.log",
+      "sha256Log": "cbc585c6a4bda96c5ad225232f719cd788e63493337480591387d93e41a75fc3"
+    },
+    {
+      "id": "http-principal-web-attempt1",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T02:16:23Z",
+      "finUTC": "2026-11-28T02:16:23Z",
+      "comando": "curl -q --noproxy \\* --fail --silent --show-error --retry 3 --max-time 20 --output /dev/null --write-out HTTP\\ %\\{http_code\\}\\\\n http://127.0.0.1:3005/login",
+      "log": "logs/http-principal-web-attempt1.log",
+      "sha256Log": "33e0a7c773a0ea582fe7996edd9b124945fd35d7e7a0beeb51f72ad77b7b12b9"
+    },
+    {
+      "id": "http-principal-web",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T02:18:17Z",
+      "finUTC": "2026-11-28T02:18:17Z",
+      "comando": "curl -q --noproxy \\* --fail --silent --show-error --retry 3 --max-time 20 --output /dev/null --write-out HTTP\\ %\\{http_code\\}\\\\n http://127.0.0.1:3005/login",
+      "log": "logs/http-principal-web.log",
+      "sha256Log": "38829ae457ed0e4e58f14847034c5163dbdee01370af69cfaa9a515d1dcbab44"
+    },
+    {
+      "id": "http-web",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:33:19Z",
+      "finUTC": "2026-11-28T01:33:19Z",
+      "comando": "curl -q --noproxy \\* --fail --silent --show-error --retry 3 --max-time 20 --output /dev/null --write-out HTTP\\ %\\{http_code\\}\\\\n http://127.0.0.1:3105/login",
+      "log": "logs/http-web.log",
+      "sha256Log": "6422efcb8cc22a42fe093dfe41646a9e2be90f05489787303fe499e9c216403c"
+    },
+    {
+      "id": "inventory-build",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:21:24Z",
+      "finUTC": "2026-11-28T01:21:30Z",
+      "comando": "npm run build --prefix services/inventory-service",
+      "log": "logs/inventory-build.log",
+      "sha256Log": "d7898c277a1ed7079f8cd9cb4ebc92746c1b0a1d02efaf130bf0d88187a54cc2"
+    },
+    {
+      "id": "inventory-lint",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:21:11Z",
+      "finUTC": "2026-11-28T01:21:15Z",
+      "comando": "npm run lint --prefix services/inventory-service",
+      "log": "logs/inventory-lint.log",
+      "sha256Log": "867769f2783759f9fae5972d1b34d93e2041f3b5d359aa169103e800658f2fe2"
+    },
+    {
+      "id": "inventory-test",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:21:19Z",
+      "finUTC": "2026-11-28T01:21:24Z",
+      "comando": "npm run test --prefix services/inventory-service",
+      "log": "logs/inventory-test.log",
+      "sha256Log": "bdf2b186a3a256d11143f7b6662112377428670785264612fcef6d3f8d5643ef",
+      "vitest": "13 passed (13)",
+      "archivosVitest": "3 passed (3)"
+    },
+    {
+      "id": "inventory-typecheck",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:21:15Z",
+      "finUTC": "2026-11-28T01:21:19Z",
+      "comando": "npm run typecheck --prefix services/inventory-service",
+      "log": "logs/inventory-typecheck.log",
+      "sha256Log": "b11dc599ede28a02d828f8457f622474e4a46bfe8bff6f230b5a9f3f1fe59174"
+    },
+    {
+      "id": "logistics-build",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:24:20Z",
+      "finUTC": "2026-11-28T01:24:37Z",
+      "comando": "npm run build --prefix services/logistics-service",
+      "log": "logs/logistics-build.log",
+      "sha256Log": "fdd367acc54df06f02217fcef8bacd9e041bcc88d73d12b4c7f47b33a706729a"
+    },
+    {
+      "id": "logistics-lint",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:23:27Z",
+      "finUTC": "2026-11-28T01:23:56Z",
+      "comando": "npm run lint --prefix services/logistics-service",
+      "log": "logs/logistics-lint.log",
+      "sha256Log": "fd40dbb01080d036529535ed50870e6f164ed0e2004d60ede59bcae67ac8efea"
+    },
+    {
+      "id": "logistics-test",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:24:08Z",
+      "finUTC": "2026-11-28T01:24:20Z",
+      "comando": "npm run test --prefix services/logistics-service",
+      "log": "logs/logistics-test.log",
+      "sha256Log": "cdab86a45505b55a308ef724dc2dac53ffded735a016ac2520490b9992d9352f",
+      "vitest": "18 passed (18)",
+      "archivosVitest": "5 passed (5)"
+    },
+    {
+      "id": "logistics-typecheck",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:23:56Z",
+      "finUTC": "2026-11-28T01:24:08Z",
+      "comando": "npm run typecheck --prefix services/logistics-service",
+      "log": "logs/logistics-typecheck.log",
+      "sha256Log": "a47219c7f79da5fd0aef2a91b016ce62f25d60318eebd6cf60e3589ee6f3210e"
+    },
+    {
+      "id": "notification-build",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:25:28Z",
+      "finUTC": "2026-11-28T01:25:38Z",
+      "comando": "npm run build --prefix services/notification-service",
+      "log": "logs/notification-build.log",
+      "sha256Log": "6baab327b702f19484b4ecd44da4f1cf164cecac5968a419b11666dcf1c03e6b"
+    },
+    {
+      "id": "notification-lint",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:24:18Z",
+      "finUTC": "2026-11-28T01:24:37Z",
+      "comando": "npm run lint --prefix services/notification-service",
+      "log": "logs/notification-lint.log",
+      "sha256Log": "58252f044893f4b609d850f00aa38c048278046b522c4c699891062a452f2a50"
+    },
+    {
+      "id": "notification-test",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:25:13Z",
+      "finUTC": "2026-11-28T01:25:28Z",
+      "comando": "npm run test --prefix services/notification-service",
+      "log": "logs/notification-test.log",
+      "sha256Log": "c1891538c0a9bdf1408c0a2dec5c6bc1df13d0f2cb33526706c166a92ad23afc",
+      "vitest": "24 passed (24)",
+      "archivosVitest": "5 passed (5)"
+    },
+    {
+      "id": "notification-typecheck",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:24:37Z",
+      "finUTC": "2026-11-28T01:25:13Z",
+      "comando": "npm run typecheck --prefix services/notification-service",
+      "log": "logs/notification-typecheck.log",
+      "sha256Log": "7f82ee946d88ce774e0ba80135b38ccb69d34a5e0b7abf805900f7d478bbfce7"
+    },
+    {
+      "id": "npm-ci-analytics",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:22:28Z",
+      "finUTC": "2026-11-28T01:22:59Z",
+      "comando": "npm ci --no-audit --no-fund --prefix services/analytics-service",
+      "log": "logs/npm-ci-analytics.log",
+      "sha256Log": "0c2e07395d080746d6095a356de840c0e99558862377ae2c05f076fd0352ba17"
+    },
+    {
+      "id": "npm-ci-auth",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:21:03Z",
+      "finUTC": "2026-11-28T01:21:12Z",
+      "comando": "npm ci --no-audit --no-fund --prefix services/auth-service",
+      "log": "logs/npm-ci-auth.log",
+      "sha256Log": "58eaf623f7ad372daf8de4cee0afc1a2d39ed334835a75f4cb7182822e20a7d6"
+    },
+    {
+      "id": "npm-ci-catalog",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:21:03Z",
+      "finUTC": "2026-11-28T01:21:12Z",
+      "comando": "npm ci --no-audit --no-fund --prefix services/catalog-service",
+      "log": "logs/npm-ci-catalog.log",
+      "sha256Log": "bbc0ed4ea88fe15f03b58fd7d162ba063b8e3c5daf782c7f3cd6dce25fe1a096"
+    },
+    {
+      "id": "npm-ci-crm",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:23:07Z",
+      "finUTC": "2026-11-28T01:23:28Z",
+      "comando": "npm ci --no-audit --no-fund --prefix services/crm-service",
+      "log": "logs/npm-ci-crm.log",
+      "sha256Log": "65f6160299dbaade593c33ca8a3ca3f8f2e30c7b171933e0960cfb890f609fb3"
+    },
+    {
+      "id": "npm-ci-inventory",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:21:03Z",
+      "finUTC": "2026-11-28T01:21:11Z",
+      "comando": "npm ci --no-audit --no-fund --prefix services/inventory-service",
+      "log": "logs/npm-ci-inventory.log",
+      "sha256Log": "352a0a5143e623c2306e6fdd7a47eba7567526a21772adb2643fd3baa3207d70"
+    },
+    {
+      "id": "npm-ci-logistics",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:23:06Z",
+      "finUTC": "2026-11-28T01:23:26Z",
+      "comando": "npm ci --no-audit --no-fund --prefix services/logistics-service",
+      "log": "logs/npm-ci-logistics.log",
+      "sha256Log": "d745f327dd9f59ed675ebe1f6dcc3e8f317afa24f2b49f68bcaddfa2cd44be56"
+    },
+    {
+      "id": "npm-ci-notification",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:24:02Z",
+      "finUTC": "2026-11-28T01:24:18Z",
+      "comando": "npm ci --no-audit --no-fund --prefix services/notification-service",
+      "log": "logs/npm-ci-notification.log",
+      "sha256Log": "e2916384dc3feb05feba400acdc02a46fb7eadd30592b2b9ee18742c2f15f57a"
+    },
+    {
+      "id": "npm-ci-orders",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:21:34Z",
+      "finUTC": "2026-11-28T01:21:46Z",
+      "comando": "npm ci --no-audit --no-fund --prefix services/orders-service",
+      "log": "logs/npm-ci-orders.log",
+      "sha256Log": "fb1b34c05b917c7afde95c22f06fca5cec8d196ea869381eff5092d7e6e1a143"
+    },
+    {
+      "id": "npm-ci-pricing",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:21:30Z",
+      "finUTC": "2026-11-28T01:21:38Z",
+      "comando": "npm ci --no-audit --no-fund --prefix services/pricing-service",
+      "log": "logs/npm-ci-pricing.log",
+      "sha256Log": "a9878731ee8bb24eb5a85816ef185533b1263ebd3ba3ba732e4b769ca3161f60"
+    },
+    {
+      "id": "npm-ci-realtime",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:21:35Z",
+      "finUTC": "2026-11-28T01:21:48Z",
+      "comando": "npm ci --no-audit --no-fund --prefix services/realtime-service",
+      "log": "logs/npm-ci-realtime.log",
+      "sha256Log": "9985c9402f89d20beda5607233bbf5a9f8f249c017c08b37316800911462b0ed"
+    },
+    {
+      "id": "npm-ci-web",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:21:03Z",
+      "finUTC": "2026-11-28T01:21:23Z",
+      "comando": "npm ci --no-audit --no-fund",
+      "log": "logs/npm-ci-web.log",
+      "sha256Log": "8a9857295c658e004301abd58dc1707256fbd346f67429c09d89c68db8ba4671"
+    },
+    {
+      "id": "orders-build",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:22:41Z",
+      "finUTC": "2026-11-28T01:23:07Z",
+      "comando": "npm run build --prefix services/orders-service",
+      "log": "logs/orders-build.log",
+      "sha256Log": "36a17e805a18bbdc08c02cfe3574e3598c53d93337ebb7a5b45df4411eac8fec"
+    },
+    {
+      "id": "orders-lint",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:21:46Z",
+      "finUTC": "2026-11-28T01:21:58Z",
+      "comando": "npm run lint --prefix services/orders-service",
+      "log": "logs/orders-lint.log",
+      "sha256Log": "bd93d495626b318a38457db27a2ee9b923be32d8298ebfc3769c77ccb1d683bf"
+    },
+    {
+      "id": "orders-test",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:22:18Z",
+      "finUTC": "2026-11-28T01:22:41Z",
+      "comando": "npm run test --prefix services/orders-service",
+      "log": "logs/orders-test.log",
+      "sha256Log": "47cf3f498d1af0802a35d632377df4719c5fff527d1d9f2eaeb5172fc819564c",
+      "vitest": "23 passed (23)",
+      "archivosVitest": "6 passed (6)"
+    },
+    {
+      "id": "orders-typecheck",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:21:58Z",
+      "finUTC": "2026-11-28T01:22:18Z",
+      "comando": "npm run typecheck --prefix services/orders-service",
+      "log": "logs/orders-typecheck.log",
+      "sha256Log": "73920834b72a6fc70a664118fc7259dfb3f459bea0156ef7c82d2644846fab2d"
+    },
+    {
+      "id": "playwright-principal-attempt1",
+      "estado": "fallido",
+      "exitCode": 1,
+      "inicioUTC": "2026-11-28T02:16:25Z",
+      "finUTC": "2026-11-28T02:16:42Z",
+      "comando": "./node_modules/.bin/playwright test --config playwright.principal.config.ts",
+      "log": "logs/playwright-principal-attempt1.log",
+      "sha256Log": "436246195894a7e87c11621630f5b34a2d4394c583df74a96c9a4cc6404b2f4b"
+    },
+    {
+      "id": "playwright-principal",
+      "estado": "fallido",
+      "exitCode": 1,
+      "inicioUTC": "2026-11-28T02:18:19Z",
+      "finUTC": "2026-11-28T02:18:35Z",
+      "comando": "./node_modules/.bin/playwright test --config playwright.principal.config.ts",
+      "log": "logs/playwright-principal.log",
+      "sha256Log": "8065d049baf34e274b8cc9d6f5f37254bb9bc2c5231a2a35e63a19dc6f442e38"
+    },
+    {
+      "id": "pricing-build",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:22:16Z",
+      "finUTC": "2026-11-28T01:22:28Z",
+      "comando": "npm run build --prefix services/pricing-service",
+      "log": "logs/pricing-build.log",
+      "sha256Log": "26882cb9d4484babb56f7a2df55718e337b2b046190fc8d11f38e46e00ae5718"
+    },
+    {
+      "id": "pricing-lint",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:21:38Z",
+      "finUTC": "2026-11-28T01:21:49Z",
+      "comando": "npm run lint --prefix services/pricing-service",
+      "log": "logs/pricing-lint.log",
+      "sha256Log": "95c2414365b4d5c78aa77460fe57f16ca6fd9052fbadc7b1949c6fd7d7cfa7a9"
+    },
+    {
+      "id": "pricing-test",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:22:01Z",
+      "finUTC": "2026-11-28T01:22:16Z",
+      "comando": "npm run test --prefix services/pricing-service",
+      "log": "logs/pricing-test.log",
+      "sha256Log": "648af35ed29f03372f40eb3239fcbfeeda402f8947ef813f1284b852b06dc15c",
+      "vitest": "24 passed (24)",
+      "archivosVitest": "6 passed (6)"
+    },
+    {
+      "id": "pricing-typecheck",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:21:49Z",
+      "finUTC": "2026-11-28T01:22:01Z",
+      "comando": "npm run typecheck --prefix services/pricing-service",
+      "log": "logs/pricing-typecheck.log",
+      "sha256Log": "320ab1537802b317c502eaf32ea50febfba0611cbce338a41d69985a1687d414"
+    },
+    {
+      "id": "principal-preflight-attempt1",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:46:17Z",
+      "finUTC": "2026-11-28T01:46:19Z",
+      "comando": "run/preflight-principal",
+      "log": "logs/principal-preflight-attempt1.log",
+      "sha256Log": "68a933f80c1714b0beffec89ae6d912223525c82595a653b631c9e51d2a6b6fd"
+    },
+    {
+      "id": "principal-run-attempt1",
+      "estado": "fallido",
+      "exitCode": 1,
+      "inicioUTC": "2026-11-28T02:15:11Z",
+      "finUTC": "2026-11-28T02:16:42Z",
+      "comando": "run/start-principal",
+      "log": "logs/principal-run-attempt1.log",
+      "sha256Log": "0f812596c05c6762c51e8b2680e082c9fd6ef1b6302dca7b399aded308481121"
+    },
+    {
+      "id": "principal-run",
+      "estado": "fallido",
+      "exitCode": 1,
+      "inicioUTC": "2026-11-28T02:17:38Z",
+      "finUTC": "2026-11-28T02:18:35Z",
+      "comando": "run/start-principal",
+      "log": "logs/principal-run.log",
+      "sha256Log": "e12c5a96d016872ee2393bd5ccd63d8bf4eaf64ab10c9e234a37065845643aae"
+    },
+    {
+      "id": "rabbitmq-initial-diagnostic",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:32:40Z",
+      "finUTC": "2026-11-28T01:32:41Z",
+      "comando": "bash -c set\\ -e\\;\\ docker\\ inspect\\ --format\\ \\\"\\{\\{.State.Status\\}\\}\\ \\{\\{.RestartCount\\}\\}\\ \\{\\{.State.Health.Status\\}\\}\\\"\\ departamental-five-phases-rabbitmq-1\\;\\ docker\\ logs\\ --tail\\ 400\\ departamental-five-phases-rabbitmq-1\\ 2\\>\\&1\\ \\|\\ awk\\ \\\"/Error\\ when\\ reading\\ \\\\/var\\\\/lib\\\\/rabbitmq\\\\/\\\\.erlang.cookie:\\ eacces/\\ \\&\\&\\ \\!found\\ \\{sub\\(/\\^.\\*Error\\ when\\ reading/\\,\\ \\\\\\\"Error\\ when\\ reading\\\\\\\"\\)\\;sub\\(/eacces.\\*\\$/\\,\\ \\\\\\\"eacces\\\\\\\"\\)\\;print\\;found=1\\}\\\"\\;\\ docker\\ volume\\ inspect\\ --format\\ \\\"\\{\\{index\\ .Labels\\ \\\\\\\"com.docker.compose.project\\\\\\\"\\}\\}\\\"\\ departamental-five-phases_rabbitmq_data",
+      "log": "logs/rabbitmq-initial-diagnostic.log",
+      "sha256Log": "4022c6987ba1050132919c051568a41165aa8aa748188720b859766c8eef252b"
+    },
+    {
+      "id": "realtime-build",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:22:43Z",
+      "finUTC": "2026-11-28T01:23:06Z",
+      "comando": "npm run build --prefix services/realtime-service",
+      "log": "logs/realtime-build.log",
+      "sha256Log": "3d9cd2afa02995328d22eae68100d4f5ff954aa3d727cf3b9dcf6613034e79b0"
+    },
+    {
+      "id": "realtime-lint",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:21:48Z",
+      "finUTC": "2026-11-28T01:21:58Z",
+      "comando": "npm run lint --prefix services/realtime-service",
+      "log": "logs/realtime-lint.log",
+      "sha256Log": "0a0a23d351923774c13c1860046ac40fc30e75587827ac1da18def71b66ede19"
+    },
+    {
+      "id": "realtime-test",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:22:17Z",
+      "finUTC": "2026-11-28T01:22:43Z",
+      "comando": "npm run test --prefix services/realtime-service",
+      "log": "logs/realtime-test.log",
+      "sha256Log": "41be066f5da9ea524273557659910b468419d6464f3bc71308072777e90e5022",
+      "vitest": "16 passed (16)",
+      "archivosVitest": "4 passed (4)"
+    },
+    {
+      "id": "realtime-typecheck",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:21:58Z",
+      "finUTC": "2026-11-28T01:22:17Z",
+      "comando": "npm run typecheck --prefix services/realtime-service",
+      "log": "logs/realtime-typecheck.log",
+      "sha256Log": "f4cc819479c01fae15897f67d23131c3175177310a7f72db39e08bf2fadd8eab"
+    },
+    {
+      "id": "setup-integration",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:21:20Z",
+      "finUTC": "2026-11-28T01:21:20Z",
+      "comando": "node scripts/setup-integration.mjs",
+      "log": "logs/setup-integration.log",
+      "sha256Log": "6c43c5f79ffbdb9e4d963487f1e863c0bf91673e6442649cf64507a9639b4343"
+    },
+    {
+      "id": "setup-principal-env-attempt1",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:46:16Z",
+      "finUTC": "2026-11-28T01:46:17Z",
+      "comando": "run/prepare-principal-env",
+      "log": "logs/setup-principal-env-attempt1.log",
+      "sha256Log": "54035903f4b69f68eac535233613dc76a6bb9ab16baba74c2ce88d9d19b612bf"
+    },
+    {
+      "id": "setup-principal-env",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T02:17:38Z",
+      "finUTC": "2026-11-28T02:17:38Z",
+      "comando": "run/prepare-principal-env",
+      "log": "logs/setup-principal-env.log",
+      "sha256Log": "a56dfacab704b7e8571601eae1f728a452e1357cdcd124fad41b037ba82515af"
+    },
+    {
+      "id": "source-integrity-final",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T02:19:23Z",
+      "finUTC": "2026-11-28T02:19:24Z",
+      "comando": "python3 run/verify-source.py <home>/Desktop/proyecto_Tienda-Departamental fc297e3c514cd2f0134bfc637f2a018aa6565f75 abf1f8b5b6d6940bf5f6999b59a99a5a15783437",
+      "log": "logs/source-integrity-final.log",
+      "sha256Log": "fe5cbd29c5c0ad65ad3ca57675ebb6f9bc2d107aa4f1e4bc20ffc462d1d6ff89"
+    },
+    {
+      "id": "source-integrity-pre-runtime",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:27:49Z",
+      "finUTC": "2026-11-28T01:27:51Z",
+      "comando": "python3 run/verify-source.py <home>/Desktop/proyecto_Tienda-Departamental fc297e3c514cd2f0134bfc637f2a018aa6565f75 abf1f8b5b6d6940bf5f6999b59a99a5a15783437",
+      "log": "logs/source-integrity-pre-runtime.log",
+      "sha256Log": "aa79663583ec92e9d377f726c92258e0aebb7e400df7ce3db58e287e44d026a1"
+    },
+    {
+      "id": "tooling",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:23:41Z",
+      "finUTC": "2026-11-28T01:24:05Z",
+      "comando": "bash -c git\\ --version\\ \\&\\&\\ uname\\ -sm\\ \\&\\&\\ sw_vers\\ -productVersion\\ \\&\\&\\ node\\ -v\\ \\&\\&\\ npm\\ -v\\ \\&\\&\\ docker\\ context\\ show\\ \\&\\&\\ docker\\ compose\\ version\\ \\&\\&\\ docker\\ info\\ --format\\ \\\"Docker=\\{\\{.ServerVersion\\}\\}\\ CPUs=\\{\\{.NCPU\\}\\}\\ RAM_bytes=\\{\\{.MemTotal\\}\\}\\ Arquitectura=\\{\\{.Architecture\\}\\}\\\"\\ \\&\\&\\ ./node_modules/.bin/playwright\\ --version",
+      "log": "logs/tooling.log",
+      "sha256Log": "65c5fe795780ce420c5630490b7d20c25803464fe0021bae0bfa00223db7cb2d"
+    },
+    {
+      "id": "web-build",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:24:45Z",
+      "finUTC": "2026-11-28T01:26:12Z",
+      "comando": "npm run build",
+      "log": "logs/web-build.log",
+      "sha256Log": "da4b69f2dc3f6085ac5ad01601c39c28065c4b5ee65c5dbc71b409705e3f0178"
+    },
+    {
+      "id": "web-lint",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:21:24Z",
+      "finUTC": "2026-11-28T01:22:15Z",
+      "comando": "npm run lint -- src tests scripts e2e playwright.accounts.config.ts playwright.phases-four-six.config.ts playwright.phases-seven.config.ts playwright.principal.config.ts",
+      "log": "logs/web-lint.log",
+      "sha256Log": "6704fdf95508185478c6d9fc01eb6f1377510dea1110f855d2700e30477ff994"
+    },
+    {
+      "id": "web-test",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:24:06Z",
+      "finUTC": "2026-11-28T01:24:45Z",
+      "comando": "npm test",
+      "log": "logs/web-test.log",
+      "sha256Log": "18209facf97844eeb30b8932a5d8c924627fedd22d0dffb04e8dc0b7e7fc91b7",
+      "vitest": "135 passed (135)",
+      "archivosVitest": "32 passed (32)",
+      "nodeTest": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "id": "web-typecheck",
+      "estado": "aprobado",
+      "exitCode": 0,
+      "inicioUTC": "2026-11-28T01:22:15Z",
+      "finUTC": "2026-11-28T01:24:06Z",
+      "comando": "npm run typecheck",
+      "log": "logs/web-typecheck.log",
+      "sha256Log": "47696aaaef2dc091693a36983c64ee31b1fe912fec2354aa0e9adfd356b20d21"
+    }
+  ],
+  "reportesActualizados": {
+    "audit-runtime-integration-2026-11-27.json": {
+      "origen": "docs/audit-runtime-integration-2026-11-27.json",
+      "sha256Original": "739cd61782bdfd46dfbc72d357e651a420562db845b16b2601907e845d9f7b30",
+      "completedAt": "2026-11-28T01:36:54.365Z",
+      "environment": "integration",
+      "project": "departamental-five-phases",
+      "scope": "Runtime HTTP reads, temporary authentication sessions, Docker status and Redis cache inspection. No end-to-end sales or message delivery.",
+      "checks": [
+        {
+          "name": "active containers running and healthy",
+          "passed": true,
+          "count": 24
+        },
+        {
+          "name": "public catalog JSON via Gateway with allowed CORS",
+          "passed": true
+        },
+        {
+          "name": "unlisted origin does not receive CORS permission or server error",
+          "passed": true
+        },
+        {
+          "name": "JWT required /auth/me",
+          "passed": true
+        },
+        {
+          "name": "JWT required /inventory",
+          "passed": true
+        },
+        {
+          "name": "JWT required /analytics/sales/today",
+          "passed": true
+        },
+        {
+          "name": "JWT required /customers",
+          "passed": true
+        },
+        {
+          "name": "JWT required /shipments",
+          "passed": true
+        },
+        {
+          "name": "JWT required /promotions",
+          "passed": true
+        },
+        {
+          "name": "admin login",
+          "passed": true
+        },
+        {
+          "name": "admin access /auth/me",
+          "passed": true
+        },
+        {
+          "name": "admin access /inventory",
+          "passed": true
+        },
+        {
+          "name": "admin access /analytics/sales/today",
+          "passed": true
+        },
+        {
+          "name": "admin access /promotions",
+          "passed": true
+        },
+        {
+          "name": "admin access /orders",
+          "passed": true
+        },
+        {
+          "name": "admin access /shipments",
+          "passed": true
+        },
+        {
+          "name": "admin access /customers",
+          "passed": true
+        },
+        {
+          "name": "admin access /auth/users",
+          "passed": true
+        },
+        {
+          "name": "customer login",
+          "passed": true
+        },
+        {
+          "name": "customer access /inventory",
+          "passed": true
+        },
+        {
+          "name": "customer access /analytics/sales/today",
+          "passed": true
+        },
+        {
+          "name": "customer access /customers",
+          "passed": true
+        },
+        {
+          "name": "customer access /auth/users",
+          "passed": true
+        },
+        {
+          "name": "Redis contains search responses with TTL",
+          "passed": true
+        }
+      ]
+    },
+    "verification-accounts-browser.json": {
+      "origen": "docs/verification-accounts-browser.json",
+      "sha256Original": "36077fccec31bb64b2be84b2240a7b21ed1507a0be7eb7b11bc3bbb50fffbdda",
+      "completedAt": "2026-11-28T01:36:37.709Z",
+      "passed": true,
+      "project": "departamental-five-phases",
+      "checks": [
+        {
+          "name": "discounted checkout rejects a changed price and recovers a lost confirmation without duplicate charge",
+          "status": "passed",
+          "passed": true,
+          "milliseconds": 7320
+        },
+        {
+          "name": "customer registers from checkout, confirms by SMTP, signs in and buys without losing the guest bag",
+          "status": "passed",
+          "passed": true,
+          "milliseconds": 5659
+        },
+        {
+          "name": "ADMIN invites with safe retry, resends, and disables then enables an employee who chose a password",
+          "status": "passed",
+          "passed": true,
+          "milliseconds": 8547
+        },
+        {
+          "name": "confirmation in another browser requires a new password and reused links show recovery",
+          "status": "passed",
+          "passed": true,
+          "milliseconds": 3498
+        },
+        {
+          "name": "mobile forms handle missing links, keyboard validation, offline retry and generic resends",
+          "status": "passed",
+          "passed": true,
+          "milliseconds": 1032
+        }
+      ]
+    },
+    "verification-accounts-first-five.json": {
+      "origen": "docs/verification-accounts-first-five.json",
+      "sha256Original": "08f5ccf67f7168c118f3258213d42b9d0aa0f22fb38a78065a2138927a87a172",
+      "startedAt": "2026-11-28T01:34:06.626Z",
+      "completedAt": "2026-11-28T01:35:38.512Z",
+      "project": "departamental-five-phases",
+      "passed": true,
+      "checks": [
+        {
+          "name": "integration isolation and loopback database bindings",
+          "passed": true,
+          "milliseconds": 432
+        },
+        {
+          "name": "existing accounts, refresh rotation and legacy JWT version zero remain valid",
+          "passed": true,
+          "milliseconds": 1316
+        },
+        {
+          "name": "BFF requires origin and CSRF and rejects caller-assigned role",
+          "passed": true,
+          "milliseconds": 59
+        },
+        {
+          "name": "BFF customer registration stays pending until same-browser explicit confirmation",
+          "passed": true,
+          "milliseconds": 2586
+        },
+        {
+          "name": "cross-browser confirmation requires a new password and sanitizes administrative return destinations",
+          "passed": true,
+          "milliseconds": 2596
+        },
+        {
+          "name": "untrusted browser and Gateway IP headers cannot create forged rate-limit identities",
+          "passed": true,
+          "milliseconds": 67
+        },
+        {
+          "name": "duplicate email and concurrent registration cannot replace credentials or create two identities",
+          "passed": true,
+          "milliseconds": 1817
+        },
+        {
+          "name": "resend cooldown persists and new generation invalidates the previous link",
+          "passed": true,
+          "milliseconds": 2474
+        },
+        {
+          "name": "ADMIN employee invitation is idempotent and preserves role and null password until acceptance",
+          "passed": true,
+          "milliseconds": 173
+        },
+        {
+          "name": "EMPLOYEE and CUSTOMER cannot list invite resend or modify employee state directly or through BFF",
+          "passed": true,
+          "milliseconds": 187
+        },
+        {
+          "name": "employee chooses a password with one-use concurrent acceptance and cannot use the verification endpoint",
+          "passed": true,
+          "milliseconds": 2641
+        },
+        {
+          "name": "private identity and email authorization APIs require purpose credentials and are absent from Kong",
+          "passed": true,
+          "milliseconds": 18
+        },
+        {
+          "name": "deactivation revokes refresh and every protected business API and open socket within 35 seconds",
+          "passed": true,
+          "milliseconds": 31212
+        },
+        {
+          "name": "reactivation requires new login and keeps previous access and refresh tokens revoked",
+          "passed": true,
+          "milliseconds": 441
+        },
+        {
+          "name": "employee resend retires old invitation and disabling then enabling does not revive it",
+          "passed": true,
+          "milliseconds": 3375
+        },
+        {
+          "name": "expired verification cannot activate an account",
+          "passed": true,
+          "milliseconds": 1925
+        },
+        {
+          "name": "Rabbit outage preserves encrypted outbox atomically with pending identities",
+          "passed": true,
+          "milliseconds": 6873
+        },
+        {
+          "name": "simulation remains unverified and SMTP retry attempts are bounded in isolated delivery workers",
+          "passed": true,
+          "milliseconds": 1096
+        },
+        {
+          "name": "outbox and SMTP recover after Rabbit and Notification restart without duplicate messages",
+          "passed": true,
+          "milliseconds": 25260
+        },
+        {
+          "name": "public request limits remain atomic and survive Auth service restart",
+          "passed": true,
+          "milliseconds": 6947
+        },
+        {
+          "name": "terminal ciphertext is removed, audit and service logs exclude secrets, and previous identities remain intact",
+          "passed": true,
+          "milliseconds": 249
+        }
+      ],
+      "scope": "Account onboarding phases 1-5; interface phase 6 is pending."
+    },
+    "verification-accounts-races.json": {
+      "origen": "docs/verification-accounts-races.json",
+      "sha256Original": "199c36ba79c91b9e166dc2cc87a0ecba3d474d5a21d355ca398d789efc071541",
+      "completedAt": "2026-11-28T01:36:52.289Z",
+      "project": "departamental-five-phases",
+      "passed": true,
+      "checks": [
+        {
+          "name": "resend racing with acceptance leaves one activation and never revives the retired challenge",
+          "passed": true,
+          "milliseconds": 9902
+        },
+        {
+          "name": "disabling racing with refresh revokes every token even if rotation finishes first",
+          "passed": true,
+          "milliseconds": 3930
+        }
+      ]
+    },
+    "verification-ci-gate.json": {
+      "origen": "docs/verification-ci-gate.json",
+      "sha256Original": "48567b7809d9688aa53433caad0646dfa1d90c88f05dccd877ee681daf69bad0",
+      "completedAt": "2026-11-28T02:15:01.489Z",
+      "passed": true,
+      "environment": "local",
+      "gitSha": "fc297e3c514cd2f0134bfc637f2a018aa6565f75",
+      "pipelineSha256": "aa97680ae1470ab45b9aa1dbc540283012698ada0bfd716f58cac635515bbddd",
+      "stabilityIncluded": true,
+      "fixtureInitializations": [
+        {
+          "project": "departamental-five-phases",
+          "fixture": "account-suite IP counters",
+          "at": "2026-11-28T01:34:06.248Z"
+        },
+        {
+          "project": "departamental-five-phases",
+          "fixture": "account-suite IP counters",
+          "at": "2026-11-28T01:36:02.360Z"
+        }
+      ],
+      "checks": [
+        {
+          "command": "node scripts/verify-close-first-three.mjs",
+          "passed": true,
+          "milliseconds": 44815
+        },
+        {
+          "command": "node scripts/verify-accounts-first-five.mjs",
+          "passed": true,
+          "milliseconds": 92287
+        },
+        {
+          "command": "node scripts/verify-five-phases.mjs",
+          "passed": true,
+          "milliseconds": 14552
+        },
+        {
+          "command": "node scripts/verify-final-phases.mjs",
+          "passed": true,
+          "milliseconds": 9112
+        },
+        {
+          "command": "npx playwright test --config playwright.accounts.config.ts",
+          "passed": true,
+          "milliseconds": 35426
+        },
+        {
+          "command": "node scripts/verify-accounts-races.mjs",
+          "passed": true,
+          "milliseconds": 14521
+        },
+        {
+          "command": "node scripts/audit-requirements.mjs",
+          "passed": true,
+          "milliseconds": 2072
+        },
+        {
+          "command": "node scripts/audit-projection-dlq.mjs --recover-valid",
+          "passed": true,
+          "milliseconds": 1263
+        },
+        {
+          "command": "node scripts/audit-domain-dlq.mjs --recover-valid",
+          "passed": true,
+          "milliseconds": 3257
+        },
+        {
+          "command": "node scripts/verify-close-four-six.mjs",
+          "passed": true,
+          "milliseconds": 52827
+        },
+        {
+          "command": "npx playwright test --config playwright.phases-four-six.config.ts",
+          "passed": true,
+          "milliseconds": 40351
+        },
+        {
+          "command": "node scripts/verify-close-seven.mjs",
+          "passed": true,
+          "milliseconds": 45278
+        },
+        {
+          "command": "npx playwright test --config playwright.phases-seven.config.ts",
+          "passed": true,
+          "milliseconds": 38840
+        },
+        {
+          "command": "node scripts/verify-stability.mjs",
+          "passed": true,
+          "milliseconds": 1800243
+        }
+      ],
+      "secretsExcluded": true
+    },
+    "verification-close-first-three.json": {
+      "origen": "docs/verification-close-first-three.json",
+      "sha256Original": "38d04012f36b643c095971522a0740d07038235a81e359f6da0b6ef3271b267d",
+      "completedAt": "2026-11-28T01:34:05.943Z",
+      "project": "departamental-five-phases",
+      "passed": true,
+      "checks": [
+        {
+          "name": "compatible Auth identity contracts and roles",
+          "passed": true,
+          "milliseconds": 38
+        },
+        {
+          "name": "CORS rejects GET POST OPTIONS without 500 and permits valid preflight",
+          "passed": true,
+          "milliseconds": 26
+        },
+        {
+          "name": "cookie BFF rejects missing, forged and cross-site Origin before mutation",
+          "passed": true,
+          "milliseconds": 23
+        },
+        {
+          "name": "PostgreSQL data networks are restricted to domain owners",
+          "passed": true,
+          "milliseconds": 997
+        },
+        {
+          "name": "batch quote uses Catalog prices and rejects forged browser amounts",
+          "passed": true,
+          "milliseconds": 53
+        },
+        {
+          "name": "catalog details and cart show the same effective price",
+          "passed": true,
+          "milliseconds": 465
+        },
+        {
+          "name": "changed displayed total rejects before any stock reservation",
+          "passed": true,
+          "milliseconds": 328
+        },
+        {
+          "name": "new confirmation charges displayed amount and replay preserves snapshot",
+          "passed": true,
+          "milliseconds": 304
+        },
+        {
+          "name": "Pricing process survives PostgreSQL interruption and reconnects",
+          "passed": true,
+          "milliseconds": 4161
+        },
+        {
+          "name": "Docker restart policy restores a crashed Pricing process",
+          "passed": true,
+          "milliseconds": 5665
+        },
+        {
+          "name": "sales persist outbox during broker outage and publish after recovery",
+          "passed": true,
+          "milliseconds": 19882
+        },
+        {
+          "name": "unavailable Analytics and Notification do not stop catalog or sales",
+          "passed": true,
+          "milliseconds": 5325
+        },
+        {
+          "name": "valid Analytics event retries a database outage and projects once",
+          "passed": true,
+          "milliseconds": 4979
+        },
+        {
+          "name": "retired Next scheduler is absent and legacy has no active consumer",
+          "passed": true,
+          "milliseconds": 138
+        }
+      ]
+    },
+    "verification-close-four-six.json": {
+      "origen": "docs/verification-close-four-six.json",
+      "sha256Original": "c6758483cdd848851c84fc13d2e758b611461c45e17c19ce270d491496fee553",
+      "completedAt": "2026-11-28T01:38:52.699Z",
+      "project": "departamental-five-phases",
+      "passed": true,
+      "checks": [
+        {
+          "name": "new public operations require JWT and private directories/reports stay behind purpose credentials",
+          "passed": true,
+          "milliseconds": 93
+        },
+        {
+          "name": "rankings aggregate 6+6 variants and compare units versus revenue for all CDMX periods",
+          "passed": true,
+          "milliseconds": 127
+        },
+        {
+          "name": "inventory bar and pie data match every authoritative branch and BFF exposes categories",
+          "passed": true,
+          "milliseconds": 213
+        },
+        {
+          "name": "legacy category identity is recovered through the private Orders batch API",
+          "passed": true,
+          "milliseconds": 25276
+        },
+        {
+          "name": "repeated cancellation adjusts sales, categories and ticket average exactly once",
+          "passed": true,
+          "milliseconds": 1403
+        },
+        {
+          "name": "inactive preview includes separate old purchasers and old registrations without purchases",
+          "passed": true,
+          "milliseconds": 88
+        },
+        {
+          "name": "campaign excludes a newly completed purchase even while its CRM event is delayed",
+          "passed": true,
+          "milliseconds": 12781
+        },
+        {
+          "name": "RabbitMQ, coupon rights and actual SMTP capture deliver to an old customer without purchases",
+          "passed": true,
+          "milliseconds": 4037
+        },
+        {
+          "name": "BFF coupon purchase keeps the authoritative discounted snapshot in CRM history",
+          "passed": true,
+          "milliseconds": 379
+        },
+        {
+          "name": "courier selection uses enabled employee identities and ignores a forged display name",
+          "passed": true,
+          "milliseconds": 123
+        },
+        {
+          "name": "another employee cannot publish, take ownership or advance someone else's shipment",
+          "passed": true,
+          "milliseconds": 72
+        },
+        {
+          "name": "location sources are explicit, stale positions cannot overwrite fresh ones and customer GPS stays private",
+          "passed": true,
+          "milliseconds": 316
+        },
+        {
+          "name": "concurrent delivery has one audited actor/time and one stale-version conflict",
+          "passed": true,
+          "milliseconds": 68
+        }
+      ]
+    },
+    "verification-close-seven.json": {
+      "origen": "docs/verification-close-seven.json",
+      "sha256Original": "53a0dfe49bcc280f7ceb49d5a6e528d176d2ac6f1e24111e0d975dc3cd8ffd6d",
+      "completedAt": "2026-11-28T01:42:20.359Z",
+      "project": "departamental-five-phases",
+      "passed": true,
+      "checks": [
+        {
+          "name": "12 independent size/color/material SKUs with branch-specific stock and inclusive reorder alerts",
+          "passed": true,
+          "milliseconds": 447
+        },
+        {
+          "name": "six physical/physical last-unit races confirm exactly once in real PostgreSQL",
+          "passed": true,
+          "milliseconds": 476
+        },
+        {
+          "name": "six physical/online last-unit races confirm exactly once with no negative stock",
+          "passed": true,
+          "milliseconds": 417
+        },
+        {
+          "name": "Redis HIT serves the same search with Catalog PostgreSQL stopped, then TTL expires",
+          "passed": true,
+          "milliseconds": 3144
+        },
+        {
+          "name": "Catalog edit invalidates cached variants and Redis outage falls back to PostgreSQL",
+          "passed": true,
+          "milliseconds": 6472
+        },
+        {
+          "name": "cancellation before the delayed Logistics projection cannot later be dispatched or restore twice",
+          "passed": true,
+          "milliseconds": 20660
+        },
+        {
+          "name": "the absent-shipment cancellation and late completion share a transaction lock",
+          "passed": true,
+          "milliseconds": 230
+        },
+        {
+          "name": "dispatch/cancel races leave stock consistent with the winner",
+          "passed": true,
+          "milliseconds": 4249
+        },
+        {
+          "name": "Realtime can stop while sales continue, then reconnects to the official stock snapshot",
+          "passed": true,
+          "milliseconds": 6726
+        }
+      ],
+      "scope": "Real isolated PostgreSQL, Redis and API races; synthetic inventory only",
+      "secretsExcluded": true
+    },
+    "verification-dlq-departamental-five-phases.json": {
+      "origen": "docs/verification-dlq-departamental-five-phases.json",
+      "sha256Original": "fd51c7385e778049fbfd7be5fa9224abb73d69b454633deb499e0fd5097978be",
+      "completedAt": "2026-11-28T01:36:55.633Z",
+      "project": "departamental-five-phases",
+      "passed": true
+    },
+    "verification-domain-dlq-departamental-five-phases.json": {
+      "origen": "docs/verification-domain-dlq-departamental-five-phases.json",
+      "sha256Original": "2a3379c14d3a2d74df4b2031d19d1b70d44566f675b8ed06719e594c9d51dabe",
+      "completedAt": "2026-11-28T01:36:58.891Z",
+      "project": "departamental-five-phases",
+      "passed": true,
+      "checks": [
+        {
+          "passed": true
+        },
+        {
+          "passed": true
+        },
+        {
+          "passed": true
+        },
+        {
+          "passed": true
+        }
+      ]
+    },
+    "verification-final-phases.json": {
+      "origen": "docs/verification-final-phases.json",
+      "sha256Original": "197bb05cd5e22b59c94252e71393c06f26313a5efce8f0b5a99e3b6cc76af6bd",
+      "completedAt": "2026-11-28T01:36:02.170Z",
+      "project": "departamental-five-phases",
+      "checks": [
+        {
+          "name": "CRM confirmation persists explicit coupon definition and request idempotency",
+          "passed": true,
+          "milliseconds": 111
+        },
+        {
+          "name": "coupon right exists before real SMTP capture and accepted status reaches CRM",
+          "passed": true,
+          "milliseconds": 1317
+        },
+        {
+          "name": "public clients cannot issue rights or impersonate a coupon owner",
+          "passed": true,
+          "milliseconds": 358
+        },
+        {
+          "name": "concurrent orders cannot consume a customer's coupon twice",
+          "passed": true,
+          "milliseconds": 125
+        },
+        {
+          "name": "accepted pre-dispatch cancellation restores the original right",
+          "passed": true,
+          "milliseconds": 837
+        },
+        {
+          "name": "checkout BFF verifies the coupon and replays the same confirmed order",
+          "passed": true,
+          "milliseconds": 966
+        },
+        {
+          "name": "stock failure releases the reserved coupon without a second use",
+          "passed": true,
+          "milliseconds": 88
+        },
+        {
+          "name": "API recovery completes an interrupted coupon settlement",
+          "passed": true,
+          "milliseconds": 258
+        },
+        {
+          "name": "temporary and persistent delivery failures use bounded retries",
+          "passed": true,
+          "milliseconds": 96
+        },
+        {
+          "name": "simulation and expired delivery never report SMTP acceptance",
+          "passed": true,
+          "milliseconds": 119
+        },
+        {
+          "name": "delivery survives a Notification service restart without duplicate SMTP messages",
+          "passed": true,
+          "milliseconds": 2577
+        },
+        {
+          "name": "logistics tracks packing, courier location, dispatch and delivery with role restrictions",
+          "passed": true,
+          "milliseconds": 301
+        },
+        {
+          "name": "CRM history retains the customer's confirmed price snapshot",
+          "passed": true,
+          "milliseconds": 37
+        }
+      ]
+    },
+    "verification-five-phases.json": {
+      "origen": "docs/verification-five-phases.json",
+      "sha256Original": "b8da26f987894a7b155605d5b3a5966c84558069fc20860caa474acca7cdb4fe",
+      "completedAt": "2026-11-28T01:35:53.063Z",
+      "project": "departamental-five-phases",
+      "checks": [
+        {
+          "name": "private snapshot requires service credential and is absent from Gateway",
+          "passed": true,
+          "milliseconds": 21
+        },
+        {
+          "name": "initial inventory reconciliation covers all authoritative stock",
+          "passed": true,
+          "milliseconds": 54
+        },
+        {
+          "name": "branches without stock and sales keep their authoritative name",
+          "passed": true,
+          "milliseconds": 3110
+        },
+        {
+          "name": "duplicates, reversed revisions and legacy events cannot regress projection",
+          "passed": true,
+          "milliseconds": 2994
+        },
+        {
+          "name": "real PostgreSQL ranking sums two variants into one product",
+          "passed": true,
+          "milliseconds": 22
+        },
+        {
+          "name": "Pricing applies midnight and expiration before its scheduler catches up",
+          "passed": true,
+          "milliseconds": 53
+        },
+        {
+          "name": "API rejects ambiguous promotion dates and unauthorized writes",
+          "passed": true,
+          "milliseconds": 85
+        },
+        {
+          "name": "administrative BFF creates and edits a promotion with cookie authentication",
+          "passed": true,
+          "milliseconds": 235
+        },
+        {
+          "name": "only one of two simultaneous physical orders buys the last unit",
+          "passed": true,
+          "milliseconds": 1107
+        },
+        {
+          "name": "reservation expiry releases stock without another purchase",
+          "passed": true,
+          "milliseconds": 1040
+        },
+        {
+          "name": "a disconnected client reads the current version when it reconnects",
+          "passed": true,
+          "milliseconds": 527
+        },
+        {
+          "name": "campaign preview and confirmation recalculate recipients and deduplicate",
+          "passed": true,
+          "milliseconds": 500
+        },
+        {
+          "name": "CRM APIs reject one- and two-month campaigns",
+          "passed": true,
+          "milliseconds": 62
+        },
+        {
+          "name": "final reconciliation still matches stock after sales and expiry",
+          "passed": true,
+          "milliseconds": 848
+        }
+      ]
+    },
+    "verification-inventory-browser-latency.json": {
+      "origen": "docs/verification-inventory-browser-latency.json",
+      "sha256Original": "1fd6c0e5d9bac37ee3deb071eb0b61d00291e2a01e6b5a06c39d94c31a652b69",
+      "completedAt": "2026-11-28T01:43:53.226Z",
+      "passed": true,
+      "project": "departamental-five-phases",
+      "sampleSize": 12,
+      "p95Milliseconds": 1040,
+      "measurement": "HTTP sale request start through visible Dashboard available cell; healthy local Docker, one browser",
+      "targetMilliseconds": 3000,
+      "reconnectedSnapshot": true,
+      "milliseconds": [
+        1005,
+        1040,
+        975,
+        987,
+        995,
+        964,
+        970,
+        982,
+        970,
+        984,
+        983,
+        1006
+      ]
+    },
+    "verification-phases-four-six-browser.json": {
+      "origen": "docs/verification-phases-four-six-browser.json",
+      "sha256Original": "8be3f1936b7b3dfcfe7a76446e14096d9d1ae6cccddf82baa3c9f712cdcc1e0d",
+      "completedAt": "2026-11-28T01:40:34.050Z",
+      "passed": true,
+      "project": "departamental-five-phases",
+      "scope": "University local SMTP, interactive map and browser GPS emulation; no physical phone claimed",
+      "checks": [
+        {
+          "name": "Dashboard renders real pie, both ranking metrics and accessible data on desktop and mobile",
+          "status": "passed",
+          "passed": true,
+          "milliseconds": 5418
+        },
+        {
+          "name": "CRM presents names, separate inactivity cohorts and the historical coupon discount",
+          "status": "passed",
+          "passed": true,
+          "milliseconds": 1912
+        },
+        {
+          "name": "Employee selector uses accounts and the interactive OpenStreetMap marks demo coordinates",
+          "status": "passed",
+          "passed": true,
+          "milliseconds": 2147
+        },
+        {
+          "name": "Mobile courier starts and stops demo publication, explains permission denial and recovers offline GPS",
+          "status": "passed",
+          "passed": true,
+          "milliseconds": 24966
+        }
+      ]
+    },
+    "verification-phases-seven-browser.json": {
+      "origen": "docs/verification-phases-seven-browser.json",
+      "sha256Original": "9181c2a170dca129862a7ff97b3e98619b56d165289623c2671dc561a1b15677",
+      "completedAt": "2026-11-28T01:44:00.191Z",
+      "passed": true,
+      "project": "departamental-five-phases",
+      "scope": "Complete inventory and physical/online browser flows with synthetic articles",
+      "checks": [
+        {
+          "name": "ADMIN creates a product and variant, edits attributes and navigates by keyboard",
+          "status": "passed",
+          "passed": true,
+          "milliseconds": 2832
+        },
+        {
+          "name": "EMPLOYEE records receipts and inclusive reorder points from desktop and mobile",
+          "status": "passed",
+          "passed": true,
+          "milliseconds": 2413
+        },
+        {
+          "name": "EMPLOYEE completes a physical ticket with current price and optional customer, without shipment",
+          "status": "passed",
+          "passed": true,
+          "milliseconds": 2242
+        },
+        {
+          "name": "CUSTOMER keeps catalog filters after return and buys an exact variant then cancels through UI",
+          "status": "passed",
+          "passed": true,
+          "milliseconds": 3526
+        },
+        {
+          "name": "Dashboard receives 12 physical sales, reconnects and shows AGOTADO without revision regression",
+          "status": "passed",
+          "passed": true,
+          "milliseconds": 17890
+        },
+        {
+          "name": "CUSTOMER bags stay separate when the same browser changes accounts",
+          "status": "passed",
+          "passed": true,
+          "milliseconds": 3651
+        }
+      ]
+    },
+    "verification-principal-browser-attempt1.json": {
+      "origen": "docs/verification-principal-browser-attempt1.json",
+      "sha256Original": "e012c5ee7b7e52e04821857d526633f3c186dacaaf5f154dc16e099bb721a303",
+      "completedAt": "2026-11-28T02:16:42.209Z",
+      "passed": false,
+      "project": "web",
+      "scope": "Designated synthetic university fixture in principal; no destructive faults or concurrency load",
+      "checks": [
+        {
+          "name": "principal CUSTOMER registers and explicitly confirms email accepted by local SMTP",
+          "status": "passed",
+          "passed": true,
+          "milliseconds": 2639
+        },
+        {
+          "name": "principal CUSTOMER buys online, views tracking and cancels a second purchase through UI",
+          "status": "passed",
+          "passed": true,
+          "milliseconds": 5248
+        },
+        {
+          "name": "principal EMPLOYEE completes a physical ticket with no customer selected",
+          "status": "passed",
+          "passed": true,
+          "milliseconds": 2169
+        },
+        {
+          "name": "principal ADMIN assigns a courier and advances Pendiente to Empacando and Enviado",
+          "status": "failed",
+          "passed": false,
+          "milliseconds": 1519
+        },
+        {
+          "name": "principal EMPLOYEE publishes DEMO, ADMIN sees actual OpenStreetMap tiles, and delivery is confirmed",
+          "status": "skipped",
+          "passed": false,
+          "milliseconds": 0
+        },
+        {
+          "name": "principal CUSTOMER sees delivered status and ADMIN opens Dashboard and CRM history",
+          "status": "skipped",
+          "passed": false,
+          "milliseconds": 0
+        },
+        {
+          "name": "principal CRM sends a coupon only to the designated inactive group, captures SMTP and redeems then cancels",
+          "status": "skipped",
+          "passed": false,
+          "milliseconds": 0
+        }
+      ],
+      "proyectoDockerVerificado": "mdd-v0-principal"
+    },
+    "verification-principal-browser.json": {
+      "origen": "docs/verification-principal-browser.json",
+      "sha256Original": "24ac219a7630efcc1cb8de0e8f9581ac23d7c2719837819f01b33697390006ae",
+      "completedAt": "2026-11-28T02:18:35.590Z",
+      "passed": false,
+      "project": "web",
+      "scope": "Designated synthetic university fixture in principal; no destructive faults or concurrency load",
+      "checks": [
+        {
+          "name": "principal CUSTOMER registers and explicitly confirms email accepted by local SMTP",
+          "status": "passed",
+          "passed": true,
+          "milliseconds": 3099
+        },
+        {
+          "name": "principal CUSTOMER buys online, views tracking and cancels a second purchase through UI",
+          "status": "passed",
+          "passed": true,
+          "milliseconds": 4897
+        },
+        {
+          "name": "principal EMPLOYEE completes a physical ticket with no customer selected",
+          "status": "passed",
+          "passed": true,
+          "milliseconds": 1862
+        },
+        {
+          "name": "principal ADMIN assigns a courier and advances Pendiente to Empacando and Enviado",
+          "status": "failed",
+          "passed": false,
+          "milliseconds": 1620
+        },
+        {
+          "name": "principal EMPLOYEE publishes DEMO, ADMIN sees actual OpenStreetMap tiles, and delivery is confirmed",
+          "status": "skipped",
+          "passed": false,
+          "milliseconds": 0
+        },
+        {
+          "name": "principal CUSTOMER sees delivered status and ADMIN opens Dashboard and CRM history",
+          "status": "skipped",
+          "passed": false,
+          "milliseconds": 0
+        },
+        {
+          "name": "principal CRM sends a coupon only to the designated inactive group, captures SMTP and redeems then cancels",
+          "status": "skipped",
+          "passed": false,
+          "milliseconds": 0
+        }
+      ],
+      "proyectoDockerVerificado": "mdd-v0-principal"
+    },
+    "verification-stability.json": {
+      "origen": "docs/verification-stability.json",
+      "sha256Original": "85b2e7b27d845a63d2d4106a885336b75be254bf2a85c04f1062507f56933920",
+      "startedAt": "2026-11-28T01:45:01.380Z",
+      "completedAt": "2026-11-28T02:15:01.390Z",
+      "elapsedMilliseconds": 1800010,
+      "minimumDurationMilliseconds": 1800000,
+      "project": "departamental-five-phases",
+      "imageSet": [
+        {
+          "service": "analytics-postgres",
+          "imageId": "sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea"
+        },
+        {
+          "service": "aplicacion-web",
+          "imageId": "sha256:c5f046728a0916d2f5439088179e3f1e5d18daeba1dee9cf1a3bf96dcd048a92"
+        },
+        {
+          "service": "auth-postgres",
+          "imageId": "sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea"
+        },
+        {
+          "service": "catalog-postgres",
+          "imageId": "sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea"
+        },
+        {
+          "service": "catalog-redis",
+          "imageId": "sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499"
+        },
+        {
+          "service": "crm-postgres",
+          "imageId": "sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea"
+        },
+        {
+          "service": "inventory-postgres",
+          "imageId": "sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea"
+        },
+        {
+          "service": "logistics-postgres",
+          "imageId": "sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea"
+        },
+        {
+          "service": "notification-postgres",
+          "imageId": "sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea"
+        },
+        {
+          "service": "orders-postgres",
+          "imageId": "sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea"
+        },
+        {
+          "service": "pasarela-api",
+          "imageId": "sha256:5a286a24480742c60ff0e859d050e3f309f0d8bec14d37fbe98076cf7c296493"
+        },
+        {
+          "service": "pricing-postgres",
+          "imageId": "sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea"
+        },
+        {
+          "service": "rabbitmq",
+          "imageId": "sha256:b839b492a91788a1d9406ef3ec0e1d8a8448032c48148a54a9e0c68ed66cde9b"
+        },
+        {
+          "service": "servicio-analitica",
+          "imageId": "sha256:91a706b111781c271bf9bb0c391f2dcbe14041e14c456721294f29fe333df835"
+        },
+        {
+          "service": "servicio-autenticacion",
+          "imageId": "sha256:42beb76073a09704a6a982e4f82afe292c9958d515247c8cb671e5c57796ebc1"
+        },
+        {
+          "service": "servicio-catalogo",
+          "imageId": "sha256:23fc2c7bb1810773c45c5b5f91d4977b3e304d121f855c9cb32ff7c5699562f9"
+        },
+        {
+          "service": "servicio-clientes",
+          "imageId": "sha256:2eb647d99bb804ab7257a333e0233ea6cb51435d1683718b24740a255da81109"
+        },
+        {
+          "service": "servicio-inventario",
+          "imageId": "sha256:1cfc23938aa2704a06cfc19c8be364b5de607fdfbb4a63e18afef26102f7ee14"
+        },
+        {
+          "service": "servicio-logistica",
+          "imageId": "sha256:45a109844d8b447e0468f146e912383eb967bb71b80aec6b6df99df5099415c4"
+        },
+        {
+          "service": "servicio-notificaciones",
+          "imageId": "sha256:f333e6bd698c3e1ee13dfb8e71acdde26e9dc81e8626449443e7450505b1f2b9"
+        },
+        {
+          "service": "servicio-pedidos",
+          "imageId": "sha256:89e4a6eeabe1208f8bbf54a4e7af6fe122eed5d88eb192a5865a9de3b0f55cb1"
+        },
+        {
+          "service": "servicio-precios",
+          "imageId": "sha256:f71308d3988b23a3112fb36d8defc47990878f7f29388a6140955c51b964bd6c"
+        },
+        {
+          "service": "servicio-tiempo-real",
+          "imageId": "sha256:1fa9b33b33da155ed5ced2747ee932d891ed4d7f3f2873f0a1fe5e781acff0e2"
+        },
+        {
+          "service": "smtp-capture",
+          "imageId": "sha256:b1f1be18af530d939a11ee8820b379e0c88eeec204d904bfad68862adced3a5a"
+        }
+      ],
+      "passed": true,
+      "load": {
+        "concurrency": 5,
+        "webRequestsPerRound": 1,
+        "intervalMilliseconds": 10000,
+        "rounds": 180,
+        "requests": 1080,
+        "errors": 0,
+        "p95Milliseconds": 29
+      },
+      "scope": "Read workload on healthy local isolated Docker; no universal availability claim",
+      "secretsExcluded": true,
+      "serie": "estabilidad-serie.csv",
+      "sha256Serie": "67cf59d0a90a9d153d8768ded6fafa5fe16e417753e1d385ab6073fd1e18da88"
+    }
+  }
+}

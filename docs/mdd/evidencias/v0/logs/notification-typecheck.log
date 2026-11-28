@@ -1,0 +1,9 @@
+Inicio UTC: 2026-11-28T01:24:37Z
+Comando: npm run typecheck --prefix services/notification-service
+
+> @departamental/notification-service@0.1.0 typecheck
+> tsc --noEmit
+
+
+Código de salida: 0
+Fin UTC: 2026-11-28T01:25:13Z

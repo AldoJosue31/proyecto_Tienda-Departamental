@@ -1,0 +1,14 @@
+Inicio UTC: 2026-11-28T01:23:41Z
+Comando: bash -c git\ --version\ \&\&\ uname\ -sm\ \&\&\ sw_vers\ -productVersion\ \&\&\ node\ -v\ \&\&\ npm\ -v\ \&\&\ docker\ context\ show\ \&\&\ docker\ compose\ version\ \&\&\ docker\ info\ --format\ \"Docker=\{\{.ServerVersion\}\}\ CPUs=\{\{.NCPU\}\}\ RAM_bytes=\{\{.MemTotal\}\}\ Arquitectura=\{\{.Architecture\}\}\"\ \&\&\ ./node_modules/.bin/playwright\ --version
+git version 2.51.1
+Darwin x86_64
+26.7.1
+v22.21.0
+11.6.2
+desktop-linux
+Docker Compose version v5.5.1
+Docker=29.7.2 CPUs=16 RAM_bytes=8320962560 Arquitectura=x86_64
+Version 1.58.2
+
+Código de salida: 0
+Fin UTC: 2026-11-28T01:24:05Z

@@ -1,0 +1,9 @@
+Inicio UTC: 2026-11-28T01:21:30Z
+Comando: npm run build --prefix services/auth-service
+
+> @departamental/auth-service@0.1.0 build
+> tsc -p tsconfig.build.json
+
+
+Código de salida: 0
+Fin UTC: 2026-11-28T01:21:34Z

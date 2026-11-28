@@ -1,0 +1,6 @@
+Inicio UTC: 2026-11-28T01:24:05Z
+Comando: node --input-type=module -e import\ \{chromium\}\ from\ \"@playwright/test\"\;\ const\ browser=await\ chromium.launch\(\)\;\ const\ page=await\ browser.newPage\(\)\;\ await\ page.goto\(\"data:text/html\,\<title\>V0\</title\>\"\)\;\ if\(await\ page.title\(\)\!==\"V0\"\)throw\ Error\(\"BROWSER_SMOKE_FAILED\"\)\;\ console.log\(\"Chromium\"\,browser.version\(\)\)\;\ await\ browser.close\(\)\;
+Chromium 145.0.7632.6
+
+Código de salida: 0
+Fin UTC: 2026-11-28T01:24:18Z

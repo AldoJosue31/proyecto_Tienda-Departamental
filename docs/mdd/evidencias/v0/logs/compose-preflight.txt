@@ -1,0 +1,17 @@
+Proyecto: departamental-five-phases | redes: 32 | volúmenes: 11
+analytics-postgres 127.0.0.1 55437 5432
+aplicacion-web 127.0.0.1 3105 3000
+auth-postgres 127.0.0.1 55431 5432
+crm-postgres 127.0.0.1 55439 5432
+inventory-postgres 127.0.0.1 55433 5432
+logistics-postgres 127.0.0.1 55438 5432
+notification-postgres 127.0.0.1 55440 5432
+orders-postgres 127.0.0.1 55435 5432
+pasarela-api 127.0.0.1 8005 8000
+pricing-postgres 127.0.0.1 55434 5432
+rabbitmq 127.0.0.1 55672 5672
+servicio-autenticacion 127.0.0.1 3301 3001
+servicio-inventario 127.0.0.1 3303 3003
+servicio-pedidos 127.0.0.1 3305 3005
+servicio-precios 127.0.0.1 3304 3004
+smtp-capture 127.0.0.1 18025 8025

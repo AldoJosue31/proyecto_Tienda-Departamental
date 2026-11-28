@@ -1,0 +1,8 @@
+Inicio UTC: 2026-11-28T02:19:23Z
+Comando: bash -c $'\nset -e\nfor project in departamental-five-phases mdd-v0-principal; do\n  test -z "$(docker ps -aq --filter label=com.docker.compose.project="$project")"\n  test -z "$(docker volume ls -q --filter label=com.docker.compose.project="$project")"\n  test -z "$(docker network ls -q --filter label=com.docker.compose.project="$project")"\n  printf "%s: sin contenedores, redes ni volúmenes\\n" "$project"\ndone\ndocker ps -a --filter label=com.docker.compose.project=proyecto_tienda-departamental --format "{{.ID}} {{.Names}} {{.State}}" | sort > run/principal-after.txt\ncmp run/principal-before.txt run/principal-after.txt\nprintf "Proyecto principal: %s registros de contenedor con los mismos IDs, nombres y estados.\\n" "$(wc -l < run/principal-after.txt | tr -d " ")"\n'
+departamental-five-phases: sin contenedores, redes ni volúmenes
+mdd-v0-principal: sin contenedores, redes ni volúmenes
+Proyecto principal: 25 registros de contenedor con los mismos IDs, nombres y estados.
+
+Código de salida: 0
+Fin UTC: 2026-11-28T02:19:23Z

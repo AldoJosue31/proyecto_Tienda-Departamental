@@ -1,0 +1,23 @@
+Inicio UTC: 2026-11-28T01:24:08Z
+Comando: npm run test --prefix services/logistics-service
+
+> @departamental/logistics-service@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.7 <copia-v0>/services/logistics-service
+
+ ✓ test/shipments.service.test.ts (4 tests) 9ms
+ ✓ test/courier-authorization.test.ts (3 tests) 17ms
+ ✓ test/identity-guard.test.ts (2 tests) 66ms
+ ✓ test/shipments.consumer.test.ts (2 tests) 11ms
+ ✓ test/auth-status.client.test.ts (7 tests) 154ms
+
+ Test Files  5 passed (5)
+      Tests  18 passed (18)
+   Start at  19:24:16
+   Duration  3.67s (transform 767ms, setup 0ms, collect 7.02s, tests 257ms, environment 31ms, prepare 3.53s)
+
+
+Código de salida: 0
+Fin UTC: 2026-11-28T01:24:20Z

@@ -1,0 +1,136 @@
+Inicio UTC: 2026-11-28T02:15:12Z
+Comando: run/compose-principal up -d --no-build --wait --wait-timeout 300
+ Network mdd-v0-principal_auth-data Creating 
+ Network mdd-v0-principal_broker-probe Creating 
+ Volume mdd-v0-principal_notification_postgres_data Creating 
+ Network mdd-v0-principal_catalog-probe Creating 
+ Volume mdd-v0-principal_inventory_postgres_data Creating 
+ Network mdd-v0-principal_crm-internal Creating 
+ Volume mdd-v0-principal_rabbitmq_data Creating 
+ Network mdd-v0-principal_notification-internal Creating 
+ Volume mdd-v0-principal_inventory_postgres_data Creating 
+ Network mdd-v0-principal_auth-probe Creating 
+ Network mdd-v0-principal_crm-data Creating 
+ Network mdd-v0-principal_orders-data Creating 
+ Network mdd-v0-principal_notification-internal Creating 
+ Network mdd-v0-principal_crm-internal Creating 
+ Network mdd-v0-principal_auth-data Creating 
+ Volume mdd-v0-principal_catalog_postgres_data Creating 
+ Volume mdd-v0-principal_catalog_postgres_data Creating 
+ Network mdd-v0-principal_edge Creating 
+ Network mdd-v0-principal_edge Creating 
+ Network mdd-v0-principal_logistics-data Creating 
+ Network mdd-v0-principal_notification-probe Creating 
+ Network mdd-v0-principal_inventory-probe Creating 
+ Network mdd-v0-principal_notification-probe Creating 
+ Network mdd-v0-principal_events-internal Creating 
+ Network mdd-v0-principal_inventory-probe Creating 
+ Network mdd-v0-principal_auth-internal Creating 
+ Network mdd-v0-principal_auth-internal Creating 
+ Network mdd-v0-principal_notification-egress Creating 
+ Network mdd-v0-principal_notification-egress Creating 
+ Network mdd-v0-principal_inventory-data Creating 
+ Network mdd-v0-principal_inventory-data Creating 
+ Volume mdd-v0-principal_notification_postgres_data Creating 
+ Network mdd-v0-principal_orders-probe Creating 
+ Volume mdd-v0-principal_logistics_postgres_data Creating 
+ Network mdd-v0-principal_pricing-internal Creating 
+ Network mdd-v0-principal_analytics-data Creating 
+ Network mdd-v0-principal_pricing-data Creating 
+ Network mdd-v0-principal_analytics-internal Creating 
+ Network mdd-v0-principal_crm-probe Creating 
+ Network mdd-v0-principal_notification-data Creating 
+ Network mdd-v0-principal_inventory-internal Creating 
+ Volume mdd-v0-principal_auth_postgres_data Creating 
+ Network mdd-v0-principal_orders-internal Creating 
+ Network mdd-v0-principal_orders-internal Creating 
+ Network mdd-v0-principal_pricing-probe Creating 
+ Network mdd-v0-principal_catalog-probe Creating 
+ Network mdd-v0-principal_realtime-internal Creating 
+ Volume mdd-v0-principal_analytics_postgres_data Creating 
+ Volume mdd-v0-principal_analytics_postgres_data Creating 
+ Network mdd-v0-principal_pricing-internal Creating 
+ Network mdd-v0-principal_inventory-internal Creating 
+ Network mdd-v0-principal_crm-probe Creating 
+ Volume mdd-v0-principal_auth_postgres_data Creating 
+ Network mdd-v0-principal_auth-probe Creating 
+ Network mdd-v0-principal_analytics-data Creating 
+ Network mdd-v0-principal_pricing-data Creating 
+ Network mdd-v0-principal_analytics-probe Creating 
+ Network mdd-v0-principal_pricing-probe Creating 
+ Volume mdd-v0-principal_crm_postgres_data Creating 
+ Network mdd-v0-principal_logistics-probe Creating 
+ Network mdd-v0-principal_logistics-probe Creating 
+ Volume mdd-v0-principal_crm_postgres_data Creating 
+ Network mdd-v0-principal_catalog-internal Creating 
+ Volume mdd-v0-principal_pricing_postgres_data Creating 
+ Volume mdd-v0-principal_pricing_postgres_data Creating 
+ Volume mdd-v0-principal_logistics_postgres_data Creating 
+ Network mdd-v0-principal_broker-probe Creating 
+ Network mdd-v0-principal_orders-probe Creating 
+ Network mdd-v0-principal_crm-data Creating 
+ Volume mdd-v0-principal_catalog_redis_data Creating 
+ Volume mdd-v0-principal_catalog_redis_data Creating 
+ Network mdd-v0-principal_analytics-probe Creating 
+ Network mdd-v0-principal_notification-data Creating 
+ Network mdd-v0-principal_logistics-data Creating 
+ Network mdd-v0-principal_orders-data Creating 
+ Network mdd-v0-principal_events-internal Creating 
+ Network mdd-v0-principal_realtime-internal Creating 
+ Volume mdd-v0-principal_orders_postgres_data Creating 
+ Network mdd-v0-principal_catalog-internal Creating 
+ Volume mdd-v0-principal_rabbitmq_data Creating 
+ Network mdd-v0-principal_analytics-internal Creating 
+ Network mdd-v0-principal_catalog-data Creating 
+ Network mdd-v0-principal_logistics-internal Creating 
+ Network mdd-v0-principal_logistics-internal Creating 
+ Network mdd-v0-principal_catalog-data Creating 
+ Volume mdd-v0-principal_orders_postgres_data Creating 
+ Network mdd-v0-principal_orders-internal Error Error response from daemon: all predefined address pools have been fully subnetted
+ network:orders-internal failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted 
+ Network mdd-v0-principal_catalog-internal Error Error response from daemon: all predefined address pools have been fully subnetted
+ Network mdd-v0-principal_pricing-internal Error failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted
+ Network mdd-v0-principal_edge Error failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted
+ Network mdd-v0-principal_crm-probe Error error during connect: Post "http://<home>%2F.docker%2Frun%2Fdocker.sock/v1.55/networks/create": failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted
+ Network mdd-v0-principal_broker-probe Error error during connect: Post "http://<home>%2F.docker%2Frun%2Fdocker.sock/v1.55/networks/create": failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted
+ Network mdd-v0-principal_analytics-probe Error error during connect: Post "http://<home>%2F.docker%2Frun%2Fdocker.sock/v1.55/networks/create": failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted
+ Volume mdd-v0-principal_rabbitmq_data Error error during connect: Post "http://<home>%2F.docker%2Frun%2Fdocker.sock/v1.55/volumes/create": failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted
+ Network mdd-v0-principal_auth-probe Error error during connect: Post "http://<home>%2F.docker%2Frun%2Fdocker.sock/v1.55/networks/create": failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted
+ Network mdd-v0-principal_analytics-internal Error error during connect: Post "http://<home>%2F.docker%2Frun%2Fdocker.sock/v1.55/networks/create": failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted
+ Network mdd-v0-principal_analytics-data Error error during connect: Post "http://<home>%2F.docker%2Frun%2Fdocker.sock/v1.55/networks/create": failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted
+ Network mdd-v0-principal_crm-data Error error during connect: Post "http://<home>%2F.docker%2Frun%2Fdocker.sock/v1.55/networks/create": failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted
+ Volume mdd-v0-principal_auth_postgres_data Error error during connect: Post "http://<home>%2F.docker%2Frun%2Fdocker.sock/v1.55/volumes/create": failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted
+ Volume mdd-v0-principal_inventory_postgres_data Error error during connect: Post "http://<home>%2F.docker%2Frun%2Fdocker.sock/v1.55/volumes/create": failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted
+ Network mdd-v0-principal_realtime-internal Error error during connect: Post "http://<home>%2F.docker%2Frun%2Fdocker.sock/v1.55/networks/create": failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted
+ Volume mdd-v0-principal_orders_postgres_data Error error during connect: Post "http://<home>%2F.docker%2Frun%2Fdocker.sock/v1.55/volumes/create": failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted
+ Network mdd-v0-principal_notification-egress Error error during connect: Post "http://<home>%2F.docker%2Frun%2Fdocker.sock/v1.55/networks/create": failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted
+ Network mdd-v0-principal_inventory-data Error error during connect: Post "http://<home>%2F.docker%2Frun%2Fdocker.sock/v1.55/networks/create": failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted
+ Volume mdd-v0-principal_pricing_postgres_data Error error during connect: Post "http://<home>%2F.docker%2Frun%2Fdocker.sock/v1.55/volumes/create": failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted
+ Volume mdd-v0-principal_catalog_redis_data Error error during connect: Post "http://<home>%2F.docker%2Frun%2Fdocker.sock/v1.55/volumes/create": failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted
+ Network mdd-v0-principal_crm-internal Error error during connect: Post "http://<home>%2F.docker%2Frun%2Fdocker.sock/v1.55/networks/create": failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted
+ Network mdd-v0-principal_inventory-probe Error error during connect: Post "http://<home>%2F.docker%2Frun%2Fdocker.sock/v1.55/networks/create": failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted
+ Volume mdd-v0-principal_analytics_postgres_data Error error during connect: Post "http://<home>%2F.docker%2Frun%2Fdocker.sock/v1.55/volumes/create": failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted
+ Network mdd-v0-principal_catalog-probe Error error during connect: Post "http://<home>%2F.docker%2Frun%2Fdocker.sock/v1.55/networks/create": failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted
+ Network mdd-v0-principal_notification-probe Error error during connect: Post "http://<home>%2F.docker%2Frun%2Fdocker.sock/v1.55/networks/create": failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted
+ Network mdd-v0-principal_logistics-probe Error error during connect: Post "http://<home>%2F.docker%2Frun%2Fdocker.sock/v1.55/networks/create": failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted
+ Network mdd-v0-principal_orders-probe Error error during connect: Post "http://<home>%2F.docker%2Frun%2Fdocker.sock/v1.55/networks/create": failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted
+ Volume mdd-v0-principal_logistics_postgres_data Error error during connect: Post "http://<home>%2F.docker%2Frun%2Fdocker.sock/v1.55/volumes/create": failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted
+ Volume mdd-v0-principal_catalog_postgres_data Error error during connect: Post "http://<home>%2F.docker%2Frun%2Fdocker.sock/v1.55/volumes/create": failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted
+ Network mdd-v0-principal_logistics-data Error error during connect: Post "http://<home>%2F.docker%2Frun%2Fdocker.sock/v1.55/networks/create": failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted
+ Network mdd-v0-principal_notification-data Error error during connect: Post "http://<home>%2F.docker%2Frun%2Fdocker.sock/v1.55/networks/create": failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted
+ Volume mdd-v0-principal_crm_postgres_data Error error during connect: Post "http://<home>%2F.docker%2Frun%2Fdocker.sock/v1.55/volumes/create": failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted
+ Volume mdd-v0-principal_notification_postgres_data Error error during connect: Post "http://<home>%2F.docker%2Frun%2Fdocker.sock/v1.55/volumes/create": failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted
+ Network mdd-v0-principal_logistics-internal Error error during connect: Post "http://<home>%2F.docker%2Frun%2Fdocker.sock/v1.55/networks/create": failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted
+ Network mdd-v0-principal_orders-data Error error during connect: Post "http://<home>%2F.docker%2Frun%2Fdocker.sock/v1.55/networks/create": failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted
+ Network mdd-v0-principal_pricing-data Error error during connect: Post "http://<home>%2F.docker%2Frun%2Fdocker.sock/v1.55/networks/create": failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted
+ Network mdd-v0-principal_catalog-data Error error during connect: Post "http://<home>%2F.docker%2Frun%2Fdocker.sock/v1.55/networks/create": failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted
+ Network mdd-v0-principal_auth-internal Error error during connect: Post "http://<home>%2F.docker%2Frun%2Fdocker.sock/v1.55/networks/create": failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted
+ Network mdd-v0-principal_pricing-probe Error error during connect: Post "http://<home>%2F.docker%2Frun%2Fdocker.sock/v1.55/networks/create": failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted
+ Network mdd-v0-principal_inventory-internal Error error during connect: Post "http://<home>%2F.docker%2Frun%2Fdocker.sock/v1.55/networks/create": failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted
+ Network mdd-v0-principal_auth-data Error error during connect: Post "http://<home>%2F.docker%2Frun%2Fdocker.sock/v1.55/networks/create": failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted
+ Network mdd-v0-principal_notification-internal Error error during connect: Post "http://<home>%2F.docker%2Frun%2Fdocker.sock/v1.55/networks/create": failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted
+ Network mdd-v0-principal_events-internal Error error during connect: Post "http://<home>%2F.docker%2Frun%2Fdocker.sock/v1.55/networks/create": failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted
+failed to create network mdd-v0-principal_orders-internal: Error response from daemon: all predefined address pools have been fully subnetted
+
+Código de salida: 1
+Fin UTC: 2026-11-28T02:15:13Z

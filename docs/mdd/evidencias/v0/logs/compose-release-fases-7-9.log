@@ -1,0 +1,5 @@
+Inicio UTC: 2026-11-28T01:21:53Z
+Comando: env -i PATH="$PATH" HOME="$HOME" docker compose -p departamental-five-phases --env-file .env.integration -f compose.yaml -f compose.university.yaml -f compose.release-fases-7-9.yaml config --quiet
+
+Código de salida: 0
+Fin UTC: 2026-11-28T01:21:53Z

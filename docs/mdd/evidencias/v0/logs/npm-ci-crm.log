@@ -1,0 +1,8 @@
+Inicio UTC: 2026-11-28T01:23:07Z
+Comando: npm ci --no-audit --no-fund --prefix services/crm-service
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 294 packages in 20s
+
+Código de salida: 0
+Fin UTC: 2026-11-28T01:23:28Z
