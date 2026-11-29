@@ -1,0 +1,387 @@
+{
+  "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+  "project": "departamental-five-phases",
+  "parallelDuplicatesPerRound": 2,
+  "requested": 3,
+  "rounds": [
+    {
+      "iteration": 1,
+      "initial": {
+        "onHand": 7,
+        "reserved": 0
+      },
+      "initialQueues": {
+        "dlq": {
+          "consumers": 0,
+          "ready": 0,
+          "unacknowledged": 0
+        },
+        "retry": {
+          "consumers": 0,
+          "ready": 0,
+          "unacknowledged": 0
+        },
+        "main": {
+          "consumers": 1,
+          "ready": 0,
+          "unacknowledged": 0
+        }
+      },
+      "brokerStopped": true,
+      "afterSale": {
+        "onHand": 6,
+        "reserved": 0
+      },
+      "reservationsAfterSale": [
+        {
+          "status": "COMMITTED",
+          "quantity": 1
+        }
+      ],
+      "cancelled": "CANCELLED",
+      "cancellationPersistedBeforeRestart": true,
+      "outboxPendingWhileDown": true,
+      "firstDeliveryBeforeConsumeResolves": true,
+      "whileLocked": {
+        "queues": {
+          "dlq": {
+            "consumers": 0,
+            "ready": 0,
+            "unacknowledged": 0
+          },
+          "retry": {
+            "consumers": 0,
+            "ready": 0,
+            "unacknowledged": 0
+          },
+          "main": {
+            "consumers": 1,
+            "ready": 0,
+            "unacknowledged": 1
+          }
+        },
+        "postgresWaitingForStockRow": true,
+        "stock": {
+          "onHand": 6,
+          "reserved": 0
+        },
+        "effects": {
+          "processed": 0,
+          "movements": [],
+          "audit": 0
+        },
+        "concurrentUnacknowledged": 3
+      },
+      "duplicatesConfirmedByBroker": 2,
+      "brokerHealthy": true,
+      "final": {
+        "stock": {
+          "onHand": 7,
+          "reserved": 0
+        },
+        "reservations": [
+          {
+            "status": "COMMITTED",
+            "quantity": 1
+          }
+        ],
+        "queues": {
+          "dlq": {
+            "consumers": 0,
+            "ready": 0,
+            "unacknowledged": 0
+          },
+          "retry": {
+            "consumers": 0,
+            "ready": 0,
+            "unacknowledged": 0
+          },
+          "main": {
+            "consumers": 1,
+            "ready": 0,
+            "unacknowledged": 0
+          }
+        },
+        "effects": {
+          "processed": 1,
+          "movements": [
+            {
+              "quantity": 1,
+              "on_hand_delta": 1,
+              "reserved_delta": 0
+            }
+          ],
+          "audit": 1
+        },
+        "published": {
+          "published": true,
+          "attempts": 3
+        },
+        "logistics": {
+          "status": "CANCELLED",
+          "version": 1,
+          "packingHttp": 409
+        }
+      },
+      "repeatedHttpCancellation": [
+        "CANCELLED",
+        "CANCELLED"
+      ],
+      "outboxRowsAfterRetries": 1,
+      "passed": true
+    },
+    {
+      "iteration": 2,
+      "initial": {
+        "onHand": 7,
+        "reserved": 0
+      },
+      "initialQueues": {
+        "dlq": {
+          "consumers": 0,
+          "ready": 0,
+          "unacknowledged": 0
+        },
+        "retry": {
+          "consumers": 0,
+          "ready": 0,
+          "unacknowledged": 0
+        },
+        "main": {
+          "consumers": 1,
+          "ready": 0,
+          "unacknowledged": 0
+        }
+      },
+      "brokerStopped": true,
+      "afterSale": {
+        "onHand": 6,
+        "reserved": 0
+      },
+      "reservationsAfterSale": [
+        {
+          "status": "COMMITTED",
+          "quantity": 1
+        }
+      ],
+      "cancelled": "CANCELLED",
+      "cancellationPersistedBeforeRestart": true,
+      "outboxPendingWhileDown": true,
+      "firstDeliveryBeforeConsumeResolves": true,
+      "whileLocked": {
+        "queues": {
+          "dlq": {
+            "consumers": 0,
+            "ready": 0,
+            "unacknowledged": 0
+          },
+          "retry": {
+            "consumers": 0,
+            "ready": 0,
+            "unacknowledged": 0
+          },
+          "main": {
+            "consumers": 1,
+            "ready": 0,
+            "unacknowledged": 1
+          }
+        },
+        "postgresWaitingForStockRow": true,
+        "stock": {
+          "onHand": 6,
+          "reserved": 0
+        },
+        "effects": {
+          "processed": 0,
+          "movements": [],
+          "audit": 0
+        },
+        "concurrentUnacknowledged": 3
+      },
+      "duplicatesConfirmedByBroker": 2,
+      "brokerHealthy": true,
+      "final": {
+        "stock": {
+          "onHand": 7,
+          "reserved": 0
+        },
+        "reservations": [
+          {
+            "status": "COMMITTED",
+            "quantity": 1
+          }
+        ],
+        "queues": {
+          "dlq": {
+            "consumers": 0,
+            "ready": 0,
+            "unacknowledged": 0
+          },
+          "retry": {
+            "consumers": 0,
+            "ready": 0,
+            "unacknowledged": 0
+          },
+          "main": {
+            "consumers": 1,
+            "ready": 0,
+            "unacknowledged": 0
+          }
+        },
+        "effects": {
+          "processed": 1,
+          "movements": [
+            {
+              "quantity": 1,
+              "on_hand_delta": 1,
+              "reserved_delta": 0
+            }
+          ],
+          "audit": 1
+        },
+        "published": {
+          "published": true,
+          "attempts": 3
+        },
+        "logistics": {
+          "status": "CANCELLED",
+          "version": 1,
+          "packingHttp": 409
+        }
+      },
+      "repeatedHttpCancellation": [
+        "CANCELLED",
+        "CANCELLED"
+      ],
+      "outboxRowsAfterRetries": 1,
+      "passed": true
+    },
+    {
+      "iteration": 3,
+      "initial": {
+        "onHand": 7,
+        "reserved": 0
+      },
+      "initialQueues": {
+        "dlq": {
+          "consumers": 0,
+          "ready": 0,
+          "unacknowledged": 0
+        },
+        "retry": {
+          "consumers": 0,
+          "ready": 0,
+          "unacknowledged": 0
+        },
+        "main": {
+          "consumers": 1,
+          "ready": 0,
+          "unacknowledged": 0
+        }
+      },
+      "brokerStopped": true,
+      "afterSale": {
+        "onHand": 6,
+        "reserved": 0
+      },
+      "reservationsAfterSale": [
+        {
+          "status": "COMMITTED",
+          "quantity": 1
+        }
+      ],
+      "cancelled": "CANCELLED",
+      "cancellationPersistedBeforeRestart": true,
+      "outboxPendingWhileDown": true,
+      "firstDeliveryBeforeConsumeResolves": true,
+      "whileLocked": {
+        "queues": {
+          "dlq": {
+            "consumers": 0,
+            "ready": 0,
+            "unacknowledged": 0
+          },
+          "retry": {
+            "consumers": 0,
+            "ready": 0,
+            "unacknowledged": 0
+          },
+          "main": {
+            "consumers": 1,
+            "ready": 0,
+            "unacknowledged": 1
+          }
+        },
+        "postgresWaitingForStockRow": true,
+        "stock": {
+          "onHand": 6,
+          "reserved": 0
+        },
+        "effects": {
+          "processed": 0,
+          "movements": [],
+          "audit": 0
+        },
+        "concurrentUnacknowledged": 3
+      },
+      "duplicatesConfirmedByBroker": 2,
+      "brokerHealthy": true,
+      "final": {
+        "stock": {
+          "onHand": 7,
+          "reserved": 0
+        },
+        "reservations": [
+          {
+            "status": "COMMITTED",
+            "quantity": 1
+          }
+        ],
+        "queues": {
+          "dlq": {
+            "consumers": 0,
+            "ready": 0,
+            "unacknowledged": 0
+          },
+          "retry": {
+            "consumers": 0,
+            "ready": 0,
+            "unacknowledged": 0
+          },
+          "main": {
+            "consumers": 1,
+            "ready": 0,
+            "unacknowledged": 0
+          }
+        },
+        "effects": {
+          "processed": 1,
+          "movements": [
+            {
+              "quantity": 1,
+              "on_hand_delta": 1,
+              "reserved_delta": 0
+            }
+          ],
+          "audit": 1
+        },
+        "published": {
+          "published": true,
+          "attempts": 3
+        },
+        "logistics": {
+          "status": "CANCELLED",
+          "version": 1,
+          "packingHttp": 409
+        }
+      },
+      "repeatedHttpCancellation": [
+        "CANCELLED",
+        "CANCELLED"
+      ],
+      "outboxRowsAfterRetries": 1,
+      "passed": true
+    }
+  ],
+  "passed": true
+}

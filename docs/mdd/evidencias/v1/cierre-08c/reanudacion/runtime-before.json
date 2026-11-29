@@ -1,0 +1,146 @@
+[
+  {
+    "service": "aplicacion-web",
+    "container": "c3c26821994d7392b5307e0cee7564d141078674932bf399fcb8fc600ee4e551",
+    "image": "sha256:e8fa8975b05ea6c2786420e69b7b5926ac4895f47ea383993de74733aa609703",
+    "health": "healthy"
+  },
+  {
+    "service": "pasarela-api",
+    "container": "a580375890845e28f64d67aaed905444a8e1755f1705ad690dc38e7df4fbee28",
+    "image": "sha256:4f7c527b6204a0fa8eabd9cf420c8c2b8bfb221e0600b4d98c6f93b4b1c406a5",
+    "health": "healthy"
+  },
+  {
+    "service": "servicio-pedidos",
+    "container": "3d07bc216825e455075b79cbd2e0dc4b2472d4fabe6cce3ad9f1d332a646f8e6",
+    "image": "sha256:18d035af7d3ac5260be76f2c2d57b8497da171538b2dcf5e87374827fa8a0668",
+    "health": "healthy"
+  },
+  {
+    "service": "servicio-notificaciones",
+    "container": "958c413b03c4b1739a49637311f7bab65b78b1f38705bc9f1981f656b57db3bf",
+    "image": "sha256:289864cb4677d09745075fc776c7fe71260b94cb5337eaeb4b7272996d0bd175",
+    "health": "healthy"
+  },
+  {
+    "service": "servicio-logistica",
+    "container": "de7fa4ce0b5a87808945e6401acafc33b0a8dcddf5338bc4c877624f0c9b0818",
+    "image": "sha256:ff2b01f034b3540e8faef2dce062540648cc2bff8fe13ffebc94061ff9312e20",
+    "health": "healthy"
+  },
+  {
+    "service": "servicio-precios",
+    "container": "31bb5817b331ea51151d8755ad6f5c05b0fc5f43b378b170bb2c65cdab0c5517",
+    "image": "sha256:72e6e7ce81068bc9b8b4d77f3c8fb7b83e7b495ddef0233f6b18fd3f952f77c1",
+    "health": "healthy"
+  },
+  {
+    "service": "servicio-clientes",
+    "container": "d30b6d4e83cefa7c2e5367610e7f7831b00aad2eeaa7d257d5815b9d413e428a",
+    "image": "sha256:b49c8bfb7ff88826f824ededb81423cb024d87e6f4b3a96eaa3ab3ee2243d11a",
+    "health": "healthy"
+  },
+  {
+    "service": "servicio-inventario",
+    "container": "d32d2e4e73d0b90fb4a0bbdbd19a0e846117e286fe5a48647dae9bf4f1392f13",
+    "image": "sha256:785279afb511e81efd1367eaf98559e3e23e149d49a453e0d3f9548019743699",
+    "health": "healthy"
+  },
+  {
+    "service": "servicio-analitica",
+    "container": "3b8ac34198236a8dcece582379f710a09cce0bd309ed7851d931c7f9790235d8",
+    "image": "sha256:29c6005502a650eb828688e462746ac21b3917d13a2dbb14aa300157d0dc4a16",
+    "health": "healthy"
+  },
+  {
+    "service": "servicio-tiempo-real",
+    "container": "ee51b1297a36d8a09055c12f937eeba3614a658b77a72c999b53f47f04c15d57",
+    "image": "sha256:3cdec5c8c9819329eeeae8f5b92ca6efa69bc1bbfacaab0e776c970eb5d9f55f",
+    "health": "healthy"
+  },
+  {
+    "service": "servicio-autenticacion",
+    "container": "dae12a262f0f16ae1627471e51aab4db0ec1046a31c6aac4de27e163bad4b40f",
+    "image": "sha256:a12267c1a00a09f5f41af7628797d6322878246c2951e81247c12874e702ccde",
+    "health": "healthy"
+  },
+  {
+    "service": "servicio-catalogo",
+    "container": "b46311fcd143af7c3ebe48192012d48b59b694ce53dd74f504eb8295452088fc",
+    "image": "sha256:77233bcf88db114699ab2b7902ded0264dae9bc9f91bd0f15ad8ad6131bb4e6a",
+    "health": "healthy"
+  },
+  {
+    "service": "rabbitmq",
+    "container": "6b263e5b2f92b649b365153876d22b1536dbffd3502b927403cbf8915a38ebbf",
+    "image": "sha256:675e71f68c51d4b6c6f43272a0eb102202af3d80d0e8feb0589cdbe1a13178b9",
+    "health": "healthy"
+  },
+  {
+    "service": "notification-postgres",
+    "container": "6919d494ce950e0e79806b8eca3814cb8e8cfd447c3efc593e21f433f64cb487",
+    "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+    "health": "healthy"
+  },
+  {
+    "service": "auth-postgres",
+    "container": "f3f0cc6dbc8ad7fe8115d65db0db6a992e88f4600c64e4e874c71210ffdbb0fa",
+    "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+    "health": "healthy"
+  },
+  {
+    "service": "inventory-postgres",
+    "container": "025be2a6a8b163118d990c7f2a5a767e1de62e8e743973b7005ae51f6650efbe",
+    "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+    "health": "healthy"
+  },
+  {
+    "service": "logistics-postgres",
+    "container": "9f4649f19083a1243eb5e5dce7e9836e921ef26d9d15b0a10f454087b8f2b147",
+    "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+    "health": "healthy"
+  },
+  {
+    "service": "crm-postgres",
+    "container": "cd824f14795c21d4467a23dc60357324d4f13f852913f3d141bbc21b68fc9c83",
+    "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+    "health": "healthy"
+  },
+  {
+    "service": "smtp-capture",
+    "container": "573a6a5552d2a0f56a4793fb3f8abbc587ef2cdd33508138fb56f96102fa3205",
+    "image": "sha256:b1f1be18af530d939a11ee8820b379e0c88eeec204d904bfad68862adced3a5a",
+    "health": "healthy"
+  },
+  {
+    "service": "catalog-postgres",
+    "container": "6bb23aa52a72856e8c7bdd6b7bc116e870bd2f6f0d23885223a3e377f5fa4d70",
+    "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+    "health": "healthy"
+  },
+  {
+    "service": "catalog-redis",
+    "container": "2749cc0225dca09275bf2e49573c18b14d9a11e1853247d52b30f17099c9503b",
+    "image": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+    "health": "healthy"
+  },
+  {
+    "service": "pricing-postgres",
+    "container": "7bf1b0a4a44bc4fea7bba91dffa223e4cf500f4e994f29c2cca282925b355d4e",
+    "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+    "health": "healthy"
+  },
+  {
+    "service": "orders-postgres",
+    "container": "05f0973084f224e6c4e941d72f93dc5baca92cbed23b119df7c5116451ee0eae",
+    "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+    "health": "healthy"
+  },
+  {
+    "service": "analytics-postgres",
+    "container": "4a460a2ee53b69540394bbf2a3eb9145cf7ed09457625ebd600fb36c3ed94101",
+    "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+    "health": "healthy"
+  }
+]

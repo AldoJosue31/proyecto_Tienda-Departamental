@@ -1,0 +1,53 @@
+networks:
+  edge:
+    ipam:
+      config:
+        - subnet: 10.245.120.0/28
+  auth-internal:
+    ipam:
+      config:
+        - subnet: 10.245.121.0/28
+  catalog-internal:
+    ipam:
+      config:
+        - subnet: 10.245.122.0/28
+  inventory-internal:
+    ipam:
+      config:
+        - subnet: 10.245.123.0/28
+  pricing-internal:
+    ipam:
+      config:
+        - subnet: 10.245.124.0/28
+  orders-internal:
+    ipam:
+      config:
+        - subnet: 10.245.125.0/28
+  realtime-internal:
+    ipam:
+      config:
+        - subnet: 10.245.126.0/28
+  analytics-internal:
+    ipam:
+      config:
+        - subnet: 10.245.127.0/28
+  logistics-internal:
+    ipam:
+      config:
+        - subnet: 10.245.128.0/28
+  crm-internal:
+    ipam:
+      config:
+        - subnet: 10.245.129.0/28
+  notification-egress:
+    ipam:
+      config:
+        - subnet: 10.245.130.0/28
+  notification-internal:
+    ipam:
+      config:
+        - subnet: 10.245.131.0/28
+  events-internal:
+    ipam:
+      config:
+        - subnet: 10.245.132.0/28

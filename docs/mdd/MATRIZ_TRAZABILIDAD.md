@@ -143,3 +143,11 @@ Los casos F04 acreditan esquemas, transformaciones, contratos estáticos y difer
 | RF-10 · Inventory | La prueba dirigida comprueba reserva consolidada, restitución, deduplicación, movimiento y auditoría de una cancelación. Su ejecución real está bloqueada antes de modificar el consumidor. [Regresión](evidencias/v1/cierre-08c/README.md#regresión-preparada). |
 | RF-13 y RF-14 · pilotos | La corrección autorizada corresponde a Orders → RabbitMQ → Inventory. M-01, M-03 y M-05 conservan los archivos de F08-B. Se incluyen el rechazo de despacho y la persistencia de Logistics en la prueba preparada. [Informe](VALIDACION_V1.md#21-regresión-de-cancelación--fase-08-c). |
 | RNF-09 y RNF-10 | Se mantienen pendientes la aprobación, las mediciones de disponibilidad correspondientes y la comparación con V2. La ventana de concurrencia de Pick & Pack conserva su expediente. [Comparación](evidencias/v1/MATRIZ_V0_V1.md#contraste-de-fase-08-c). |
+
+### Resultados de la reanudación
+
+| Traza | Resultado |
+| --- | --- |
+| RF-10 · M-03 | En tres cancelaciones después de reiniciar RabbitMQ, Inventory consolidó una restitución por evento, con siete unidades y cero reservas activas. Los duplicados conservaron el saldo y la transacción de stock. [Resultados SQL y broker](evidencias/v1/cierre-08c/reanudacion/regression-after.json). |
+| RF-14 · M-01 | Las tres proyecciones conservaron `CANCELLED` y rechazaron `PACKING` con 409. Se conservan la política generada y el pendiente de concurrencia de Pick & Pack. [Regresión real](evidencias/v1/cierre-08c/reanudacion/regression-after.json). |
+| RF-13 · M-05 | Se conservaron los módulos generados, la topología, el contrato Inventory → RabbitMQ → Realtime y sus consumidores. El cambio corresponde al consumo de la cancelación desde Orders. [Archivos y pruebas](evidencias/v1/cierre-08c/reanudacion/ejecuciones.json). |

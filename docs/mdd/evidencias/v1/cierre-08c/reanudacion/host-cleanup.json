@@ -1,0 +1,22 @@
+{
+  "directChildOfLocalTemp": true,
+  "rootIsOrdinaryDirectory": true,
+  "links": [
+    "after-src/node_modules",
+    "after-src/services/analytics-service/node_modules",
+    "after-src/services/auth-service/node_modules",
+    "after-src/services/crm-service/node_modules",
+    "after-src/services/inventory-service/node_modules",
+    "after-src/services/logistics-service/node_modules",
+    "after-src/services/notification-service/node_modules",
+    "after-src/services/orders-service/node_modules",
+    "after-src/services/pricing-service/node_modules",
+    "before-src/node_modules",
+    "before-src/services/inventory-service/node_modules"
+  ],
+  "allTargetsAreDependencyCopiesOfF08B": true,
+  "regularFilesExamined": 6563,
+  "worktreeRemoved": true,
+  "scratchRemoved": false,
+  "hostCleanup": "blocked by policy"
+}

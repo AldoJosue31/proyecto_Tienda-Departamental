@@ -1,0 +1,208 @@
+{
+  "items": [
+    {
+      "service": "pasarela-api",
+      "first": {
+        "manifest": "sha256:9d5a4b8c38da3492408e7fd0e708ab8519d3b5c76ee5fc50847f065f6cc71de4",
+        "config": "sha256:b4286e0ece98d7eb265f69b018901a77ca9d26bbba37187e73080f6f5ac12a62",
+        "attestation manifest": "sha256:b55a6c6b972c5cbd4a5ef775d1021860c3d4df8e766f7c1b5a5ac1f64ad78685",
+        "manifest list": "sha256:4f7c527b6204a0fa8eabd9cf420c8c2b8bfb221e0600b4d98c6f93b4b1c406a5"
+      },
+      "retry": {
+        "manifest": "sha256:9d5a4b8c38da3492408e7fd0e708ab8519d3b5c76ee5fc50847f065f6cc71de4",
+        "config": "sha256:b4286e0ece98d7eb265f69b018901a77ca9d26bbba37187e73080f6f5ac12a62",
+        "attestation manifest": "sha256:9f4a0f5febc8972a4407af51cbb06e0c1074c8f789c0e143b5e5882377fbf23e",
+        "manifest list": "sha256:8da2625f949bbd4252e8c7339cb81b8043ba077b54cde27c15a917680cf70b27"
+      },
+      "sameRunnableManifest": true,
+      "sameAttestation": false
+    },
+    {
+      "service": "servicio-analitica",
+      "first": {
+        "manifest": "sha256:13b54543758ee0bcfeb7688f58acfabb0cadd2e2a40a4ba6aaac94a6222e0edb",
+        "config": "sha256:91cea26bbf429c8680b9414e07dc640c6839068323781b7971b257bc01a4f5e7",
+        "attestation manifest": "sha256:f3a83d055d76adbda141bc1146b0ffdce2c66a0f04fed2df4659e2a0060a77d9",
+        "manifest list": "sha256:29c6005502a650eb828688e462746ac21b3917d13a2dbb14aa300157d0dc4a16"
+      },
+      "retry": {
+        "manifest": "sha256:13b54543758ee0bcfeb7688f58acfabb0cadd2e2a40a4ba6aaac94a6222e0edb",
+        "config": "sha256:91cea26bbf429c8680b9414e07dc640c6839068323781b7971b257bc01a4f5e7",
+        "attestation manifest": "sha256:2b871a57ec0fc49a3ed45dae077d9c2ae8dd6837629bfac43927205a818a22df",
+        "manifest list": "sha256:271af8b82ed6e630408f2670b3a8d86b104e2bf567038082e8029cde6da2aa28"
+      },
+      "sameRunnableManifest": true,
+      "sameAttestation": false
+    },
+    {
+      "service": "servicio-autenticacion",
+      "first": {
+        "manifest": "sha256:ae6dc0bb4fdc0973f577f77e4a69d5da1d5b6d722d2bbfb357deaacfb84fc90b",
+        "config": "sha256:9b63e8f3c500d46faf02272b08569e178d1ed47e1c588df58ffd72774c99c9be",
+        "attestation manifest": "sha256:0beb7123e5eaf07cd6dbd0aa79f9b81a8a653624421796fa9c8f0dfad8f8ae61",
+        "manifest list": "sha256:a12267c1a00a09f5f41af7628797d6322878246c2951e81247c12874e702ccde"
+      },
+      "retry": {
+        "manifest": "sha256:ae6dc0bb4fdc0973f577f77e4a69d5da1d5b6d722d2bbfb357deaacfb84fc90b",
+        "config": "sha256:9b63e8f3c500d46faf02272b08569e178d1ed47e1c588df58ffd72774c99c9be",
+        "attestation manifest": "sha256:c42ef0336d238a34a93b79cacc1d236862f605e3cd529fa4ba8ce7f26dd06941",
+        "manifest list": "sha256:0aa8ffa530c0621eb6a8c2adcc3811b4c2b295e8dc391a0313b7bc3b3e4888ae"
+      },
+      "sameRunnableManifest": true,
+      "sameAttestation": false
+    },
+    {
+      "service": "servicio-catalogo",
+      "first": {
+        "manifest": "sha256:c27841cf363ce40ca1e2a07362f67729ddb0a146aa5d180e70b17f12c07dc8e0",
+        "config": "sha256:66ce081c739ee7454a3ec44b2ddc1572eeb7836d51a91356e6b42921d46955a1",
+        "attestation manifest": "sha256:fe9fb27af44b9b1117b224fbb3870dab307ab1df7fdc7e5b8b845737efcf5376",
+        "manifest list": "sha256:77233bcf88db114699ab2b7902ded0264dae9bc9f91bd0f15ad8ad6131bb4e6a"
+      },
+      "retry": {
+        "manifest": "sha256:c27841cf363ce40ca1e2a07362f67729ddb0a146aa5d180e70b17f12c07dc8e0",
+        "config": "sha256:66ce081c739ee7454a3ec44b2ddc1572eeb7836d51a91356e6b42921d46955a1",
+        "attestation manifest": "sha256:83780b2376b5a7c53fef2a12a15d7ff9c59b050ea85a3482a87b92fe00759c49",
+        "manifest list": "sha256:785343edf002e6d27b2da3016ed8c0857ea164d22519c66b8ef9449ae371da8b"
+      },
+      "sameRunnableManifest": true,
+      "sameAttestation": false
+    },
+    {
+      "service": "servicio-clientes",
+      "first": {
+        "manifest": "sha256:737f1be71fc9f2cad677aff26486de052fe9cee33536afcf5da0efd2057a3098",
+        "config": "sha256:a6bb7b15b77dc2057347a176de84fc96f50ce0627137e458de4be41934ead688",
+        "attestation manifest": "sha256:6102a1a29bbf80cc1a3c82f155b2225d62e9e69bde363302e4da1763cd5fb061",
+        "manifest list": "sha256:b49c8bfb7ff88826f824ededb81423cb024d87e6f4b3a96eaa3ab3ee2243d11a"
+      },
+      "retry": {
+        "manifest": "sha256:737f1be71fc9f2cad677aff26486de052fe9cee33536afcf5da0efd2057a3098",
+        "config": "sha256:a6bb7b15b77dc2057347a176de84fc96f50ce0627137e458de4be41934ead688",
+        "attestation manifest": "sha256:5ba54352ef316694ad5fae5f36be4ba84ae2aa7326b53f9e5f9645b02919e89e",
+        "manifest list": "sha256:c500bf1ed01fa55d7931691baa99471d60208168f193047d0b67b32af1b7f14b"
+      },
+      "sameRunnableManifest": true,
+      "sameAttestation": false
+    },
+    {
+      "service": "servicio-inventario",
+      "first": {
+        "manifest": "sha256:4cfb6a64a2927917980d2d0f6b88fe32a19771bf5fed13fc790c35f2991c6c37",
+        "config": "sha256:d37b524c61e62c13a19b6a519967fa7e1ecde3582682840a272c7a6e7a671faf",
+        "attestation manifest": "sha256:171d916b1d857c94577ca8f383abb4527d0ad99734cf011c45d6cc7f5463d636",
+        "manifest list": "sha256:eaca8f4b782c1c7e2a1259f2783f1fc856e72037cb3950dc5a0a7cf0ec77b3e4"
+      },
+      "retry": {
+        "manifest": "sha256:4cfb6a64a2927917980d2d0f6b88fe32a19771bf5fed13fc790c35f2991c6c37",
+        "config": "sha256:d37b524c61e62c13a19b6a519967fa7e1ecde3582682840a272c7a6e7a671faf",
+        "attestation manifest": "sha256:5dc848135a1af35633b0e4e7ed45034bb40b83c79982a5b1a9c8a0c0e5315687",
+        "manifest list": "sha256:4f414900fb4418d2cb0e76e84c6e526b8198f3fa68395bfd36f766fd8e17f08d"
+      },
+      "sameRunnableManifest": true,
+      "sameAttestation": false
+    },
+    {
+      "service": "servicio-logistica",
+      "first": {
+        "manifest": "sha256:f124508606b02f3ea82632a7eae70cb2c2630c12c9dccaaefe287b21b18bf808",
+        "config": "sha256:c91b24dec0996fe165416ac5e12e837e0aa0b9ef8520b286bbd5de537a5e672b",
+        "attestation manifest": "sha256:aa7b64c40857172178962cb5662c16ed3c13a11cc3db6dc3ab88456247d62c96",
+        "manifest list": "sha256:ff2b01f034b3540e8faef2dce062540648cc2bff8fe13ffebc94061ff9312e20"
+      },
+      "retry": {
+        "manifest": "sha256:f124508606b02f3ea82632a7eae70cb2c2630c12c9dccaaefe287b21b18bf808",
+        "config": "sha256:c91b24dec0996fe165416ac5e12e837e0aa0b9ef8520b286bbd5de537a5e672b",
+        "attestation manifest": "sha256:3fe8503a9da4cb0c54da124b25206057c2ff45303041e835b00d5e199adfdd00",
+        "manifest list": "sha256:778282f2f18e83664f270bd15693c2c4b6dfd78a0e5d8b88c5b84a980e552ca2"
+      },
+      "sameRunnableManifest": true,
+      "sameAttestation": false
+    },
+    {
+      "service": "servicio-notificaciones",
+      "first": {
+        "manifest": "sha256:c88b8d9425cd7b5603e46db20267ea6d3f53608ce3f15f68d0d174173e028151",
+        "config": "sha256:377a14f00659aba7443e1bc41e1dad20cecd4033b6522e3187c4bdf23de51a99",
+        "attestation manifest": "sha256:bb81abf5cbf53aae8f86022f910b845790734690646929a654ffcc075027311d",
+        "manifest list": "sha256:289864cb4677d09745075fc776c7fe71260b94cb5337eaeb4b7272996d0bd175"
+      },
+      "retry": {
+        "manifest": "sha256:c88b8d9425cd7b5603e46db20267ea6d3f53608ce3f15f68d0d174173e028151",
+        "config": "sha256:377a14f00659aba7443e1bc41e1dad20cecd4033b6522e3187c4bdf23de51a99",
+        "attestation manifest": "sha256:2757a648f7950e39a504fba554053a2c7c6b738bfaa47596814efdde54f2c7c6",
+        "manifest list": "sha256:b80f3d2f60ecbb5511539be88dcee328ef0af8ecb3e8708049c300dceec6fbdf"
+      },
+      "sameRunnableManifest": true,
+      "sameAttestation": false
+    },
+    {
+      "service": "servicio-pedidos",
+      "first": {
+        "manifest": "sha256:2886519cd974e60027029abb3573ee15e727dd074bf6edd2b05176e4b469c632",
+        "config": "sha256:a26ac1eada0b3b8219b80c8458e44aa35a896766783285ff2a917d74e215b867",
+        "attestation manifest": "sha256:e9563087a4f39098467816007807d20951ffb2447eaec44e8a07ca50923f1a51",
+        "manifest list": "sha256:18d035af7d3ac5260be76f2c2d57b8497da171538b2dcf5e87374827fa8a0668"
+      },
+      "retry": {
+        "manifest": "sha256:2886519cd974e60027029abb3573ee15e727dd074bf6edd2b05176e4b469c632",
+        "config": "sha256:a26ac1eada0b3b8219b80c8458e44aa35a896766783285ff2a917d74e215b867",
+        "attestation manifest": "sha256:200475a92f87e96fbaf01b91cc58384a0a15c392740d6821549cd3947c88824a",
+        "manifest list": "sha256:6a9dcb8ef905232bc98bf23a404ad624716d6c794c124aa1992aa9b751ed8f62"
+      },
+      "sameRunnableManifest": true,
+      "sameAttestation": false
+    },
+    {
+      "service": "servicio-precios",
+      "first": {
+        "manifest": "sha256:90d7d11186b88911326ad41a43193f75131446d580c698f30b77b74be4304b11",
+        "config": "sha256:e47a4a1ce0e5b161ce0cf13a328be94d1752e29ad5b73e9abf4087900060dd42",
+        "attestation manifest": "sha256:6b276323ddf732bba98cc3dc1e21618b1be025b6239b2c6a884b1905338936a3",
+        "manifest list": "sha256:72e6e7ce81068bc9b8b4d77f3c8fb7b83e7b495ddef0233f6b18fd3f952f77c1"
+      },
+      "retry": {
+        "manifest": "sha256:90d7d11186b88911326ad41a43193f75131446d580c698f30b77b74be4304b11",
+        "config": "sha256:e47a4a1ce0e5b161ce0cf13a328be94d1752e29ad5b73e9abf4087900060dd42",
+        "attestation manifest": "sha256:2b44acb53a840bd6a15d835bd820ddbc6df97fbb6405581fba51546e93444f95",
+        "manifest list": "sha256:573211554ab806214e98e7be93dcb32f3ea91882fb32cb53c6f4766aa96de95a"
+      },
+      "sameRunnableManifest": true,
+      "sameAttestation": false
+    },
+    {
+      "service": "servicio-tiempo-real",
+      "first": {
+        "manifest": "sha256:dbcc3168b44c0fda1a97cab33fb7aa1092531fd04341c07c5f52fc8dc632daf6",
+        "config": "sha256:09c3c8d377a336dd16f8a236522469443e5f1def05f3d7de112f08d3d3e534c6",
+        "attestation manifest": "sha256:7570aadb971f1a1ef40c10923a8de643a195ec7661ba72e285c615502ab3dc90",
+        "manifest list": "sha256:3cdec5c8c9819329eeeae8f5b92ca6efa69bc1bbfacaab0e776c970eb5d9f55f"
+      },
+      "retry": {
+        "manifest": "sha256:dbcc3168b44c0fda1a97cab33fb7aa1092531fd04341c07c5f52fc8dc632daf6",
+        "config": "sha256:09c3c8d377a336dd16f8a236522469443e5f1def05f3d7de112f08d3d3e534c6",
+        "attestation manifest": "sha256:dc5b5db92721fb9061678527b2f222a5b139871494d3dcbddf9a441146054c45",
+        "manifest list": "sha256:0de9c7c9a0f92a01bc106bdaa0485e0edad2124571c895d96c0d7ec13de8a737"
+      },
+      "sameRunnableManifest": true,
+      "sameAttestation": false
+    },
+    {
+      "service": "aplicacion-web",
+      "first": {
+        "manifest": "sha256:bbe4a47e4f606c80dc44fd89559d66c75946bce50f0a2eb017172f6df626c1df",
+        "config": "sha256:b893b0f5dc9b505ccc5d25f3f472fd4d2b8d8e94f663d51665f62b4094e467f3",
+        "attestation manifest": "sha256:a5f8df5d69aeea3c950ddb8c7add3d25a5206d418c2115f705f40f0572eff0db",
+        "manifest list": "sha256:e8fa8975b05ea6c2786420e69b7b5926ac4895f47ea383993de74733aa609703"
+      },
+      "retry": {
+        "manifest": "sha256:5f45d6278058541dcfcdb1b74acac8e8f410713c2fe7b93f0392eb28598792c7",
+        "config": "sha256:b048480368b9fa89f7c9bf5627006c593af93e28811a87fce15b40a122322cee",
+        "attestation manifest": "sha256:ac4d0fa8ac7e2e54f4af06cd56ddb9f86fd51b7828888cf27b67ef0ec6af472b",
+        "manifest list": "sha256:afdcc76d9682cab3738cae4b1ae0d30221a4bba2bff68c266b31df7b1b890b79"
+      },
+      "sameRunnableManifest": false,
+      "sameAttestation": false
+    }
+  ]
+}

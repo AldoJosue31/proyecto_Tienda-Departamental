@@ -1,0 +1,20 @@
+Local inventory seed completed.
+[Nest] 1  - 11/29/2026, 1:27:02 AM     LOG [NestFactory] Starting Nest application...
+[Nest] 1  - 11/29/2026, 1:27:02 AM     LOG [InstanceLoader] AppModule dependencies initialized +38ms
+[Nest] 1  - 11/29/2026, 1:27:02 AM     LOG [RoutesResolver] InventoryController {/inventory}: +20ms
+[Nest] 1  - 11/29/2026, 1:27:02 AM     LOG [RouterExplorer] Mapped {/inventory, GET} route +5ms
+[Nest] 1  - 11/29/2026, 1:27:02 AM     LOG [RouterExplorer] Mapped {/inventory/branches, GET} route +2ms
+[Nest] 1  - 11/29/2026, 1:27:02 AM     LOG [RouterExplorer] Mapped {/inventory/branches/:branchId, GET} route +2ms
+[Nest] 1  - 11/29/2026, 1:27:02 AM     LOG [RouterExplorer] Mapped {/inventory/low-stock, GET} route +1ms
+[Nest] 1  - 11/29/2026, 1:27:02 AM     LOG [RouterExplorer] Mapped {/inventory/movements, POST} route +3ms
+[Nest] 1  - 11/29/2026, 1:27:02 AM     LOG [RouterExplorer] Mapped {/inventory/reservations, POST} route +2ms
+[Nest] 1  - 11/29/2026, 1:27:02 AM     LOG [RouterExplorer] Mapped {/inventory/reservations/:id/commit, POST} route +4ms
+[Nest] 1  - 11/29/2026, 1:27:02 AM     LOG [RouterExplorer] Mapped {/inventory/reservations/:id/release, POST} route +2ms
+[Nest] 1  - 11/29/2026, 1:27:02 AM     LOG [RoutesResolver] InventorySnapshotController {/internal/inventory}: +0ms
+[Nest] 1  - 11/29/2026, 1:27:02 AM     LOG [RouterExplorer] Mapped {/internal/inventory/snapshot, GET} route +2ms
+[Nest] 1  - 11/29/2026, 1:27:02 AM     LOG [RoutesResolver] HealthController {/health}: +1ms
+[Nest] 1  - 11/29/2026, 1:27:02 AM     LOG [RouterExplorer] Mapped {/health, GET} route +1ms
+[Nest] 1  - 11/29/2026, 1:27:02 AM     LOG [NestApplication] Nest application successfully started +32ms
+[F08C] initial-subscription-ready
+[Nest] 1  - 11/29/2026, 1:27:48 AM    WARN [InventoryOutboxService] An Inventory outbox event will be retried.
+[Nest] 1  - 11/29/2026, 1:27:48 AM    WARN [InventoryOutboxService] An Inventory outbox event will be retried.

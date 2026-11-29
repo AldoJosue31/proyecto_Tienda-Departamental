@@ -1,0 +1,190 @@
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+import { execFileSync } from "node:child_process";
+import { randomUUID } from "node:crypto";
+import { writeFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+
+const [source, count, reportPath, revision] = process.argv.slice(2);
+const { api, docker, env, login, pool, project, until } = await import(pathToFileURL(resolve(source,"scripts/release-test-support.mjs")));
+assert.equal(project,"departamental-five-phases");
+const { connect } = createRequire(resolve(source,"services/inventory-service/package.json"))("amqplib");
+const inventory=pool("inventory"), orders=pool("orders"), logistics=pool("logistics");
+const queue="inventory.order-cancelled.v1", broker=project+"-rabbitmq-1", service=project+"-servicio-inventario-1";
+const report={revision,project,parallelDuplicatesPerRound:2,requested:Number(count),rounds:[],passed:false};
+const status = (response, expected) => {
+  assert.equal(response.status,expected,"Unexpected fixture HTTP status");
+  return response.body;
+};
+const logs = () => execFileSync("docker",["logs","--tail","350",service],{encoding:"utf8",stdio:["ignore","pipe","ignore"]});
+const health = () => JSON.parse(docker("inspect",broker))[0].State.Health?.Status;
+function queues() {
+  const rows=JSON.parse(docker("exec",broker,"rabbitmqctl","-q","list_queues","name","consumers","messages_ready","messages_unacknowledged","--formatter","json"));
+  return Object.fromEntries(rows.filter(row=>[queue,queue+".retry",queue+".dlq"].includes(row.name)).map(row=>[
+    row.name===queue?"main":row.name.split(".").at(-1),
+    {consumers:row.consumers,ready:row.messages_ready,unacknowledged:row.messages_unacknowledged},
+  ]));
+}
+function expectStock(stock,onHand) {
+  assert.deepEqual({onHand:stock.onHand,reserved:stock.reserved},{onHand,reserved:0});
+}
+async function waitFor(operation,milliseconds) {
+  try { return await until(operation,milliseconds); } catch (error) {
+    if (error.message!=="EXPECTED_STATE_NOT_REACHED") throw error;
+    return null;
+  }
+}
+async function main() {
+  await until(()=>logs().includes("[F08C] initial-subscription-ready"),40000);
+  const admin=await login("admin"), customer=await login("customer");
+  const headers=token=>({token,method:"POST"});
+  const branch=status(await api("/inventory/branches",{token:admin.accessToken}),200).branches[1];
+  const product=status(await api("/products",{...headers(admin.accessToken),body:{
+    name:"Diagnóstico sintético de cancelación "+randomUUID().slice(0,8),category:{name:"Cierre de QA"},brand:{name:"Prueba de integración"},description:"Producto exclusivo del entorno desechable",
+  }}),201).product;
+  for (let iteration=1;iteration<=Number(count);iteration++) {
+    const result={iteration};
+    report.rounds.push(result);
+    const variant=status(await api("/products/"+product.id+"/variants",{...headers(admin.accessToken),body:{
+      sku:"F08C-"+randomUUID().slice(0,8),size:"S",color:"Azul "+iteration,material:"Lino",listPrice:137,currency:"MXN",
+    }}),201).variant;
+    status(await api("/inventory/movements",{...headers(admin.accessToken),body:{
+      variantId:variant.id,branchId:branch.id,type:"RECEIPT",quantity:7,reorderPoint:2,catalogSnapshot:{productName:product.name,sku:variant.sku,variantLabel:variant.label},
+    }}),201);
+    const stock=async()=>(await inventory.query('SELECT id,on_hand AS "onHand",reserved FROM inventory_stock WHERE variant_id=$1 AND branch_id=$2',[variant.id,branch.id])).rows[0];
+    const readStock=async()=>{const {onHand,reserved}=await stock();return {onHand,reserved};};
+    const stockId=(await stock()).id;
+    result.initial=await readStock();
+    expectStock(result.initial,7);
+    result.initialQueues=queues();
+    assert.deepEqual(result.initialQueues.main,{consumers:1,ready:0,unacknowledged:0});
+    docker("stop",broker);
+    let stopped=true;
+    let holder;
+    let orderId;
+    try {
+      result.brokerStopped=JSON.parse(docker("inspect",broker))[0].State.Running===false;
+      assert.equal(result.brokerStopped,true);
+      const {order}=status(await api("/orders",{...headers(customer.accessToken),headers:{"Idempotency-Key":randomUUID()},body:{
+        branchId:branch.id,channel:"ONLINE",items:[{productId:product.id,variantId:variant.id,quantity:1}],
+      }}),201);
+      orderId=order.id;
+      assert.equal(order.status,"CONFIRMED");
+      result.afterSale=await readStock();
+      expectStock(result.afterSale,6);
+      const reservations=async()=>(await inventory.query("SELECT status,quantity FROM inventory_reservations WHERE order_id=$1 AND stock_id=$2",[orderId,stockId])).rows;
+      result.reservationsAfterSale=await reservations();
+      assert.deepEqual(result.reservationsAfterSale,[{status:"COMMITTED",quantity:1}]);
+      assert.equal((await logistics.query("SELECT 1 FROM logistics_shipments WHERE order_id=$1",[orderId])).rowCount,0);
+      const cancel=()=>api("/orders/"+orderId+"/cancel",{...headers(customer.accessToken),body:{reason:"Prueba sintética F08-C"}});
+      result.cancelled=status(await cancel(),201).order.status;
+      assert.equal(result.cancelled,"CANCELLED");
+      result.cancellationPersistedBeforeRestart=(await logistics.query("SELECT 1 FROM logistics_cancelled_orders WHERE order_id=$1",[orderId])).rowCount===1;
+      assert.equal(result.cancellationPersistedBeforeRestart,true);
+      const event=(await orders.query("SELECT id,event_type,occurred_at,correlation_id,payload,published_at FROM orders_outbox_events WHERE event_type='order.cancelled.v1' AND payload->>'orderId'=$1",[orderId])).rows[0];
+      assert.ok(event);
+      result.outboxPendingWhileDown=event.published_at===null;
+      assert.equal(result.outboxPendingWhileDown,true);
+      const effects=async()=>{
+        const [processed,movements,audit]=await Promise.all([
+          inventory.query("SELECT 1 FROM inventory_processed_events WHERE event_id=$1",[event.id]),
+          inventory.query("SELECT quantity,on_hand_delta,reserved_delta FROM inventory_movements WHERE stock_id=$1 AND type='ORDER_CANCELLATION_RESTOCK'",[stockId]),
+          inventory.query("SELECT 1 FROM inventory_audit_log WHERE stock_id=$1 AND action='ORDER_CANCELLATION_RESTOCKED'",[stockId]),
+        ]);
+        return {processed:processed.rowCount,movements:movements.rows,audit:audit.rowCount};
+      };
+      holder=await inventory.connect();
+      await holder.query("BEGIN");
+      await holder.query("SELECT id FROM inventory_stock WHERE id=$1 FOR UPDATE",[stockId]);
+      const holderPid=(await holder.query("SELECT pg_backend_pid() AS id")).rows[0].id;
+      docker("start",broker);
+      stopped=false;
+      const mark="[F08C] first-real-delivery-before-consume-resolves "+(iteration+1);
+      await until(()=>logs().includes(mark),85000);
+      result.firstDeliveryBeforeConsumeResolves=true;
+      const pending=await until(()=>{const seen=queues();return seen.main?.unacknowledged===1 ? seen:null;},20000);
+      const waiting=await waitFor(async()=>{
+        const {rows}=await inventory.query("SELECT count(*)::integer AS total FROM pg_stat_activity WHERE $1 = ANY(pg_blocking_pids(pid)) AND query LIKE '%inventory_stock%' AND query LIKE '%FOR UPDATE%'",[holderPid]);
+        return rows[0].total>0;
+      },8500);
+      result.whileLocked={queues:pending,postgresWaitingForStockRow:Boolean(waiting),stock:await readStock(),effects:await effects()};
+      expectStock(result.whileLocked.stock,6);
+      assert.deepEqual(result.whileLocked.effects,{processed:0,movements:[],audit:0});
+      if (waiting) {
+        const url=new URL("amqp://127.0.0.1:55672");
+        url.username="departamental";
+        url.password=env.RABBITMQ_PASSWORD;
+        const connection=await connect(url.toString());
+        try {
+          const publisher=await connection.createConfirmChannel();
+          const envelope=Buffer.from(JSON.stringify({
+            eventId:event.id,eventType:event.event_type,occurredAt:event.occurred_at.toISOString(),
+            correlationId:event.correlation_id,producer:"orders-service",data:event.payload,
+          }));
+          for (let copy=0;copy<2;copy++) publisher.sendToQueue(queue,envelope,{persistent:true,contentType:"application/json",messageId:event.id,type:event.event_type});
+          await publisher.waitForConfirms();
+          result.duplicatesConfirmedByBroker=2;
+          await publisher.close();
+        } finally {
+          await connection.close();
+        }
+        const inFlight=await until(()=>{const seen=queues();return seen.main?.unacknowledged===3 ? seen:null;},20000);
+        result.whileLocked.concurrentUnacknowledged=inFlight.main.unacknowledged;
+        assert.deepEqual(await effects(),{processed:0,movements:[],audit:0});
+      }
+      await holder.query("COMMIT");
+      holder.release();
+      holder=undefined;
+      const restored=await waitFor(async()=>{
+        const current=await readStock();
+        if (current.onHand!==7 || current.reserved!==0) return null;
+        const observedQueues=queues();
+        return observedQueues.main?.unacknowledged===0 && observedQueues.main?.ready===0 ? observedQueues:null;
+      },14000);
+      await until(()=>health()==="healthy",90000);
+      result.brokerHealthy=true;
+      const published=(await orders.query("SELECT published_at IS NOT NULL AS published,delivery_attempts AS attempts FROM orders_outbox_events WHERE id=$1",[event.id])).rows[0];
+      const shipment=await until(async()=>(await logistics.query("SELECT id,status,version FROM logistics_shipments WHERE order_id=$1",[orderId])).rows[0]);
+      const packing=await api("/shipments/"+shipment.id+"/status",{token:admin.accessToken,method:"PATCH",
+        body:{status:"PACKING",version:shipment.version}});
+      result.final={stock:await readStock(),reservations:await reservations(),queues:restored??queues(),effects:await effects(),published,
+        logistics:{status:shipment.status,version:shipment.version,packingHttp:packing.status}};
+      assert.equal(result.final.published.published,true);
+      assert.equal(result.final.logistics.status,"CANCELLED");
+      assert.equal(result.final.logistics.packingHttp,409);
+      assert.deepEqual(result.final.reservations,result.reservationsAfterSale);
+      expectStock(result.final.stock,7);
+      assert.ok(waiting,"Missing PostgreSQL synchronization barrier");
+      assert.deepEqual(result.final.queues.main,{consumers:1,ready:0,unacknowledged:0});
+      for (const key of ["retry","dlq"]) assert.deepEqual(result.final.queues[key],{consumers:0,ready:0,unacknowledged:0});
+      assert.deepEqual(result.final.effects,{processed:1,movements:[{quantity:1,on_hand_delta:1,reserved_delta:0}],audit:1});
+      const repeated=await Promise.all([cancel(),cancel()]);
+      result.repeatedHttpCancellation=repeated.map(r=>status(r,201).order.status);
+      assert.deepEqual(result.repeatedHttpCancellation,["CANCELLED","CANCELLED"]);
+      const again=await orders.query("SELECT 1 FROM orders_outbox_events WHERE event_type='order.cancelled.v1' AND payload->>'orderId'=$1",[orderId]);
+      result.outboxRowsAfterRetries=again.rowCount;
+      assert.equal(again.rowCount,1);
+      expectStock(await readStock(),7);
+      result.passed=true;
+    } finally {
+      if (holder) {
+        await holder.query("ROLLBACK");
+        holder.release();
+      }
+      if (stopped) docker("start",broker);
+    }
+  }
+  report.passed=true;
+}
+try {
+  await main();
+} catch (error) {
+  report.failure={name:error.name,expected:error.expected??null,actual:error.actual??null,at:error.stack?.split("\n").find(line=>line.includes("regression.mjs"))??null};
+  console.error(error.stack?.split("\n").find(line=>line.includes("regression.mjs")) ?? "Directed check failed");
+  process.exitCode=1;
+} finally {
+  await Promise.all([inventory.end(),orders.end(),logistics.end()]);
+  writeFileSync(reportPath,JSON.stringify(report,null,2)+"\n");
+  console.log(JSON.stringify({revision,passed:report.passed,rounds:report.rounds.map(round=>({iteration:round.iteration,passed:round.passed??false,stock:round.final?.stock,acknowledged:round.final?.queues?.main?.unacknowledged===0}))}));
+}

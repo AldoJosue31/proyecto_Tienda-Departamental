@@ -3178,3 +3178,5 @@ El agente principal ejecutó el [encargo y su reanudación](evidencias/v1/cierre
 ## P-MDD-08-C · Corrección independiente de concurrencia
 
 El [encargo recibido](evidencias/v1/cierre-08c/prompt-recibido.md) autorizó la corrección de cancelación y exigió reproducir primero el fallo con RabbitMQ y PostgreSQL reales. El agente principal preparó la prueba dirigida y registró el bloqueo del motor antes de modificar Inventory. [Ejecuciones](evidencias/v1/cierre-08c/ejecuciones.json).
+
+El [encargo de reanudación](evidencias/v1/cierre-08c/prompt-reanudacion.md) informó el reinicio sin restablecer datos, pidió cotejar Docker y Git, vigilar el espacio y retomar la prueba real anterior a la corrección. El agente principal ejecutó la reanudación. [Registro](evidencias/v1/cierre-08c/reanudacion/ejecuciones.json).

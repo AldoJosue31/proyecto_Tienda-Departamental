@@ -1,0 +1,24 @@
+param([ValidateSet('before','after')][string]$Mode,[string]$Revision,[switch]$ImageOnly)
+$ErrorActionPreference='Stop'
+$area=$PSScriptRoot
+$old=Join-Path $env:LOCALAPPDATA 'Temp/mdd-f08b-662ef561/run'
+$checkout="$area/src"
+$destination=if ($ImageOnly) {"$area/$Mode-image"} else {"$area/$Mode-src"}
+if ((git -C $checkout rev-parse HEAD) -ne $Revision) { throw 'Unexpected branch revision' }
+if (Test-Path -LiteralPath $destination) { throw 'Archive exists' }
+New-Item -ItemType Directory -Path $destination | Out-Null
+git -c core.autocrlf=false -c core.eol=lf -C $checkout archive --format=tar -o "$area/$Mode.tar" $Revision
+if ($LASTEXITCODE) { exit $LASTEXITCODE }
+tar -xf "$area/$Mode.tar" -C $destination
+if ($LASTEXITCODE) { exit $LASTEXITCODE }
+$Revision | Set-Content -Encoding utf8NoBOM "$destination/.archive-revision"
+(Get-FileHash -LiteralPath "$area/$Mode.tar" -Algorithm SHA256).Hash.ToLower() | Set-Content "$area/$Mode.sha256"
+if ($ImageOnly) { exit 0 }
+$services=if ($Mode -eq 'before') { @('inventory') } else { @('inventory','orders','logistics','auth','notification','pricing','analytics','crm') }
+$bases=@('.')+@($services|ForEach-Object {"services/$_-service"})
+foreach ($base in $bases) {
+  if ((Get-FileHash -LiteralPath "$destination/$base/package-lock.json").Hash -ne (Get-FileHash -LiteralPath "$old/$base/package-lock.json").Hash) { throw "Package lock from F08-B differs in $base" }
+  if (!(Test-Path -LiteralPath "$old/$base/node_modules")) {throw "Packages from F08-B missing in $base"}
+  New-Item -ItemType Junction -Path "$destination/$base/node_modules" -Target "$old/$base/node_modules" | Out-Null
+}
+[ordered]@{revision=$Revision; mode=$Mode; lockChecked=$bases; archiveSha256=(Get-Content "$area/$Mode.sha256")} | ConvertTo-Json -Depth 4 | Set-Content -Encoding utf8NoBOM "$area/archive-$Mode.json"

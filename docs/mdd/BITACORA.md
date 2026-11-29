@@ -176,3 +176,18 @@ La variación de tres a dos intentos con el barrido de 1 s quedó registrada. Co
 | Dictamen | **V1 PENDIENTE POR VERIFICACIONES BLOQUEADAS.** El consumidor permanece idéntico a F08-B. Aún se requieren regresión previa real, corrección independiente, repeticiones dirigidas y un gate oficial continuo. |
 
 [Encargo F08-C](evidencias/v1/cierre-08c/prompt-recibido.md) · [Ejecuciones](evidencias/v1/cierre-08c/ejecuciones.json).
+
+## Reanudación MDD-08C-02
+
+29 de noviembre de 2026, Ciudad de México. El motor Docker volvió a responder después del reinicio del usuario. Se conservaron los 24 IDs de contenedor, 11 volúmenes y 22 IDs de redes principales. El contenedor SMTP principal se encontró detenido al comenzar. La reanudación usó el Mailpit aislado y verificó el almacenamiento durante ambos builds.
+
+| Verificación | Resultado |
+| --- | --- |
+| Regresión anterior | Con entrega temprana registrada y publicación confirmada, el consumidor original dejó 6/7 unidades, un mensaje sin ACK y ningún efecto de restitución. Logistics conservó `CANCELLED` y HTTP 409. |
+| Corrección | Commit `6ef0b35` en `maintenance/mdd-fase-08c-concurrencia`. El callback usa el canal que entregó el mensaje. |
+| Regresión posterior | 3/3. Tres mensajes sin ACK mientras la transacción esperaba. Después hubo siete unidades, cero reservas activas, un único movimiento y cero pendientes, incluidos los duplicados. |
+| Host | Inventory 13/13, Orders 23/23 y Logistics 35/35. Lint, tipos y builds afectados aprobados. Contratos 7/7, MDD 91/91, auditoría 11/11 y 12 imágenes de referencia más el rebuild de Inventory. |
+| Gate | Primera corrida 12/13 con el fallo de latencia del paso 13. Segunda corrida 13/13, paso 12 con 9/9, paso 13 con 6/6 y Playwright total 15/15 en una ejecución. p95 de 1.311 ms para 12 ventas. |
+| Cierre | **V1 VALIDADA** en `6ef0b35`. Se retiraron los recursos aislados y se verificaron las identidades de 24 contenedores, 11 volúmenes y 22 redes principales. F09 conserva su autorización separada. |
+
+[Encargo de reanudación](evidencias/v1/cierre-08c/prompt-reanudacion.md) · [Ejecuciones](evidencias/v1/cierre-08c/reanudacion/ejecuciones.json).

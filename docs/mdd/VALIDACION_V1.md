@@ -1,6 +1,6 @@
 # Validación integral V1 · Fase 08
 
-Las secciones 1–19 conservan el informe emitido en Fase 08. El [cierre de 08-B](#20-cierre-dirigido--fase-08-b) registra su revisión de mantenimiento. La [Fase 08-C](#21-regresión-de-cancelación--fase-08-c) registra el dictamen vigente.
+Las secciones 1–19 conservan el informe emitido en Fase 08. El [cierre de 08-B](#20-cierre-dirigido--fase-08-b) registra su revisión de mantenimiento. La [reanudación de 08-C](#22-reanudación-y-cierre-de-fase-08-c) registra la corrección y su dictamen.
 
 ## 1. Resumen ejecutivo
 
@@ -200,6 +200,8 @@ El consumidor registra el callback antes de asignar `this.channel`. Si el broker
 
 ## 21. Regresión de cancelación · Fase 08-C
 
+Este apartado conserva el primer punto de control de F08-C, previo al reinicio de Docker Desktop. Los resultados de la reanudación se registran en la sección 22.
+
 **V1 PENDIENTE POR VERIFICACIONES BLOQUEADAS.** La rama local `maintenance/mdd-fase-08c-concurrencia` conserva como punto de partida `33afcb6c275a9d9f88ca30ebbc2090575058d413`, árbol `9a954a634c5e92c7a3c478154c19a636d89379e0`. La corrección requiere la reproducción previa con Docker, RabbitMQ y PostgreSQL reales. El motor de Docker quedó detenido y respondió 503 durante la preparación. [Expediente F08-C](evidencias/v1/cierre-08c/README.md) · [Comandos y revisiones](evidencias/v1/cierre-08c/ejecuciones.json).
 
 El manejador puede recibir el evento antes de que se publique el canal en el estado del consumidor. Sale antes de la transacción. En la captura real de F08-B, Orders confirmó la publicación, Logistics conservó `CANCELLED` e Inventory quedó en seis unidades y cero reservas, sin registro del evento procesado. RabbitMQ tenía una entrega sin ACK. Ambos efectos son coherentes con el retorno temprano. El consumidor y la versión de `amqplib` coinciden en V0, el candidato MDD y F08-B. [Reproducción F08-B](evidencias/v1/cierre-08b/reportes/cancelacion-reproduccion.json) · [Captura de PostgreSQL](evidencias/v1/cierre-08b/reportes/cancelacion-sql.json).
@@ -207,3 +209,43 @@ El manejador puede recibir el evento antes de que se publique el canal en el est
 La prueba preparada fija el orden con el broker real, mantiene la fila de inventario bloqueada para observar el ACK antes del `COMMIT` y prevé dos entregas concurrentes del mismo evento. Compose resolvió 24 servicios aislados y los auxiliares pasaron análisis sintáctico. La prueba real anterior a la corrección, el cambio de código, las tres ejecuciones posteriores y el gate oficial quedan pendientes. El paso 13 fue omitido por la terminación anticipada de los gates de F08-B. Su suite pasó en ejecución separada y conserva esa clasificación. [Regresión y alcance](evidencias/v1/cierre-08c/README.md#regresión-preparada).
 
 Los pilotos M-01, M-03 y M-05 conservan el código y las evidencias de las revisiones previas. La eventual corrección de cancelación será mantenimiento independiente para la comparación V0/V1/V2. RNF-09 sigue con aprobación y mediciones de retención y recuperación pendientes. RNF-10 requiere V2. La ventana de concurrencia de Pick & Pack sigue abierta y la fase 09 conserva su autorización separada.
+
+## 22. Reanudación y cierre de Fase 08-C
+
+**V1 VALIDADA.** El dictamen aplica a la revisión de mantenimiento `6ef0b35`. La reconfirmación oficial completó los **13/13** pasos en una sola ejecución. Se conserva el primer resultado 12/13 y su fallo de latencia.
+
+### Regresión y corrección
+
+La regresión con RabbitMQ y PostgreSQL reales confirmó que la primera entrega tras reconectar puede llegar antes de que `consume` resuelva. En F08-B el manejador leía un canal todavía nulo y retornaba antes de ejecutar la restitución. El resultado fue 6/7 unidades, cero reservas activas, cero efectos de restitución y una entrega sin ACK. Orders confirmó la publicación al cuarto intento y Logistics conservó `CANCELLED`, versión 1, con HTTP 409 al intentar empacar. La ausencia de efectos de PostgreSQL y del ACK provinieron del mismo retorno temprano. [Regresión real en F08-B](evidencias/v1/cierre-08c/reanudacion/regression-before.json).
+
+La revisión `6ef0b35b661edf74b1cd680c79945353890cba2f`, árbol `1345a9df168f24b43b316b7cb694c40f8d876802`, modifica solo el consumidor de cancelación de Inventory. El callback captura su propio canal. Las confirmaciones se emiten después del `COMMIT` o, si se debe reintentar, después de que RabbitMQ confirme la publicación de reintento. Un fallo del canal no se interpreta como un fallo de la transacción ya completada. Los contratos, la topología, el outbox, la deduplicación y las reglas de negocio conservan su implementación. [Cotejo y comandos](evidencias/v1/cierre-08c/reanudacion/ejecuciones.json).
+
+### Verificaciones locales
+
+| Verificación | Resultado de F08-C |
+| --- | --- |
+| Inventory, Orders y Logistics | 13/13, 23/23 y 35/35. Lint, typecheck y compilación aprobados en los tres. |
+| Contratos relacionados | 7/7 en `phase-six-eventing` y `phase-seven-realtime`. |
+| MDD | `mdd:check` aprobado y `mdd:test` 91/91. |
+| Auditoría de producción | 11/11, salida 0. Se conservaron los once lockfiles. |
+| Compilación de integración | Ocho builds locales para los imports del gate. Doce imágenes de referencia reutilizables y reconstrucción de Inventory desde la revisión corregida. |
+
+[Salidas y duración de verificaciones](evidencias/v1/cierre-08c/reanudacion/ejecuciones.json).
+
+### Regresión posterior con el mismo oráculo
+
+Las tres rondas usaron pedidos, variantes y eventos independientes. En cada ronda se reinició RabbitMQ, se recibió el evento antes de que resolviera `consume` y se bloqueó la fila de stock. La entrega original y dos copias quedaron sin ACK mientras el saldo visible seguía en seis y PostgreSQL no mostraba efectos confirmados. Tras liberar el bloqueo, quedaron siete unidades, cero reservas activas y cero mensajes pendientes. PostgreSQL registró un evento procesado, un movimiento de +1 y una entrada de auditoría. Las dos cancelaciones HTTP concurrentes devolvieron `CANCELLED` con una sola fila lógica del outbox. Logistics conservó `CANCELLED` y el rechazo 409. Orders confirmó la publicación al tercer intento en las tres rondas. [Resultados por ronda](evidencias/v1/cierre-08c/reanudacion/regression-after.json).
+
+### Primer gate oficial de F08-C
+
+La ejecución continua llegó a los 13 pasos. El paso 12 aprobó sus 9 controles en la secuencia original, incluida la restitución posterior al reinicio de RabbitMQ. El paso 13 aprobó cuatro casos, falló en el quinto y omitió el sexto por serialización. El quinto observó las 12 ventas y sus cantidades visibles, y falló en la aserción del p95 de 3.000 ms en Dashboard. El reportero sanitizado conservó la línea de la aserción. La medición exacta se escribe solo al terminar el caso. La ruta de las ventas físicas, los eventos de stock y el código del tablero permanecen idénticos a F08-B. El consumidor corregido procesa eventos de cancelación. Se conserva el fallo y se reconfirma una vez con la revisión, secuencia y umbral originales. [Gate inicial](evidencias/v1/cierre-08c/reanudacion/gate-official.json) · [Paso 12](evidencias/v1/cierre-08c/reanudacion/gate-verification-close-seven.json) · [Paso 13](evidencias/v1/cierre-08c/reanudacion/gate-verification-phases-seven-browser.json).
+
+### Reconfirmación y dictamen
+
+La segunda ejecución de `npm run certify:release -- --skip-stability` aprobó **13/13** con salida 0. El paso 12 pasó sus nueve controles dentro del gate. El paso 13 pasó **6/6**, sumando **15/15** casos Playwright de las tres suites en esa misma secuencia. Dashboard recibió los cambios de stock de 12 ventas físicas, reconectó y mostró el saldo agotado sin retroceder la revisión. El p95 fue de **1.311 ms** frente al umbral de **3.000 ms**. La instalación oficial mantuvo sus puertos, límites, aserciones y orden. La comparación registró iguales manifiestos ejecutables en 11 imágenes. Web se compiló de nuevo desde el mismo código fuente y generó un manifiesto distinto. Ambas corridas conservaron los reportes. El origen de la diferencia temporal del primer gate queda sin establecer. [Gate aprobado](evidencias/v1/cierre-08c/reanudacion/gate-retry-official.json) · [Navegador del paso 13](evidencias/v1/cierre-08c/reanudacion/gate-retry-verification-phases-seven-browser.json) · [Medición](evidencias/v1/cierre-08c/reanudacion/gate-retry-verification-inventory-browser-latency.json) · [Comparación de imágenes](evidencias/v1/cierre-08c/reanudacion/comparacion-imagenes.json).
+
+El resultado de 30 minutos permanece asociado al árbol de F08. El caso serial `principal` 7/7 de F08-B conserva su revisión y sus aserciones de interfaz. F08-C ejercitó la cancelación y sus efectos en la regresión dirigida y en el gate. Los oráculos y los resultados originales quedan disponibles para preparar F09, que requiere su propia autorización.
+
+Se retiraron los proyectos aislados y las etiquetas exactas de F08-C. Al cierre se cotejaron los 24 IDs de contenedores, los 11 volúmenes y las 22 redes principales. Los contenedores principales se encontraban detenidos desde antes de los gates, según las marcas de Docker. El corte de compilación de 8 GiB no se alcanzó tras reanudar. [Aislamiento final](evidencias/v1/cierre-08c/reanudacion/docker-cotejo.json) · [Cronología](evidencias/v1/cierre-08c/reanudacion/main-state-during-gate.json) · [Espacio](evidencias/v1/cierre-08c/reanudacion/almacenamiento.json).
+
+Para F12, la restitución que vuelve a completar el saldo tras reconectar es una diferencia observable de mantenimiento. V0, el candidato MDD `9236355`, F08-B `33afcb6` y F08-C `6ef0b35` conservan sus referencias. V2, RNF-09, RNF-10 y la ventana de concurrencia de Pick & Pack mantienen sus pendientes.

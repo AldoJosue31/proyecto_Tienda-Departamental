@@ -1,0 +1,39 @@
+param([string]$Revision)
+$ErrorActionPreference='Stop'
+$area=$PSScriptRoot
+$root="$area/after-src"
+if ((Get-Content "$root/.archive-revision" -Raw).Trim() -ne $Revision) { throw 'Unexpected verification revision' }
+$logs="$area/logs"
+$failures=0
+function Run([string]$Name,[string]$Directory,[string[]]$NpmArgs) {
+  Push-Location $Directory
+  try {
+    $start=[DateTime]::UtcNow
+    npm.cmd @NpmArgs *> "$logs/$Name.log"
+    $code=$LASTEXITCODE
+    $code | Set-Content "$logs/$Name.exit"
+    [ordered]@{id=$Name;command=('npm '+($NpmArgs -join ' '));exit=$code;start=$start.ToString('o');end=[DateTime]::UtcNow.ToString('o');revision=$Revision}|ConvertTo-Json -Compress|Add-Content "$area/checks.jsonl"
+    if ($code) { $script:failures++ }
+  } finally { Pop-Location }
+}
+# Builds provide the local service modules used by the official gate.
+foreach ($name in 'inventory','orders','logistics','auth','notification','pricing','analytics','crm') {
+  Run "$name-build" "$root/services/$name-service" @('run','build')
+}
+foreach ($name in 'inventory','orders','logistics') {
+  foreach ($step in 'lint','typecheck','test') { Run "$name-$step" "$root/services/$name-service" @('run',$step) }
+}
+Run 'web-contracts' $root @('exec','--no','--','vitest','run','tests/phase-six-eventing.test.ts','tests/phase-seven-realtime.test.ts')
+Run 'web-mdd-check' $root @('run','mdd:check')
+Run 'web-mdd-test' $root @('run','mdd:test')
+Push-Location $root
+try {
+  $start=[DateTime]::UtcNow
+  node scripts/audit-release-dependencies.mjs *> "$logs/audit-production.log"
+  $code=$LASTEXITCODE
+  $code|Set-Content "$logs/audit-production.exit"
+  [ordered]@{id='audit-production';command='node scripts/audit-release-dependencies.mjs';exit=$code;start=$start.ToString('o');end=[DateTime]::UtcNow.ToString('o');revision=$Revision}|ConvertTo-Json -Compress|Add-Content "$area/checks.jsonl"
+  if ($code) { $failures++ }
+} finally { Pop-Location }
+[ordered]@{passed=($failures -eq 0);failures=$failures;revision=$Revision}|ConvertTo-Json|Set-Content -Encoding utf8NoBOM "$area/checks-summary.json"
+if ($failures) { exit 1 }

@@ -1,0 +1,35 @@
+{
+  "baseline": "docker-after-user-restart.json",
+  "same": {
+    "containerIDsAndNames": true,
+    "volumes": true,
+    "networks": true
+  },
+  "integratedNetworkDifference": [
+    "2fb36560a46f0583db7d1c536f73610d9b82ebc9863a9e29aa8de54f62281818 bridge",
+    "07e626fc843659e61211112e502c612dfc2dcd3449c59ea13e06d9f705089264 bridge"
+  ],
+  "sameStarts": true,
+  "sameContainerStates": false,
+  "webContainers": 24,
+  "webRunning": 0,
+  "webVolumes": 11,
+  "webNetworks": 22,
+  "isolatedProjectEmpty": true,
+  "removed": [
+    "mdd-f08c-54792e31-aplicacion-web:local",
+    "mdd-f08c-54792e31-pasarela-api:local",
+    "mdd-f08c-54792e31-servicio-analitica:local",
+    "mdd-f08c-54792e31-servicio-autenticacion:local",
+    "mdd-f08c-54792e31-servicio-catalogo:local",
+    "mdd-f08c-54792e31-servicio-clientes:local",
+    "mdd-f08c-54792e31-servicio-inventario:fixed",
+    "mdd-f08c-54792e31-servicio-logistica:local",
+    "mdd-f08c-54792e31-servicio-notificaciones:local",
+    "mdd-f08c-54792e31-servicio-pedidos:local",
+    "mdd-f08c-54792e31-servicio-precios:local",
+    "mdd-f08c-54792e31-servicio-tiempo-real:local"
+  ],
+  "remaining": [],
+  "exit": 0
+}

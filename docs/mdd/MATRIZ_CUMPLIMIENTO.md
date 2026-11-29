@@ -42,3 +42,11 @@ Seguimiento actualizado en Fase 08 a partir del [encargo de auditoría](PROMPTS.
 | AC-01 y AC-02 | Se conservaron el candidato MDD, los archivos de los tres pilotos y los resultados de F08-B con sus revisiones. [Git y comandos](evidencias/v1/cierre-08c/ejecuciones.json). |
 | AC-04 y AC-07 | Configuración Compose y sintaxis aprobadas. La prueba previa real y el gate oficial quedaron bloqueados por Docker. [Dictamen](VALIDACION_V1.md#21-regresión-de-cancelación--fase-08-c). |
 | AC-09, AC-10 y AC-11 | La futura corrección de cancelación se registra como mantenimiento separado. Se conservaron el encargo y el contraste histórico. [Matriz](evidencias/v1/MATRIZ_V0_V1.md#contraste-de-fase-08-c) · [Encargo](evidencias/v1/cierre-08c/prompt-recibido.md). |
+
+### Resultados de la reanudación
+
+| Requisitos | Evidencia |
+| --- | --- |
+| AC-01 y AC-02 | Los tres pilotos conservan sus artefactos y adaptadores. `mdd:check` y 91/91 casos de `mdd:test` pasaron en `6ef0b35`. [Ejecuciones](evidencias/v1/cierre-08c/reanudacion/ejecuciones.json). |
+| AC-04 y AC-07 | La regresión real falló en F08-B y aprobó 3/3 en F08-C. Pasaron 71 pruebas de servicios, 7 de contratos y las comprobaciones de lint, tipos y build afectados. El gate reconfirmado pasó 13/13 en una ejecución, incluidos 15 casos Playwright. [Dictamen](VALIDACION_V1.md#22-reanudación-y-cierre-de-fase-08-c). |
+| AC-09 y AC-11 | El contraste conserva las revisiones V0, MDD, F08-B y F08-C. La comparación con V2 sigue pendiente. [Matriz](evidencias/v1/MATRIZ_V0_V1.md#reanudación-de-fase-08-c). |

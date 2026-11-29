@@ -1,8 +1,8 @@
 # Estado del proyecto
 
-**Actualización** 28 de noviembre de 2026, Ciudad de México.
+**Actualización** 29 de noviembre de 2026, Ciudad de México.
 
-**Fases 00–07 cerradas. Fase 08-C con la regresión preparada y ejecución bloqueada. V1 PENDIENTE POR VERIFICACIONES BLOQUEADAS. Fases 09–15 pendientes.** [Dictamen vigente de V1](VALIDACION_V1.md#21-regresión-de-cancelación--fase-08-c).
+**Fases 00–08 cerradas en su alcance técnico. V1 VALIDADA en la revisión de mantenimiento de F08-C. Fases 09–15 pendientes.** [Dictamen vigente de V1](VALIDACION_V1.md#22-reanudación-y-cierre-de-fase-08-c).
 
 **Rama de Fase 08** `feature/mdd-fase-08-validacion-v1`, desde `5c65a41f3ac7e6525b5f5a77033e2007c44a9d28`. El árbol de pruebas inicial fue `3a2de582e9b75ec855f4427e72d8bf1128b9bc04`. El árbol corregido para empaquetado es `f2c576d69df7752fe175dbeb5cd6c1995d6563fe`.
 
@@ -10,7 +10,9 @@
 
 **Rama de mantenimiento de F08-B** `maintenance/mdd-fase-08b-cierre`, revisión evaluada `33afcb6c275a9d9f88ca30ebbc2090575058d413`, árbol `9a954a634c5e92c7a3c478154c19a636d89379e0`. Las correcciones de interfaz, pruebas y dependencias tienen commits independientes. [Ejecuciones](evidencias/v1/cierre-08b/ejecuciones.json).
 
-**Rama de mantenimiento de F08-C** `maintenance/mdd-fase-08c-concurrencia`, desde la revisión funcional de F08-B. La prueba real anterior al cambio quedó bloqueada por la indisponibilidad de Docker Desktop. El consumidor sigue en la revisión de partida. [Expediente](evidencias/v1/cierre-08c/README.md).
+**Rama de mantenimiento de F08-C** `maintenance/mdd-fase-08c-concurrencia`, revisión funcional `6ef0b35b661edf74b1cd680c79945353890cba2f`, árbol `1345a9df168f24b43b316b7cb694c40f8d876802`. La regresión anterior al cambio mostró 6/7 unidades y un mensaje sin ACK. La misma prueba aprobó 3/3 después de la corrección. [Expediente](evidencias/v1/cierre-08c/README.md#reanudación-con-el-motor-recuperado).
+
+El gate completo de F08-C obtuvo 13/13 en la reconfirmación, con los pasos 12 y 13 aprobados en orden. El primer gate obtuvo 12/13 por la latencia del tablero. Ambos resultados conservan su evidencia. [Comparación](evidencias/v1/cierre-08c/reanudacion/contraste-gate.json).
 
 **Rama de Fase 07** `feature/mdd-fase-07-rabbitmq-realtime`, desde `d8083ea`.
 

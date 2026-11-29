@@ -1,0 +1,32 @@
+{
+  "baseline": "docker-after-user-restart.json",
+  "same": {
+    "containerIDsAndNames": true,
+    "volumes": true,
+    "networks": false
+  },
+  "sameStarts": true,
+  "sameContainerStates": false,
+  "webContainers": 24,
+  "webRunning": 0,
+  "webVolumes": 11,
+  "webNetworks": 22,
+  "isolatedProjectEmpty": true,
+  "removed": [
+    "mdd-f08c-54792e31-aplicacion-web:local",
+    "mdd-f08c-54792e31-pasarela-api:local",
+    "mdd-f08c-54792e31-servicio-analitica:local",
+    "mdd-f08c-54792e31-servicio-autenticacion:local",
+    "mdd-f08c-54792e31-servicio-catalogo:local",
+    "mdd-f08c-54792e31-servicio-clientes:local",
+    "mdd-f08c-54792e31-servicio-inventario:before",
+    "mdd-f08c-54792e31-servicio-inventario:fixed",
+    "mdd-f08c-54792e31-servicio-logistica:local",
+    "mdd-f08c-54792e31-servicio-notificaciones:local",
+    "mdd-f08c-54792e31-servicio-pedidos:local",
+    "mdd-f08c-54792e31-servicio-precios:local",
+    "mdd-f08c-54792e31-servicio-tiempo-real:local"
+  ],
+  "remaining": [],
+  "exit": 0
+}

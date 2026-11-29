@@ -1,0 +1,626 @@
+{
+  "revisions": {
+    "v0": {
+      "sha": "fc297e3c514cd2f0134bfc637f2a018aa6565f75",
+      "tree": "abf1f8b5b6d6940bf5f6999b59a99a5a15783437"
+    },
+    "mdd": {
+      "sha": "92363556142b55f23d6c2f8afbfda8cc32b0ca8e",
+      "tree": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe"
+    },
+    "before": {
+      "sha": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "tree": "9a954a634c5e92c7a3c478154c19a636d89379e0"
+    },
+    "after": {
+      "sha": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "tree": "1345a9df168f24b43b316b7cb694c40f8d876802"
+    }
+  },
+  "beforeArchive": "f30c94fbc2171d3dd16ad61cc31e669dcb192d979de7c0abf599f50bc6c614b3",
+  "afterArchive": "bc895ef35398b9a7a5c52d7b862c0959037e02f850a9f38f3f74582199660f3d",
+  "changed": [
+    "services/inventory-service/src/events/order-cancelled.consumer.ts"
+  ],
+  "commandRecords": [
+    {
+      "id": "setup-build-before",
+      "exit": 0,
+      "start": "2026-11-29T00:29:49.8507108Z",
+      "end": "2026-11-29T00:29:50.3093449Z",
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "command": "node scripts/setup-integration.mjs",
+      "log": "logs/setup-build-before.log"
+    },
+    {
+      "id": "build-before-crlf",
+      "exit": -1,
+      "start": "2026-11-29T00:29:53.0497613Z",
+      "end": "2026-11-29T00:33:37.2083657Z",
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "command": "docker compose -p departamental-five-phases <overlays> build",
+      "log": "logs/build-before-crlf.log"
+    },
+    {
+      "id": "setup-build-before",
+      "exit": 0,
+      "start": "2026-11-29T01:25:00.7416599Z",
+      "end": "2026-11-29T01:25:00.9252262Z",
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "command": "node scripts/setup-integration.mjs",
+      "log": "logs/setup-build-before.log"
+    },
+    {
+      "id": "build-before",
+      "exit": 0,
+      "start": "2026-11-29T01:25:03.9994506Z",
+      "end": "2026-11-29T01:26:22.1792047Z",
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "command": "docker compose -p departamental-five-phases <overlays> build",
+      "log": "logs/build-before.log"
+    },
+    {
+      "id": "fixture-setup-before",
+      "exit": 0,
+      "start": "2026-11-29T01:26:31.5216341Z",
+      "end": "2026-11-29T01:26:31.6879505Z",
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "command": "node scripts/setup-integration.mjs",
+      "log": "logs/fixture-setup-before.log"
+    },
+    {
+      "id": "fixture-up-before",
+      "exit": 0,
+      "start": "2026-11-29T01:26:33.6937393Z",
+      "end": "2026-11-29T01:27:25.5865802Z",
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "command": "docker compose -p departamental-five-phases <overlays> up -d --no-build --wait --wait-timeout 300",
+      "log": "logs/fixture-up-before.log"
+    },
+    {
+      "id": "fixture-regression-before",
+      "exit": 1,
+      "start": "2026-11-29T01:27:26.1479241Z",
+      "end": "2026-11-29T01:27:48.3548694Z",
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "command": "node regression.mjs <copia> <rondas> <informe> <sha>",
+      "log": "logs/fixture-regression-before.log"
+    },
+    {
+      "id": "fixture-sync-before",
+      "exit": 0,
+      "start": "2026-11-29T01:27:48.3568052Z",
+      "end": "2026-11-29T01:27:48.4652148Z",
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "command": "docker logs departamental-five-phases-servicio-inventario-1",
+      "log": "logs/fixture-sync-before.log"
+    },
+    {
+      "id": "fixture-down-before",
+      "exit": 0,
+      "start": "2026-11-29T01:27:48.4667599Z",
+      "end": "2026-11-29T01:28:09.2800682Z",
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "command": "docker compose -p departamental-five-phases <overlays> down --volumes",
+      "log": "logs/fixture-down-before.log"
+    },
+    {
+      "id": "setup-before",
+      "exit": 0,
+      "start": "2026-11-29T06:22:25.7360040Z",
+      "end": "2026-11-29T06:22:25.8455664Z",
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "command": "node scripts/setup-integration.mjs",
+      "log": "logs/setup-before.log"
+    },
+    {
+      "id": "up-before",
+      "exit": 0,
+      "start": "2026-11-29T06:22:28.5756245Z",
+      "end": "2026-11-29T06:23:19.9492147Z",
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "command": "docker compose -p departamental-five-phases <overlays> up -d --no-build --wait --wait-timeout 300",
+      "log": "logs/up-before.log"
+    },
+    {
+      "id": "regression-before",
+      "exit": 1,
+      "start": "2026-11-29T06:23:20.4778234Z",
+      "end": "2026-11-29T06:24:27.1256403Z",
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "command": "node regression.mjs <copia> <rondas> <informe> <sha>",
+      "log": "logs/regression-before.log"
+    },
+    {
+      "id": "sync-before",
+      "exit": 0,
+      "start": "2026-11-29T06:24:27.1273450Z",
+      "end": "2026-11-29T06:24:27.2321543Z",
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "command": "docker logs departamental-five-phases-servicio-inventario-1",
+      "log": "logs/sync-before.log"
+    },
+    {
+      "id": "down-before",
+      "exit": 0,
+      "start": "2026-11-29T06:24:27.2343106Z",
+      "end": "2026-11-29T06:24:46.2025393Z",
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "command": "docker compose -p departamental-five-phases <overlays> down --volumes",
+      "log": "logs/down-before.log"
+    },
+    {
+      "id": "setup-build-fixed",
+      "exit": 0,
+      "start": "2026-11-29T06:25:17.9872286Z",
+      "end": "2026-11-29T06:25:18.0967902Z",
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "command": "node scripts/setup-integration.mjs",
+      "log": "logs/setup-build-fixed.log"
+    },
+    {
+      "id": "build-fixed",
+      "exit": 0,
+      "start": "2026-11-29T06:25:20.4808286Z",
+      "end": "2026-11-29T06:25:31.6651628Z",
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "command": "docker compose -p departamental-five-phases <overlays> build servicio-inventario",
+      "log": "logs/build-fixed.log"
+    },
+    {
+      "id": "setup-after",
+      "exit": 0,
+      "start": "2026-11-29T06:27:06.4859160Z",
+      "end": "2026-11-29T06:27:06.5745238Z",
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "command": "node scripts/setup-integration.mjs",
+      "log": "logs/setup-after.log"
+    },
+    {
+      "id": "up-after",
+      "exit": 0,
+      "start": "2026-11-29T06:27:08.4576276Z",
+      "end": "2026-11-29T06:27:54.5339163Z",
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "command": "docker compose -p departamental-five-phases <overlays> up -d --no-build --wait --wait-timeout 300",
+      "log": "logs/up-after.log"
+    },
+    {
+      "id": "regression-after",
+      "exit": 0,
+      "start": "2026-11-29T06:27:54.9736827Z",
+      "end": "2026-11-29T06:29:18.7248378Z",
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "command": "node regression.mjs <copia> <rondas> <informe> <sha>",
+      "log": "logs/regression-after.log"
+    },
+    {
+      "id": "sync-after",
+      "exit": 0,
+      "start": "2026-11-29T06:29:18.7264597Z",
+      "end": "2026-11-29T06:29:18.8156429Z",
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "command": "docker logs departamental-five-phases-servicio-inventario-1",
+      "log": "logs/sync-after.log"
+    },
+    {
+      "id": "down-after",
+      "exit": 0,
+      "start": "2026-11-29T06:29:18.8171519Z",
+      "end": "2026-11-29T06:29:38.4824450Z",
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "command": "docker compose -p departamental-five-phases <overlays> down --volumes",
+      "log": "logs/down-after.log"
+    },
+    {
+      "id": "setup-gate",
+      "exit": 0,
+      "start": "2026-11-29T06:29:39.4669389Z",
+      "end": "2026-11-29T06:29:39.5615654Z",
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "command": "node scripts/setup-integration.mjs",
+      "log": "logs/setup-gate.log"
+    },
+    {
+      "id": "up-gate",
+      "exit": 0,
+      "start": "2026-11-29T06:29:41.4862667Z",
+      "end": "2026-11-29T06:30:28.5946521Z",
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "command": "docker compose -p departamental-five-phases <overlays> up -d --no-build --wait --wait-timeout 300",
+      "log": "logs/up-gate.log"
+    },
+    {
+      "id": "gate-official",
+      "exit": 1,
+      "start": "2026-11-29T06:30:29.3404407Z",
+      "end": "2026-11-29T06:43:39.1127091Z",
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "command": "npm run certify:release -- --skip-stability",
+      "log": "logs/gate-official.log"
+    },
+    {
+      "id": "down-gate",
+      "exit": 0,
+      "start": "2026-11-29T06:43:39.1700457Z",
+      "end": "2026-11-29T06:44:04.7517809Z",
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "command": "docker compose -p departamental-five-phases <overlays> down --volumes",
+      "log": "logs/down-gate.log"
+    },
+    {
+      "id": "first-docker-own-image-cleanup",
+      "exit": 0,
+      "start": "2026-11-29T06:44:06.4205986Z",
+      "end": "2026-11-29T06:44:12.1037968Z",
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "command": "docker image rm <etiquetas exactas de F08-C>",
+      "log": "logs/first-docker-own-image-cleanup.log"
+    },
+    {
+      "id": "build-gate-image",
+      "exit": 0,
+      "start": "2026-11-29T06:45:08.4833352Z",
+      "end": "2026-11-29T06:46:15.7122535Z",
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "command": "docker compose -p departamental-five-phases <overlays> build",
+      "log": "logs/build-gate-image.log"
+    },
+    {
+      "id": "setup-gate-retry",
+      "exit": 0,
+      "start": "2026-11-29T06:46:20.4046171Z",
+      "end": "2026-11-29T06:46:20.5114398Z",
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "command": "node scripts/setup-integration.mjs",
+      "log": "logs/setup-gate-retry.log"
+    },
+    {
+      "id": "up-gate-retry",
+      "exit": 0,
+      "start": "2026-11-29T06:46:22.2930858Z",
+      "end": "2026-11-29T06:47:10.5951952Z",
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "command": "docker compose -p departamental-five-phases <overlays> up -d --no-build --wait --wait-timeout 300",
+      "log": "logs/up-gate-retry.log"
+    },
+    {
+      "id": "gate-retry-official",
+      "exit": 0,
+      "start": "2026-11-29T06:47:11.3051260Z",
+      "end": "2026-11-29T06:59:14.5354350Z",
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "command": "npm run certify:release -- --skip-stability",
+      "log": "logs/gate-retry-official.log"
+    },
+    {
+      "id": "down-gate-retry",
+      "exit": 0,
+      "start": "2026-11-29T06:59:14.5791912Z",
+      "end": "2026-11-29T06:59:33.4429572Z",
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "command": "docker compose -p departamental-five-phases <overlays> down --volumes",
+      "log": "logs/down-gate-retry.log"
+    },
+    {
+      "id": "docker-own-image-cleanup",
+      "exit": 0,
+      "start": "2026-11-29T06:59:37.2353521Z",
+      "end": "2026-11-29T06:59:41.5827645Z",
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "command": "docker image rm <etiquetas exactas de F08-C>",
+      "log": "logs/docker-own-image-cleanup.log"
+    },
+    {
+      "id": "inventory-build",
+      "command": "npm run build",
+      "exit": 0,
+      "start": "2026-11-29T06:25:33.2368950Z",
+      "end": "2026-11-29T06:25:37.5022119Z",
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "log": "logs/inventory-build.log"
+    },
+    {
+      "id": "orders-build",
+      "command": "npm run build",
+      "exit": 0,
+      "start": "2026-11-29T06:25:37.5231124Z",
+      "end": "2026-11-29T06:25:41.2467042Z",
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "log": "logs/orders-build.log"
+    },
+    {
+      "id": "logistics-build",
+      "command": "npm run build",
+      "exit": 0,
+      "start": "2026-11-29T06:25:41.2554512Z",
+      "end": "2026-11-29T06:25:44.8118761Z",
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "log": "logs/logistics-build.log"
+    },
+    {
+      "id": "auth-build",
+      "command": "npm run build",
+      "exit": 0,
+      "start": "2026-11-29T06:25:44.8201184Z",
+      "end": "2026-11-29T06:25:48.5740463Z",
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "log": "logs/auth-build.log"
+    },
+    {
+      "id": "notification-build",
+      "command": "npm run build",
+      "exit": 0,
+      "start": "2026-11-29T06:25:48.5827922Z",
+      "end": "2026-11-29T06:25:52.0448164Z",
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "log": "logs/notification-build.log"
+    },
+    {
+      "id": "pricing-build",
+      "command": "npm run build",
+      "exit": 0,
+      "start": "2026-11-29T06:25:52.0560224Z",
+      "end": "2026-11-29T06:25:55.8612518Z",
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "log": "logs/pricing-build.log"
+    },
+    {
+      "id": "analytics-build",
+      "command": "npm run build",
+      "exit": 0,
+      "start": "2026-11-29T06:25:55.8709812Z",
+      "end": "2026-11-29T06:25:59.2749490Z",
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "log": "logs/analytics-build.log"
+    },
+    {
+      "id": "crm-build",
+      "command": "npm run build",
+      "exit": 0,
+      "start": "2026-11-29T06:25:59.2840268Z",
+      "end": "2026-11-29T06:26:02.8205935Z",
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "log": "logs/crm-build.log"
+    },
+    {
+      "id": "inventory-lint",
+      "command": "npm run lint",
+      "exit": 0,
+      "start": "2026-11-29T06:26:02.8318270Z",
+      "end": "2026-11-29T06:26:07.1601994Z",
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "log": "logs/inventory-lint.log"
+    },
+    {
+      "id": "inventory-typecheck",
+      "command": "npm run typecheck",
+      "exit": 0,
+      "start": "2026-11-29T06:26:07.1677299Z",
+      "end": "2026-11-29T06:26:10.3956470Z",
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "log": "logs/inventory-typecheck.log"
+    },
+    {
+      "id": "inventory-test",
+      "command": "npm run test",
+      "exit": 0,
+      "start": "2026-11-29T06:26:10.4102834Z",
+      "end": "2026-11-29T06:26:15.2774497Z",
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "log": "logs/inventory-test.log"
+    },
+    {
+      "id": "orders-lint",
+      "command": "npm run lint",
+      "exit": 0,
+      "start": "2026-11-29T06:26:15.2922065Z",
+      "end": "2026-11-29T06:26:19.8044630Z",
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "log": "logs/orders-lint.log"
+    },
+    {
+      "id": "orders-typecheck",
+      "command": "npm run typecheck",
+      "exit": 0,
+      "start": "2026-11-29T06:26:19.8119076Z",
+      "end": "2026-11-29T06:26:23.5245795Z",
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "log": "logs/orders-typecheck.log"
+    },
+    {
+      "id": "orders-test",
+      "command": "npm run test",
+      "exit": 0,
+      "start": "2026-11-29T06:26:23.5403291Z",
+      "end": "2026-11-29T06:26:29.6078688Z",
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "log": "logs/orders-test.log"
+    },
+    {
+      "id": "logistics-lint",
+      "command": "npm run lint",
+      "exit": 0,
+      "start": "2026-11-29T06:26:29.6208903Z",
+      "end": "2026-11-29T06:26:35.0413601Z",
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "log": "logs/logistics-lint.log"
+    },
+    {
+      "id": "logistics-typecheck",
+      "command": "npm run typecheck",
+      "exit": 0,
+      "start": "2026-11-29T06:26:35.0535253Z",
+      "end": "2026-11-29T06:26:38.9256899Z",
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "log": "logs/logistics-typecheck.log"
+    },
+    {
+      "id": "logistics-test",
+      "command": "npm run test",
+      "exit": 0,
+      "start": "2026-11-29T06:26:38.9355761Z",
+      "end": "2026-11-29T06:26:43.2564866Z",
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "log": "logs/logistics-test.log"
+    },
+    {
+      "id": "web-contracts",
+      "command": "npm exec --no -- vitest run tests/phase-six-eventing.test.ts tests/phase-seven-realtime.test.ts",
+      "exit": 0,
+      "start": "2026-11-29T06:26:43.2630698Z",
+      "end": "2026-11-29T06:26:46.0723644Z",
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "log": "logs/web-contracts.log"
+    },
+    {
+      "id": "web-mdd-check",
+      "command": "npm run mdd:check",
+      "exit": 0,
+      "start": "2026-11-29T06:26:46.0800365Z",
+      "end": "2026-11-29T06:26:48.0078709Z",
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "log": "logs/web-mdd-check.log"
+    },
+    {
+      "id": "web-mdd-test",
+      "command": "npm run mdd:test",
+      "exit": 0,
+      "start": "2026-11-29T06:26:48.0194850Z",
+      "end": "2026-11-29T06:26:57.0197076Z",
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "log": "logs/web-mdd-test.log"
+    },
+    {
+      "id": "audit-production",
+      "command": "node scripts/audit-release-dependencies.mjs",
+      "exit": 0,
+      "start": "2026-11-29T06:26:57.0272494Z",
+      "end": "2026-11-29T06:27:05.5416868Z",
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "log": "logs/audit-production.log"
+    },
+    {
+      "id": "archive-after-prep",
+      "exit": 0,
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "end": "2026-11-29T06:25:13.331Z",
+      "command": "pwsh -File prepare-archive.ps1 -Mode after -Revision <sha> [solo imagen]"
+    },
+    {
+      "id": "archive-build-fixed-prep",
+      "exit": 0,
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "end": "2026-11-29T06:25:15.992Z",
+      "command": "pwsh -File prepare-archive.ps1 -Mode after -Revision <sha> [solo imagen]"
+    },
+    {
+      "id": "cleanup-driver",
+      "exit": 0,
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "end": "2026-11-29T06:59:43.328Z",
+      "command": "cleanup-driver",
+      "log": "logs/cleanup-driver.log"
+    },
+    {
+      "id": "continue-fixed",
+      "exit": 1,
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "end": "2026-11-29T06:44:04.847Z",
+      "command": "continue-fixed"
+    },
+    {
+      "id": "desktop-start",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-29T00:36:38.945Z",
+      "command": "desktop-start",
+      "log": "logs/desktop-start.log"
+    },
+    {
+      "id": "directed-local",
+      "exit": 0,
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "end": "2026-11-29T06:27:05.588Z",
+      "command": "directed-local"
+    },
+    {
+      "id": "driver-after",
+      "exit": 0,
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "end": "2026-11-29T06:29:38.528Z",
+      "command": "driver-after"
+    },
+    {
+      "id": "driver-before",
+      "exit": 1,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-29T06:24:46.276Z",
+      "command": "driver-before"
+    },
+    {
+      "id": "driver-gate-retry",
+      "exit": 0,
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "end": "2026-11-29T06:59:33.485Z",
+      "command": "driver-gate-retry"
+    },
+    {
+      "id": "driver-gate",
+      "exit": 1,
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "end": "2026-11-29T06:44:04.795Z",
+      "command": "driver-gate"
+    },
+    {
+      "id": "first-cleanup-driver",
+      "exit": 1,
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "end": "2026-11-29T06:44:14.292Z",
+      "command": "cleanup-driver",
+      "log": "logs/first-cleanup-driver.log"
+    },
+    {
+      "id": "fixture-driver-before",
+      "exit": 1,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-29T01:28:09.333Z",
+      "command": "driver-before"
+    },
+    {
+      "id": "guarded-build-fixed",
+      "exit": 0,
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "end": "2026-11-29T06:25:32.796Z",
+      "command": "pwsh -File guarded-build.ps1 -Mode <modo> -Revision <sha>"
+    },
+    {
+      "id": "guarded-build-gate-image",
+      "exit": 0,
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "end": "2026-11-29T06:46:19.484Z",
+      "command": "pwsh -File guarded-build.ps1 -Mode <modo> -Revision <sha>"
+    },
+    {
+      "id": "storage-build-before",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-29T01:26:26.946Z",
+      "command": "pwsh -File guarded-build.ps1 -Mode <modo> -Revision <sha>"
+    },
+    {
+      "id": "storage-build-fixed",
+      "exit": 0,
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "end": "2026-11-29T06:25:32.765Z",
+      "command": "pwsh -File guarded-build.ps1 -Mode <modo> -Revision <sha>"
+    },
+    {
+      "id": "storage-build-gate-image",
+      "exit": 0,
+      "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+      "end": "2026-11-29T06:46:19.441Z",
+      "command": "pwsh -File guarded-build.ps1 -Mode <modo> -Revision <sha>"
+    }
+  ]
+}
