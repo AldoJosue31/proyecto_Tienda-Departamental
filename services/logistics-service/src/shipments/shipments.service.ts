@@ -1,5 +1,5 @@
 import { Injectable } from "@nestjs/common";
-import type { PoolClient, QueryResultRow } from "pg";
+import type { PoolClient } from "pg";
 
 import { ApiException } from "../common/api-exception";
 import type { Role } from "../config/environment";
@@ -7,6 +7,17 @@ import { DatabaseService } from "../database/database.service";
 import { LogisticsOutboxService } from "../events/outbox.service";
 import { evaluateChangeStatus, type PolicyFailure } from "../generated/pick-pack.generated";
 import { LogisticsDirectoryService } from "./directory.service";
+import {
+  iso,
+  isoOrNull,
+  toCourierLocationResponse,
+  toShipment,
+  toShipmentTracking,
+  toShipmentTransition,
+  type CourierRow,
+  type ShipmentRow,
+  type TransitionRow,
+} from "./shipments.mapping";
 import type {
   CancelledOrderEvent,
   CompletedOrderEvent,
@@ -15,62 +26,16 @@ import type {
   CourierLocationResponse,
   LogisticsEvent,
   OrderChannel,
-  Shipment,
   ShipmentActor,
   ShipmentCancellationResponse,
   ShipmentDetailResponse,
-  ShipmentItem,
   ShipmentListResponse,
   ShipmentReadActor,
   ShipmentStatus,
   ShipmentStatusRequest,
   ShipmentTracking,
-  ShipmentTransition,
   TrackingAssignmentRequest,
-  TrackingFreshness,
 } from "./shipments.types";
-
-interface ShipmentRow extends QueryResultRow {
-  id: string;
-  order_id: string;
-  customer_id: string;
-  branch_id: string;
-  // Null is retained only for shipments created before channel propagation.
-  // New events always write ONLINE; PHYSICAL events never create a shipment.
-  channel: OrderChannel | null;
-  currency: string;
-  total: string | number;
-  items: unknown;
-  status: ShipmentStatus;
-  version: number;
-  courier_id: string | null;
-  delivery_address: string | null;
-  packed_at: Date | string | null;
-  shipped_at: Date | string | null;
-  cancelled_at: Date | string | null;
-  delivered_at: Date | string | null;
-  created_at: Date | string;
-  updated_at: Date | string;
-}
-
-interface CourierRow extends QueryResultRow {
-  id: string;
-  display_name: string;
-  last_latitude: string | number | null;
-  last_longitude: string | number | null;
-  last_location_at: Date | string | null;
-  last_location_source?: "DEVICE" | "DEMO" | "MANUAL" | null;
-}
-
-interface TransitionRow extends QueryResultRow {
-  id: string;
-  from_status: ShipmentStatus | null;
-  to_status: ShipmentStatus;
-  actor_id: string | null;
-  actor_role: Role | null;
-  source: "ORDER_EVENT" | "OPERATIONS" | "SYSTEM";
-  created_at: Date | string;
-}
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const BOARD_STATUSES: ShipmentStatus[] = ["PENDING", "PACKING", "SHIPPED"];
@@ -81,16 +46,8 @@ const CHANGE_STATUS_ERRORS: Record<PolicyFailure, readonly [status: number, code
   trackingRequired: [422, "TRACKING_REQUIRED", "Asigna un repartidor y una dirección antes de enviar."],
   illegalEdge: [409, "INVALID_SHIPMENT_TRANSITION", "La transición de estado solicitada no está permitida"],
 };
-const TRACKING_STALE_AFTER_MILLISECONDS = 5 * 60 * 1_000;
-
 export { allowedOperationalTransition } from "../generated/pick-pack.generated";
-
-export function trackingFreshness(recordedAt: string | null, now = Date.now()): TrackingFreshness {
-  if (!recordedAt) return "UNAVAILABLE";
-  const timestamp = Date.parse(recordedAt);
-  if (Number.isNaN(timestamp) || now - timestamp > TRACKING_STALE_AFTER_MILLISECONDS) return "STALE";
-  return "RECENT";
-}
+export { trackingFreshness } from "./shipments.mapping";
 
 export function requiresShipment(channel: OrderChannel): boolean {
   return channel === "ONLINE";
@@ -111,7 +68,7 @@ export class ShipmentsService {
   async couriers() { if (!this.directory) throw new ApiException(503,"COURIER_DIRECTORY_UNAVAILABLE","Directorio no disponible."); return {couriers:await this.directory.couriers()}; }
   async assigned(actor:ShipmentActor) {
     const rows=await this.database.query<ShipmentRow>("SELECT * FROM logistics_shipments WHERE courier_id=$1 AND status IN ('PACKING','SHIPPED') ORDER BY updated_at,id",[actor.id]);
-    return {shipments:rows.rows.map(row=>({...this.publicShipment(row),deliveryAddress:row.delivery_address})),refreshedAt:new Date().toISOString()};
+    return {shipments:rows.rows.map(row=>({...toShipment(row),deliveryAddress:row.delivery_address})),refreshedAt:new Date().toISOString()};
   }
   private assertCanOperate(row:ShipmentRow,actor:ShipmentActor):void {
     if (actor.role==="EMPLOYEE" && row.courier_id && row.courier_id!==actor.id) throw new ApiException(403,"SHIPMENT_NOT_ASSIGNED","Este envío pertenece a otro repartidor.");
@@ -143,7 +100,7 @@ export class ShipmentsService {
         "SELECT * FROM logistics_shipments WHERE status = ANY($1) ORDER BY CASE status WHEN 'PENDING' THEN 1 WHEN 'PACKING' THEN 2 ELSE 3 END, updated_at ASC, id ASC",
         [BOARD_STATUSES],
       );
-    return { shipments: result.rows.map((row) => this.publicShipment(row)), refreshedAt: new Date().toISOString() };
+    return { shipments: result.rows.map(toShipment), refreshedAt: new Date().toISOString() };
   }
 
   async detail(id: string, actor: ShipmentReadActor): Promise<ShipmentDetailResponse> {
@@ -267,10 +224,10 @@ export class ShipmentsService {
         "SELECT id, display_name, last_latitude, last_longitude, last_location_at, last_location_source FROM logistics_couriers WHERE id = $1",
         [normalizedCourierId],
       )).rows[0];
-      if (!courier || courier.last_latitude === null || courier.last_longitude === null || !courier.last_location_at) throw new ApiException(404, "COURIER_NOT_FOUND", "Repartidor no encontrado");
-      const location = this.publicLocation(courier);
-      if (updated.rows[0]) await this.enqueueTrackingUpdated(client, shipment, location, correlationId);
-      return { courierId: courier.id, location };
+      const response = toCourierLocationResponse(courier);
+      if (!response) throw new ApiException(404, "COURIER_NOT_FOUND", "Repartidor no encontrado");
+      if (updated.rows[0]) await this.enqueueTrackingUpdated(client, shipment, response.location, correlationId);
+      return response;
     });
   }
 
@@ -278,8 +235,9 @@ export class ShipmentsService {
     const normalizedCourierId = this.id(courierId);
     const result = await this.database.query<CourierRow>("SELECT id, display_name, last_latitude, last_longitude, last_location_at, last_location_source FROM logistics_couriers WHERE id = $1", [normalizedCourierId]);
     const courier = result.rows[0];
-    if (!courier || courier.last_latitude === null || courier.last_longitude === null || !courier.last_location_at) throw new ApiException(404, "COURIER_LOCATION_NOT_FOUND", "Ubicación de repartidor no disponible");
-    return { courierId: courier.id, location: this.publicLocation(courier) };
+    const response = toCourierLocationResponse(courier);
+    if (!response) throw new ApiException(404, "COURIER_LOCATION_NOT_FOUND", "Ubicación de repartidor no disponible");
+    return response;
   }
 
   private async projectCompletedOrder(client: PoolClient, event: CompletedOrderEvent): Promise<void> {
@@ -315,8 +273,8 @@ export class ShipmentsService {
   private async detailFromShipment(shipment: ShipmentRow, includeTracking: boolean): Promise<ShipmentDetailResponse> {
     const transitions = await this.database.query<TransitionRow>("SELECT id, from_status, to_status, actor_id, actor_role, source, created_at FROM logistics_shipment_transitions WHERE shipment_id = $1 ORDER BY created_at DESC, id DESC", [shipment.id]);
     const response: ShipmentDetailResponse = {
-      shipment: this.publicShipment(shipment),
-      transitions: transitions.rows.map((row) => this.publicTransition(row, includeTracking)),
+      shipment: toShipment(shipment),
+      transitions: transitions.rows.map((row) => toShipmentTransition(row, includeTracking)),
     };
     if (includeTracking) {
       const tracking = await this.tracking(shipment);
@@ -330,13 +288,7 @@ export class ShipmentsService {
     const result = await this.database.query<CourierRow>("SELECT id, display_name, last_latitude, last_longitude, last_location_at, last_location_source FROM logistics_couriers WHERE id = $1", [shipment.courier_id]);
     const courier = result.rows[0];
     if (!courier) return null;
-    const location = courier.last_latitude === null || courier.last_longitude === null || !courier.last_location_at ? null : this.publicLocation(courier);
-    return {
-      courier: { id: courier.id, name: courier.display_name },
-      location,
-      locationFreshness: trackingFreshness(location?.recordedAt ?? null),
-      deliveryAddress: shipment.delivery_address,
-    };
+    return toShipmentTracking(courier, shipment.delivery_address);
   }
 
   private async requireShipment(id: string): Promise<ShipmentRow> {
@@ -358,7 +310,7 @@ export class ShipmentsService {
     await this.outbox.enqueue(client, {
       eventType: "shipment.status.changed.v1",
       correlationId,
-      data: { shipmentId: shipment.id, orderId: shipment.order_id, customerId: shipment.customer_id, branchId: shipment.branch_id, channel: shipment.channel, previousStatus, status: shipment.status, version: shipment.version, packedAt: this.isoOrNull(shipment.packed_at), shippedAt: this.isoOrNull(shipment.shipped_at), cancelledAt: this.isoOrNull(shipment.cancelled_at), updatedAt: this.iso(shipment.updated_at) },
+      data: { shipmentId: shipment.id, orderId: shipment.order_id, customerId: shipment.customer_id, branchId: shipment.branch_id, channel: shipment.channel, previousStatus, status: shipment.status, version: shipment.version, packedAt: isoOrNull(shipment.packed_at), shippedAt: isoOrNull(shipment.shipped_at), cancelledAt: isoOrNull(shipment.cancelled_at), updatedAt: iso(shipment.updated_at) },
     });
   }
 
@@ -368,18 +320,6 @@ export class ShipmentsService {
       correlationId,
       data: { shipmentId: shipment.id, courierId: shipment.courier_id, location, updatedAt: location.recordedAt },
     });
-  }
-
-  private publicShipment(row: ShipmentRow): Shipment {
-    return { deliveredAt:this.isoOrNull(row.delivered_at),courierId:row.courier_id, id: row.id, orderId: row.order_id, customerId: row.customer_id, branchId: row.branch_id, channel: row.channel, currency: row.currency, total: this.number(row.total), items: this.items(row.items), status: row.status, version: row.version, packedAt: this.isoOrNull(row.packed_at), shippedAt: this.isoOrNull(row.shipped_at), cancelledAt: this.isoOrNull(row.cancelled_at), createdAt: this.iso(row.created_at), updatedAt: this.iso(row.updated_at) };
-  }
-
-  private publicTransition(row: TransitionRow, includeActors: boolean): ShipmentTransition {
-    return { id: row.id, fromStatus: row.from_status, toStatus: row.to_status, actorId: includeActors ? row.actor_id : null, actorRole: includeActors ? row.actor_role : null, source: row.source, createdAt: this.iso(row.created_at) };
-  }
-
-  private publicLocation(row: CourierRow): CourierLocation {
-    return { latitude: this.number(row.last_latitude), longitude: this.number(row.last_longitude), recordedAt: this.iso(row.last_location_at as Date | string),source:row.last_location_source ?? "MANUAL" };
   }
 
   private id(value: string): string {
@@ -417,12 +357,4 @@ export class ShipmentsService {
     return parsed.toISOString();
   }
 
-  private items(value: unknown): ShipmentItem[] {
-    if (!Array.isArray(value)) return [];
-    return value.filter((item): item is ShipmentItem => typeof item === "object" && item !== null && typeof (item as Record<string, unknown>).productId === "string" && typeof (item as Record<string, unknown>).variantId === "string" && typeof (item as Record<string, unknown>).productName === "string" && typeof (item as Record<string, unknown>).sku === "string" && typeof (item as Record<string, unknown>).variantLabel === "string" && typeof (item as Record<string, unknown>).quantity === "number" && typeof (item as Record<string, unknown>).lineTotal === "number");
-  }
-
-  private iso(value: Date | string): string { return (value instanceof Date ? value : new Date(value)).toISOString(); }
-  private isoOrNull(value: Date | string | null): string | null { return value ? this.iso(value) : null; }
-  private number(value: string | number | null): number { const parsed = Number(value); return Number.isFinite(parsed) ? parsed : 0; }
 }
