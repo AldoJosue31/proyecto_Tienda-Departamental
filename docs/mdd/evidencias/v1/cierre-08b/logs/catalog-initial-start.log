@@ -1,0 +1,16 @@
+Local catalog seed completed.
+Catalog database migration failed.
+[Nest] 1  - 11/28/2026, 11:37:59 PM     LOG [NestFactory] Starting Nest application...
+[Nest] 1  - 11/28/2026, 11:37:59 PM     LOG [InstanceLoader] AppModule dependencies initialized +40ms
+[Nest] 1  - 11/28/2026, 11:37:59 PM     LOG [RoutesResolver] ProductsController {/products}: +19ms
+[Nest] 1  - 11/28/2026, 11:37:59 PM     LOG [RouterExplorer] Mapped {/products, GET} route +9ms
+[Nest] 1  - 11/28/2026, 11:37:59 PM     LOG [RouterExplorer] Mapped {/products/resolve, POST} route +1ms
+[Nest] 1  - 11/28/2026, 11:37:59 PM     LOG [RouterExplorer] Mapped {/products/:id, GET} route +1ms
+[Nest] 1  - 11/28/2026, 11:37:59 PM     LOG [RouterExplorer] Mapped {/products, POST} route +1ms
+[Nest] 1  - 11/28/2026, 11:37:59 PM     LOG [RouterExplorer] Mapped {/products/:id, PATCH} route +1ms
+[Nest] 1  - 11/28/2026, 11:37:59 PM     LOG [RouterExplorer] Mapped {/products/:id/variants, POST} route +1ms
+[Nest] 1  - 11/28/2026, 11:37:59 PM     LOG [RoutesResolver] VariantsController {/variants}: +1ms
+[Nest] 1  - 11/28/2026, 11:37:59 PM     LOG [RouterExplorer] Mapped {/variants/:id, PATCH} route +1ms
+[Nest] 1  - 11/28/2026, 11:37:59 PM     LOG [RoutesResolver] HealthController {/health}: +0ms
+[Nest] 1  - 11/28/2026, 11:37:59 PM     LOG [RouterExplorer] Mapped {/health, GET} route +1ms
+[Nest] 1  - 11/28/2026, 11:37:59 PM     LOG [NestApplication] Nest application successfully started +70ms

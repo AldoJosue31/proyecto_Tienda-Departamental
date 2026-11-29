@@ -26,3 +26,11 @@ Seguimiento actualizado en Fase 08 a partir del [encargo de auditoría](PROMPTS.
 | AC-04 y AC-07 | Se ejecutaron las suites web y de los diez servicios, el build con la corrección, la certificación aislada y los recorridos existentes. La situación exacta de CI y del navegador queda en el [dictamen](VALIDACION_V1.md#18-dictamen-técnico). |
 | AC-06 | Se ejercitaron recorridos existentes con cliente, empleado y administrador sintéticos. Los guiones académicos de simulación siguen en F10. [Playwright](VALIDACION_V1.md#10-resultados-playwright-e-interfaz). |
 | AC-09 y AC-10 | F08 aporta el contraste V0/V1 y los árboles del candidato. El refactor, la comparación con V2 y la autorización humana conservan sus fases previstas. [Matriz](evidencias/v1/MATRIZ_V0_V1.md). |
+
+## Evidencia añadida en Fase 08-B
+
+| Requisitos | Evidencia |
+| --- | --- |
+| AC-01 y AC-02 | El punto de control conserva el árbol MDD de F08. Los artefactos de los tres pilotos volvieron a verificarse en la revisión de mantenimiento. [Cotejo](evidencias/v1/cierre-08b/equivalencia.json) · [Ejecuciones](evidencias/v1/cierre-08b/ejecuciones.json). |
+| AC-04, AC-07 y AC-10 | La auditoría de producción pasó 11/11. La reparación visual y el refuerzo de la prueba se separaron de los cambios MDD y de seguridad. [Dictamen y validaciones](VALIDACION_V1.md#20-cierre-dirigido--fase-08-b). |
+| AC-09 y AC-11 | Los resultados originales y los de mantenimiento tienen trazas independientes. F12 debe contrastar las diferencias de acuse y dependencias por separado. [Matriz](evidencias/v1/MATRIZ_V0_V1.md#contraste-dirigido-de-fase-08-b). |

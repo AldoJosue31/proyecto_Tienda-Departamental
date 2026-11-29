@@ -1,0 +1,70 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { createServer } from "node:http";
+import { resolve } from "node:path";
+import { once } from "node:events";
+import { writeFileSync } from "node:fs";
+import { build } from "esbuild";
+import { chromium } from "playwright";
+const [repo, revision, output] = process.argv.slice(2);
+const checkpoint = "92363556142b55f23d6c2f8afbfda8cc32b0ca8e";
+const file = "src/components/courier-workspace.tsx";
+const git = args => execFileSync("git", args, { cwd:repo, encoding:"utf8" });
+const baselineBlob = git(["rev-parse",checkpoint+":"+file]).trim();
+assert.equal(baselineBlob, git(["rev-parse","fc297e3:"+file]).trim());
+const entrypoint = [
+  'import { createRoot } from "react-dom/client";',
+  'import { QueryClient, QueryClientProvider } from "@tanstack/react-query";',
+  'createRoot(document.getElementById("root")!).render(<QueryClientProvider client={new QueryClient({defaultOptions:{queries:{retry:false}}})}><CourierWorkspace/></QueryClientProvider>);',
+].join("\n");
+const bundles = new Map();
+for(const [key, ref] of [["antes",checkpoint],["despues",revision]]) {
+  const source=git(["show",ref+":"+file]);
+  const result=await build({stdin:{contents:source+"\n"+entrypoint,resolveDir:resolve("."),loader:"tsx",sourcefile:"courier-"+key+".tsx"},
+    bundle:true,write:false,jsx:"automatic",platform:"browser",logLevel:"error"});
+  bundles.set(key,result.outputFiles[0].contents);
+}
+const server=createServer((req,res)=>{
+  const name=req.url?.slice(1);
+  if(bundles.has(name)){res.setHeader("content-type","text/javascript");res.end(bundles.get(name));return;}
+  const variant=name?.endsWith(".html")&&name.slice(0,-5);
+  if(bundles.has(variant)){res.setHeader("content-type","text/html");res.end('<meta charset="utf-8"><div id="root"></div><script src="/'+variant+'"></script>');return;}
+  res.statusCode=404;res.end();
+});
+server.listen(0,"127.0.0.1");
+await once(server,"listening");
+const browser=await chromium.launch();
+const observations=[];
+try {
+  for(const [key, ref] of [["antes",checkpoint],["despues",revision]]) {
+    const page=await browser.newPage();
+    let confirmed=false, refetched=false, deliveredHttp=0;
+    await page.route("**/api/delivery/shipments", async route=>{
+      if(confirmed)refetched=true;
+      return route.fulfill({json:{shipments:confirmed?[]:[{id:"fixture",status:"SHIPPED",version:4,orderId:"synthetic-order",items:[],deliveryAddress:null}],refreshedAt:"2026-11-28T00:00:00Z"}});
+    });
+    await page.route("**/api/operations/shipments/fixture/status", async route=>{
+      assert.equal(route.request().method(),"PATCH");
+      assert.deepEqual(route.request().postDataJSON(),{status:"DELIVERED",version:4});
+      confirmed=true;
+      deliveredHttp=200;
+      return route.fulfill({status:200,json:{shipment:{status:"DELIVERED",version:5}}});
+    });
+    page.on("dialog",d=>d.accept());
+    await page.goto("http://127.0.0.1:"+server.address().port+"/"+key+".html");
+    await page.getByRole("button",{name:"Confirmar paquete entregado"}).click();
+    await page.getByRole("heading",{name:"No tienes entregas activas"}).waitFor();
+    const visible=await page.getByText(/Entrega confirmada/).isVisible();
+    assert.equal(visible,key==="despues");
+    assert.equal(refetched,true);
+    assert.equal(deliveredHttp,200);
+    observations.push({scope:key,revision:ref,blob:git(["rev-parse",ref+":"+file]).trim(),http:deliveredHttp,
+      listRefetched:true,emptyStateVisible:true,acknowledgmentVisible:visible});
+    await page.close();
+  }
+}finally{
+  await browser.close();
+  server.close();
+}
+writeFileSync(output, JSON.stringify({baselineBlobEqualsV0:true,scope:"Navegador local con componente exacto y respuestas HTTP simuladas. El E2E serial cubre servicios y persistencia reales.",observations},null,2)+"\n");
+console.log(JSON.stringify(observations));

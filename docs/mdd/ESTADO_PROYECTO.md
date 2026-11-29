@@ -2,9 +2,13 @@
 
 **Actualización** 28 de noviembre de 2026, Ciudad de México.
 
-**Fases 00–07 cerradas. Fase 08 ejecutada con V1 pendiente de validación integral. Fases 09–15 pendientes.** [Informe y dictamen de F08](VALIDACION_V1.md).
+**Fases 00–07 cerradas. Fase 08-B ejecutada. V1 PENDIENTE POR VERIFICACIONES BLOQUEADAS. Fases 09–15 pendientes.** [Dictamen vigente de V1](VALIDACION_V1.md#20-cierre-dirigido--fase-08-b).
 
 **Rama de Fase 08** `feature/mdd-fase-08-validacion-v1`, desde `5c65a41f3ac7e6525b5f5a77033e2007c44a9d28`. El árbol de pruebas inicial fue `3a2de582e9b75ec855f4427e72d8bf1128b9bc04`. El árbol corregido para empaquetado es `f2c576d69df7752fe175dbeb5cd6c1995d6563fe`.
+
+**Punto de control MDD** `92363556142b55f23d6c2f8afbfda8cc32b0ca8e` fija el árbol corregido de F08. El archivo documental de esa corrida es `3a84b99be8281b49911a5fbc47842ceb00521ddb`.
+
+**Rama de mantenimiento de F08-B** `maintenance/mdd-fase-08b-cierre`, revisión evaluada `33afcb6c275a9d9f88ca30ebbc2090575058d413`, árbol `9a954a634c5e92c7a3c478154c19a636d89379e0`. Las correcciones de interfaz, pruebas y dependencias tienen commits independientes. [Ejecuciones](evidencias/v1/cierre-08b/ejecuciones.json).
 
 **Rama de Fase 07** `feature/mdd-fase-07-rabbitmq-realtime`, desde `d8083ea`.
 
@@ -50,7 +54,11 @@ F06 aprobó 13/13 pruebas de Inventory y 7/7 casos reales antes y después. La m
 
 F07 aprobó 91 pruebas MDD, las suites de ambos servicios y el control comparativo de reintentos. Los tres pilotos están integrados. [Expediente F07](evidencias/f07/README.md).
 
-F08 aprobó 472 pruebas locales, los builds de los once paquetes y 14/14 pasos de certificación aislada tras corregir el contexto Docker web. El gate registró 15/15 casos de Playwright y 1.080/1.080 solicitudes durante 30 minutos. La auditoría de dependencias de CI sigue fallida con los mismos conteos en V0 y V1. Ambas revisiones confirmaron la entrega real y reprodujeron el mismo fallo del mensaje de acuse en la serie Playwright adicional. Los dos casos omitidos aprobaron por separado. [Ejecuciones y bloqueos](VALIDACION_V1.md) · [Matriz V0/V1](evidencias/v1/MATRIZ_V0_V1.md).
+F08 aprobó 472 pruebas locales, los builds de los once paquetes y 14/14 pasos de certificación aislada tras corregir el contexto Docker web. El gate registró 15/15 casos de Playwright y 1.080/1.080 solicitudes durante 30 minutos. En esa corrida, la auditoría de dependencias de CI falló con los mismos conteos en V0 y V1. Ambas revisiones confirmaron la entrega real y reprodujeron el mismo fallo del mensaje de acuse en la serie Playwright adicional. Los dos casos omitidos aprobaron por separado. [Informe histórico](VALIDACION_V1.md) · [Matriz V0/V1](evidencias/v1/MATRIZ_V0_V1.md).
+
+F08-B corrigió la auditoría obligatoria de producción, que pasó de 0/11 en V0 y el punto de control a 11/11 en mantenimiento. Las 472 pruebas locales, las verificaciones de 11 paquetes y las 12 imágenes aprobaron en mantenimiento. La interfaz conserva el acuse tras completar la última entrega activa. [Cierre y evidencias](evidencias/v1/cierre-08b/README.md).
+
+La serie `principal` aprobó 7/7 y PostgreSQL confirmó la entrega. Dos corridas completas del gate sin estabilidad llegaron al paso 12, donde un mensaje de cancelación quedó sin confirmar y el inventario no se restituyó. El consumidor idéntico de V0 reproduce la condición de carrera en un canal simulado. Los 15 casos del gate aprobaron entre las ejecuciones completas y la dirigida. [Evidencia del bloqueo](VALIDACION_V1.md#incidencia-de-integración-y-contraste).
 
 La [ventana de concurrencia de Pick & Pack](evidencias/f05/DIAGNOSTICO_HTTP_409.md#clasificación-y-puerta-de-integración) queda documentada para tratamiento independiente. RNF-09 conserva la aprobación de metas, retención y recuperación coordinada pendientes. RNF-10 requiere la comparación completa V0/V1/V2.
 

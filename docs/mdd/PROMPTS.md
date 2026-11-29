@@ -3170,3 +3170,7 @@ Se ejecutó el [encargo recibido de F08](evidencias/v1/prompt-recibido.md). El [
 | Subagente `principal` | Preparar la adaptación desechable de los runners `principal` y M-01, usando puertos 3106, 18026 y 28005, y verificar que el único cambio del caso V0 corresponda a la sincronización de Pick & Pack. |
 
 Los dos subagentes trabajaron en revisión y preparación. El agente principal ejecutó las suites y todas las operaciones Docker.
+
+## P-MDD-08-B · Resolución de bloqueos
+
+El agente principal ejecutó el [encargo y su reanudación](evidencias/v1/cierre-08b/prompt-recibido.md). La ejecución fijó primero el árbol MDD de F08 y aisló los cambios de interfaz, pruebas y seguridad en mantenimiento local. El registro vincula los resultados a su revisión. [Ejecuciones](evidencias/v1/cierre-08b/ejecuciones.json).

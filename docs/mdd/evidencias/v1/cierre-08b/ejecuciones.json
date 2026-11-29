@@ -1,0 +1,975 @@
+{
+  "revisions": {
+    "v0": {
+      "sha": "fc297e3c514cd2f0134bfc637f2a018aa6565f75",
+      "tree": "abf1f8b5b6d6940bf5f6999b59a99a5a15783437"
+    },
+    "candidate": {
+      "sha": "92363556142b55f23d6c2f8afbfda8cc32b0ca8e",
+      "tree": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe"
+    },
+    "ui": {
+      "sha": "6ce91ac0f0e8675650089b63d65a50b5ee9b6238",
+      "tree": "481795646a4f0ce0e7e1b7098819598027b1b2f0"
+    },
+    "test": {
+      "sha": "a28c41575a90f914f7854c02ab278c432b1c23a7",
+      "tree": "745db91fde944b4d72a28d791ac6d1b831d9d92d"
+    },
+    "tested": {
+      "sha": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "tree": "9a954a634c5e92c7a3c478154c19a636d89379e0"
+    },
+    "historicalDocs": {
+      "sha": "3a84b99be8281b49911a5fbc47842ceb00521ddb",
+      "tree": "bb01b390b096c1cd319c2d8daabb9341ab262d66"
+    }
+  },
+  "archiveSha256": "f30c94fbc2171d3dd16ad61cc31e669dcb192d979de7c0abf599f50bc6c614b3",
+  "records": [
+    {
+      "id": "analytics-build",
+      "command": "npm run build",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:29:07.005Z",
+      "evidence": "logs/analytics-build.log"
+    },
+    {
+      "id": "analytics-ci",
+      "command": "npm ci --no-audit --no-fund",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:28:19.956Z",
+      "evidence": "logs/analytics-ci.log"
+    },
+    {
+      "id": "analytics-lint",
+      "command": "npm run lint",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:28:34.965Z",
+      "evidence": "logs/analytics-lint.log"
+    },
+    {
+      "id": "analytics-lock",
+      "command": "Resolución de dependencias dirigida en el manifiesto",
+      "exit": 0,
+      "revision": "preparación del commit de seguridad",
+      "end": "2026-11-28T18:23:15.864Z"
+    },
+    {
+      "id": "analytics-test",
+      "command": "npm run test",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:28:57.375Z",
+      "evidence": "logs/analytics-test.log"
+    },
+    {
+      "id": "analytics-typecheck",
+      "command": "npm run typecheck",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:28:45.755Z",
+      "evidence": "logs/analytics-typecheck.log"
+    },
+    {
+      "id": "audit-release-after",
+      "command": "node scripts/audit-release-dependencies.mjs",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:22:38.442Z",
+      "evidence": "logs/audit-release-after.log"
+    },
+    {
+      "id": "auth-build",
+      "command": "npm run build",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:23:50.451Z",
+      "evidence": "logs/auth-build.log"
+    },
+    {
+      "id": "auth-ci",
+      "command": "npm ci --no-audit --no-fund",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:22:51.028Z",
+      "evidence": "logs/auth-ci.log"
+    },
+    {
+      "id": "auth-lint",
+      "command": "npm run lint",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:23:09.757Z",
+      "evidence": "logs/auth-lint.log"
+    },
+    {
+      "id": "auth-lock",
+      "command": "Resolución de dependencias dirigida en el manifiesto",
+      "exit": 0,
+      "revision": "preparación del commit de seguridad",
+      "end": "2026-11-28T18:23:09.079Z"
+    },
+    {
+      "id": "auth-test",
+      "command": "npm run test",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:23:39.764Z",
+      "evidence": "logs/auth-test.log"
+    },
+    {
+      "id": "auth-typecheck",
+      "command": "npm run typecheck",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:23:22.359Z",
+      "evidence": "logs/auth-typecheck.log"
+    },
+    {
+      "id": "browser-driver",
+      "command": "pwsh -NoProfile -File browser-validation.ps1 -Repository <ruta> -Revision <sha>",
+      "exit": 1,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:54:14.785Z",
+      "evidence": "logs/browser-driver.log"
+    },
+    {
+      "id": "catalog-build",
+      "command": "npm run build",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:23:52.224Z",
+      "evidence": "logs/catalog-build.log"
+    },
+    {
+      "id": "catalog-ci",
+      "command": "npm ci --no-audit --no-fund",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:22:51.288Z",
+      "evidence": "logs/catalog-ci.log"
+    },
+    {
+      "id": "catalog-lint",
+      "command": "npm run lint",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:23:10.239Z",
+      "evidence": "logs/catalog-lint.log"
+    },
+    {
+      "id": "catalog-lock",
+      "command": "Resolución de dependencias dirigida en el manifiesto",
+      "exit": 0,
+      "revision": "preparación del commit de seguridad",
+      "end": "2026-11-28T18:22:42.624Z"
+    },
+    {
+      "id": "catalog-test",
+      "command": "npm run test",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:23:40.167Z",
+      "evidence": "logs/catalog-test.log"
+    },
+    {
+      "id": "catalog-typecheck",
+      "command": "npm run typecheck",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:23:22.915Z",
+      "evidence": "logs/catalog-typecheck.log"
+    },
+    {
+      "id": "crm-build",
+      "command": "npm run build",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:30:10.588Z",
+      "evidence": "logs/crm-build.log"
+    },
+    {
+      "id": "crm-ci",
+      "command": "npm ci --no-audit --no-fund",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:29:31.910Z",
+      "evidence": "logs/crm-ci.log"
+    },
+    {
+      "id": "crm-lint",
+      "command": "npm run lint",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:29:44.286Z",
+      "evidence": "logs/crm-lint.log"
+    },
+    {
+      "id": "crm-lock",
+      "command": "Resolución de dependencias dirigida en el manifiesto",
+      "exit": 0,
+      "revision": "preparación del commit de seguridad",
+      "end": "2026-11-28T18:23:15.902Z"
+    },
+    {
+      "id": "crm-test",
+      "command": "npm run test",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:30:01.723Z",
+      "evidence": "logs/crm-test.log"
+    },
+    {
+      "id": "crm-typecheck",
+      "command": "npm run typecheck",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:29:50.826Z",
+      "evidence": "logs/crm-typecheck.log"
+    },
+    {
+      "id": "docker-build",
+      "command": "docker compose -p departamental-five-phases --env-file .env.integration -f compose.yaml -f compose.integration.yaml -f run/images.yaml -f run/subnets.yaml build",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:37:26.875Z",
+      "evidence": "logs/docker-build.log"
+    },
+    {
+      "id": "docker-down-integration",
+      "command": "docker compose -p departamental-five-phases <archivos del expediente> down --volumes",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:51:02.812Z",
+      "timing": {
+        "id": "docker-down-integration",
+        "exit": 0,
+        "start": "2026-11-28T23:50:41.8309085Z",
+        "end": "2026-11-28T23:51:02.8134592Z"
+      },
+      "evidence": "logs/docker-down-integration.log"
+    },
+    {
+      "id": "docker-down-principal",
+      "command": "docker compose -p mdd-f08-b-principal-662ef561 <archivos del expediente> down --volumes",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:54:14.618Z",
+      "timing": {
+        "id": "docker-down-principal",
+        "exit": 0,
+        "start": "2026-11-28T23:53:54.5324571Z",
+        "end": "2026-11-28T23:54:14.6185932Z"
+      },
+      "evidence": "logs/docker-down-principal.log"
+    },
+    {
+      "id": "docker-image-cleanup",
+      "command": "docker image rm <etiquetas propias mdd-f08b-662ef561>",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-29T00:13:27.844Z",
+      "evidence": "logs/docker-image-cleanup.log"
+    },
+    {
+      "id": "docker-up-retry",
+      "command": "docker compose <archivos del expediente> up -d --no-build --wait --wait-timeout 300",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:38:29.940Z",
+      "timing": {
+        "id": "docker-up-retry",
+        "exit": 0,
+        "start": "2026-11-28T23:37:55.4485122Z",
+        "end": "2026-11-28T23:38:29.9445059Z"
+      },
+      "evidence": "logs/docker-up-retry.log"
+    },
+    {
+      "id": "docker-up",
+      "command": "docker compose <archivos del expediente> up -d --no-build --wait --wait-timeout 300",
+      "exit": 1,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:37:52.215Z",
+      "evidence": "logs/docker-up.log"
+    },
+    {
+      "id": "gate-focused-down",
+      "command": "docker compose -p departamental-five-phases <archivos del expediente> down --volumes",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:59:32.133Z",
+      "timing": {
+        "id": "gate-focused-down",
+        "exit": 0,
+        "start": "2026-11-28T23:59:10.0210951Z",
+        "end": "2026-11-28T23:59:32.1329147Z"
+      },
+      "evidence": "logs/gate-focused-down.log"
+    },
+    {
+      "id": "gate-focused-driver",
+      "command": "pwsh -NoProfile -File gate-focused.ps1 -Revision <sha>",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:59:32.137Z"
+    },
+    {
+      "id": "gate-focused-seven-api",
+      "command": "node scripts/verify-close-seven.mjs",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:56:45.075Z",
+      "timing": {
+        "id": "gate-focused-seven-api",
+        "exit": 0,
+        "start": "2026-11-28T23:55:18.3240640Z",
+        "end": "2026-11-28T23:56:45.0760602Z"
+      },
+      "evidence": "logs/gate-focused-seven-api.log"
+    },
+    {
+      "id": "gate-focused-seven-browser",
+      "command": "npx playwright test --config playwright.phases-seven.config.ts",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:59:10.013Z",
+      "timing": {
+        "id": "gate-focused-seven-browser",
+        "exit": 0,
+        "start": "2026-11-28T23:57:46.0948860Z",
+        "end": "2026-11-28T23:59:10.0134932Z"
+      },
+      "evidence": "logs/gate-focused-seven-browser.log"
+    },
+    {
+      "id": "gate-focused-up",
+      "command": "docker compose -p departamental-five-phases <archivos del expediente> up -d --no-build --wait --wait-timeout 300",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:55:18.298Z",
+      "timing": {
+        "id": "gate-focused-up",
+        "exit": 0,
+        "start": "2026-11-28T23:54:21.2235788Z",
+        "end": "2026-11-28T23:55:18.3019344Z"
+      },
+      "evidence": "logs/gate-focused-up.log"
+    },
+    {
+      "id": "gate-reconfirm-cancellation-sql",
+      "command": "node run/snapshot-cancellation.mjs",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-29T00:12:45.704Z",
+      "evidence": "logs/gate-reconfirm-cancellation-sql.log"
+    },
+    {
+      "id": "gate-reconfirm-down",
+      "command": "docker compose -p departamental-five-phases <archivos del expediente> down --volumes",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-29T00:13:06.613Z",
+      "timing": {
+        "id": "gate-reconfirm-down",
+        "exit": 0,
+        "start": "2026-11-29T00:12:46.4913496Z",
+        "end": "2026-11-29T00:13:06.6129994Z"
+      },
+      "evidence": "logs/gate-reconfirm-down.log"
+    },
+    {
+      "id": "gate-reconfirm-driver",
+      "command": "pwsh -NoProfile -File gate-reconfirm.ps1 -Revision <sha>",
+      "exit": 1,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-29T00:13:06.622Z"
+    },
+    {
+      "id": "gate-reconfirm-inventory-log",
+      "command": "docker logs --tail 100 <Inventory aislado>",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-29T00:12:46.488Z",
+      "timing": {
+        "id": "gate-reconfirm-inventory-log",
+        "exit": 0,
+        "start": "2026-11-29T00:12:46.3839624Z",
+        "end": "2026-11-29T00:12:46.4888781Z"
+      },
+      "evidence": "logs/gate-reconfirm-inventory-log.log"
+    },
+    {
+      "id": "gate-reconfirm-inventory-sql",
+      "command": "docker exec <PostgreSQL aislado de Inventory> psql <agregado de cancelaciones procesadas>",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-29T00:12:46.381Z",
+      "timing": {
+        "id": "gate-reconfirm-inventory-sql",
+        "exit": 0,
+        "start": "2026-11-29T00:12:46.2056379Z",
+        "end": "2026-11-29T00:12:46.3816372Z"
+      },
+      "evidence": "logs/gate-reconfirm-inventory-sql.log"
+    },
+    {
+      "id": "gate-reconfirm-orders-sql",
+      "command": "docker exec <PostgreSQL aislado de Orders> psql <agregado de publicaciones y reintentos>",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-29T00:12:46.203Z",
+      "timing": {
+        "id": "gate-reconfirm-orders-sql",
+        "exit": 0,
+        "start": "2026-11-29T00:12:46.0025528Z",
+        "end": "2026-11-29T00:12:46.2042024Z"
+      },
+      "evidence": "logs/gate-reconfirm-orders-sql.log"
+    },
+    {
+      "id": "gate-reconfirm-rabbit-state",
+      "command": "docker exec <broker aislado> rabbitmqctl list_queues name consumers messages_ready messages_unacknowledged",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-29T00:12:45.998Z",
+      "timing": {
+        "id": "gate-reconfirm-rabbit-state",
+        "exit": 0,
+        "start": "2026-11-29T00:12:44.5937566Z",
+        "end": "2026-11-29T00:12:45.9986583Z"
+      },
+      "evidence": "logs/gate-reconfirm-rabbit-state.log"
+    },
+    {
+      "id": "gate-reconfirm-up",
+      "command": "docker compose -p departamental-five-phases <archivos del expediente> up -d --no-build --wait --wait-timeout 300",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-29T00:00:30.016Z",
+      "timing": {
+        "id": "gate-reconfirm-up",
+        "exit": 0,
+        "start": "2026-11-28T23:59:37.1931458Z",
+        "end": "2026-11-29T00:00:30.0194979Z"
+      },
+      "evidence": "logs/gate-reconfirm-up.log"
+    },
+    {
+      "id": "gate-reconfirm",
+      "command": "npm run certify:release -- --skip-stability",
+      "exit": 1,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-29T00:12:44.576Z",
+      "timing": {
+        "id": "gate-reconfirm",
+        "exit": 1,
+        "start": "2026-11-29T00:00:30.0397363Z",
+        "end": "2026-11-29T00:12:44.5769278Z"
+      },
+      "evidence": "logs/gate-reconfirm.log"
+    },
+    {
+      "id": "gate",
+      "command": "npm run certify:release -- --skip-stability",
+      "exit": 1,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:50:41.827Z",
+      "timing": {
+        "id": "gate",
+        "exit": 1,
+        "start": "2026-11-28T23:38:30.6074962Z",
+        "end": "2026-11-28T23:50:41.8281033Z"
+      },
+      "evidence": "logs/gate.log"
+    },
+    {
+      "id": "inspect-installed",
+      "command": "node inspect-installed.mjs <copia> <sha> <salida>",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-29T00:09:56.173Z",
+      "evidence": "logs/inspect-installed.log"
+    },
+    {
+      "id": "inventory-build",
+      "command": "npm run build",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:25:26.518Z",
+      "evidence": "logs/inventory-build.log"
+    },
+    {
+      "id": "inventory-ci",
+      "command": "npm ci --no-audit --no-fund",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:24:28.492Z",
+      "evidence": "logs/inventory-ci.log"
+    },
+    {
+      "id": "inventory-lint",
+      "command": "npm run lint",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:24:46.869Z",
+      "evidence": "logs/inventory-lint.log"
+    },
+    {
+      "id": "inventory-lock",
+      "command": "Resolución de dependencias dirigida en el manifiesto",
+      "exit": 0,
+      "revision": "preparación del commit de seguridad",
+      "end": "2026-11-28T18:23:09.093Z"
+    },
+    {
+      "id": "inventory-test",
+      "command": "npm run test",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:25:14.489Z",
+      "evidence": "logs/inventory-test.log"
+    },
+    {
+      "id": "inventory-typecheck",
+      "command": "npm run typecheck",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:24:57.193Z",
+      "evidence": "logs/inventory-typecheck.log"
+    },
+    {
+      "id": "logistics-build",
+      "command": "npm run build",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:29:07.656Z",
+      "evidence": "logs/logistics-build.log"
+    },
+    {
+      "id": "logistics-ci",
+      "command": "npm ci --no-audit --no-fund",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:28:19.346Z",
+      "evidence": "logs/logistics-ci.log"
+    },
+    {
+      "id": "logistics-lint",
+      "command": "npm run lint",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:28:34.887Z",
+      "evidence": "logs/logistics-lint.log"
+    },
+    {
+      "id": "logistics-lock",
+      "command": "Resolución de dependencias dirigida en el manifiesto",
+      "exit": 0,
+      "revision": "preparación del commit de seguridad",
+      "end": "2026-11-28T18:23:15.790Z"
+    },
+    {
+      "id": "logistics-test",
+      "command": "npm run test",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:28:58.631Z",
+      "evidence": "logs/logistics-test.log"
+    },
+    {
+      "id": "logistics-typecheck",
+      "command": "npm run typecheck",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:28:46.037Z",
+      "evidence": "logs/logistics-typecheck.log"
+    },
+    {
+      "id": "notification-build",
+      "command": "npm run build",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:30:13.866Z",
+      "evidence": "logs/notification-build.log"
+    },
+    {
+      "id": "notification-ci",
+      "command": "npm ci --no-audit --no-fund",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:29:33.315Z",
+      "evidence": "logs/notification-ci.log"
+    },
+    {
+      "id": "notification-lint",
+      "command": "npm run lint",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:29:45.891Z",
+      "evidence": "logs/notification-lint.log"
+    },
+    {
+      "id": "notification-lock",
+      "command": "Resolución de dependencias dirigida en el manifiesto",
+      "exit": 0,
+      "revision": "preparación del commit de seguridad",
+      "end": "2026-11-28T18:23:19.152Z"
+    },
+    {
+      "id": "notification-nodemailer",
+      "command": "npm install --package-lock-only --ignore-scripts --no-audit --no-fund --save-exact [email-redacted]",
+      "exit": 0,
+      "revision": "preparación del commit de seguridad",
+      "end": "2026-11-28T18:23:30.031Z"
+    },
+    {
+      "id": "notification-test",
+      "command": "npm run test",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:30:04.901Z",
+      "evidence": "logs/notification-test.log"
+    },
+    {
+      "id": "notification-typecheck",
+      "command": "npm run typecheck",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:29:52.982Z",
+      "evidence": "logs/notification-typecheck.log"
+    },
+    {
+      "id": "orders-build",
+      "command": "npm run build",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:27:45.272Z",
+      "evidence": "logs/orders-build.log"
+    },
+    {
+      "id": "orders-ci",
+      "command": "npm ci --no-audit --no-fund",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:26:37.895Z",
+      "evidence": "logs/orders-ci.log"
+    },
+    {
+      "id": "orders-lint",
+      "command": "npm run lint",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:26:53.842Z",
+      "evidence": "logs/orders-lint.log"
+    },
+    {
+      "id": "orders-lock",
+      "command": "Resolución de dependencias dirigida en el manifiesto",
+      "exit": 0,
+      "revision": "preparación del commit de seguridad",
+      "end": "2026-11-28T18:23:09.079Z"
+    },
+    {
+      "id": "orders-test",
+      "command": "npm run test",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:27:34.012Z",
+      "evidence": "logs/orders-test.log"
+    },
+    {
+      "id": "orders-typecheck",
+      "command": "npm run typecheck",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:27:10.774Z",
+      "evidence": "logs/orders-typecheck.log"
+    },
+    {
+      "id": "pricing-build",
+      "command": "npm run build",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:25:22.223Z",
+      "evidence": "logs/pricing-build.log"
+    },
+    {
+      "id": "pricing-ci",
+      "command": "npm ci --no-audit --no-fund",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:24:29.889Z",
+      "evidence": "logs/pricing-ci.log"
+    },
+    {
+      "id": "pricing-lint",
+      "command": "npm run lint",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:24:46.777Z",
+      "evidence": "logs/pricing-lint.log"
+    },
+    {
+      "id": "pricing-lock",
+      "command": "Resolución de dependencias dirigida en el manifiesto",
+      "exit": 0,
+      "revision": "preparación del commit de seguridad",
+      "end": "2026-11-28T18:23:09.047Z"
+    },
+    {
+      "id": "pricing-test",
+      "command": "npm run test",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:25:09.958Z",
+      "evidence": "logs/pricing-test.log"
+    },
+    {
+      "id": "pricing-typecheck",
+      "command": "npm run typecheck",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:24:55.802Z",
+      "evidence": "logs/pricing-typecheck.log"
+    },
+    {
+      "id": "principal-delivery-sql",
+      "command": "node confirm-delivery.mjs <copia> mdd-f08-b-principal-662ef561",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:53:54.529Z",
+      "timing": {
+        "id": "principal-delivery-sql",
+        "exit": 0,
+        "start": "2026-11-28T23:53:53.4440930Z",
+        "end": "2026-11-28T23:53:54.5304460Z"
+      },
+      "evidence": "logs/principal-delivery-sql.log"
+    },
+    {
+      "id": "principal-env",
+      "command": "node principal.mjs configure <copia> mdd-f08-b-principal-662ef561",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:51:04.939Z",
+      "timing": {
+        "id": "principal-env",
+        "exit": 0,
+        "start": "2026-11-28T23:51:04.3944823Z",
+        "end": "2026-11-28T23:51:04.9398892Z"
+      },
+      "evidence": "logs/principal-env.log"
+    },
+    {
+      "id": "principal-fixture",
+      "command": "node principal.mjs fixture <copia> mdd-f08-b-principal-662ef561",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:52:20.731Z",
+      "timing": {
+        "id": "principal-fixture",
+        "exit": 0,
+        "start": "2026-11-28T23:52:05.9080173Z",
+        "end": "2026-11-28T23:52:20.7317770Z"
+      },
+      "evidence": "logs/principal-fixture.log"
+    },
+    {
+      "id": "principal-serial",
+      "command": "node node_modules/@playwright/test/cli.js test --config playwright.phase08-principal.config.ts",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:53:53.442Z",
+      "timing": {
+        "id": "principal-serial",
+        "exit": 0,
+        "start": "2026-11-28T23:52:20.7344202Z",
+        "end": "2026-11-28T23:53:53.4419534Z"
+      },
+      "evidence": "logs/principal-serial.log"
+    },
+    {
+      "id": "principal-up",
+      "command": "docker compose -p mdd-f08-b-principal-662ef561 <archivos del expediente> up -d --no-build --wait --wait-timeout 300",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:52:05.157Z",
+      "timing": {
+        "id": "principal-up",
+        "exit": 0,
+        "start": "2026-11-28T23:51:07.6404895Z",
+        "end": "2026-11-28T23:52:05.1588760Z"
+      },
+      "evidence": "logs/principal-up.log"
+    },
+    {
+      "id": "realtime-build",
+      "command": "npm run build",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:27:45.297Z",
+      "evidence": "logs/realtime-build.log"
+    },
+    {
+      "id": "realtime-ci",
+      "command": "npm ci --no-audit --no-fund",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:26:39.913Z",
+      "evidence": "logs/realtime-ci.log"
+    },
+    {
+      "id": "realtime-lint",
+      "command": "npm run lint",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:26:55.074Z",
+      "evidence": "logs/realtime-lint.log"
+    },
+    {
+      "id": "realtime-lock",
+      "command": "Resolución de dependencias dirigida en el manifiesto",
+      "exit": 0,
+      "revision": "preparación del commit de seguridad",
+      "end": "2026-11-28T18:23:15.854Z"
+    },
+    {
+      "id": "realtime-test",
+      "command": "npm run test",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:27:35.938Z",
+      "evidence": "logs/realtime-test.log"
+    },
+    {
+      "id": "realtime-typecheck",
+      "command": "npm run typecheck",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:27:11.860Z",
+      "evidence": "logs/realtime-typecheck.log"
+    },
+    {
+      "id": "reproduce-courier",
+      "command": "node run/reproduce-courier.mjs <repositorio> <sha> <salida>",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:35:41.405Z",
+      "evidence": "logs/reproduce-courier.log"
+    },
+    {
+      "id": "reproduce-order-cancel-prep",
+      "command": "Primer intento del auxiliar de reproducción, con importación interna rechazada por exports",
+      "exit": 1,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-29T00:14:08.176Z",
+      "evidence": "logs/reproduce-order-cancel-prep.log"
+    },
+    {
+      "id": "reproduce-order-cancel",
+      "command": "node run/reproduce-order-cancel.mjs <repositorio> <V0> <candidato> <mantenimiento>",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-29T00:14:22.323Z",
+      "evidence": "logs/reproduce-order-cancel.log"
+    },
+    {
+      "id": "setup-integration",
+      "command": "node scripts/setup-integration.mjs",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:21:36.376Z",
+      "evidence": "logs/setup-integration.log"
+    },
+    {
+      "id": "v0-audit-08b",
+      "command": "node scripts/audit-release-dependencies.mjs",
+      "exit": 1,
+      "revision": "fc297e3c514cd2f0134bfc637f2a018aa6565f75",
+      "end": "2026-11-28T23:27:33.904Z",
+      "evidence": "logs/v0-audit-08b.log"
+    },
+    {
+      "id": "web-build",
+      "command": "npm run build",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:28:17.562Z",
+      "evidence": "logs/web-build.log"
+    },
+    {
+      "id": "web-ci",
+      "command": "npm ci --no-audit --no-fund",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:24:44.665Z",
+      "evidence": "logs/web-ci.log"
+    },
+    {
+      "id": "web-lint-ci",
+      "command": "npm run lint -- src tests scripts e2e playwright.accounts.config.ts playwright.phases-four-six.config.ts playwright.phases-seven.config.ts playwright.principal.config.ts",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:25:59.786Z",
+      "evidence": "logs/web-lint-ci.log"
+    },
+    {
+      "id": "web-lock",
+      "command": "Resolución de dependencias dirigida en el manifiesto",
+      "exit": 0,
+      "revision": "preparación del commit de seguridad",
+      "end": "2026-11-28T18:22:07.030Z"
+    },
+    {
+      "id": "web-mdd-check",
+      "command": "npm run mdd:check",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:28:58.492Z",
+      "evidence": "logs/web-mdd-check.log"
+    },
+    {
+      "id": "web-mdd-test",
+      "command": "npm run mdd:test",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:29:25.827Z",
+      "evidence": "logs/web-mdd-test.log"
+    },
+    {
+      "id": "web-test-repeat",
+      "command": "npm test",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:31:38.152Z",
+      "evidence": "logs/web-test-repeat.log"
+    },
+    {
+      "id": "web-test",
+      "command": "npm run test",
+      "exit": 1,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:28:48.361Z",
+      "evidence": "logs/web-test.log"
+    },
+    {
+      "id": "web-typecheck",
+      "command": "npm run typecheck",
+      "exit": 0,
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "end": "2026-11-28T23:26:49.011Z",
+      "evidence": "logs/web-typecheck.log"
+    },
+    {
+      "id": "web-ci-audit",
+      "command": "npm audit --omit=dev --audit-level=high --json",
+      "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+      "exit": 0
+    }
+  ]
+}

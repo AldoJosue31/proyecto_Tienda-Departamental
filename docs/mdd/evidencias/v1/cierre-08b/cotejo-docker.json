@@ -1,0 +1,41 @@
+{
+  "projectContainers": 24,
+  "projectVolumes": 11,
+  "projectNetworks": 22,
+  "sameAsBefore": {
+    "containers": true,
+    "starts": true,
+    "volumes": true,
+    "networks": true
+  },
+  "projects": [
+    {
+      "project": "departamental-five-phases",
+      "containers": [],
+      "volumes": [],
+      "networks": []
+    },
+    {
+      "project": "mdd-f08-b-principal-662ef561",
+      "containers": [],
+      "volumes": [],
+      "networks": []
+    }
+  ],
+  "imageTagsRemoved": [
+    "mdd-f08b-662ef561-aplicacion-web:local",
+    "mdd-f08b-662ef561-pasarela-api:local",
+    "mdd-f08b-662ef561-servicio-analitica:local",
+    "mdd-f08b-662ef561-servicio-autenticacion:local",
+    "mdd-f08b-662ef561-servicio-catalogo:local",
+    "mdd-f08b-662ef561-servicio-clientes:local",
+    "mdd-f08b-662ef561-servicio-inventario:local",
+    "mdd-f08b-662ef561-servicio-logistica:local",
+    "mdd-f08b-662ef561-servicio-notificaciones:local",
+    "mdd-f08b-662ef561-servicio-pedidos:local",
+    "mdd-f08b-662ef561-servicio-precios:local",
+    "mdd-f08b-662ef561-servicio-tiempo-real:local"
+  ],
+  "imageTagsRemaining": [],
+  "cleanupExit": 0
+}

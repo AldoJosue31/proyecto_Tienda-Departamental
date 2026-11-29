@@ -126,3 +126,12 @@ Los casos F04 acreditan esquemas, transformaciones, contratos estáticos y difer
 | RNF-07 · interfaz | Se cotejó el código visual y se ejercitaron los recorridos de navegador. [Comparación por escena](evidencias/v1/capturas/README.md) · [Informe](VALIDACION_V1.md#10-resultados-playwright-e-interfaz). |
 | RNF-09 · rendimiento, disponibilidad, ubicación y recuperación | Se documentaron las mediciones reproducibles, sus condiciones y metas propuestas. Se confirmó la clave primaria de ubicación actual. Retención temporal y recuperación coordinada quedan pendientes. [Evaluación](VALIDACION_V1.md#13-evaluación-de-rnf-09). |
 | RNF-10 · equivalencia | Se registraron resultados comparables y diferencias V0/V1. La evaluación formal conserva la comparación V0/V1/V2 en F12. [Matriz de ejecución](evidencias/v1/MATRIZ_V0_V1.md). |
+
+## Cierre dirigido · Fase 08-B
+
+| Traza | Evidencia de la revisión de mantenimiento |
+| --- | --- |
+| RF-14 · M-01 · reparto | La confirmación se mantiene al vaciarse la lista de envíos después de HTTP 200. El guardia de versión y la ventana de concurrencia de Pick & Pack conservan su implementación. [Comparación aislada](evidencias/v1/cierre-08b/reproduccion-antes.json) · [Validación real](VALIDACION_V1.md#20-cierre-dirigido--fase-08-b). |
+| RF-10/13 · M-03/M-05 | Los artefactos canónicos y el código de los servicios coinciden con el punto de control. Se verificaron dependencias, compilaciones y los flujos funcionales afectados en la revisión de mantenimiento. [Cotejo](evidencias/v1/cierre-08b/equivalencia.json) · [Comandos](evidencias/v1/cierre-08b/ejecuciones.json). |
+| RNF-07 · interfaz | La persistencia visible del acuse es un cambio observable de mantenimiento. Se conserva la evidencia original V0/V1 para F12. [Matriz](evidencias/v1/MATRIZ_V0_V1.md#contraste-dirigido-de-fase-08-b). |
+| RNF-09/10 · validación futura | Las metas, mediciones restantes y la comparación completa con V2 conservan sus pendientes. Las mediciones de estabilidad de F08 pertenecen a su árbol original. [Informe](VALIDACION_V1.md#20-cierre-dirigido--fase-08-b). |

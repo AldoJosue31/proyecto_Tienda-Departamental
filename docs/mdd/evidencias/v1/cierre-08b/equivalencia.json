@@ -1,0 +1,41 @@
+{
+  "from": "92363556142b55f23d6c2f8afbfda8cc32b0ca8e",
+  "to": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+  "paths": [
+    "M\te2e/principal/flows.spec.ts",
+    "M\tpackage-lock.json",
+    "M\tpackage.json",
+    "M\tservices/analytics-service/package-lock.json",
+    "M\tservices/analytics-service/package.json",
+    "M\tservices/auth-service/package-lock.json",
+    "M\tservices/auth-service/package.json",
+    "M\tservices/catalog-service/package-lock.json",
+    "M\tservices/catalog-service/package.json",
+    "M\tservices/crm-service/package-lock.json",
+    "M\tservices/crm-service/package.json",
+    "M\tservices/inventory-service/package-lock.json",
+    "M\tservices/inventory-service/package.json",
+    "M\tservices/logistics-service/package-lock.json",
+    "M\tservices/logistics-service/package.json",
+    "M\tservices/notification-service/package-lock.json",
+    "M\tservices/notification-service/package.json",
+    "M\tservices/orders-service/package-lock.json",
+    "M\tservices/orders-service/package.json",
+    "M\tservices/pricing-service/package-lock.json",
+    "M\tservices/pricing-service/package.json",
+    "M\tservices/realtime-service/package-lock.json",
+    "M\tservices/realtime-service/package.json",
+    "M\tsrc/components/courier-workspace.tsx"
+  ],
+  "canonicalSourcesAndModelsUnchanged": true,
+  "gateAndAuditorUnchanged": true,
+  "originalCourierBlob": "f98e97fa980628cc19478d42b650c6af1589b9d8",
+  "v0CourierBlob": "f98e97fa980628cc19478d42b650c6af1589b9d8",
+  "v1CourierBlob": "17fa06f437b30a96f68d1d90c14e44db8feddec4",
+  "beforeV0AndCheckpointLockfilesUnchanged": true,
+  "lastSuccessfulLocalTest": [
+    "web-test-repeat.exit",
+    "web-mdd-test.exit",
+    "web-mdd-check.exit"
+  ]
+}

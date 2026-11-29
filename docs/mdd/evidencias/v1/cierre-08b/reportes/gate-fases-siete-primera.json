@@ -1,0 +1,42 @@
+{
+  "completedAt": "2026-11-28T23:50:41.738Z",
+  "project": "departamental-five-phases",
+  "passed": false,
+  "checks": [
+    {
+      "name": "12 independent size/color/material SKUs with branch-specific stock and inclusive reorder alerts",
+      "passed": true,
+      "milliseconds": 3289,
+      "variants": 12,
+      "branches": 2
+    },
+    {
+      "name": "six physical/physical last-unit races confirm exactly once in real PostgreSQL",
+      "passed": true,
+      "milliseconds": 1002,
+      "races": 6,
+      "confirmedSales": 6
+    },
+    {
+      "name": "six physical/online last-unit races confirm exactly once with no negative stock",
+      "passed": true,
+      "milliseconds": 797,
+      "races": 6,
+      "confirmedSales": 6
+    },
+    {
+      "name": "Redis HIT serves the same search with Catalog PostgreSQL stopped, then TTL expires",
+      "passed": true,
+      "milliseconds": 6626,
+      "ttlSeconds": 119,
+      "postgresUnavailableDuringHit": true
+    },
+    {
+      "name": "Catalog edit invalidates cached variants and Redis outage falls back to PostgreSQL",
+      "passed": true,
+      "milliseconds": 6574
+    }
+  ],
+  "scope": "Real isolated PostgreSQL, Redis and API races; synthetic inventory only",
+  "secretsExcluded": true
+}

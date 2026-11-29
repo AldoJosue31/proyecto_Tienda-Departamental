@@ -1,5 +1,7 @@
 # Evidencias V1 · Fase 08
 
+El [expediente de F08-B](cierre-08b/README.md) contiene la auditoría, el contraste de la confirmación de entrega, los resultados dirigidos y las revisiones de mantenimiento. Las siguientes evidencias conservan la ejecución original de F08.
+
 El [informe](../../VALIDACION_V1.md) y la [matriz comparativa](MATRIZ_V0_V1.md) vinculan resultados a la revisión ejecutada. [Registro de comandos, códigos y huellas](ejecuciones.json) · [Encargo recibido](prompt-recibido.md).
 
 ## Reproducción de la candidata

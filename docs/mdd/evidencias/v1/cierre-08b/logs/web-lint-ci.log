@@ -1,0 +1,3 @@
+
+> [email-redacted] lint
+> eslint src tests scripts e2e playwright.accounts.config.ts playwright.phases-four-six.config.ts playwright.phases-seven.config.ts playwright.principal.config.ts

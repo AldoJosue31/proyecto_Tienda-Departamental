@@ -1,0 +1,86 @@
+
+> [email-redacted] build
+> next build
+
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.ts took 178ms
+⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 31.2s
+  Running TypeScript ...
+  Finished TypeScript in 42s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/49) ...
+  Generating static pages using 7 workers (12/49)
+  Generating static pages using 7 workers (24/49)
+  Generating static pages using 7 workers (36/49)
+✓ Generating static pages using 7 workers (49/49) in 2.6s
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ○ /_not-found
+├ ○ /accept-invitation
+├ ƒ /account
+├ ƒ /api/auth/email-verification/confirm
+├ ƒ /api/auth/email-verification/resend
+├ ƒ /api/auth/employee-invitations/accept
+├ ƒ /api/auth/employees
+├ ƒ /api/auth/employees/[id]/invitation/resend
+├ ƒ /api/auth/employees/[id]/status
+├ ƒ /api/auth/employees/invitations
+├ ƒ /api/auth/onboarding/context
+├ ƒ /api/auth/register
+├ ƒ /api/catalog
+├ ƒ /api/catalog/products/[id]
+├ ƒ /api/catalog/resolve
+├ ƒ /api/checkout
+├ ƒ /api/checkout/branches
+├ ƒ /api/checkout/coupon
+├ ƒ /api/crm/campaigns
+├ ƒ /api/crm/campaigns/[id]
+├ ƒ /api/crm/customers
+├ ƒ /api/crm/customers/[id]
+├ ƒ /api/crm/segments/inactive
+├ ƒ /api/dashboard/analytics
+├ ƒ /api/dashboard/inventory
+├ ƒ /api/delivery/location
+├ ƒ /api/delivery/shipments
+├ ƒ /api/operations/couriers
+├ ƒ /api/operations/inventory
+├ ƒ /api/operations/inventory/movements
+├ ƒ /api/operations/sales
+├ ƒ /api/operations/shipments
+├ ƒ /api/operations/shipments/[id]
+├ ƒ /api/operations/shipments/[id]/route-estimate
+├ ƒ /api/operations/shipments/[id]/status
+├ ƒ /api/operations/shipments/[id]/tracking
+├ ƒ /api/orders/[id]/cancel
+├ ƒ /api/orders/mine
+├ ƒ /api/orders/shipments
+├ ƒ /api/pricing/cart
+├ ƒ /api/promotions
+├ ƒ /api/promotions/[id]
+├ ƒ /catalog/manage
+├ ƒ /checkout
+├ ƒ /crm
+├ ƒ /dashboard
+├ ƒ /delivery
+├ ƒ /forbidden
+├ ƒ /login
+├ ƒ /operations
+├ ƒ /operations/inventory
+├ ƒ /operations/sales
+├ ƒ /orders
+├ ƒ /orders/[id]
+├ ƒ /promotions
+├ ƒ /register
+├ ƒ /users
+└ ƒ /verify-email
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand

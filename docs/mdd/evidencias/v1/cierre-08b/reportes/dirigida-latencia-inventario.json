@@ -1,0 +1,24 @@
+{
+  "completedAt": "2026-11-28T23:59:03.208Z",
+  "passed": true,
+  "project": "departamental-five-phases",
+  "sampleSize": 12,
+  "milliseconds": [
+    1047,
+    1034,
+    984,
+    1013,
+    1029,
+    987,
+    1101,
+    1015,
+    1001,
+    992,
+    1013,
+    999
+  ],
+  "p95Milliseconds": 1101,
+  "measurement": "HTTP sale request start through visible Dashboard available cell; healthy local Docker, one browser",
+  "targetMilliseconds": 3000,
+  "reconnectedSnapshot": true
+}

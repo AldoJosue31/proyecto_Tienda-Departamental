@@ -1,0 +1,83 @@
+{
+  "completedAt": "2026-11-29T00:12:44.533Z",
+  "passed": false,
+  "environment": "local",
+  "gitSha": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+  "pipelineSha256": "aa97680ae1470ab45b9aa1dbc540283012698ada0bfd716f58cac635515bbddd",
+  "stabilityIncluded": false,
+  "fixtureInitializations": [
+    {
+      "project": "departamental-five-phases",
+      "fixture": "account-suite IP counters",
+      "at": "2026-11-29T00:01:47.757Z"
+    },
+    {
+      "project": "departamental-five-phases",
+      "fixture": "account-suite IP counters",
+      "at": "2026-11-29T00:04:40.603Z"
+    }
+  ],
+  "checks": [
+    {
+      "command": "node scripts/verify-close-first-three.mjs",
+      "passed": true,
+      "milliseconds": 75648
+    },
+    {
+      "command": "node scripts/verify-accounts-first-five.mjs",
+      "passed": true,
+      "milliseconds": 116081
+    },
+    {
+      "command": "node scripts/verify-five-phases.mjs",
+      "passed": true,
+      "milliseconds": 26996
+    },
+    {
+      "command": "node scripts/verify-final-phases.mjs",
+      "passed": true,
+      "milliseconds": 29507
+    },
+    {
+      "command": "npx playwright test --config playwright.accounts.config.ts",
+      "passed": true,
+      "milliseconds": 41406
+    },
+    {
+      "command": "node scripts/verify-accounts-races.mjs",
+      "passed": true,
+      "milliseconds": 13768
+    },
+    {
+      "command": "node scripts/audit-requirements.mjs",
+      "passed": true,
+      "milliseconds": 5110
+    },
+    {
+      "command": "node scripts/audit-projection-dlq.mjs --recover-valid",
+      "passed": true,
+      "milliseconds": 861
+    },
+    {
+      "command": "node scripts/audit-domain-dlq.mjs --recover-valid",
+      "passed": true,
+      "milliseconds": 3795
+    },
+    {
+      "command": "node scripts/verify-close-four-six.mjs",
+      "passed": true,
+      "milliseconds": 88017
+    },
+    {
+      "command": "npx playwright test --config playwright.phases-four-six.config.ts",
+      "passed": true,
+      "milliseconds": 50434
+    },
+    {
+      "command": "node scripts/verify-close-seven.mjs",
+      "passed": false,
+      "milliseconds": 97515
+    }
+  ],
+  "secretsExcluded": true
+}

@@ -145,3 +145,21 @@ La variación de tres a dos intentos con el barrido de 1 s quedó registrada. Co
 | Dictamen | **V1 PENDIENTE POR VERIFICACIONES BLOQUEADAS.** La auditoría de CI dio salida 1 con cifras iguales en V0/V1. El fallo visual preexistente conserva abierta la serie completa de E2E. Los cambios quedan locales sin commit. |
 
 [Informe V1](VALIDACION_V1.md) · [Comandos, códigos y revisiones](evidencias/v1/ejecuciones.json) · [Comparación con V0](evidencias/v1/MATRIZ_V0_V1.md).
+
+## Ejecución MDD-08B-01
+
+28 de noviembre de 2026, Ciudad de México. El agente principal recuperó el estado de la sesión interrumpida, las salidas registradas y la copia de trabajo. La interrupción dejó fijados el punto de control `9236355` y los commits de interfaz y Playwright `6ce91ac` y `a28c415`. La reanudación conservó esos commits, archivó el expediente original en `3a84b99` y completó el cambio de seguridad y las verificaciones. No se delegaron tareas en F08-B.
+
+| Verificación | Resultado |
+| --- | --- |
+| Revisiones | V0 conservada. Se evaluó el mantenimiento `33afcb6c275a9d9f88ca30ebbc2090575058d413` con árbol `9a954a634c5e92c7a3c478154c19a636d89379e0` desde una exportación Git. |
+| Auditoría | V0 aislada 0/11 y salida 1. Mantenimiento 11/11 y salida 0. Los avisos de desarrollo quedaron en el inventario informativo. |
+| Acuse de entrega | Se reprodujo el desmontaje del mensaje con el componente original de V0 y del candidato. Commits separados para conservar el acuse y reforzar la sincronización del caso. |
+| Playwright `principal` | Serie original completa 7/7 con Kong. Acuse visible tras vaciarse la lista. PostgreSQL confirmó `DELIVERED`, versión 5 y fecha registrada. |
+| Host y MDD | 472/472 en total, incluidos 91/91 MDD. Lint, tipos y compilación 11/11. El caso CLI aprobó al repetir la suite web sin las compilaciones concurrentes. Los archivos MDD coinciden con el punto de control. |
+| Docker | 12 imágenes construidas y 24 contenedores del stack de integración. Catalog quedó sano en el reintento del arranque original. |
+| Gate y Playwright | Dos corridas completas con salida 1 en el paso 12, con 11/13 pasos aprobados por corrida. El paso API pasó 9/9 aislado y las tres suites de navegador sumaron 15/15 entre las corridas. Se preservó la corrida de estabilidad de F08 para su propio árbol. |
+| Diagnóstico del nuevo bloqueo | Orders confirmó el evento y Logistics conservó `CANCELLED`. Inventory mantuvo 6 unidades, con un mensaje sin ACK. El consumidor exacto de las tres revisiones reproduce la pérdida del callback temprano. |
+| Cierre | **V1 PENDIENTE POR VERIFICACIONES BLOQUEADAS.** Se retiraron los recursos Docker aislados y el worktree. Coincidieron 24 contenedores, 11 volúmenes y 22 redes principales. El consumidor de cancelación requiere una corrección independiente autorizada. |
+
+[Encargo y reanudación](PROMPTS.md) · [Expediente F08-B](evidencias/v1/cierre-08b/README.md).

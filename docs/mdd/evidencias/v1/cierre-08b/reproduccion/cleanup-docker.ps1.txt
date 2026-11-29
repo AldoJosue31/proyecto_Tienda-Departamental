@@ -1,0 +1,44 @@
+$ErrorActionPreference='Stop'
+$area=$PSScriptRoot
+$old=Get-Content "$area/docker-before.json" -Raw|ConvertFrom-Json
+if((docker context show) -ne $old.context){throw 'Unexpected Docker context'}
+$isolated=@(foreach($item in 'departamental-five-phases','mdd-f08-b-principal-662ef561'){
+  $containers=@(docker ps -aq --filter "label=com.docker.compose.project=$item")
+  if($LASTEXITCODE){throw 'Cannot enumerate project containers'}
+  $volumes=@(docker volume ls -q --filter "label=com.docker.compose.project=$item")
+  if($LASTEXITCODE){throw 'Cannot enumerate project volumes'}
+  $networks=@(docker network ls -q --filter "label=com.docker.compose.project=$item")
+  if($LASTEXITCODE){throw 'Cannot enumerate project networks'}
+  [ordered]@{project=$item;containers=$containers;volumes=$volumes;networks=$networks}
+})
+if($isolated|Where-Object {$_.containers.Count -or $_.volumes.Count -or $_.networks.Count}){throw 'Check isolated resources before attempting image cleanup'}
+$tagPattern='^mdd-f08b-662ef561-(?:aplicacion-web|pasarela-api|servicio-autenticacion|servicio-catalogo|servicio-inventario|servicio-precios|servicio-pedidos|servicio-tiempo-real|servicio-analitica|servicio-logistica|servicio-clientes|servicio-notificaciones):local$'
+$tags=@(docker image ls --format '{{.Repository}}:{{.Tag}}'|Where-Object {$_ -cmatch $tagPattern}|Sort-Object -Unique)
+if($LASTEXITCODE){throw 'Could not enumerate images'}
+$code=0
+if($tags.Count){
+  docker image rm @tags *> "$area/logs/docker-image-cleanup.log"
+  $code=$LASTEXITCODE
+}
+$code|Set-Content "$area/logs/docker-image-cleanup.exit"
+$left=@(docker image ls --format '{{.Repository}}:{{.Tag}}'|Where-Object {$_ -cmatch $tagPattern})
+if($LASTEXITCODE){throw 'Could not check remaining images'}
+$webIds=@(docker ps -aq --filter label=com.docker.compose.project=web)
+$after=[ordered]@{
+  context=(docker context show)
+  containers=@(docker ps -a --no-trunc --format '{{.ID}} {{.Names}} {{.State}}'|Sort-Object)
+  starts=@(docker inspect @webIds --format '{{.Id}} {{.Image}} {{.State.StartedAt}} {{.RestartCount}}'|Sort-Object)
+  volumes=@(docker volume ls --format '{{.Name}}'|Sort-Object)
+  networks=@(docker network ls --no-trunc --format '{{.ID}} {{.Name}}'|Sort-Object)
+}
+$after|ConvertTo-Json -Depth 5|Set-Content "$area/docker-after.json"
+$same=[ordered]@{}
+foreach($item in 'containers','starts','volumes','networks'){$same[$item]=(-not (Compare-Object $old.$item $after.$item))}
+$result=[ordered]@{
+ projectContainers=$webIds.Count; projectVolumes=@($after.volumes|Where-Object {$_ -like 'web_*'}).Count
+ projectNetworks=@($after.networks|Where-Object {$_ -like '* web_*'}).Count
+ sameAsBefore=$same;projects=$isolated;imageTagsRemoved=$tags;imageTagsRemaining=$left;cleanupExit=$code
+}
+$result|ConvertTo-Json -Depth 6|Set-Content "$area/cotejo-docker.json"
+$result|ConvertTo-Json -Depth 6
+if($code -or $left.Count -or @($same.Values|Where-Object {$_ -eq $false}).Count){exit 1}

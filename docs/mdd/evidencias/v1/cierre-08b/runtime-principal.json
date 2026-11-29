@@ -1,0 +1,264 @@
+[
+  {
+    "id": "284f616fd76f8621966f50dd90d27243777dcfd0ffb6ebd08458ea9911703e3a",
+    "service": "aplicacion-web",
+    "image": "sha256:e7a2f9495933557c4c1f861c2c0d3e285ed3fcd0e1b0c95ae952f204ca78d063",
+    "state": "running",
+    "health": "healthy",
+    "ports": {
+      "3000/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "3106"
+        }
+      ]
+    }
+  },
+  {
+    "id": "9e2be923cf4a66bbb2f334fdde22d87eee9ab775afb5741ef63a00593ad38234",
+    "service": "pasarela-api",
+    "image": "sha256:f3b8d292929e7f06fa3fe898f62ecde04d9ea6302fe44974c6d0ecdc8e32163f",
+    "state": "running",
+    "health": "healthy",
+    "ports": {
+      "8000/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "28005"
+        }
+      ]
+    }
+  },
+  {
+    "id": "6e4b6fb095f765fbbb5dc8c0a8d4acd805449750e3dcd89532527d2af5f7aa1b",
+    "service": "servicio-pedidos",
+    "image": "sha256:c68dbce0c60621bda543096b13bcb96b7909220dddb6d38d68874ae09811557f",
+    "state": "running",
+    "health": "healthy",
+    "ports": {
+      "3005/tcp": null
+    }
+  },
+  {
+    "id": "ea13f197fa483383a3e7e9919d0d8f5017b0429216740687c063d8f761f64938",
+    "service": "servicio-inventario",
+    "image": "sha256:3837406eee2b778286658ddad2356f6ff9c21a721b4fa41d2bb5a73c2653a357",
+    "state": "running",
+    "health": "healthy",
+    "ports": {
+      "3003/tcp": null
+    }
+  },
+  {
+    "id": "01dbcbc9664820507d638d0be898750df11b24788520db8dde62282a7fb29d20",
+    "service": "servicio-precios",
+    "image": "sha256:48518dac2419cb7f716b9074f85db20fc45f41ecdddcab7dd0ff3478861b8a6c",
+    "state": "running",
+    "health": "healthy",
+    "ports": {
+      "3004/tcp": null
+    }
+  },
+  {
+    "id": "345d48c15f7c430c1e00987a160ebd0ffb998e69e388c98512cb0544568d9a78",
+    "service": "servicio-logistica",
+    "image": "sha256:f2a87378f3fa4d5299144c6926c9292038c9ecf8e64662f37ebacb60fc49aa98",
+    "state": "running",
+    "health": "healthy",
+    "ports": {
+      "3008/tcp": null
+    }
+  },
+  {
+    "id": "ccdfe7f9eefa35373a0b2d88b31e3a02de5b96a55a496a45fc8d1245ffdc170f",
+    "service": "servicio-clientes",
+    "image": "sha256:00c89d7e32c1635366284a61aa3a051de29bab7b853e8950b342c99d5e1e7344",
+    "state": "running",
+    "health": "healthy",
+    "ports": {
+      "3009/tcp": null
+    }
+  },
+  {
+    "id": "1d00b2300613b5c9c5d80db6ad0e3c29a3200251042b9fe816a7ec03931e978d",
+    "service": "servicio-notificaciones",
+    "image": "sha256:7be183ee6a68d3ad86bd24d9a63bcc1feec510f7ae666e587e8718e5e83ff0f8",
+    "state": "running",
+    "health": "healthy",
+    "ports": {
+      "3010/tcp": null
+    }
+  },
+  {
+    "id": "63253bb1e6a746723579af334c2220afdc16e09bb381fba8c94ccac43184414c",
+    "service": "servicio-analitica",
+    "image": "sha256:c2c0738eafdfc9e7f8760736d36e641129c197e70cc3d4f3cea60c9c4394b52b",
+    "state": "running",
+    "health": "healthy",
+    "ports": {
+      "3007/tcp": null
+    }
+  },
+  {
+    "id": "8ad607a7ab43d4d97efbdf69c8f397256e005febfb253004ac83e611efbf3687",
+    "service": "servicio-tiempo-real",
+    "image": "sha256:df470c12055a546757c0a68dbc77d3929c85c74c0fdba3e9fb1251e88f4f1dff",
+    "state": "running",
+    "health": "healthy",
+    "ports": {
+      "3006/tcp": null
+    }
+  },
+  {
+    "id": "4f120869a7c5f3c38f44c6ac25a6e9cf3d63f82875f8e217a1e100a5cedd6392",
+    "service": "servicio-catalogo",
+    "image": "sha256:a9455c12c403d2ca14d0b0da965abed690ecd3458e904663bbd50385df97e6e0",
+    "state": "running",
+    "health": "healthy",
+    "ports": {
+      "3002/tcp": null
+    }
+  },
+  {
+    "id": "14e738f868e2cbd9e620dcc506afe3e7fa9deccb50bda0098aa951e7fe789ee2",
+    "service": "rabbitmq",
+    "image": "sha256:675e71f68c51d4b6c6f43272a0eb102202af3d80d0e8feb0589cdbe1a13178b9",
+    "state": "running",
+    "health": "healthy",
+    "ports": {
+      "15671/tcp": null,
+      "15672/tcp": null,
+      "15691/tcp": null,
+      "15692/tcp": null,
+      "25672/tcp": null,
+      "4369/tcp": null,
+      "5671/tcp": null,
+      "5672/tcp": null
+    }
+  },
+  {
+    "id": "284a088ff9547b9a2783ee9254616df0ea410c37c9f61e9fd0c683cdf00b6677",
+    "service": "servicio-autenticacion",
+    "image": "sha256:349f60e7473c06237ebc379308bbd3cf0401d13994f26570227458fd72577598",
+    "state": "running",
+    "health": "healthy",
+    "ports": {
+      "3001/tcp": null
+    }
+  },
+  {
+    "id": "ff69fc39d330040902e7b2b4da6127ea208bc44a7ba8a19f3c1d04fcb200e6db",
+    "service": "notification-postgres",
+    "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+    "state": "running",
+    "health": "healthy",
+    "ports": {
+      "5432/tcp": null
+    }
+  },
+  {
+    "id": "928d90d828fd2bcacc0f16627b161185d20ceaad6940ca012488dbad7ad83117",
+    "service": "crm-postgres",
+    "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+    "state": "running",
+    "health": "healthy",
+    "ports": {
+      "5432/tcp": null
+    }
+  },
+  {
+    "id": "5a69ba8f077c7abe6683a6863cb3773d395458211326d123604011c4a325f190",
+    "service": "catalog-postgres",
+    "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+    "state": "running",
+    "health": "healthy",
+    "ports": {
+      "5432/tcp": null
+    }
+  },
+  {
+    "id": "594f19f49c8867283873d981a15776effea885a5657586a1c9ec54d15d964deb",
+    "service": "inventory-postgres",
+    "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+    "state": "running",
+    "health": "healthy",
+    "ports": {
+      "5432/tcp": null
+    }
+  },
+  {
+    "id": "70b24340c9cd4b2079768716ef1bb8db12622f9f8f7cee70d3ec5032dca7e8de",
+    "service": "pricing-postgres",
+    "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+    "state": "running",
+    "health": "healthy",
+    "ports": {
+      "5432/tcp": null
+    }
+  },
+  {
+    "id": "bdcd81769d06ede94902c0fd86437e269fa899561c2ab79af86440b37344399c",
+    "service": "analytics-postgres",
+    "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+    "state": "running",
+    "health": "healthy",
+    "ports": {
+      "5432/tcp": null
+    }
+  },
+  {
+    "id": "d0ddd5ecd59e48a0d5bfdd18bd2341f1d565008dc2f35fcf439aef80a07f5a57",
+    "service": "orders-postgres",
+    "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+    "state": "running",
+    "health": "healthy",
+    "ports": {
+      "5432/tcp": null
+    }
+  },
+  {
+    "id": "179b51a45e40bebb407cb733a65789f7828dd01a76cbe0874d41b54a3b9c0fff",
+    "service": "auth-postgres",
+    "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+    "state": "running",
+    "health": "healthy",
+    "ports": {
+      "5432/tcp": null
+    }
+  },
+  {
+    "id": "a3212b3d3a3eaec6d1b93a339a3ff9af652bf541357b0ed4ffd45394b30ce181",
+    "service": "smtp-capture",
+    "image": "sha256:b1f1be18af530d939a11ee8820b379e0c88eeec204d904bfad68862adced3a5a",
+    "state": "running",
+    "health": "healthy",
+    "ports": {
+      "8025/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "18026"
+        }
+      ]
+    }
+  },
+  {
+    "id": "0a71c34fa3a20c8eb5e21700592ac458080968280846974a98ee3cd4e50e24f0",
+    "service": "logistics-postgres",
+    "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+    "state": "running",
+    "health": "healthy",
+    "ports": {
+      "5432/tcp": null
+    }
+  },
+  {
+    "id": "c81d0e8773f9a38c4bdd869465aff57f78c0e8070baae4c8007e7dfd61f34310",
+    "service": "catalog-redis",
+    "image": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+    "state": "running",
+    "health": "healthy",
+    "ports": {
+      "6379/tcp": null
+    }
+  }
+]

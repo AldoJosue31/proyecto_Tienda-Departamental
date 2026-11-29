@@ -1,0 +1,61 @@
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+import { execFileSync } from "node:child_process";
+import { EventEmitter } from "node:events";
+import { readFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+
+const [repo, ...revisions] = process.argv.slice(2);
+const require = createRequire(resolve("services/inventory-service/package.json"));
+const ts = require("typescript");
+const amqp=dirname(require.resolve("amqplib"));
+const installed=JSON.parse(readFileSync(join(amqp,"package.json"),"utf8"));
+const { Channel } = require(join(amqp,"lib/channel_model.js"));
+const file = "services/inventory-service/src/events/order-cancelled.consumer.ts";
+const git = args => execFileSync("git",args,{cwd:repo,encoding:"utf8"}).trim();
+const outcome=[];
+for (const revision of revisions) {
+  const source=git(["show",revision+":"+file]);
+  const manifest=JSON.parse(git(["show",revision+":services/inventory-service/package-lock.json"]));
+  assert.equal(manifest.packages["node_modules/amqplib"].version,installed.version);
+  const code=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,experimentalDecorators:true}}).outputText;
+  const event=Buffer.from(JSON.stringify({eventId:"synthetic-event",eventType:"order.cancelled.v1",occurredAt:"2026-11-28T00:00:00.000Z",producer:"orders-service",data:{}}));
+  const message={content:event,properties:{},fields:{consumerTag:"synthetic"}};
+  const connection=new EventEmitter();
+  const channel=new EventEmitter();
+  const totals={restored:0,acknowledged:0,rejected:0};
+  let handler, early;
+  Object.assign(channel,{
+    assertExchange:async()=>{}, assertQueue:async()=>{}, bindQueue:async()=>{}, prefetch:async()=>{},
+    ack:()=>totals.acknowledged++, nack:()=>totals.rejected++,
+    consume:Channel.prototype.consume,
+    registerConsumer:(_, callback)=>{handler=callback;},
+    _rpc:(_, __, ___, onReply)=>{
+      onReply(null,{fields:{consumerTag:"synthetic"}});
+      handler(message);
+      early={...totals};
+    },
+  });
+  connection.createConfirmChannel=async()=>channel;
+  connection.close=async()=>{};
+  const adapter=moduleId=>{
+    if (moduleId==="amqplib") return {connect:async()=>connection};
+    if (moduleId==="../auth/token.service") return {INVENTORY_RUNTIME_CONFIG:Symbol()};
+    return require(moduleId);
+  };
+  const compiled={exports:{}};
+  Function("require","module","exports",code)(adapter,compiled,compiled.exports);
+  const worker=new compiled.exports.OrderCancelledConsumer(
+    {restoreCancelledOrder:async()=>{totals.restored++;}},
+    {environment:"production",rabbitmqUrl:"unused",consumerRetryLimit:3},
+  );
+  await worker.start();
+  assert.deepEqual(early,{restored:0,acknowledged:0,rejected:0});
+  handler(message);
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.deepEqual(totals,{restored:1,acknowledged:1,rejected:0});
+  await worker.onModuleDestroy();
+  outcome.push({revision,blob:git(["rev-parse",revision+":"+file]),amqplib:manifest.packages["node_modules/amqplib"].version,beforeAwaitResumes:early,afterAwaitResumes:totals});
+}
+assert.equal(new Set(outcome.map(entry=>entry.blob)).size,1);
+console.log(JSON.stringify({scope:"Exact Git consumer and installed amqplib consume method with synthetic channel scheduling. No Docker, broker or database in this reproducer.",outcome}));

@@ -1,0 +1,7 @@
+PASS ADMIN creates a product and variant, edits attributes and navigates by keyboard
+PASS EMPLOYEE records receipts and inclusive reorder points from desktop and mobile
+PASS EMPLOYEE completes a physical ticket with current price and optional customer, without shipment
+PASS CUSTOMER keeps catalog filters after return and buys an exact variant then cancels through UI
+PASS Dashboard receives 12 physical sales, reconnects and shows AGOTADO without revision regression
+PASS CUSTOMER bags stay separate when the same browser changes accounts
+Browser result: passed. Detailed errors are omitted to keep credentials and invitation links private.

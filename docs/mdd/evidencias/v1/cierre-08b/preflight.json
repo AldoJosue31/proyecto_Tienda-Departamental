@@ -1,0 +1,178 @@
+{
+  "project": "departamental-five-phases",
+  "ports": [
+    {
+      "mode": "ingress",
+      "host_ip": "127.0.0.1",
+      "target": 5432,
+      "published": "55437",
+      "protocol": "tcp"
+    },
+    {
+      "mode": "ingress",
+      "host_ip": "127.0.0.1",
+      "target": 3000,
+      "published": "3105",
+      "protocol": "tcp"
+    },
+    {
+      "mode": "ingress",
+      "host_ip": "127.0.0.1",
+      "target": 5432,
+      "published": "55431",
+      "protocol": "tcp"
+    },
+    {
+      "mode": "ingress",
+      "host_ip": "127.0.0.1",
+      "target": 5432,
+      "published": "55439",
+      "protocol": "tcp"
+    },
+    {
+      "mode": "ingress",
+      "host_ip": "127.0.0.1",
+      "target": 5432,
+      "published": "55433",
+      "protocol": "tcp"
+    },
+    {
+      "mode": "ingress",
+      "host_ip": "127.0.0.1",
+      "target": 5432,
+      "published": "55438",
+      "protocol": "tcp"
+    },
+    {
+      "mode": "ingress",
+      "host_ip": "127.0.0.1",
+      "target": 5432,
+      "published": "55440",
+      "protocol": "tcp"
+    },
+    {
+      "mode": "ingress",
+      "host_ip": "127.0.0.1",
+      "target": 5432,
+      "published": "55435",
+      "protocol": "tcp"
+    },
+    {
+      "mode": "ingress",
+      "host_ip": "127.0.0.1",
+      "target": 8000,
+      "published": "8005",
+      "protocol": "tcp"
+    },
+    {
+      "mode": "ingress",
+      "host_ip": "127.0.0.1",
+      "target": 5432,
+      "published": "55434",
+      "protocol": "tcp"
+    },
+    {
+      "mode": "ingress",
+      "host_ip": "127.0.0.1",
+      "target": 5672,
+      "published": "55672",
+      "protocol": "tcp"
+    },
+    {
+      "mode": "ingress",
+      "host_ip": "127.0.0.1",
+      "target": 3001,
+      "published": "3301",
+      "protocol": "tcp"
+    },
+    {
+      "mode": "ingress",
+      "host_ip": "127.0.0.1",
+      "target": 3003,
+      "published": "3303",
+      "protocol": "tcp"
+    },
+    {
+      "mode": "ingress",
+      "host_ip": "127.0.0.1",
+      "target": 3005,
+      "published": "3305",
+      "protocol": "tcp"
+    },
+    {
+      "mode": "ingress",
+      "host_ip": "127.0.0.1",
+      "target": 3004,
+      "published": "3304",
+      "protocol": "tcp"
+    },
+    {
+      "mode": "ingress",
+      "host_ip": "127.0.0.1",
+      "target": 8025,
+      "published": "18025",
+      "protocol": "tcp"
+    }
+  ],
+  "networks": [
+    "departamental-five-phases_analytics-data",
+    "departamental-five-phases_analytics-internal",
+    "departamental-five-phases_analytics-probe",
+    "departamental-five-phases_auth-data",
+    "departamental-five-phases_auth-internal",
+    "departamental-five-phases_auth-probe",
+    "departamental-five-phases_broker-probe",
+    "departamental-five-phases_catalog-data",
+    "departamental-five-phases_catalog-internal",
+    "departamental-five-phases_catalog-probe",
+    "departamental-five-phases_crm-data",
+    "departamental-five-phases_crm-internal",
+    "departamental-five-phases_crm-probe",
+    "departamental-five-phases_edge",
+    "departamental-five-phases_events-internal",
+    "departamental-five-phases_inventory-data",
+    "departamental-five-phases_inventory-internal",
+    "departamental-five-phases_inventory-probe",
+    "departamental-five-phases_logistics-data",
+    "departamental-five-phases_logistics-internal",
+    "departamental-five-phases_logistics-probe",
+    "departamental-five-phases_notification-data",
+    "departamental-five-phases_notification-egress",
+    "departamental-five-phases_notification-internal",
+    "departamental-five-phases_notification-probe",
+    "departamental-five-phases_orders-data",
+    "departamental-five-phases_orders-internal",
+    "departamental-five-phases_orders-probe",
+    "departamental-five-phases_pricing-data",
+    "departamental-five-phases_pricing-internal",
+    "departamental-five-phases_pricing-probe",
+    "departamental-five-phases_realtime-internal"
+  ],
+  "volumes": [
+    "departamental-five-phases_analytics_postgres_data",
+    "departamental-five-phases_auth_postgres_data",
+    "departamental-five-phases_catalog_postgres_data",
+    "departamental-five-phases_catalog_redis_data",
+    "departamental-five-phases_crm_postgres_data",
+    "departamental-five-phases_inventory_postgres_data",
+    "departamental-five-phases_logistics_postgres_data",
+    "departamental-five-phases_notification_postgres_data",
+    "departamental-five-phases_orders_postgres_data",
+    "departamental-five-phases_pricing_postgres_data",
+    "departamental-five-phases_rabbitmq_data"
+  ],
+  "images": [
+    "mdd-f08b-662ef561-aplicacion-web:local",
+    "mdd-f08b-662ef561-pasarela-api:local",
+    "mdd-f08b-662ef561-servicio-analitica:local",
+    "mdd-f08b-662ef561-servicio-autenticacion:local",
+    "mdd-f08b-662ef561-servicio-catalogo:local",
+    "mdd-f08b-662ef561-servicio-clientes:local",
+    "mdd-f08b-662ef561-servicio-inventario:local",
+    "mdd-f08b-662ef561-servicio-logistica:local",
+    "mdd-f08b-662ef561-servicio-notificaciones:local",
+    "mdd-f08b-662ef561-servicio-pedidos:local",
+    "mdd-f08b-662ef561-servicio-precios:local",
+    "mdd-f08b-662ef561-servicio-tiempo-real:local"
+  ]
+}
