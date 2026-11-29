@@ -198,3 +198,15 @@ El catálogo vincula pruebas dirigidas locales y antecedentes por revisión. Los
 | RF-16, RNF-09/10 | Se conservan los pendientes contractuales de CRM, metas operativas y equivalencia con V2. |
 
 [Matriz de perfiles, casos y pruebas](pruebas/SIMULACION_USUARIOS.md#matriz-de-resultados-por-perfil)
+
+## Equivalencia dirigida · Fase 11
+
+| Traza | Evidencia común de V1 y V2 |
+| --- | --- |
+| RF-14, RNF-01/03/05, M-01 · PP-01/02/03/05 | 17 casos dirigidos de Pick & Pack. El entorno real acreditó guardias, empaque, despacho, entrega versión 5 e historial y outbox de Logistics. |
+| RF-14/15, RNF-01/07 · PP-07, UBI-01 | Los nuevos oráculos cubren formas de respuesta y privacidad. En Chromium se publicó DEMO y persistió el acuse al quedar la lista vacía. Capturas de Reparto iguales en bytes. |
+| RF-10, M-03 · INV-01 | Saldo y reservas cotejados durante la venta y lectura de bajo stock comprobada por SQL y HTTP. |
+| RF-13, M-05 · EVT-01, EVT-09 parcial | Binding declarado en RabbitMQ y actualización real de la variante en ADMIN desde la venta de EMPLOYEE, sin recarga. |
+| RNF-10 · CAL-05 | 219 valores comparables iguales. La regresión integral de las tres revisiones y la comparación visual completa quedan para F12. |
+
+[Informe](refactorizacion/INFORME_REFACTORIZACION.md) · [Comparación JSON](evidencias/f11/equivalencia.json)

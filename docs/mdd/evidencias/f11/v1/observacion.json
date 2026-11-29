@@ -1,0 +1,281 @@
+{
+  "operational": {
+    "body": {
+      "shipment": {
+        "branchId": "id-1",
+        "cancelledAt": null,
+        "channel": "ONLINE",
+        "courierId": "id-2",
+        "createdAt": "time-1",
+        "currency": "MXN",
+        "customerId": "id-3",
+        "deliveredAt": "time-2",
+        "id": "id-4",
+        "items": [
+          {
+            "lineTotal": 274,
+            "productId": "id-5",
+            "productName": "Prenda QA FIXTURE",
+            "quantity": 2,
+            "sku": "F10-4B7A2F40-SAL",
+            "variantId": "id-6",
+            "variantLabel": "S · Azul · Lino"
+          }
+        ],
+        "orderId": "id-7",
+        "packedAt": "time-3",
+        "shippedAt": "time-4",
+        "status": "DELIVERED",
+        "total": 274,
+        "updatedAt": "time-2",
+        "version": 5
+      },
+      "tracking": {
+        "courier": {
+          "id": "id-2",
+          "name": "Repartidor QA asignado"
+        },
+        "deliveryAddress": "Destino ficticio QA, Centro CDMX",
+        "location": {
+          "latitude": 19.4283,
+          "longitude": -99.1388,
+          "recordedAt": "time-5",
+          "source": "DEMO"
+        },
+        "locationFreshness": "RECENT"
+      },
+      "transitions": [
+        {
+          "actorId": "id-2",
+          "actorRole": "EMPLOYEE",
+          "createdAt": "time-2",
+          "fromStatus": "SHIPPED",
+          "id": "id-8",
+          "source": "OPERATIONS",
+          "toStatus": "DELIVERED"
+        },
+        {
+          "actorId": "id-2",
+          "actorRole": "EMPLOYEE",
+          "createdAt": "time-4",
+          "fromStatus": "PACKING",
+          "id": "id-9",
+          "source": "OPERATIONS",
+          "toStatus": "SHIPPED"
+        },
+        {
+          "actorId": "id-2",
+          "actorRole": "EMPLOYEE",
+          "createdAt": "time-3",
+          "fromStatus": "PENDING",
+          "id": "id-10",
+          "source": "OPERATIONS",
+          "toStatus": "PACKING"
+        },
+        {
+          "actorId": "id-11",
+          "actorRole": "ADMIN",
+          "createdAt": "time-6",
+          "fromStatus": "PENDING",
+          "id": "id-12",
+          "source": "OPERATIONS",
+          "toStatus": "PENDING"
+        },
+        {
+          "actorId": null,
+          "actorRole": null,
+          "createdAt": "time-1",
+          "fromStatus": null,
+          "id": "id-13",
+          "source": "ORDER_EVENT",
+          "toStatus": "PENDING"
+        }
+      ]
+    },
+    "status": 200
+  },
+  "personal": {
+    "body": {
+      "shipment": {
+        "branchId": "id-1",
+        "cancelledAt": null,
+        "channel": "ONLINE",
+        "courierId": "id-2",
+        "createdAt": "time-1",
+        "currency": "MXN",
+        "customerId": "id-3",
+        "deliveredAt": "time-2",
+        "id": "id-4",
+        "items": [
+          {
+            "lineTotal": 274,
+            "productId": "id-5",
+            "productName": "Prenda QA FIXTURE",
+            "quantity": 2,
+            "sku": "F10-4B7A2F40-SAL",
+            "variantId": "id-6",
+            "variantLabel": "S · Azul · Lino"
+          }
+        ],
+        "orderId": "id-7",
+        "packedAt": "time-3",
+        "shippedAt": "time-4",
+        "status": "DELIVERED",
+        "total": 274,
+        "updatedAt": "time-2",
+        "version": 5
+      },
+      "transitions": [
+        {
+          "actorId": null,
+          "actorRole": null,
+          "createdAt": "time-2",
+          "fromStatus": "SHIPPED",
+          "id": "id-8",
+          "source": "OPERATIONS",
+          "toStatus": "DELIVERED"
+        },
+        {
+          "actorId": null,
+          "actorRole": null,
+          "createdAt": "time-4",
+          "fromStatus": "PACKING",
+          "id": "id-9",
+          "source": "OPERATIONS",
+          "toStatus": "SHIPPED"
+        },
+        {
+          "actorId": null,
+          "actorRole": null,
+          "createdAt": "time-3",
+          "fromStatus": "PENDING",
+          "id": "id-10",
+          "source": "OPERATIONS",
+          "toStatus": "PACKING"
+        },
+        {
+          "actorId": null,
+          "actorRole": null,
+          "createdAt": "time-6",
+          "fromStatus": "PENDING",
+          "id": "id-12",
+          "source": "OPERATIONS",
+          "toStatus": "PENDING"
+        },
+        {
+          "actorId": null,
+          "actorRole": null,
+          "createdAt": "time-1",
+          "fromStatus": null,
+          "id": "id-13",
+          "source": "ORDER_EVENT",
+          "toStatus": "PENDING"
+        }
+      ]
+    },
+    "status": 200
+  },
+  "statusOutbox": [
+    {
+      "payload": {
+        "branchId": "id-1",
+        "cancelledAt": null,
+        "channel": "ONLINE",
+        "customerId": "id-3",
+        "orderId": "id-7",
+        "packedAt": null,
+        "previousStatus": null,
+        "shipmentId": "id-4",
+        "shippedAt": null,
+        "status": "PENDING",
+        "updatedAt": "time-1",
+        "version": 1
+      },
+      "published": true,
+      "type": "shipment.status.changed.v1"
+    },
+    {
+      "payload": {
+        "branchId": "id-1",
+        "cancelledAt": null,
+        "channel": "ONLINE",
+        "customerId": "id-3",
+        "orderId": "id-7",
+        "packedAt": "time-3",
+        "previousStatus": "PENDING",
+        "shipmentId": "id-4",
+        "shippedAt": null,
+        "status": "PACKING",
+        "updatedAt": "time-3",
+        "version": 3
+      },
+      "published": true,
+      "type": "shipment.status.changed.v1"
+    },
+    {
+      "payload": {
+        "branchId": "id-1",
+        "cancelledAt": null,
+        "channel": "ONLINE",
+        "customerId": "id-3",
+        "orderId": "id-7",
+        "packedAt": "time-3",
+        "previousStatus": "PACKING",
+        "shipmentId": "id-4",
+        "shippedAt": "time-4",
+        "status": "SHIPPED",
+        "updatedAt": "time-4",
+        "version": 4
+      },
+      "published": true,
+      "type": "shipment.status.changed.v1"
+    },
+    {
+      "payload": {
+        "branchId": "id-1",
+        "cancelledAt": null,
+        "channel": "ONLINE",
+        "customerId": "id-3",
+        "orderId": "id-7",
+        "packedAt": "time-3",
+        "previousStatus": "SHIPPED",
+        "shipmentId": "id-4",
+        "shippedAt": "time-4",
+        "status": "DELIVERED",
+        "updatedAt": "time-2",
+        "version": 5
+      },
+      "published": true,
+      "type": "shipment.status.changed.v1"
+    }
+  ],
+  "stock": {
+    "balance": {
+      "on_hand": 1,
+      "reorder_point": 2,
+      "reserved": 0
+    },
+    "listed": true,
+    "status": 200
+  },
+  "stockBinding": {
+    "destination_name": "realtime.inventory-stock.v1",
+    "routing_key": "inventory.stock.changed.v1",
+    "source_name": "departamental.events"
+  },
+  "trackingOutbox": {
+    "payload": {
+      "courierId": "id-2",
+      "location": {
+        "latitude": 19.4283,
+        "longitude": -99.1388,
+        "recordedAt": "time-5",
+        "source": "DEMO"
+      },
+      "shipmentId": "id-4",
+      "updatedAt": "time-5"
+    },
+    "published": true,
+    "type": "shipment.tracking.updated.v1"
+  }
+}

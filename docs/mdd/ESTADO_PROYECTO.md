@@ -2,7 +2,7 @@
 
 **Actualización** 29 de noviembre de 2026, Ciudad de México.
 
-**Fases 00–08 cerradas en su alcance técnico. V1 VALIDADA en la revisión de mantenimiento de F08-C. Fase 09 cerrada en su alcance de testing. Fase 10 cerrada en su alcance de simulación. Fases 11–15 pendientes.** [Dictamen vigente de V1](VALIDACION_V1.md#22-reanudación-y-cierre-de-fase-08-c).
+**Fases 00–08 cerradas en su alcance técnico. V1 VALIDADA en la revisión de mantenimiento de F08-C. Fases 09 y 10 cerradas en sus alcances de testing y simulación. Fase 11 cerrada con candidata V2 y equivalencia dirigida. Fases 12–15 pendientes.** [Dictamen vigente de V1](VALIDACION_V1.md#22-reanudación-y-cierre-de-fase-08-c) · [Informe F11](refactorizacion/INFORME_REFACTORIZACION.md).
 
 **Rama de Fase 08** `feature/mdd-fase-08-validacion-v1`, desde `5c65a41f3ac7e6525b5f5a77033e2007c44a9d28`. El árbol de pruebas inicial fue `3a2de582e9b75ec855f4427e72d8bf1128b9bc04`. El árbol corregido para empaquetado es `f2c576d69df7752fe175dbeb5cd6c1995d6563fe`.
 
@@ -78,4 +78,10 @@ La validación técnica de V1 conserva su revisión y evidencia. La ventana de c
 
 ## Fase 10 · Simulación de usuarios
 
-Rama local `feature/mdd-fase-10-simulacion-usuarios`, desde `5b38469`. La campaña validó los 11 perfiles con 8 casos Playwright únicos y 5 controles Chromium del oráculo de cookies. La corrección de F09-QA-A01 se registró por separado en `8f1d44b`. Los tres pilotos se observaron en recorridos reales sobre el código de `6ef0b35`. F09-CRM-01, la ventana de Pick & Pack, RNF-09 y RNF-10 conservan sus pendientes. F11 queda preparada con la evidencia y pendiente de autorización. [Informe](pruebas/SIMULACION_USUARIOS.md)
+Rama local `feature/mdd-fase-10-simulacion-usuarios`, desde `5b38469`. La campaña validó los 11 perfiles con 8 casos Playwright únicos y 5 controles Chromium del oráculo de cookies. La corrección de F09-QA-A01 se registró por separado en `8f1d44b`. Los tres pilotos se observaron en recorridos reales sobre el código de `6ef0b35`. F09-CRM-01, la ventana de Pick & Pack, RNF-09 y RNF-10 conservan sus pendientes. El cierre de F10 dejó preparada la evidencia para F11. [Informe](pruebas/SIMULACION_USUARIOS.md)
+
+## Fase 11 · Refactorización controlada
+
+Rama local `feature/mdd-fase-11-refactorizacion` desde `c47d84fd828f8c4831e02a33a0fcad16fcce74c8`, árbol `8337ea676ffbd4eba5704269fb092d3d160d04e9`. V2 candidata `8495031c2620f4800839f443d1347218b335cce1`, árbol `6d4c2eae538c98ee1b4f11719f6ba322d2621b71`. El delta funcional extrae los mapeos de respuestas de Logistics. Cada versión aprobó 41 pruebas de Logistics, 18 de contratos, 91 MDD y dos casos Chromium. PostgreSQL, RabbitMQ y los tres pilotos se comprobaron en un Compose desechable. Coincidieron 219 valores en el contraste dirigido.
+
+F12 conserva la comparación integral V0/V1/V2, incluido RNF-10. F09-CRM-01, la ventana de concurrencia del tablero y las mediciones de RNF-09 siguen abiertos. [Informe](refactorizacion/INFORME_REFACTORIZACION.md) · [Evidencias](evidencias/f11/README.md)

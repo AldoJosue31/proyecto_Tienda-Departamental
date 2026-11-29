@@ -203,3 +203,7 @@ El catálogo registra 53 casos, 37 ejecutados con 35 aprobados y 2 fallidos, 9 b
 ## Ejecución MDD-10-01
 
 29 de noviembre de 2026, Ciudad de México. Se aisló un Compose con 24 contenedores desde `6ef0b35`, se aplicó el ensayo corregido de cookies y se ejecutaron los perfiles con Chromium. La reconfirmación del stack resolvió el arranque de RabbitMQ y las verificaciones de reparto y sesión aprobaron tras esperar señales reales. Se conservaron 13 imágenes, comandos, resultados y comparativa Docker. El entorno principal coincidió en el cotejo final. [Expediente](evidencias/simulacion-usuarios/README.md)
+
+## Ejecución MDD-11-01
+
+29 de noviembre de 2026, Ciudad de México. La base F10 `c47d84f` coincidió con el código productivo de V1 `6ef0b35`. Antes de editar se aprobó la suite local dirigida y se levantó un Compose aislado de 22 contenedores para dos recorridos Chromium. Se caracterizaron las formas de respuesta y privacidad de Logistics en seis casos adicionales. La extracción redujo de tres a un control de presencia de ubicación y de 100 a 96 decisiones en todo el alcance medido. Después de reconstruir solo Logistics para V2 se repitieron las mismas pruebas y coincidieron 219 valores. Se retiraron los recursos temporales y el cotejo de contenedores, volúmenes y redes principales coincidió. V2 candidata quedó en `8495031c2620f4800839f443d1347218b335cce1`. [Informe](refactorizacion/INFORME_REFACTORIZACION.md) · [Expediente](evidencias/f11/README.md)

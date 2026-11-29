@@ -1,0 +1,6 @@
+{
+  "event": "stock.updated",
+  "before": 7,
+  "after": 6,
+  "reload": false
+}

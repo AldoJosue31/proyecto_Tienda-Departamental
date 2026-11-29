@@ -1,6 +1,6 @@
 # Matriz de cumplimiento académico
 
-Seguimiento actualizado en Fase 08 a partir del [encargo de auditoría](PROMPTS.md#p-aud-01--auditoría-técnica-original), de la [evaluación previa](../../AUDITORIA_TECNICA.md#17-matriz-de-cumplimiento-académico) y de las ejecuciones de [V0](evidencias/v0/README.md) y [V1](VALIDACION_V1.md). **Parcial** indica evidencia con un requisito académico abierto. **Pendiente** indica que falta la demostración solicitada. El cierre exige evidencia identificada por revisión y ligada a la fase.
+El seguimiento parte del [encargo de auditoría](PROMPTS.md#p-aud-01--auditoría-técnica-original), la [evaluación previa](../../AUDITORIA_TECNICA.md#17-matriz-de-cumplimiento-académico) y las ejecuciones de [V0](evidencias/v0/README.md) y [V1](VALIDACION_V1.md). Las secciones de cada fase actualizan ese estado de partida. **Parcial** indica evidencia con un requisito académico abierto. **Pendiente** indica que falta la demostración solicitada. El cierre exige evidencia identificada por revisión y ligada a la fase.
 
 | ID | Requisito académico | Estado y evidencia de partida | Entrega pendiente y criterio de cierre | Fases | Herramienta prevista | Complejidad / prioridad |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -11,7 +11,7 @@ Seguimiento actualizado en Fase 08 a partir del [encargo de auditoría](PROMPTS.
 | AC-05 | Usar agentes especializados en testing | Pendiente. Rol tester definido. | Registrar una ejecución especializada real de pruebas, su encargo, comandos, resultado y revisión, identificando el ejecutor real. | 09 | Agente tester, Vitest y Playwright | Media / Alta |
 | AC-06 | Simular usuarios de perfiles distintos | Parcial. [Playwright de V0](evidencias/v0/README.md#certificación-de-integración) ejecutó flujos existentes con perfiles sintéticos. | Ejecutar los guiones académicos de simulación y trazar permisos, asignación y resultados. | 10 | Playwright, Compose, Mailpit | Media / Alta |
 | AC-07 | Diseñar y ejecutar casos de prueba | Parcial. [Ejecuciones V0](evidencias/v0/ejecuciones.json) con 364 casos locales y las suites de navegador registradas por separado. [F04 aprobó 89 pruebas de infraestructura y sus mutaciones](evidencias/f04/37b47e363a2142b6eec9e88261beeec88fb6cf2a/resultado.json). [F05 verificó 35 casos locales y dos casos dirigidos antes y después](evidencias/f05/resultado.json). [F06 aprobó 13 pruebas locales y siete escenarios reales antes y después](evidencias/f06/resultado.json). [F07](evidencias/f07/comparacion.json) incluye rechazo, reintento y entrega real. | Ejecutar las suites transversales. Véase [trazabilidad](MATRIZ_TRAZABILIDAD.md). | 04–09 | Vitest, node:test, Playwright | Alta / Alta |
-| AC-08 | Refactorizar bajo control | Pendiente. [Candidatos de la auditoría](../../AUDITORIA_TECNICA.md#15-candidatos-para-refactorización). | Refactor acotado con caracterización, diff y preservación de invariantes. | 11 | Git y pruebas de caracterización | Media / Alta |
+| AC-08 | Refactorizar bajo control | Cumplido en F11. [Candidatos de la auditoría](../../AUDITORIA_TECNICA.md#15-candidatos-para-refactorización). | Refactor acotado con caracterización previa, diff y preservación dirigida de invariantes. [Informe](refactorizacion/INFORME_REFACTORIZACION.md) | 11 | Git y pruebas de caracterización | Media / Alta |
 | AC-09 | Probar regresión antes y después del refactor | Parcial. [Referencia V0](evidencias/v0/README.md) con comandos, resultados, condiciones y capturas por piloto. | Cotejar la misma matriz pre/post, registrar discrepancias y contrastar V0/V1/V2 según RNF-10, con evidencia funcional y visual. | 01, 11–12 | Git, Vitest, Playwright | Alta / Alta |
 | AC-10 | Controlar y autorizar nuevas versiones | Parcial. [CI vigente](../../.github/workflows/ci.yml) y criterio de [autorización](DECISIONES.md). | Acta con criterios, evidencia, revisión candidata y decisión humana. | 13, 15 | CI, artefactos y acta | Media / Alta |
 | AC-11 | Documentar prompts, scripts, procesos, decisiones y resultados | Parcial. [Prompts](PROMPTS.md), [bitácora](BITACORA.md) y [decisiones](DECISIONES.md) actualizados con los encargos y decisiones de F04–07. [Infraestructura](INFRAESTRUCTURA_MDD.md), [Pick & Pack](PILOTO_M01_PICK_PACK.md) e [Inventory](PILOTO_M03_INVENTORY.md) enlazan las verificaciones, junto con el [expediente arquitectónico](PILOTO_M05_RABBITMQ_REALTIME.md). | Mantener el expediente por fase con entradas, invocaciones, salidas y guía de reproducción. | 00–15 | Markdown y reportes sanitizados | Media / Alta |
@@ -72,3 +72,15 @@ Seguimiento actualizado en Fase 08 a partir del [encargo de auditoría](PROMPTS.
 | AC-08/09/10 | Evidencia de partida para F11/F12. Pendientes de refactor, V2 y aprobación futura. |
 
 [Informe de simulación](pruebas/SIMULACION_USUARIOS.md)
+
+## Evidencia añadida en Fase 11
+
+| Requisitos académicos | Resultado |
+| --- | --- |
+| AC-01 y AC-02 | MDD 91/91 y comprobación de deriva con huellas iguales. Los tres pilotos se ejercitaron en Compose aislado. |
+| AC-04 y AC-07 | Verificaciones locales dirigidas y dos recorridos de Chromium aprobaron sobre V1 y V2. Se conservaron las salidas y su frontera de prueba. |
+| AC-08 | Cumplido en F11. Dos archivos de producción, caracterización previa, diseño reversible y cuatro decisiones sintácticas menos en el alcance completo. |
+| AC-09 | Comparación dirigida de V1/V2 aprobada, con 219 valores iguales. La matriz integral de las tres versiones queda en F12. |
+| AC-10 y AC-11 | Candidata V2 fijada por SHA y árbol, con commits de pruebas y documentación independientes. La aprobación de liberación conserva su fase. |
+
+[Informe y alcance](refactorizacion/INFORME_REFACTORIZACION.md) · [Evidencias](evidencias/f11/README.md)

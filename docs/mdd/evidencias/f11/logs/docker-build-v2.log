@@ -1,0 +1,114 @@
+ Image departamental-five-phases-servicio-logistica Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 717B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 925B 0.1s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/node:22-alpine
+#3 DONE 0.5s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [build 1/7] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#6 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a 0.0s done
+#6 DONE 0.1s
+
+#5 [internal] load build context
+#5 transferring context: 29.10kB 0.0s done
+#5 DONE 0.0s
+
+#7 [build 2/7] WORKDIR /app
+#7 CACHED
+
+#8 [build 3/7] COPY package.json package-lock.json ./
+#8 CACHED
+
+#9 [build 4/7] RUN npm ci
+#9 35.05 npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+#9 58.64
+#9 58.64 added 295 packages, and audited 296 packages in 58s
+#9 58.64
+#9 58.64 95 packages are looking for funding
+#9 58.64   run `npm fund` for details
+#9 58.83
+#9 58.83 13 vulnerabilities (8 moderate, 3 high, 2 critical)
+#9 58.83
+#9 58.83 To address issues that do not require attention, run:
+#9 58.83   npm audit fix
+#9 58.83
+#9 58.83 To address all issues (including breaking changes), run:
+#9 58.83   npm audit fix --force
+#9 58.83
+#9 58.83 Run `npm audit` for details.
+#9 58.83 npm notice
+#9 58.83 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#9 58.83 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#9 58.83 npm notice To update run: npm install -g npm@12.2.3
+#9 58.83 npm notice
+#9 DONE 59.0s
+
+#10 [build 5/7] COPY tsconfig.json tsconfig.build.json ./
+#10 DONE 0.2s
+
+#11 [build 6/7] COPY src ./src
+#11 DONE 0.1s
+
+#12 [build 7/7] RUN npm run build
+#12 0.499
+#12 0.499 > @departamental/logistics-service@0.1.0 build
+#12 0.499 > tsc -p tsconfig.build.json
+#12 0.499
+#12 DONE 3.4s
+
+#13 [runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#13 6.317
+#13 6.317 added 128 packages, and audited 129 packages in 6s
+#13 6.317
+#13 6.317 44 packages are looking for funding
+#13 6.317   run `npm fund` for details
+#13 6.319
+#13 6.319 found 0 vulnerabilities
+#13 6.321 npm notice
+#13 6.321 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#13 6.321 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#13 6.321 npm notice To update run: npm install -g npm@12.2.3
+#13 6.321 npm notice
+#13 6.506 npm warn using --force Recommended protections disabled.
+#13 DONE 6.9s
+
+#14 [runtime 5/8] COPY --from=build /app/dist ./dist
+#14 DONE 0.2s
+
+#15 [runtime 6/8] COPY migrations ./migrations
+#15 DONE 0.1s
+
+#16 [runtime 7/8] COPY docker-entrypoint.sh ./docker-entrypoint.sh
+#16 DONE 0.1s
+
+#17 [runtime 8/8] RUN tr -d '\r' < ./docker-entrypoint.sh > ./docker-entrypoint.sh.normalized && mv ./docker-entrypoint.sh.normalized ./docker-entrypoint.sh && chmod 0555 ./docker-entrypoint.sh
+#17 DONE 0.3s
+
+#18 exporting to image
+#18 exporting layers
+#18 exporting layers 1.1s done
+#18 exporting manifest sha256:1c00c7d0fba51b12cb55fde007c92b4226c7c205846a5d4b031d5c4e6d4e64a8 0.0s done
+#18 exporting config sha256:21a6e1a1fc2ed941c8a4cac818f9fd6414cf616b0eda453465405d437b42adb1 0.0s done
+#18 exporting attestation manifest sha256:ea72749d6277020e715f824353854db4830dc3fa3040f849998b6910d32d0a2c
+#18 exporting attestation manifest sha256:ea72749d6277020e715f824353854db4830dc3fa3040f849998b6910d32d0a2c 0.0s done
+#18 exporting manifest list sha256:12910741c9e0506240b828eee593e14d50feb226f0fb63267bc163900a669f22 0.0s done
+#18 naming to docker.io/library/departamental-five-phases-servicio-logistica:latest done
+#18 unpacking to docker.io/library/departamental-five-phases-servicio-logistica:latest
+#18 unpacking to docker.io/library/departamental-five-phases-servicio-logistica:latest 1.2s done
+#18 DONE 2.6s
+
+#19 resolving provenance for metadata file
+#19 DONE 0.1s
+ Image departamental-five-phases-servicio-logistica Built

@@ -3192,3 +3192,7 @@ El [encargo de reanudación](evidencias/v1/cierre-08c/prompt-reanudacion.md) inf
 - [Encargo principal literal](evidencias/simulacion-usuarios/prompt-recibido.md).
 - [Once prompts operativos utilizados por el agente principal](evidencias/simulacion-usuarios/prompts-perfiles.md).
 - [Resultados y atribución real](pruebas/SIMULACION_USUARIOS.md).
+
+## P-MDD-11 · Refactorización y V2 candidata
+
+El agente principal ejecutó el encargo recibido con base F10 y el código productivo de V1 validada. Se conservaron el mensaje íntegro con formato Markdown, el diseño previo, los comandos, los códigos de salida y los resultados por revisión. [Encargo](evidencias/f11/prompt-recibido.md) · [Diseño previo](evidencias/f11/diseno-previo.md) · [Expediente](evidencias/f11/README.md)

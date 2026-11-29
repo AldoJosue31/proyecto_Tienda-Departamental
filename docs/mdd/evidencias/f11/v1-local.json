@@ -1,0 +1,50 @@
+{
+  "logistics": {
+    "path": "services/logistics-service",
+    "command": "npm.cmd test",
+    "exit": 0,
+    "seconds": 6.84
+  },
+  "pick-pack": {
+    "path": "services/logistics-service",
+    "command": "npm.cmd test -- test/pick-pack-characterization.test.ts",
+    "exit": 0,
+    "seconds": 5.94
+  },
+  "contracts": {
+    "path": ".",
+    "command": "node node_modules/vitest/vitest.mjs run tests/phase-nine-logistics.test.ts tests/phase-ten-tracking.test.ts tests/customer-order-fulfillment.test.ts tests/phase-six-eventing.test.ts tests/phase-seven-realtime.test.ts tests/inventory-replenishment.test.ts",
+    "exit": 0,
+    "seconds": 4.6
+  },
+  "mdd-check": {
+    "path": ".",
+    "command": "npm.cmd run mdd:check",
+    "exit": 0,
+    "seconds": 2.51
+  },
+  "mdd-test": {
+    "path": ".",
+    "command": "npm.cmd run mdd:test",
+    "exit": 0,
+    "seconds": 11.24
+  },
+  "lint": {
+    "path": "services/logistics-service",
+    "command": "npm.cmd run lint",
+    "exit": 0,
+    "seconds": 5.71
+  },
+  "typecheck": {
+    "path": "services/logistics-service",
+    "command": "npm.cmd run typecheck",
+    "exit": 0,
+    "seconds": 5.18
+  },
+  "build": {
+    "path": "services/logistics-service",
+    "command": "npm.cmd run build",
+    "exit": 0,
+    "seconds": 4.29
+  }
+}

@@ -118,3 +118,12 @@ Decisiones del agente principal dentro del [encargo P-MDD-06](PROMPTS.md#p-mdd-0
 - La rama parte de F09 y la aplicación se construye desde el árbol funcional exacto `6ef0b35`. Se reutilizan imágenes de infraestructura y capas de aplicaciones, con etiquetas propias. [Expediente](evidencias/simulacion-usuarios/README.md)
 - F09-QA-A01 modifica únicamente el oráculo de Playwright. Los controles sintéticos de Chromium y el flujo real de cuentas corroboran la corrección en un commit independiente. [Informe](pruebas/SIMULACION_USUARIOS.md#aserción-de-cookies-y-defectos)
 - Se combinaron suites existentes con guiones de brechas. Se conservaron los intentos previos y se contabilizaron los casos únicos de la corrida aplicable. [Resultados](pruebas/SIMULACION_USUARIOS.md#matriz-de-resultados-por-perfil)
+
+## Fase 11 · 29 de noviembre de 2026
+
+| ID | Decisión | Motivo y comprobación |
+| --- | --- | --- |
+| D-11-01 | Extraer mapeo de filas en Logistics en una rama desde F10. | La política de transición ya está en el módulo generado de F05. Las respuestas conservaban conversiones y un criterio de presencia repetido en tres caminos. Pricing e Inventory tenían una frontera de cambio más amplia. [Diseño previo](evidencias/f11/diseno-previo.md) |
+| D-11-02 | Fijar seis oráculos de contrato y reusar dos recorridos de F10 y los 17 casos de Pick & Pack. | Combina comprobación estricta de objetos, guardias y escrituras simuladas con PostgreSQL, RabbitMQ y Chromium reales. [Ejecución](evidencias/f11/README.md) |
+| D-11-03 | Restablecer las bases y el broker aislados para V2 y sustituir solo la imagen de Logistics. | Los demás IDs de imagen ejecutados coinciden. El cotejo incluye las marcas de los contenedores principales y las identidades de sus redes. [Docker](evidencias/f11/docker.json) |
+| D-11-04 | Identificar V2 con un commit exclusivamente funcional y reservar el contraste integral para F12. | Las dos revisiones coincidieron en 219 valores. El historial conserva separados el ensayo previo, la implementación y el expediente. [Informe](refactorizacion/INFORME_REFACTORIZACION.md) |

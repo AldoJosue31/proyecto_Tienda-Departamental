@@ -1,0 +1,13 @@
+
+> @departamental/logistics-service@0.1.0 test
+> vitest run test/pick-pack-characterization.test.ts
+
+
+ RUN  v3.2.7 C:/Users/Aldo/Documents/Proyectos/ApliacionWeb/web/services/logistics-service
+
+ ✓ test/pick-pack-characterization.test.ts (17 tests) 34ms
+
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+   Start at  15:51:42
+   Duration  2.21s (transform 172ms, setup 0ms, collect 1.26s, tests 34ms, environment 0ms, prepare 378ms)

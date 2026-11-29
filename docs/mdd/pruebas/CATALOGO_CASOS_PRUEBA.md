@@ -993,3 +993,15 @@ Los estados de las fichas anteriores corresponden a F09. La ejecución F10 añad
 | AUT-05, PP-06, EVT-03, EVT-08, SEG-03, CAL-01, CAL-04, CAL-05 | Conservan estado F09. | La simulación no ejecutó las variantes completas. |
 
 [Resultados por perfil](SIMULACION_USUARIOS.md#matriz-de-resultados-por-perfil)
+
+## Seguimiento de Fase 11
+
+| Casos | Evidencia adicional aplicable a V1 y V2 |
+| --- | --- |
+| PP-01, PP-02, PP-05 y PP-07 | Los recorridos de entrega confirmaron despacho, guardias de transición y propiedad, `DELIVERED` versión 5, lista vacía con acuse visible, historial y outbox. |
+| PP-03 y PP-04 | Se conserva la caracterización local del control de versión, update condicional y estados terminales. La carrera interactiva de PP-06 sigue abierta. |
+| UBI-01 y CT-F11-LOG-01 | Seis casos de caracterización de forma y privacidad, más ubicación DEMO en Chromium, detalle completo de ADMIN/CUSTOMER y payload de outbox vinculado a PostgreSQL. Oráculos iguales en ambas revisiones. |
+| INV-01, EVT-01 y EVT-09 parcial | Lectura de bajo stock con datos reales, venta física y actualizaciones de Socket.IO en contexto autorizado. |
+| CAL-05 | V2 ya tiene SHA y árbol. Se conserva el contraste dirigido V1/V2. El estado integral depende de F12. |
+
+[Caracterización CT-F11-LOG-01](../../../services/logistics-service/test/shipment-response-characterization.test.ts) · [Informe](../refactorizacion/INFORME_REFACTORIZACION.md) · [Comparación](../evidencias/f11/equivalencia.json)
