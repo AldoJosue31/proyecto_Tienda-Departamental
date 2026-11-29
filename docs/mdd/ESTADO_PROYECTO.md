@@ -2,13 +2,15 @@
 
 **Actualización** 28 de noviembre de 2026, Ciudad de México.
 
-**Fases 00–07 cerradas. Fase 08-B ejecutada. V1 PENDIENTE POR VERIFICACIONES BLOQUEADAS. Fases 09–15 pendientes.** [Dictamen vigente de V1](VALIDACION_V1.md#20-cierre-dirigido--fase-08-b).
+**Fases 00–07 cerradas. Fase 08-C con la regresión preparada y ejecución bloqueada. V1 PENDIENTE POR VERIFICACIONES BLOQUEADAS. Fases 09–15 pendientes.** [Dictamen vigente de V1](VALIDACION_V1.md#21-regresión-de-cancelación--fase-08-c).
 
 **Rama de Fase 08** `feature/mdd-fase-08-validacion-v1`, desde `5c65a41f3ac7e6525b5f5a77033e2007c44a9d28`. El árbol de pruebas inicial fue `3a2de582e9b75ec855f4427e72d8bf1128b9bc04`. El árbol corregido para empaquetado es `f2c576d69df7752fe175dbeb5cd6c1995d6563fe`.
 
 **Punto de control MDD** `92363556142b55f23d6c2f8afbfda8cc32b0ca8e` fija el árbol corregido de F08. El archivo documental de esa corrida es `3a84b99be8281b49911a5fbc47842ceb00521ddb`.
 
 **Rama de mantenimiento de F08-B** `maintenance/mdd-fase-08b-cierre`, revisión evaluada `33afcb6c275a9d9f88ca30ebbc2090575058d413`, árbol `9a954a634c5e92c7a3c478154c19a636d89379e0`. Las correcciones de interfaz, pruebas y dependencias tienen commits independientes. [Ejecuciones](evidencias/v1/cierre-08b/ejecuciones.json).
+
+**Rama de mantenimiento de F08-C** `maintenance/mdd-fase-08c-concurrencia`, desde la revisión funcional de F08-B. La prueba real anterior al cambio quedó bloqueada por la indisponibilidad de Docker Desktop. El consumidor sigue en la revisión de partida. [Expediente](evidencias/v1/cierre-08c/README.md).
 
 **Rama de Fase 07** `feature/mdd-fase-07-rabbitmq-realtime`, desde `d8083ea`.
 

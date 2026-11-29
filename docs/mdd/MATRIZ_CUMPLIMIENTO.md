@@ -34,3 +34,11 @@ Seguimiento actualizado en Fase 08 a partir del [encargo de auditoría](PROMPTS.
 | AC-01 y AC-02 | El punto de control conserva el árbol MDD de F08. Los artefactos de los tres pilotos volvieron a verificarse en la revisión de mantenimiento. [Cotejo](evidencias/v1/cierre-08b/equivalencia.json) · [Ejecuciones](evidencias/v1/cierre-08b/ejecuciones.json). |
 | AC-04, AC-07 y AC-10 | La auditoría de producción pasó 11/11. La reparación visual y el refuerzo de la prueba se separaron de los cambios MDD y de seguridad. [Dictamen y validaciones](VALIDACION_V1.md#20-cierre-dirigido--fase-08-b). |
 | AC-09 y AC-11 | Los resultados originales y los de mantenimiento tienen trazas independientes. F12 debe contrastar las diferencias de acuse y dependencias por separado. [Matriz](evidencias/v1/MATRIZ_V0_V1.md#contraste-dirigido-de-fase-08-b). |
+
+## Evidencia añadida en Fase 08-C
+
+| Requisitos | Evidencia |
+| --- | --- |
+| AC-01 y AC-02 | Se conservaron el candidato MDD, los archivos de los tres pilotos y los resultados de F08-B con sus revisiones. [Git y comandos](evidencias/v1/cierre-08c/ejecuciones.json). |
+| AC-04 y AC-07 | Configuración Compose y sintaxis aprobadas. La prueba previa real y el gate oficial quedaron bloqueados por Docker. [Dictamen](VALIDACION_V1.md#21-regresión-de-cancelación--fase-08-c). |
+| AC-09, AC-10 y AC-11 | La futura corrección de cancelación se registra como mantenimiento separado. Se conservaron el encargo y el contraste histórico. [Matriz](evidencias/v1/MATRIZ_V0_V1.md#contraste-de-fase-08-c) · [Encargo](evidencias/v1/cierre-08c/prompt-recibido.md). |

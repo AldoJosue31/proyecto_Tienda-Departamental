@@ -1,6 +1,6 @@
 # Validación integral V1 · Fase 08
 
-Las secciones 1–19 conservan el informe emitido en Fase 08. El [cierre de Fase 08-B](#20-cierre-dirigido--fase-08-b) registra el dictamen vigente y la revisión a la que aplica.
+Las secciones 1–19 conservan el informe emitido en Fase 08. El [cierre de 08-B](#20-cierre-dirigido--fase-08-b) registra su revisión de mantenimiento. La [Fase 08-C](#21-regresión-de-cancelación--fase-08-c) registra el dictamen vigente.
 
 ## 1. Resumen ejecutivo
 
@@ -197,3 +197,13 @@ El consumidor registra el callback antes de asignar `this.channel`. Si el broker
 - **Bloqueo técnico.** El gate oficial sigue en 11/13 pasos aprobados por corrida, con salida 1 y el último paso omitido en ambas. Los 15 casos de navegador se comprobaron entre el gate y la corrida dirigida. Los siete de `principal` aprobaron juntos. Cerrar V1 requiere autorizar una corrección independiente en el consumidor de cancelación, verificar que cada entrega use el canal que la recibió y repetir el gate con los mismos límites. F08-B conserva el consumidor y la configuración canónica de RabbitMQ.
 - **Docker y Git.** Se retiraron los dos proyectos aislados y sus 12 etiquetas. Coincidieron los IDs y arranques de los 24 contenedores principales, los 11 volúmenes y las 22 redes del proyecto. Se retiró el worktree de mantenimiento y su rama conserva la revisión evaluada. La [limpieza del host](evidencias/v1/cierre-08b/limpieza.md) documenta los borrados de las copias desechables y cualquier acción manual. [Inventario antes y después](evidencias/v1/cierre-08b/cotejo-docker.json).
 - **F09 y F12.** Quedan listos el punto de control, los oráculos conservados y la matriz comparativa. F09 sigue con autorización separada. F12 deberá distinguir el acuse deliberadamente visible tras completar el último envío, las versiones de seguridad y la sincronización de la prueba. El HTTP 409 histórico conserva sus evidencias y la ventana de concurrencia de Pick & Pack sigue pendiente. RNF-10 requiere el contraste con V2. La ventana de estabilidad de 30 minutos de F08 conserva su revisión original.
+
+## 21. Regresión de cancelación · Fase 08-C
+
+**V1 PENDIENTE POR VERIFICACIONES BLOQUEADAS.** La rama local `maintenance/mdd-fase-08c-concurrencia` conserva como punto de partida `33afcb6c275a9d9f88ca30ebbc2090575058d413`, árbol `9a954a634c5e92c7a3c478154c19a636d89379e0`. La corrección requiere la reproducción previa con Docker, RabbitMQ y PostgreSQL reales. El motor de Docker quedó detenido y respondió 503 durante la preparación. [Expediente F08-C](evidencias/v1/cierre-08c/README.md) · [Comandos y revisiones](evidencias/v1/cierre-08c/ejecuciones.json).
+
+El manejador puede recibir el evento antes de que se publique el canal en el estado del consumidor. Sale antes de la transacción. En la captura real de F08-B, Orders confirmó la publicación, Logistics conservó `CANCELLED` e Inventory quedó en seis unidades y cero reservas, sin registro del evento procesado. RabbitMQ tenía una entrega sin ACK. Ambos efectos son coherentes con el retorno temprano. El consumidor y la versión de `amqplib` coinciden en V0, el candidato MDD y F08-B. [Reproducción F08-B](evidencias/v1/cierre-08b/reportes/cancelacion-reproduccion.json) · [Captura de PostgreSQL](evidencias/v1/cierre-08b/reportes/cancelacion-sql.json).
+
+La prueba preparada fija el orden con el broker real, mantiene la fila de inventario bloqueada para observar el ACK antes del `COMMIT` y prevé dos entregas concurrentes del mismo evento. Compose resolvió 24 servicios aislados y los auxiliares pasaron análisis sintáctico. La prueba real anterior a la corrección, el cambio de código, las tres ejecuciones posteriores y el gate oficial quedan pendientes. El paso 13 fue omitido por la terminación anticipada de los gates de F08-B. Su suite pasó en ejecución separada y conserva esa clasificación. [Regresión y alcance](evidencias/v1/cierre-08c/README.md#regresión-preparada).
+
+Los pilotos M-01, M-03 y M-05 conservan el código y las evidencias de las revisiones previas. La eventual corrección de cancelación será mantenimiento independiente para la comparación V0/V1/V2. RNF-09 sigue con aprobación y mediciones de retención y recuperación pendientes. RNF-10 requiere V2. La ventana de concurrencia de Pick & Pack sigue abierta y la fase 09 conserva su autorización separada.

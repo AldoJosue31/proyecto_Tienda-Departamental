@@ -163,3 +163,16 @@ La variación de tres a dos intentos con el barrido de 1 s quedó registrada. Co
 | Cierre | **V1 PENDIENTE POR VERIFICACIONES BLOQUEADAS.** Se retiraron los recursos Docker aislados y el worktree. Coincidieron 24 contenedores, 11 volúmenes y 22 redes principales. El consumidor de cancelación requiere una corrección independiente autorizada. |
 
 [Encargo y reanudación](PROMPTS.md) · [Expediente F08-B](evidencias/v1/cierre-08b/README.md).
+
+## Ejecución MDD-08C-01
+
+28 de noviembre de 2026, Ciudad de México. Se creó `maintenance/mdd-fase-08c-concurrencia` desde `33afcb6`. Se conservaron V0, el punto de control MDD y los expedientes previos. No se delegaron tareas.
+
+| Verificación | Resultado |
+| --- | --- |
+| Diagnóstico | Se cotejaron el callback, la restitución transaccional, la deduplicación y las evidencias del evento publicado, la entrega sin ACK y el saldo sin restituir. Se conservó la diferencia observada entre el gate completo y el paso 12 aislado. |
+| Regresión previa | Se preparó una barrera con una entrega real y un bloqueo SQL de fila. La configuración Compose y la sintaxis pasaron. La prueba real quedó bloqueada antes de arrancar el proyecto de pruebas. |
+| Entorno | Se detuvo la compilación propia al agotarse el espacio en C:. Tras recuperar espacio, Docker Desktop continuó detenido y los endpoints devolvieron HTTP 503. Queda pendiente cotejar en vivo el inventario final. |
+| Dictamen | **V1 PENDIENTE POR VERIFICACIONES BLOQUEADAS.** El consumidor permanece idéntico a F08-B. Aún se requieren regresión previa real, corrección independiente, repeticiones dirigidas y un gate oficial continuo. |
+
+[Encargo F08-C](evidencias/v1/cierre-08c/prompt-recibido.md) · [Ejecuciones](evidencias/v1/cierre-08c/ejecuciones.json).

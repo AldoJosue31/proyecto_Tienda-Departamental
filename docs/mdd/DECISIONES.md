@@ -93,3 +93,11 @@ Decisiones del agente principal dentro del [encargo P-MDD-06](PROMPTS.md#p-mdd-0
 | D-08B-05 | Dejar el borrado de la copia de F08 como acción manual acotada. | La revisión automática volvió a rechazar su eliminación. Se cotejaron ruta, propietario, exportaciones, enlaces y referencias activas. [Inspección y comando](evidencias/v1/cierre-08b/limpieza.md). |
 | D-08B-06 | Conservar el timeout de restitución y repetir los comandos originales con la misma revisión. | El paso pasó aislado. Se volvió a ejecutar el gate sin estabilidad para comprobar el orden completo después del fallo inicial. Se conservaron los límites de prueba, las políticas de RabbitMQ y las configuraciones versionadas. [Primer gate](evidencias/v1/cierre-08b/reportes/gate-primera-ejecucion.json) · [Expediente](evidencias/v1/cierre-08b/README.md). |
 | D-08B-07 | Mantener el dictamen pendiente y dejar la corrección del consumidor de cancelación para autorización independiente. | La reconfirmación volvió a fallar. Se reprodujo en las tres revisiones la recepción previa a la asignación del canal y se observaron el saldo y la entrega sin ACK en el stack real. [Diagnóstico](VALIDACION_V1.md#incidencia-de-integración-y-contraste). |
+
+## Fase 08-C · 28 de noviembre de 2026
+
+| ID | Decisión | Motivo y comprobación |
+| --- | --- | --- |
+| D-08C-01 | Separar la corrección autorizada en una nueva rama desde F08-B y exigir la prueba real previa. | V0, candidato MDD y F08-B conservan sus revisiones. El laboratorio sincroniza la primera entrega sin cambiar los contratos ni los límites del gate. [Regresión preparada](evidencias/v1/cierre-08c/README.md#regresión-preparada). |
+| D-08C-02 | Usar bloqueo de PostgreSQL y duplicados concurrentes para separar ACK, persistencia e idempotencia. | Una entrega sin ACK por sí sola no distingue la ausencia de transacción de una confirmación perdida después de escribir. El oráculo observa ambos estados. |
+| D-08C-03 | Mantener el consumidor de partida durante el bloqueo del motor compartido. | Se detuvo la compilación de F08-C. Una exportación LF preserva el SHA-256 de F08-B. La reproducción obligatoria sigue pendiente. [Comandos y salidas](evidencias/v1/cierre-08c/ejecuciones.json). |

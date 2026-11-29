@@ -1,0 +1,9 @@
+services:
+  servicio-inventario:
+    environment:
+      NODE_OPTIONS: "--require=/run/f08c-sync.cjs"
+    volumes:
+      - type: bind
+        source: ./../sync.cjs
+        target: /run/f08c-sync.cjs
+        read_only: true

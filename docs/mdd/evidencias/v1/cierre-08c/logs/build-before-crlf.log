@@ -1,0 +1,577 @@
+ Image mdd-f08c-54792e31-servicio-inventario:before Building
+ Image mdd-f08c-54792e31-servicio-autenticacion:local Building
+ Image mdd-f08c-54792e31-servicio-precios:local Building
+ Image mdd-f08c-54792e31-servicio-catalogo:local Building
+ Image mdd-f08c-54792e31-servicio-logistica:local Building
+ Image mdd-f08c-54792e31-servicio-clientes:local Building
+ Image mdd-f08c-54792e31-servicio-pedidos:local Building
+ Image mdd-f08c-54792e31-aplicacion-web:local Building
+ Image mdd-f08c-54792e31-servicio-notificaciones:local Building
+ Image mdd-f08c-54792e31-servicio-tiempo-real:local Building
+ Image mdd-f08c-54792e31-pasarela-api:local Building
+ Image mdd-f08c-54792e31-servicio-analitica:local Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 7.49kB 0.0s done
+#1 DONE 0.0s
+
+#2 [servicio-inventario internal] load build definition from Dockerfile
+#2 transferring dockerfile:
+#2 transferring dockerfile: 946B 0.2s done
+#2 ...
+
+#3 [servicio-analitica internal] load build definition from Dockerfile
+#3 transferring dockerfile: 925B 0.1s done
+#3 DONE 0.7s
+
+#4 [servicio-clientes internal] load build definition from Dockerfile
+#4 transferring dockerfile: 925B 0.1s done
+#4 DONE 0.7s
+
+#2 [servicio-inventario internal] load build definition from Dockerfile
+#2 DONE 0.8s
+
+#5 [servicio-clientes internal] load metadata for docker.io/library/node:22-alpine
+#5 ...
+
+#6 [servicio-logistica internal] load build definition from Dockerfile
+#6 transferring dockerfile: 925B 0.1s done
+#6 DONE 0.9s
+
+#7 [servicio-catalogo internal] load build definition from Dockerfile
+#7 transferring dockerfile: 946B 0.0s done
+#7 DONE 1.0s
+
+#5 [servicio-inventario internal] load metadata for docker.io/library/node:22-alpine
+#5 ...
+
+#8 [servicio-tiempo-real internal] load build definition from Dockerfile
+#8 transferring dockerfile: 680B 0.1s done
+#8 DONE 1.0s
+
+#9 [servicio-precios internal] load build definition from Dockerfile
+#9 transferring dockerfile: 930B 0.0s done
+#9 DONE 1.1s
+
+#5 [servicio-catalogo internal] load metadata for docker.io/library/node:22-alpine
+#5 ...
+
+#10 [servicio-pedidos internal] load build definition from Dockerfile
+#10 transferring dockerfile: 930B 0.1s done
+#10 DONE 1.2s
+
+#11 [aplicacion-web internal] load build definition from Dockerfile
+#11 transferring dockerfile: 1.46kB 0.1s done
+#11 DONE 1.2s
+
+#5 [servicio-precios internal] load metadata for docker.io/library/node:22-alpine
+#5 ...
+
+#12 [servicio-autenticacion internal] load build definition from Dockerfile
+#12 transferring dockerfile: 946B 0.0s done
+#12 DONE 1.4s
+
+#13 [servicio-notificaciones internal] load build definition from Dockerfile
+#13 transferring dockerfile: 925B done
+#13 DONE 1.5s
+
+#14 [pasarela-api internal] load build definition from Dockerfile
+#14 transferring dockerfile: 760B 0.0s done
+#14 DONE 1.5s
+
+#5 [aplicacion-web internal] load metadata for docker.io/library/node:22-alpine
+#5 ...
+
+#15 [pasarela-api internal] load metadata for docker.io/library/kong:3.9@sha256:92035d16d7ff86b7bc12fb1d0090d29357d924238b1880f78735f3f2fea6b631
+#15 DONE 1.2s
+
+#5 [aplicacion-web internal] load metadata for docker.io/library/node:22-alpine
+#5 DONE 2.0s
+
+#16 [servicio-analitica internal] load .dockerignore
+#16 transferring context: 2B 0.0s done
+#16 ...
+
+#17 [pasarela-api internal] load .dockerignore
+#17 transferring context: 2B 0.0s done
+#17 DONE 0.3s
+
+#18 [servicio-precios internal] load .dockerignore
+#18 transferring context: 2B 0.0s done
+#18 ...
+
+#19 [servicio-clientes internal] load .dockerignore
+#19 transferring context: 2B 0.0s done
+#19 DONE 0.4s
+
+#16 [servicio-analitica internal] load .dockerignore
+#16 DONE 0.4s
+
+#20 [servicio-clientes internal] load build context
+#20 DONE 0.0s
+
+#21 [servicio-pedidos internal] load .dockerignore
+#21 transferring context: 2B done
+#21 DONE 0.5s
+
+#22 [servicio-analitica internal] load build context
+#22 DONE 0.0s
+
+#23 [servicio-catalogo internal] load .dockerignore
+#23 transferring context: 2B 0.0s done
+#23 DONE 0.6s
+
+#18 [servicio-precios internal] load .dockerignore
+#18 DONE 0.6s
+
+#24 [servicio-pedidos internal] load build context
+#24 DONE 0.0s
+
+#25 [pasarela-api 1/5] FROM docker.io/library/kong:3.9@sha256:92035d16d7ff86b7bc12fb1d0090d29357d924238b1880f78735f3f2fea6b631
+#25 resolve docker.io/library/kong:3.9@sha256:92035d16d7ff86b7bc12fb1d0090d29357d924238b1880f78735f3f2fea6b631 0.2s done
+#25 DONE 0.2s
+
+#26 [servicio-autenticacion internal] load .dockerignore
+#26 transferring context: 103B 0.0s done
+#26 DONE 0.6s
+
+#27 [servicio-clientes build 1/7] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#27 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a 0.1s done
+#27 DONE 0.1s
+
+#28 [servicio-inventario internal] load .dockerignore
+#28 transferring context: 2B 0.0s done
+#28 DONE 0.6s
+
+#29 [servicio-tiempo-real internal] load .dockerignore
+#29 transferring context: 2B done
+#29 DONE 0.7s
+
+#30 [pasarela-api internal] load build context
+#30 ...
+
+#31 [servicio-notificaciones internal] load .dockerignore
+#31 transferring context: 2B done
+#31 DONE 0.7s
+
+#32 [aplicacion-web internal] load .dockerignore
+#32 transferring context: 851B 0.0s done
+#32 DONE 0.7s
+
+#33 [servicio-logistica internal] load .dockerignore
+#33 transferring context: 2B 0.0s done
+#33 DONE 0.7s
+
+#30 [pasarela-api internal] load build context
+#30 transferring context: 22.62kB 0.0s done
+#30 DONE 0.4s
+
+#27 [aplicacion-web build 1/7] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#27 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a 0.1s done
+#27 DONE 0.1s
+
+#34 [servicio-tiempo-real internal] load build context
+#34 ...
+
+#27 [servicio-notificaciones build 1/7] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#27 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a 0.1s done
+#27 DONE 0.1s
+
+#35 [aplicacion-web internal] load build context
+#35 DONE 0.0s
+
+#34 [servicio-tiempo-real internal] load build context
+#34 ...
+
+#36 [pasarela-api 3/5] COPY docker-entrypoint.sh /usr/local/bin/departamental-kong-entrypoint.sh
+#36 CACHED
+
+#37 [pasarela-api 2/5] COPY kong.yml.template /usr/local/share/departamental/kong.yml.template
+#37 CACHED
+
+#38 [pasarela-api 4/5] RUN tr -d '\r' < /usr/local/bin/departamental-kong-entrypoint.sh > /usr/local/bin/departamental-kong-entrypoint.sh.normalized && mv /usr/local/bin/departamental-kong-entrypoint.sh.normalized /usr/local/bin/departamental-kong-entrypoint.sh && chmod 0555 /usr/local/bin/departamental-kong-entrypoint.sh
+#38 CACHED
+
+#20 [servicio-clientes internal] load build context
+#20 transferring context: 251.09kB 0.2s done
+#20 DONE 0.3s
+
+#39 [pasarela-api 5/5] COPY plugins/onboarding-client-ip /usr/local/share/lua/5.1/kong/plugins/onboarding-client-ip
+#39 CACHED
+
+#34 [servicio-tiempo-real internal] load build context
+#34 transferring context: 196.36kB 0.2s done
+#34 DONE 0.4s
+
+#40 [pasarela-api] exporting to image
+#40 exporting layers 0.0s done
+#40 ...
+
+#24 [servicio-pedidos internal] load build context
+#24 transferring context: 274.87kB 0.3s done
+#24 DONE 0.6s
+
+#22 [servicio-analitica internal] load build context
+#22 transferring context: 230.14kB 0.3s done
+#22 DONE 0.6s
+
+#41 [servicio-precios internal] load build context
+#41 transferring context: 254.37kB 0.2s done
+#41 DONE 0.6s
+
+#42 [servicio-logistica internal] load build context
+#42 transferring context: 247.64kB 0.3s done
+#42 DONE 0.6s
+
+#43 [servicio-autenticacion internal] load build context
+#43 transferring context: 268.46kB 0.3s done
+#43 DONE 0.6s
+
+#44 [aplicacion-web build 2/7] WORKDIR /app
+#44 CACHED
+
+#45 [servicio-inventario internal] load build context
+#45 transferring context: 272.96kB 0.3s done
+#45 DONE 0.6s
+
+#46 [servicio-notificaciones internal] load build context
+#46 transferring context: 237.91kB 0.2s done
+#46 DONE 0.5s
+
+#47 [servicio-catalogo internal] load build context
+#47 transferring context: 328.68kB 0.3s done
+#47 DONE 0.7s
+
+#40 [pasarela-api] exporting to image
+#40 exporting manifest sha256:4c3e6d663be8c59849e1690fab074e36c36a1cf9bded8f7e181f4f319cd1d9d6 0.0s done
+#40 exporting config sha256:3f863a214da6d7cd7e282350736e29b86f2f8eb033b091855c73a185399bd218 0.0s done
+#40 exporting attestation manifest sha256:44d95a4e52d65eb9366d2167b2720736b8ea6ece9a0d6b5039a8b8a49bb0756a
+#40 exporting attestation manifest sha256:44d95a4e52d65eb9366d2167b2720736b8ea6ece9a0d6b5039a8b8a49bb0756a 0.3s done
+#40 exporting manifest list sha256:c76f1d976b05d5b9e348215d3ffa42a4a848172c61795c258c42de124113b19e
+#40 exporting manifest list sha256:c76f1d976b05d5b9e348215d3ffa42a4a848172c61795c258c42de124113b19e 0.2s done
+#40 naming to docker.io/library/mdd-f08c-54792e31-pasarela-api:local 0.0s done
+#40 unpacking to docker.io/library/mdd-f08c-54792e31-pasarela-api:local
+#40 ...
+
+#48 [servicio-clientes build 3/7] COPY package.json package-lock.json ./
+#48 DONE 0.7s
+
+#49 [servicio-tiempo-real build 3/7] COPY package.json package-lock.json ./
+#49 DONE 0.7s
+
+#50 [servicio-logistica build 3/7] COPY package.json package-lock.json ./
+#50 DONE 0.7s
+
+#51 [servicio-precios build 3/7] COPY package.json package-lock.json ./
+#51 DONE 0.8s
+
+#40 [pasarela-api] exporting to image
+#40 unpacking to docker.io/library/mdd-f08c-54792e31-pasarela-api:local 0.0s done
+#40 DONE 1.4s
+
+#52 [servicio-pedidos build 3/7] COPY package.json package-lock.json ./
+#52 DONE 0.9s
+
+#35 [aplicacion-web internal] load build context
+#35 ...
+
+#53 [servicio-autenticacion build 3/7] COPY package.json package-lock.json ./
+#53 DONE 0.9s
+
+#35 [aplicacion-web internal] load build context
+#35 ...
+
+#54 [servicio-inventario build 3/7] COPY package.json package-lock.json ./
+#54 DONE 1.0s
+
+#35 [aplicacion-web internal] load build context
+#35 ...
+
+#55 [servicio-analitica build 3/7] COPY package.json package-lock.json ./
+#55 DONE 1.0s
+
+#56 [servicio-catalogo build 3/7] COPY package.json package-lock.json ./
+#56 DONE 1.1s
+
+#57 [servicio-notificaciones build 3/7] COPY package.json package-lock.json ./
+#57 DONE 1.2s
+
+#35 [aplicacion-web internal] load build context
+#35 ...
+
+#58 [pasarela-api] resolving provenance for metadata file
+#58 DONE 0.1s
+
+#35 [aplicacion-web internal] load build context
+#35 transferring context: 33.75MB 3.9s done
+#35 DONE 5.1s
+
+#59 [servicio-analitica build 4/7] RUN npm ci
+#59 ...
+
+#60 [aplicacion-web dependencies 3/4] COPY package.json package-lock.json ./
+#60 DONE 0.3s
+
+#61 [aplicacion-web dependencies 4/4] RUN npm ci
+#61 ...
+
+#62 [servicio-clientes runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#62 ...
+
+#63 [servicio-autenticacion runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#63 ...
+
+#64 [servicio-precios runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#64 ...
+
+#65 [servicio-autenticacion build 4/7] RUN npm ci
+#65 ...
+
+#66 [servicio-inventario build 4/7] RUN npm ci
+#66 ...
+
+#67 [servicio-notificaciones build 4/7] RUN npm ci
+#67 ...
+
+#68 [servicio-logistica build 4/7] RUN npm ci
+#68 ...
+
+#69 [servicio-inventario runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#69 ...
+
+#70 [servicio-analitica runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#70 ...
+
+#71 [servicio-notificaciones runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#71 ...
+
+#72 [servicio-clientes build 4/7] RUN npm ci
+#72 ...
+
+#73 [servicio-catalogo runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#73 ...
+
+#74 [servicio-tiempo-real build 4/7] RUN npm ci
+#74 ...
+
+#75 [servicio-pedidos runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#75 ...
+
+#76 [servicio-catalogo build 4/7] RUN npm ci
+#76 ...
+
+#77 [servicio-tiempo-real runtime 4/5] RUN npm ci --omit=dev && npm cache clean --force
+#77 ...
+
+#78 [servicio-logistica runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#78 ...
+
+#79 [servicio-precios build 4/7] RUN npm ci
+#79 ...
+
+#80 [servicio-pedidos build 4/7] RUN npm ci
+#80 ...
+
+#77 [servicio-tiempo-real runtime 4/5] RUN npm ci --omit=dev && npm cache clean --force
+#77 109.8
+#77 109.8 added 137 packages, and audited 138 packages in 2m
+#77 109.8
+#77 109.8 45 packages are looking for funding
+#77 109.8   run `npm fund` for details
+#77 109.8
+#77 109.8 found 0 vulnerabilities
+#77 109.8 npm notice
+#77 109.8 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#77 109.8 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#77 109.8 npm notice To update run: npm install -g npm@12.2.3
+#77 109.8 npm notice
+#77 112.4 npm warn using --force Recommended protections disabled.
+#77 ...
+
+#70 [servicio-analitica runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#70 113.4
+#70 113.4 added 128 packages, and audited 129 packages in 2m
+#70 113.5
+#70 113.5 44 packages are looking for funding
+#70 113.5   run `npm fund` for details
+#70 113.7
+#70 113.7 found 0 vulnerabilities
+#70 113.7 npm notice
+#70 113.7 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#70 113.7 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#70 113.7 npm notice To update run: npm install -g npm@12.2.3
+#70 113.7 npm notice
+#70 118.1 npm warn using --force Recommended protections disabled.
+#70 ...
+
+#62 [servicio-clientes runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#62 110.2
+#62 110.2 added 128 packages, and audited 129 packages in 2m
+#62 110.2
+#62 110.2 44 packages are looking for funding
+#62 110.2   run `npm fund` for details
+#62 110.2
+#62 110.2 found 0 vulnerabilities
+#62 110.2 npm notice
+#62 110.2 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#62 110.2 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#62 110.2 npm notice To update run: npm install -g npm@12.2.3
+#62 110.2 npm notice
+#62 112.7 npm warn using --force Recommended protections disabled.
+#62 ...
+
+#78 [servicio-logistica runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#78 111.4
+#78 111.4 added 128 packages, and audited 129 packages in 2m
+#78 111.4
+#78 111.4 44 packages are looking for funding
+#78 111.4   run `npm fund` for details
+#78 111.4
+#78 111.4 found 0 vulnerabilities
+#78 111.4 npm notice
+#78 111.4 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#78 111.4 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#78 111.4 npm notice To update run: npm install -g npm@12.2.3
+#78 111.4 npm notice
+#78 113.0 npm warn using --force Recommended protections disabled.
+#78 DONE 122.8s
+
+#71 [servicio-notificaciones runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#71 113.4 npm notice
+#71 113.4 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#71 113.4 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#71 113.4 npm notice To update run: npm install -g npm@12.2.3
+#71 113.4 npm notice
+#71 113.4
+#71 113.4 added 115 packages, and audited 116 packages in 2m
+#71 113.4
+#71 113.4 43 packages are looking for funding
+#71 113.4   run `npm fund` for details
+#71 113.4
+#71 113.4 found 0 vulnerabilities
+#71 117.4 npm warn using --force Recommended protections disabled.
+#71 ...
+
+#62 [servicio-clientes runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#62 DONE 123.1s
+
+#77 [servicio-tiempo-real runtime 4/5] RUN npm ci --omit=dev && npm cache clean --force
+#77 DONE 123.1s
+
+#68 [servicio-logistica build 4/7] RUN npm ci
+#68 ...
+
+#71 [servicio-notificaciones runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#71 DONE 123.1s
+
+#70 [servicio-analitica runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#70 DONE 123.2s
+
+#72 [servicio-clientes build 4/7] RUN npm ci
+#72 ...
+
+#69 [servicio-inventario runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#69 127.5
+#69 127.5 added 133 packages, and audited 134 packages in 2m
+#69 127.5
+#69 127.5 44 packages are looking for funding
+#69 127.5   run `npm fund` for details
+#69 127.5
+#69 127.5 found 0 vulnerabilities
+#69 127.5 npm notice
+#69 127.5 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#69 127.5 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#69 127.5 npm notice To update run: npm install -g npm@12.2.3
+#69 127.5 npm notice
+#69 129.9 npm warn using --force Recommended protections disabled.
+#69 DONE 133.5s
+
+#73 [servicio-catalogo runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#73 129.8
+#73 129.8 added 138 packages, and audited 139 packages in 2m
+#73 129.8
+#73 129.8 45 packages are looking for funding
+#73 129.8   run `npm fund` for details
+#73 129.8
+#73 129.8 found 0 vulnerabilities
+#73 129.8 npm notice
+#73 129.8 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#73 129.8 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#73 129.8 npm notice To update run: npm install -g npm@12.2.3
+#73 129.8 npm notice
+#73 131.4 npm warn using --force Recommended protections disabled.
+#73 ...
+
+#64 [servicio-precios runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#64 128.8
+#64 128.8 added 133 packages, and audited 134 packages in 2m
+#64 128.8
+#64 128.8 44 packages are looking for funding
+#64 128.8   run `npm fund` for details
+#64 128.8
+#64 128.8 found 0 vulnerabilities
+#64 128.8 npm notice
+#64 128.8 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#64 128.8 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#64 128.8 npm notice To update run: npm install -g npm@12.2.3
+#64 128.8 npm notice
+#64 130.5 npm warn using --force Recommended protections disabled.
+#64 DONE 134.2s
+
+#73 [servicio-catalogo runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#73 DONE 134.3s
+
+#75 [servicio-pedidos runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#75 130.4
+#75 130.4 added 133 packages, and audited 134 packages in 2m
+#75 130.4
+#75 130.4 44 packages are looking for funding
+#75 130.4   run `npm fund` for details
+#75 130.4
+#75 130.4 found 0 vulnerabilities
+#75 130.4 npm notice
+#75 130.4 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#75 130.4 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#75 130.4 npm notice To update run: npm install -g npm@12.2.3
+#75 130.4 npm notice
+#75 131.8 npm warn using --force Recommended protections disabled.
+#75 ...
+
+#63 [servicio-autenticacion runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#63 129.9
+#63 129.9 added 134 packages, and audited 135 packages in 2m
+#63 129.9
+#63 129.9 44 packages are looking for funding
+#63 129.9   run `npm fund` for details
+#63 129.9
+#63 129.9 found 0 vulnerabilities
+#63 129.9 npm notice
+#63 129.9 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#63 129.9 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#63 129.9 npm notice To update run: npm install -g npm@12.2.3
+#63 129.9 npm notice
+#63 131.2 npm warn using --force Recommended protections disabled.
+#63 DONE 134.6s
+
+#68 [servicio-logistica build 4/7] RUN npm ci
+#68 ...
+
+#75 [servicio-pedidos runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#75 DONE 135.1s
+
+#76 [servicio-catalogo build 4/7] RUN npm ci
+#76 ...
+
+#68 [servicio-logistica build 4/7] RUN npm ci
+#68 172.9 npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+#68 ...
+
+#66 [servicio-inventario build 4/7] RUN npm ci
+#66 183.3 npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+#66 ...
+
+#80 [servicio-pedidos build 4/7] RUN npm ci
+#80 188.5 npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+#80 ...
+
+#72 [servicio-clientes build 4/7] RUN npm ci
+#72 183.8 npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.

@@ -135,3 +135,11 @@ Los casos F04 acreditan esquemas, transformaciones, contratos estáticos y difer
 | RF-10/13 · M-03/M-05 | Los artefactos canónicos y el código de los servicios coinciden con el punto de control. Se verificaron dependencias, compilaciones y los flujos funcionales afectados en la revisión de mantenimiento. [Cotejo](evidencias/v1/cierre-08b/equivalencia.json) · [Comandos](evidencias/v1/cierre-08b/ejecuciones.json). |
 | RNF-07 · interfaz | La persistencia visible del acuse es un cambio observable de mantenimiento. Se conserva la evidencia original V0/V1 para F12. [Matriz](evidencias/v1/MATRIZ_V0_V1.md#contraste-dirigido-de-fase-08-b). |
 | RNF-09/10 · validación futura | Las metas, mediciones restantes y la comparación completa con V2 conservan sus pendientes. Las mediciones de estabilidad de F08 pertenecen a su árbol original. [Informe](VALIDACION_V1.md#20-cierre-dirigido--fase-08-b). |
+
+## Regresión de cancelación · Fase 08-C
+
+| Traza | Evidencia |
+| --- | --- |
+| RF-10 · Inventory | La prueba dirigida comprueba reserva consolidada, restitución, deduplicación, movimiento y auditoría de una cancelación. Su ejecución real está bloqueada antes de modificar el consumidor. [Regresión](evidencias/v1/cierre-08c/README.md#regresión-preparada). |
+| RF-13 y RF-14 · pilotos | La corrección autorizada corresponde a Orders → RabbitMQ → Inventory. M-01, M-03 y M-05 conservan los archivos de F08-B. Se incluyen el rechazo de despacho y la persistencia de Logistics en la prueba preparada. [Informe](VALIDACION_V1.md#21-regresión-de-cancelación--fase-08-c). |
+| RNF-09 y RNF-10 | Se mantienen pendientes la aprobación, las mediciones de disponibilidad correspondientes y la comparación con V2. La ventana de concurrencia de Pick & Pack conserva su expediente. [Comparación](evidencias/v1/MATRIZ_V0_V1.md#contraste-de-fase-08-c). |

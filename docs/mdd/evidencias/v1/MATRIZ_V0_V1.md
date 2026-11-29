@@ -52,3 +52,11 @@ La columna de mantenimiento corresponde al árbol `9a954a634c5e92c7a3c478154c19a
 | MDD y consumidores | No aplicable | Cinco comandos y 91/91 en F08 | `mdd:check` y 91/91; artefactos y consumidores idénticos | Pruebas propias de MDD. El nuevo resultado cubre las dos verificaciones afectadas. Se preservan por separado las mutaciones previas. | [Huellas](cierre-08b/equivalencia.json) · [Comandos](cierre-08b/ejecuciones.json) | Aprobada |
 | Estabilidad de 30 min | 1.080/1.080 en F01 | 1.080/1.080 en F08 | Sin nueva medición | Los resultados previos quedan con su revisión y entorno. Las dependencias de ejecución cambiaron. | [F08](../../VALIDACION_V1.md#13-evaluación-de-rnf-09) | Conservada como evidencia histórica |
 | Latencia hasta stock visible | 12 ventas, p95 1.040 ms en F01 | 12 ventas, p95 1.057 ms en F08 | 12 ventas, p95 1.101 ms en la corrida dirigida; reconexión comprobada | Mismo recorrido y carga sintética. Una corrida por valor presentado. La meta de 3.000 ms sigue propuesta. | [Observación de F08-B](cierre-08b/reportes/dirigida-latencia-inventario.json) | Observada |
+
+## Contraste de Fase 08-C
+
+| Verificación | V0 y candidato MDD | F08-B | F08-C | Comparabilidad y estado |
+| --- | --- | --- | --- | --- |
+| Primera entrega durante la inicialización del canal | Reproducida con el mismo consumidor y `amqplib` 2.0.1 en un canal simulado | Reproducción simulada idéntica. El gate real registró 6/7 unidades, cero reservas y una entrega sin ACK | Consumidor de partida intacto. Regresión con barrera de entrega y de transacción preparada | La prueba real previa sigue bloqueada por Docker. [Reproducción anterior](cierre-08b/reportes/cancelacion-reproduccion.json) · [Regresión F08-C](cierre-08c/README.md). |
+| Gate oficial | Resultados históricos en los cuadros anteriores | Dos corridas con 11/13 pasos aprobados, un fallo en el paso 12 y paso 13 omitido. El paso 13 aprobó por separado | Ninguna ejecución nueva | Bloqueada. El objetivo de F08-C es una única corrida completa de 13 pasos. [Comandos](cierre-08c/ejecuciones.json). |
+| Diferencia para F12 | Revisiones históricas preservadas | Correcciones de acuse y dependencias independientes | Restitución correcta tras reconexión y deduplicación por comprobar | V2 y la comparación formal de RNF-10 siguen pendientes. |

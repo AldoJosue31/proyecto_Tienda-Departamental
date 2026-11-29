@@ -1,0 +1,12 @@
+{
+  "node": "v25.0.0",
+  "nodeSyntax": [
+    "regression.mjs",
+    "sync.cjs"
+  ],
+  "powerShellSyntax": [
+    "compose-phase.ps1",
+    "prepare-archive.ps1"
+  ],
+  "commandExit": 0
+}
