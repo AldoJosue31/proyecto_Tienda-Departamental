@@ -185,3 +185,16 @@ El catálogo vincula pruebas dirigidas locales y antecedentes por revisión. Los
 | RNF-08 | [CAL-01](pruebas/CATALOGO_CASOS_PRUEBA.md#ct-f09-cal-01), [CAL-03](pruebas/CATALOGO_CASOS_PRUEBA.md#ct-f09-cal-03) | Lockfiles reproducidos localmente; arranque aislado se conserva en V1. |
 | RNF-09 | [CAL-04](pruebas/CATALOGO_CASOS_PRUEBA.md#ct-f09-cal-04) | Pendiente: objetivos aprobados, retención y recuperación coordinada. |
 | RNF-10 | [CAL-05](pruebas/CATALOGO_CASOS_PRUEBA.md#ct-f09-cal-05) | Pendiente: comparación íntegra V0/V1/V2 en F12. |
+
+## Cobertura adicional · Fase 10
+
+| Trazas | Perfiles y alcance comprobado |
+| --- | --- |
+| RF-01–RF-03, RF-06–RF-09, RNF-01/02 | USR-01–05 y USR-11. Catálogo, alta por Mailpit, cookies, compra, stock insuficiente, caja y guardias. |
+| RF-10, RNF-03/05, M-03 | USR-03–06. Reservas comprometidas, agotamiento, stock bajo y reabastecimiento. |
+| RF-13, RNF-01/04, M-05 | USR-05/10/11. Venta por UI, stock.updated en contexto autorizado y suscripción CUSTOMER rechazada. |
+| RF-14/15, M-01 | USR-07–09. Guardias, despacho, ubicación DEMO, entrega y acuse. |
+| RNF-07/08 | Inventario móvil y desktop, entorno reproducible y aislado. Accesibilidad transversal pendiente. |
+| RF-16, RNF-09/10 | Se conservan los pendientes contractuales de CRM, metas operativas y equivalencia con V2. |
+
+[Matriz de perfiles, casos y pruebas](pruebas/SIMULACION_USUARIOS.md#matriz-de-resultados-por-perfil)

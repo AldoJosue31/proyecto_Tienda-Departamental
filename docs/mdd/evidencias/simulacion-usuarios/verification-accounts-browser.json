@@ -1,0 +1,16 @@
+{
+  "completedAt": "2026-11-29T21:33:02.255Z",
+  "passed": true,
+  "project": "departamental-five-phases",
+  "checks": [
+    {
+      "name": "customer registers from checkout, confirms by SMTP, signs in and buys without losing the guest bag",
+      "status": "passed",
+      "passed": true,
+      "milliseconds": 14373
+    }
+  ],
+  "privacy": {
+    "tracesVideosPasswordsTokensExcluded": true
+  }
+}

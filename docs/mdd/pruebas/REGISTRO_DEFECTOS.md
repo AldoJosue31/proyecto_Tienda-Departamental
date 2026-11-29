@@ -57,3 +57,10 @@ La comparación de node_modules instalado con los lockfiles descubrió versiones
 **RNF-09.** La primera corrida del gate de F08-C falló el umbral de Dashboard y la reconfirmación aprobó. Objetivos, retención temporal, recuperación coordinada y mediciones restantes siguen pendientes. [Contraste de gate](../evidencias/v1/cierre-08c/reanudacion/contraste-gate.json)
 
 No se observó una regresión funcional crítica nueva en la selección ejecutada. La aceptación operativa conserva el dictamen preexistente para la revisión validada y los límites de F09.
+
+## Seguimiento de Fase 10
+
+- **F09-QA-A01, corregido en pruebas.** Chromium reprodujo 3 falsos positivos. La aserción corregida pasó 5 controles y el flujo real de alta/login. Commit `8f1d44b`. [Reporte](../evidencias/simulacion-usuarios/cookies-chromium.json)
+- **F09-CRM-01, abierto.** Sin cambio de implementación ni creación de campañas. **HIST-PP-UI**, **RNF-09** y **RNF-10** mantienen su condición.
+- **F10-ENT-01, entorno recuperado.** El primer Compose perdió la condición saludable del broker; una reconfirmación sobre el mismo proyecto aprobó. [Arranque](../evidencias/simulacion-usuarios/f10-up.log) · [Reintento](../evidencias/simulacion-usuarios/f10-up-retry.log)
+- **F10-QA-01 y F10-QA-02, errores de sincronización de prueba corregidos.** Reparto esperaba antes de la primera publicación DEMO y salida reevaluaba la ruta antes de que desaparecieran las cookies. Se esperaron las señales pertinentes y aprobaron en reconfirmación. [Diagnóstico](../evidencias/simulacion-usuarios/f10-diagnostico.json) · [Reconfirmación](../evidencias/simulacion-usuarios/f10-final-profiles.json)

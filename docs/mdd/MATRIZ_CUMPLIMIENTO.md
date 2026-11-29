@@ -61,3 +61,14 @@ Seguimiento actualizado en Fase 08 a partir del [encargo de auditoría](PROMPTS.
 | AC-06 | Once perfiles, con roles y objetivos, preparados. La campaña de simulación permanece pendiente de F10. [Perfiles](pruebas/PLAN_PRUEBAS.md#perfiles-para-f10) |
 | AC-09 y AC-10 | Referencias V0, V1 y mantenimiento preservadas. RNF-09 y RNF-10 siguen abiertos. La ventana de Pick & Pack se conserva como riesgo conocido. [Regresiones](pruebas/REGISTRO_DEFECTOS.md#referencias-de-regresión) |
 | AC-11 | Se registran los prompts, comandos, casos, resultados, decisiones y límites de la ejecución. [Evidencias](evidencias/f09/README.md) · [Prompts](PROMPTS.md#p-mdd-09--agente-tester-y-casos-formales) |
+
+## Evidencia añadida en Fase 10
+
+| Requisitos académicos | Resultado |
+| --- | --- |
+| AC-01/02 | Los tres pilotos se ejercitaron mediante perfiles y `mdd:check` aprobó. |
+| AC-03/05/06 | Un agente principal aplicó once consignas y ejecutó guiones reales de Chromium. Once perfiles aprobados en el alcance definido, sin nuevas delegaciones. |
+| AC-04/07/11 | 8 casos operativos, 5 controles de cookies, 13 capturas y recuperación completa de cinco casos pendientes de F09. Registros, comandos y evidencias conservados por revisión. |
+| AC-08/09/10 | Evidencia de partida para F11/F12. Pendientes de refactor, V2 y aprobación futura. |
+
+[Informe de simulación](pruebas/SIMULACION_USUARIOS.md)

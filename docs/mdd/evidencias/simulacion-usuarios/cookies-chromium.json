@@ -1,0 +1,40 @@
+{
+  "completedAt": "2026-11-29T21:28:02.404Z",
+  "passed": true,
+  "project": "departamental-five-phases",
+  "checks": [
+    {
+      "name": "cookie oracle in Chromium: missing access",
+      "status": "passed",
+      "passed": true,
+      "milliseconds": 705
+    },
+    {
+      "name": "cookie oracle in Chromium: missing refresh",
+      "status": "passed",
+      "passed": true,
+      "milliseconds": 482
+    },
+    {
+      "name": "cookie oracle in Chromium: missing both",
+      "status": "passed",
+      "passed": true,
+      "milliseconds": 152
+    },
+    {
+      "name": "cookie oracle in Chromium: both HttpOnly cookies",
+      "status": "passed",
+      "passed": true,
+      "milliseconds": 149
+    },
+    {
+      "name": "cookie oracle in Chromium: both present without HttpOnly",
+      "status": "passed",
+      "passed": true,
+      "milliseconds": 156
+    }
+  ],
+  "privacy": {
+    "tracesVideosPasswordsTokensExcluded": true
+  }
+}

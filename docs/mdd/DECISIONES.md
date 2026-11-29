@@ -112,3 +112,9 @@ Decisiones del agente principal dentro del [encargo P-MDD-06](PROMPTS.md#p-mdd-0
 - Para resolver la diferencia de node_modules sin modificar la instalación del usuario, se empleó una exportación de Git y npm ci desde caché en un directorio desechable. Validación del subagente y repetir con lockfiles tienen registros independientes. [Comandos](evidencias/f09/ejecuciones.json)
 - Se reutilizó el gate oficial de F08-C, sus recorridos y el contraste de recuperación para el mismo contenido funcional. Las imágenes locales no coincidieron con las certificadas. Se cubrió la liquidación AMQP con tres regresiones deterministas de servicio y se mantuvieron como bloqueados los casos que requerían ese stack. [Evidencias](evidencias/f09/README.md)
 - El oráculo de CRM toma como requisito provisional la obligatoriedad de la clave que especifica arquitectura. El caso falló en la frontera de servicio y la decisión sobre contrato o implementación corresponde al responsable. El error de aserción de cookies se registra como defecto de prueba. [Defectos](pruebas/REGISTRO_DEFECTOS.md)
+
+## Fase 10 · Simulación aislada
+
+- La rama parte de F09 y la aplicación se construye desde el árbol funcional exacto `6ef0b35`. Se reutilizan imágenes de infraestructura y capas de aplicaciones, con etiquetas propias. [Expediente](evidencias/simulacion-usuarios/README.md)
+- F09-QA-A01 modifica únicamente el oráculo de Playwright. Los controles sintéticos de Chromium y el flujo real de cuentas corroboran la corrección en un commit independiente. [Informe](pruebas/SIMULACION_USUARIOS.md#aserción-de-cookies-y-defectos)
+- Se combinaron suites existentes con guiones de brechas. Se conservaron los intentos previos y se contabilizaron los casos únicos de la corrida aplicable. [Resultados](pruebas/SIMULACION_USUARIOS.md#matriz-de-resultados-por-perfil)

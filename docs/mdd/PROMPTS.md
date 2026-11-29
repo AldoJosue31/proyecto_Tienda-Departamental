@@ -3186,3 +3186,9 @@ El [encargo de reanudación](evidencias/v1/cierre-08c/prompt-reanudacion.md) inf
 - [Prompt principal literal recibido](evidencias/f09/prompt-recibido.md), exportado del mensaje de usuario.
 - [Prompt literal delegado a /root/tester](evidencias/f09/prompt-delegado.md).
 - [Actividad y salida verificables del subagente](pruebas/INFORME_AGENTE_TESTER.md).
+
+## P-MDD-10 · Simulación de perfiles
+
+- [Encargo principal literal](evidencias/simulacion-usuarios/prompt-recibido.md).
+- [Once prompts operativos utilizados por el agente principal](evidencias/simulacion-usuarios/prompts-perfiles.md).
+- [Resultados y atribución real](pruebas/SIMULACION_USUARIOS.md).

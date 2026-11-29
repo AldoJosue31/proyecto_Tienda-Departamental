@@ -975,3 +975,21 @@ Cada estado se refiere a la ejecución F09 y a la frontera descrita. Los informe
 | Automatización y evidencia | Diseño o refuerzo pendiente. [Expediente relacionado](../evidencias/v1/MATRIZ_V0_V1.md) |
 | Oráculo | [Dictamen V1](../VALIDACION_V1.md) · [Requisitos y reglas](../../../AUDITORIA_TECNICA.md#8-requisitos-funcionales-y-no-funcionales) |
 | Defecto | — |
+
+## Seguimiento de Fase 10
+
+Los estados de las fichas anteriores corresponden a F09. La ejecución F10 añade la siguiente observación sin modificar su historia.
+
+| Caso F09 | Estado con evidencia F10 | Evidencia |
+| --- | --- | --- |
+| AUT-06 | **APROBADO** | Ambas cookies en login real, más controles del oráculo en Chromium. |
+| BOL-02 | **APROBADO** | Bolsa invitada fusionada y dos identidades con bolsas separadas. |
+| PED-02 | **APROBADO** | Cantidad superior y variante agotada rechazadas desde checkout. |
+| PP-07 | **APROBADO** | DELIVERED, lista vacía y acuse sostenido. |
+| CAL-03 | **APROBADO** | Aislamiento comprobado y 24 servicios activos tras reconfirmar RabbitMQ. |
+| VEN-01 | Conserva estado F09. F10 cubre venta sin cliente opcional. | USR-05 confirmó orden, stock y ausencia de envío. |
+| EVT-09 | Conserva estado F09. F10 cubre ADMIN y CUSTOMER. | USR-10 recibió stock.updated y USR-11 obtuvo UNAUTHORIZED. Falta conexión anónima para la matriz íntegra. |
+| CAL-02 | Conserva estado F09. F10 aporta cobertura parcial. | USR-06 ejercitó escritorio y móvil. |
+| AUT-05, PP-06, EVT-03, EVT-08, SEG-03, CAL-01, CAL-04, CAL-05 | Conservan estado F09. | La simulación no ejecutó las variantes completas. |
+
+[Resultados por perfil](SIMULACION_USUARIOS.md#matriz-de-resultados-por-perfil)

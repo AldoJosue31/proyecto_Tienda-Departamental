@@ -1,0 +1,22 @@
+[
+  {
+    "profile": "USR-03",
+    "reservations": [
+      {
+        "status": "COMMITTED",
+        "quantity": 2,
+        "committed": true
+      }
+    ]
+  },
+  {
+    "profile": "USR-04",
+    "reservations": [
+      {
+        "status": "COMMITTED",
+        "quantity": 1,
+        "committed": true
+      }
+    ]
+  }
+]

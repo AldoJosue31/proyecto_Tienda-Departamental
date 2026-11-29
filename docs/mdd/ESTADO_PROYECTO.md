@@ -2,7 +2,7 @@
 
 **Actualización** 29 de noviembre de 2026, Ciudad de México.
 
-**Fases 00–08 cerradas en su alcance técnico. V1 VALIDADA en la revisión de mantenimiento de F08-C. Fase 09 cerrada en su alcance de testing. Fases 10–15 pendientes.** [Dictamen vigente de V1](VALIDACION_V1.md#22-reanudación-y-cierre-de-fase-08-c).
+**Fases 00–08 cerradas en su alcance técnico. V1 VALIDADA en la revisión de mantenimiento de F08-C. Fase 09 cerrada en su alcance de testing. Fase 10 cerrada en su alcance de simulación. Fases 11–15 pendientes.** [Dictamen vigente de V1](VALIDACION_V1.md#22-reanudación-y-cierre-de-fase-08-c).
 
 **Rama de Fase 08** `feature/mdd-fase-08-validacion-v1`, desde `5c65a41f3ac7e6525b5f5a77033e2007c44a9d28`. El árbol de pruebas inicial fue `3a2de582e9b75ec855f4427e72d8bf1128b9bc04`. El árbol corregido para empaquetado es `f2c576d69df7752fe175dbeb5cd6c1995d6563fe`.
 
@@ -75,3 +75,7 @@ La [ventana de concurrencia de Pick & Pack](evidencias/f05/DIAGNOSTICO_HTTP_409.
 **Rama local** feature/mdd-fase-09-testing, desde 2bc83a3 con el contenido funcional de 6ef0b35 verificado en fbd932c. **Resultado de campaña** 53 casos formales, 35 aprobados, 2 fallidos, 9 bloqueados y 7 no ejecutados. Las suites locales con lockfiles fijados aprobaron 475/475. Los dos resultados negativos conservan su reproducción, alcance y clasificación. Se prepararon once perfiles. [Plan](pruebas/PLAN_PRUEBAS.md) · [Catálogo](pruebas/CATALOGO_CASOS_PRUEBA.md) · [Defectos](pruebas/REGISTRO_DEFECTOS.md) · [Informe del agente](pruebas/INFORME_AGENTE_TESTER.md)
 
 La validación técnica de V1 conserva su revisión y evidencia. La ventana de concurrencia de Pick & Pack permanece abierta. RNF-09 conserva metas, retención y recuperación coordinada pendientes. RNF-10 conserva la comparación V0/V1/V2. La campaña de simulación F10 está preparada y pendiente de autorización. [Cobertura formal](MATRIZ_TRAZABILIDAD.md#cobertura-formal--fase-09)
+
+## Fase 10 · Simulación de usuarios
+
+Rama local `feature/mdd-fase-10-simulacion-usuarios`, desde `5b38469`. La campaña validó los 11 perfiles con 8 casos Playwright únicos y 5 controles Chromium del oráculo de cookies. La corrección de F09-QA-A01 se registró por separado en `8f1d44b`. Los tres pilotos se observaron en recorridos reales sobre el código de `6ef0b35`. F09-CRM-01, la ventana de Pick & Pack, RNF-09 y RNF-10 conservan sus pendientes. F11 queda preparada con la evidencia y pendiente de autorización. [Informe](pruebas/SIMULACION_USUARIOS.md)
