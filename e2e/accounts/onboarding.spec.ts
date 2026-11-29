@@ -1,3 +1,4 @@
+import { expectHttpOnlySessionCookies } from "./session-cookie-assertion";
 import { randomBytes, randomUUID } from "node:crypto";
 import { test, expect, env, fixtureEmail, fixturePassword, auth, orders, userFor, direct, mailLink, signIn, capture, passwords, assertIsolation } from "./helpers";
 
@@ -129,7 +130,7 @@ test("customer registers from checkout, confirms by SMTP, signs in and buys with
     expect(persisted.rows.length).toBe(1);
     await page.getByRole("link", { name: "Ver mis pedidos" }).click();
     await expect(page).toHaveURL(/\/orders$/);
-    expect((await context.cookies()).filter(cookie => /departamental_(access|refresh)/.test(cookie.name)).every(cookie => cookie.httpOnly)).toBe(true);
+    expectHttpOnlySessionCookies(await context.cookies());
     await page.goto("/users"); await expect(page).toHaveURL(/\/forbidden$/);
   });
 });
