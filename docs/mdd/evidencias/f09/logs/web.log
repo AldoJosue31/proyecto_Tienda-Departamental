@@ -1,0 +1,30 @@
+
+> web@0.1.0 test
+> vitest run && node --test scripts/web-client-ip.test.mjs scripts/web-mutation-origin.test.mjs
+
+
+ RUN  v4.1.11 <copia-f09>
+
+
+ Test Files  36 passed (36)
+      Tests  226 passed (226)
+   Start at  15:11:58
+   Duration  25.54s (transform 6.48s, setup 0ms, import 13.15s, tests 10.53s, environment 15ms)
+
+✔ normalizes socket addresses and rejects malformed addresses (8.3977ms)
+✔ ignores forwarding claims when the actual peer is not a configured proxy (0.91ms)
+✔ walks trusted proxies from the socket side and stops before an attacker-controlled prefix (0.4897ms)
+✔ supports explicit IPv6 trust and fails closed on oversized, malformed or ambiguous chains (0.4335ms)
+✔ rejects proxy-CIDR typos rather than accidentally trusting every address (1.3163ms)
+✔ replaces forged authentication headers with the signed socket identity (1.2912ms)
+✔ never retains user-supplied authentication headers when signing is unavailable (0.2005ms)
+✔ a cross-site cookie purchase cannot cross the BFF boundary (1.6629ms)
+✔ the same protection covers staff writes while public reads and server callers remain valid (0.3053ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 152.9783

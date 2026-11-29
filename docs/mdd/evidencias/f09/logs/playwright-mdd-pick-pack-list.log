@@ -1,0 +1,5 @@
+Listing tests:
+  pick-pack.spec.ts:155:5 › preparación y despacho en navegador, entrega asignada y efectos confirmados
+  pick-pack.spec.ts:226:5 › guardias, concurrencia y cancelación sin efectos duplicados
+  pick-pack.spec.ts:255:5 › demostración HTTP de PP-T02 con el modelo elegido
+Total: 3 tests in 1 file

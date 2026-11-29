@@ -1,0 +1,33 @@
+
+ RUN  v3.2.7 <copia-f09>/services/notification-service
+
+[Nest] 39928  - 29/11/2026, 3:09:26 p.m.     LOG [EmailProvider] Coupon delivery simulated. notificationId=a77c82dc-1b70-452b-b92d-d7bfc2640c6c
+ ✓ test/email.provider.test.ts > EmailProvider > acepta entregas locales sin conectar a un proveedor SMTP 8ms
+ ✓ test/email.provider.test.ts > EmailProvider > sends a separate invitation with a stable Message-ID and explicit expiration 7ms
+ ✓ test/email.provider.test.ts > EmailProvider > rejects unaccepted recipients and simulation logs contain no link or token 6ms
+ ✓ test/onboarding.crypto.test.ts > Onboarding encrypted content > decrypts only with the challenge, purpose and generation bound to Auth 10ms
+ ✓ test/onboarding.crypto.test.ts > Onboarding encrypted content > rejects tampering without exposing plaintext in the error 3ms
+ ✓ test/onboarding.crypto.test.ts > Onboarding encrypted content > places tokens only in a fragment and keeps the expected fixed page 2ms
+ ✓ test/onboarding.crypto.test.ts > Onboarding encrypted content > rejects attacker origins and ignores unsafe return destinations 1ms
+ ✓ test/onboarding.crypto.test.ts > Onboarding encrypted content > validates event purpose, encrypted field sizes and identity before persisting 2ms
+ ✓ test/auth-onboarding.client.test.ts > Private onboarding authorization > sends only the challenge identity with its dedicated credential 15ms
+ ✓ test/auth-onboarding.client.test.ts > Private onboarding authorization > does not authorize revoked challenges or a contact for another identity 5ms
+ ✓ test/auth-onboarding.client.test.ts > Private onboarding authorization > treats outage and unauthorized internal credentials as recoverable failures 4ms
+ ✓ test/notification-delivery.test.ts > Delivery outcomes > publishes simulation without a sent event 6ms
+ ✓ test/notification-delivery.test.ts > Delivery outcomes > records SMTP acceptance separately 1ms
+ ✓ test/notification-delivery.test.ts > Delivery outcomes > does not send expired coupons 1ms
+ ✓ test/notification-delivery.test.ts > Delivery outcomes > marks temporary failures for bounded retry 1ms
+ ✓ test/notification-delivery.test.ts > Delivery outcomes > does not retry exhausted failures 1ms
+ ✓ test/onboarding-delivery.test.ts > Onboarding delivery lifecycle > authorizes before SMTP, scrubs encrypted content and emits a separate acceptance result 11ms
+ ✓ test/onboarding-delivery.test.ts > Onboarding delivery lifecycle > distinguishes simulation and never reports SMTP acceptance 3ms
+ ✓ test/onboarding-delivery.test.ts > Onboarding delivery lifecycle > does not send expired or revoked challenges 3ms
+ ✓ test/onboarding-delivery.test.ts > Onboarding delivery lifecycle > bounds SMTP retries, preserves ciphertext only while recoverable and reauthorizes each attempt 3ms
+ ✓ test/onboarding-delivery.test.ts > Onboarding delivery lifecycle > recovers expired leases and stops a crashed final attempt without exceeding the limit 2ms
+ ✓ test/onboarding-delivery.test.ts > Onboarding delivery lifecycle > deduplicates event replay and another event for the same challenge 4ms
+ ✓ test/onboarding-delivery.test.ts > Onboarding delivery lifecycle > does not overwrite acceptance with a late failure from an older claim 1ms
+ ✓ test/onboarding-delivery.test.ts > Onboarding delivery lifecycle > does not classify a database failure after SMTP acceptance as SMTP failure 4ms
+
+ Test Files  5 passed (5)
+      Tests  24 passed (24)
+   Start at  15:09:17
+   Duration  11.25s (transform 17.69s, setup 0ms, collect 29.76s, tests 118ms, environment 3ms, prepare 5.71s)

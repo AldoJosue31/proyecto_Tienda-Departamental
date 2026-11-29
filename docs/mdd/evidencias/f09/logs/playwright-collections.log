@@ -1,0 +1,37 @@
+Config: accounts
+Listing tests:
+  onboarding.spec.ts:8:5 › discounted checkout rejects a changed price and recovers a lost confirmation without duplicate charge
+  onboarding.spec.ts:67:5 › customer registers from checkout, confirms by SMTP, signs in and buys without losing the guest bag
+  onboarding.spec.ts:137:5 › ADMIN invites with safe retry, resends, and disables then enables an employee who chose a password
+  onboarding.spec.ts:199:5 › confirmation in another browser requires a new password and reused links show recovery
+  onboarding.spec.ts:223:5 › mobile forms handle missing links, keyboard validation, offline retry and generic resends
+Total: 5 tests in 1 file
+Config: phases-four-six
+Listing tests:
+  flows.spec.ts:5:5 › Dashboard renders real pie, both ranking metrics and accessible data on desktop and mobile
+  flows.spec.ts:17:5 › CRM presents names, separate inactivity cohorts and the historical coupon discount
+  flows.spec.ts:22:5 › Employee selector uses accounts and the interactive OpenStreetMap marks demo coordinates
+  flows.spec.ts:29:5 › Mobile courier starts and stops demo publication, explains permission denial and recovers offline GPS
+Total: 4 tests in 1 file
+Config: phases-seven
+
+Error: Command failed: docker inspect departamental-five-phases-inventory-postgres-1
+error: no such object: departamental-five-phases-inventory-postgres-1
+
+
+   at ..\..\scripts\release-test-support.mjs:9
+
+   7 | export const env=Object.fromEntries(readFileSync(".env.integration","utf8").split(/\r?\n/).filter(line=>line&&!line.startsWith("#")).map(line=>{const at=line.indexOf("=");return[line.slice(0,at),line.slice(at+1).replace(/^(['"])(.*)\1$/,"$2")];}));
+   8 | assert.equal(env.COMPOSE_PROJECT_NAME,project);
+>  9 | export const docker=(...args)=>execFileSync("docker",args,{encoding:"utf8",timeout:60000,maxBuffer:8*1024*1024,stdio:["ignore","pipe","pipe"]}).trim();
+     |                                            ^
+  10 | export const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+  11 | export async function until(operation,timeout=65000){const start=Date.now();while(Date.now()-start<timeout){try{const result=await operation();if(result)return result;}catch{/* dependency or projection is recovering */}await pause(300);}throw Error("EXPECTED_STATE_NOT_REACHED");}
+  12 | /** @param {string} route @param {{token?:string,body?:object,method?:string,headers?:Record<string,string>,base?:string}} options */
+    at docker (<copia-f09>\scripts\release-test-support.mjs:9:44)
+    at pool (<copia-f09>\scripts\release-test-support.mjs:19:53)
+    at Object.<anonymous> (<copia-f09>\e2e\phases-seven\flows.spec.ts:10:21)
+
+Error: No tests found
+Listing tests:
+Total: 0 tests in 0 files

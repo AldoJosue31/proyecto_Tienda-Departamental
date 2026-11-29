@@ -191,3 +191,11 @@ La variación de tres a dos intentos con el barrido de 1 s quedó registrada. Co
 | Cierre | **V1 VALIDADA** en `6ef0b35`. Se retiraron los recursos aislados y se verificaron las identidades de 24 contenedores, 11 volúmenes y 22 redes principales. F09 conserva su autorización separada. |
 
 [Encargo de reanudación](evidencias/v1/cierre-08c/prompt-reanudacion.md) · [Ejecuciones](evidencias/v1/cierre-08c/reanudacion/ejecuciones.json).
+
+## Ejecución MDD-09-01
+
+**Fecha** 29 de noviembre de 2026, Ciudad de México. **Rama** feature/mdd-fase-09-testing. **Base de ejecución** fbd932c, descendiente de 2bc83a3 con las cuatro revisiones funcionales de mantenimiento aplicadas por cherry-pick. El contenido fuera de docs/mdd coincide con 6ef0b35 antes de añadir las pruebas.
+
+Se inventariaron 472 casos automatizados locales previos, incluidos los 364 de V0, 91 MDD y 17 de caracterización. Se añadieron tres pruebas independientes de liquidación AMQP. Las suites con lockfiles fijados aprobaron 475/475, incluidos 240 de servicios, 226 Vitest web y 9 node:test. La corrida aislada de tres casos nuevos, los 7 contratos y los 79 casos ejecutados primero por el agente se conservan como evidencias solapadas. Playwright se inventarió por configuración y evidencia de V1. El listado de phases-seven requiere stack activo y no se contabiliza como ejecución de casos.
+
+El catálogo registra 53 casos, 37 ejecutados con 35 aprobados y 2 fallidos, 9 bloqueados y 7 no ejecutados. Los hallazgos son un error de aserción de cookies y una discrepancia contractual de Idempotency-Key reproducida con un doble sin efectos persistidos. Los once perfiles quedan preparados. Docker fue inspeccionado sin modificar el entorno principal. La evidencia completa incluye rutas, códigos y estado del disco. [Plan](pruebas/PLAN_PRUEBAS.md) · [Agente](pruebas/INFORME_AGENTE_TESTER.md) · [Defectos](pruebas/REGISTRO_DEFECTOS.md) · [Ejecuciones](evidencias/f09/README.md)

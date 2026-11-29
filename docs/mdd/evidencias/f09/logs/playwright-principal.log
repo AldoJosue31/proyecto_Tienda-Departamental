@@ -1,0 +1,17 @@
+
+Error: ENOENT: no such file or directory, open '<copia-f09>\.env.principal-fixture'
+
+   at flows.spec.ts:4
+
+  2 | import {test,expect,type Page} from "@playwright/test";
+  3 | type Variant={id:string;sku:string;size:string;color:string;material:string};
+> 4 | const file=".env.principal-fixture",fixture=JSON.parse(readFileSync(file,"utf8")) as {releaseId:string;product:{id:string;name:string};variants:Variant[];branches:{id:string;name:string}[];customerEmail:string;employeeId:string;inactiveCustomerId:string;inactiveCustomerEmail:string;couponCode:string;couponOrderId?:string;campaignId?:string;onlineOrderId?:string;cancelOrderId?:string;physicalOrderId?:string;shipmentId?:string};
+    |                                                                    ^
+  5 | const env=Object.fromEntries(readFileSync(".env","utf8").split(/\r?\n/).filter(line=>line&&!line.startsWith("#")).map(line=>{const at=line.indexOf("=");return[line.slice(0,at),line.slice(at+1).replace(/^(['"])(.*)\1$/,"$2")];}));
+  6 | test.describe.configure({mode:"serial"});
+  7 | const persist=()=>writeFileSync(file,JSON.stringify(fixture),{mode:0o600});
+    at Object.<anonymous> (<copia-f09>\e2e\principal\flows.spec.ts:4:68)
+
+Error: No tests found
+Listing tests:
+Total: 0 tests in 0 files

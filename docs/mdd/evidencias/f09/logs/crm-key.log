@@ -1,0 +1,49 @@
+
+ RUN  v3.2.7 <copia-f09>/services/crm-service
+
+ × test/f09-campaign-key.repro.test.ts > rejects a campaign without an explicit Idempotency-Key before beginning work 20ms
+   → the missing required key reached the transaction: expected "spy" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st spy call:
+
+    Array [
+      [Function anonymous],
+    ]
+
+
+Number of calls: 1
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/f09-campaign-key.repro.test.ts > rejects a campaign without an explicit Idempotency-Key before beginning work
+AssertionError: the missing required key reached the transaction: expected "spy" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st spy call:
+
+    Array [
+      [Function anonymous],
+    ]
+
+
+Number of calls: 1
+
+ ❯ test/f09-campaign-key.repro.test.ts:25:83
+     23|
+     24|   await expect(service.createCampaign(campaign, admin, undefined, null…
+     25|   expect(withTransaction, "the missing required key reached the transa…
+       |                                                                                   ^
+     26| });
+     27|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  15:12:13
+   Duration  3.04s (transform 183ms, setup 0ms, collect 1.55s, tests 22ms, environment 0ms, prepare 503ms)

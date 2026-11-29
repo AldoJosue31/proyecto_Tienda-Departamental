@@ -1,0 +1,20 @@
+Fase 09 | Evidencia sanitizada por /root/tester
+Fecha local: 2026-11-29 America/Mexico_City
+Revisión base: fbd932c9e7cb454d2465df687da515ee2656b66d
+Directorio de trabajo: services/crm-service
+Invocación: npm run test -- --reporter=verbose
+Variables del comando: NO_COLOR=1, FORCE_COLOR=0
+Node 25.0.0, npm 9.7.1, Vitest instalado 3.2.7
+Código de salida: 0
+Extracto por lista permitida. Se excluyeron rutas absolutas, PID, identificador del fixture y mensajes de servicio.
+
+> @departamental/crm-service@0.1.0 test
+> vitest run
+✓ test/authoritative-segment.test.ts (2 tests) 13ms
+✓ test/crm.service.test.ts (2 tests) 14ms
+✓ test/inactive-cutoff.test.ts (6 tests) 28ms
+✓ test/auth-status.client.test.ts (7 tests) 51ms
+✓ test/identity-guard.test.ts (2 tests) 30ms
+Test Files  5 passed (5)
+Tests  19 passed (19)
+Duration  9.94s (transform 12.50s, setup 0ms, collect 29.38s, tests 135ms, environment 1ms, prepare 6.15s)

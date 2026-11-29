@@ -1,0 +1,15 @@
+
+ RUN  v4.1.11 <copia-f09>
+
+ ✓ tests/phase-six-eventing.test.ts > eventos confiables de la fase 6 > aísla RabbitMQ en una red interna y conecta los productores actuales 4ms
+ ✓ tests/phase-six-eventing.test.ts > eventos confiables de la fase 6 > persiste los eventos de cada propietario y publica envelopes versionados 2ms
+ ✓ tests/phase-six-eventing.test.ts > eventos confiables de la fase 6 > compensa cancelaciones con consumidor idempotente, reintentos y DLQ 2ms
+ ✓ tests/phase-six-eventing.test.ts > eventos confiables de la fase 6 > publica cambios de inventario y transiciones de promociones sin compartir bases 3ms
+ ✓ tests/phase-seven-realtime.test.ts > Realtime e inventario operativo de la fase 7 > mantiene Realtime como microservicio independiente que consume el evento de Inventory 5ms
+ ✓ tests/phase-seven-realtime.test.ts > Realtime e inventario operativo de la fase 7 > protege Socket.IO por Kong y valida de nuevo la sesión HTTP-only como ADMIN 1ms
+ ✓ tests/phase-seven-realtime.test.ts > Realtime e inventario operativo de la fase 7 > deriva el dashboard desde el contrato de Inventory vía Gateway y conserva el respaldo 1ms
+
+ Test Files  2 passed (2)
+      Tests  7 passed (7)
+   Start at  15:15:41
+   Duration  734ms (transform 79ms, setup 0ms, import 171ms, tests 23ms, environment 0ms)

@@ -1,0 +1,21 @@
+Fase 09 | Evidencia sanitizada por /root/tester
+Fecha local: 2026-11-29 America/Mexico_City
+Revisión base: fbd932c9e7cb454d2465df687da515ee2656b66d
+Directorio de trabajo: services/auth-service
+Invocación: npm run test -- --reporter=verbose
+Variables del comando: NO_COLOR=1, FORCE_COLOR=0
+Node 25.0.0, npm 9.7.1, Vitest instalado 3.2.7
+Código de salida: 0
+Extracto por lista permitida. Se excluyeron rutas absolutas, PID, identificador del fixture y mensajes de servicio.
+
+> @departamental/auth-service@0.1.0 test
+> vitest run
+✓ test/auth.service.spec.ts (10 tests) 34ms
+✓ test/token.service.spec.ts (4 tests) 48ms
+✓ test/optional-jwt-auth.guard.spec.ts (3 tests) 12ms
+✓ test/roles.guard.spec.ts (3 tests) 10ms
+✓ test/onboarding.security.spec.ts (8 tests) 32ms
+✓ test/onboarding.service.spec.ts (8 tests) 26ms
+Test Files  6 passed (6)
+Tests  36 passed (36)
+Duration  10.19s (transform 10.23s, setup 0ms, collect 30.24s, tests 163ms, environment 2ms, prepare 6.66s)

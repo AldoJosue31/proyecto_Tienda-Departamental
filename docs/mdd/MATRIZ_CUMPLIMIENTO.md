@@ -50,3 +50,14 @@ Seguimiento actualizado en Fase 08 a partir del [encargo de auditoría](PROMPTS.
 | AC-01 y AC-02 | Los tres pilotos conservan sus artefactos y adaptadores. `mdd:check` y 91/91 casos de `mdd:test` pasaron en `6ef0b35`. [Ejecuciones](evidencias/v1/cierre-08c/reanudacion/ejecuciones.json). |
 | AC-04 y AC-07 | La regresión real falló en F08-B y aprobó 3/3 en F08-C. Pasaron 71 pruebas de servicios, 7 de contratos y las comprobaciones de lint, tipos y build afectados. El gate reconfirmado pasó 13/13 en una ejecución, incluidos 15 casos Playwright. [Dictamen](VALIDACION_V1.md#22-reanudación-y-cierre-de-fase-08-c). |
 | AC-09 y AC-11 | El contraste conserva las revisiones V0, MDD, F08-B y F08-C. La comparación con V2 sigue pendiente. [Matriz](evidencias/v1/MATRIZ_V0_V1.md#reanudación-de-fase-08-c). |
+
+## Evidencia añadida en Fase 09
+
+| Requisito académico | Estado y resultado |
+| --- | --- |
+| AC-01 y AC-02 | Los tres pilotos y archivos de producción se cotejaron con V1. La suite incluye los 91 casos MDD y la comprobación de deriva aprobó. [Evidencia](evidencias/f09/README.md) |
+| AC-03 y AC-05 | Especialización y delegación verificables en el alcance de F09. El subagente real propuso 11 casos y ejecutó 79 pruebas. El principal validó sus resultados y repitió los casos con los lockfiles fijados. [Informe del agente](pruebas/INFORME_AGENTE_TESTER.md) |
+| AC-04 y AC-07 | Cerrados para el alcance de testing de F09. Se formalizaron 53 casos, con 35 aprobados, 2 fallidos, 9 bloqueados y 7 no ejecutados. Se conserva el gate 13/13 aplicable a 6ef0b35 y se documentan límites de la ejecución nueva. [Catálogo](pruebas/CATALOGO_CASOS_PRUEBA.md) · [Evidencia](evidencias/f09/README.md) |
+| AC-06 | Once perfiles, con roles y objetivos, preparados. La campaña de simulación permanece pendiente de F10. [Perfiles](pruebas/PLAN_PRUEBAS.md#perfiles-para-f10) |
+| AC-09 y AC-10 | Referencias V0, V1 y mantenimiento preservadas. RNF-09 y RNF-10 siguen abiertos. La ventana de Pick & Pack se conserva como riesgo conocido. [Regresiones](pruebas/REGISTRO_DEFECTOS.md#referencias-de-regresión) |
+| AC-11 | Se registran los prompts, comandos, casos, resultados, decisiones y límites de la ejecución. [Evidencias](evidencias/f09/README.md) · [Prompts](PROMPTS.md#p-mdd-09--agente-tester-y-casos-formales) |

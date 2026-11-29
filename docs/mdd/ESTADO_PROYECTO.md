@@ -2,7 +2,7 @@
 
 **Actualización** 29 de noviembre de 2026, Ciudad de México.
 
-**Fases 00–08 cerradas en su alcance técnico. V1 VALIDADA en la revisión de mantenimiento de F08-C. Fases 09–15 pendientes.** [Dictamen vigente de V1](VALIDACION_V1.md#22-reanudación-y-cierre-de-fase-08-c).
+**Fases 00–08 cerradas en su alcance técnico. V1 VALIDADA en la revisión de mantenimiento de F08-C. Fase 09 cerrada en su alcance de testing. Fases 10–15 pendientes.** [Dictamen vigente de V1](VALIDACION_V1.md#22-reanudación-y-cierre-de-fase-08-c).
 
 **Rama de Fase 08** `feature/mdd-fase-08-validacion-v1`, desde `5c65a41f3ac7e6525b5f5a77033e2007c44a9d28`. El árbol de pruebas inicial fue `3a2de582e9b75ec855f4427e72d8bf1128b9bc04`. El árbol corregido para empaquetado es `f2c576d69df7752fe175dbeb5cd6c1995d6563fe`.
 
@@ -69,3 +69,9 @@ La [ventana de concurrencia de Pick & Pack](evidencias/f05/DIAGNOSTICO_HTTP_409.
 ## Referencias de trabajo
 
 [Modelado UML](MODELADO_UML.md) · [Bitácora](BITACORA.md) · [Prompts](PROMPTS.md) · [Decisiones](DECISIONES.md) · [Trazabilidad](MATRIZ_TRAZABILIDAD.md) · [Cumplimiento](MATRIZ_CUMPLIMIENTO.md)
+
+## Fase 09 · Testing formal
+
+**Rama local** feature/mdd-fase-09-testing, desde 2bc83a3 con el contenido funcional de 6ef0b35 verificado en fbd932c. **Resultado de campaña** 53 casos formales, 35 aprobados, 2 fallidos, 9 bloqueados y 7 no ejecutados. Las suites locales con lockfiles fijados aprobaron 475/475. Los dos resultados negativos conservan su reproducción, alcance y clasificación. Se prepararon once perfiles. [Plan](pruebas/PLAN_PRUEBAS.md) · [Catálogo](pruebas/CATALOGO_CASOS_PRUEBA.md) · [Defectos](pruebas/REGISTRO_DEFECTOS.md) · [Informe del agente](pruebas/INFORME_AGENTE_TESTER.md)
+
+La validación técnica de V1 conserva su revisión y evidencia. La ventana de concurrencia de Pick & Pack permanece abierta. RNF-09 conserva metas, retención y recuperación coordinada pendientes. RNF-10 conserva la comparación V0/V1/V2. La campaña de simulación F10 está preparada y pendiente de autorización. [Cobertura formal](MATRIZ_TRAZABILIDAD.md#cobertura-formal--fase-09)
