@@ -1,0 +1,155 @@
+{
+  "commitArbolPadres": {
+    "main": "34ebd8170dec9677bcf990f17d1f65fc9e895812 a3e82c3bfc1b3c9bb903bc039261ab0a05bc64d9 ",
+    "origin/main": "fc297e3c514cd2f0134bfc637f2a018aa6565f75 abf1f8b5b6d6940bf5f6999b59a99a5a15783437 f0daeaaa00fdd681bc6a89c29c8be067385315d6 00acde48ed893232733de35ba8dbfbdaed816450",
+    "fc297e3": "fc297e3c514cd2f0134bfc637f2a018aa6565f75 abf1f8b5b6d6940bf5f6999b59a99a5a15783437 f0daeaaa00fdd681bc6a89c29c8be067385315d6 00acde48ed893232733de35ba8dbfbdaed816450",
+    "9236355": "92363556142b55f23d6c2f8afbfda8cc32b0ca8e f2c576d69df7752fe175dbeb5cd6c1995d6563fe 5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+    "6ef0b35": "6ef0b35b661edf74b1cd680c79945353890cba2f 1345a9df168f24b43b316b7cb694c40f8d876802 33afcb6c275a9d9f88ca30ebbc2090575058d413",
+    "fbd932c": "fbd932c9e7cb454d2465df687da515ee2656b66d e580211c5f1334e4a9939ccc25318ee3587aa1f5 472a271f8cec908396837ad6d9afe1a936c15fad",
+    "3770cac": "3770cac1ffa56f21fce9141810db8ee0e0e86d74 68c3ac3de215edfa6ced57b03684582e80a7f35d c47d84fd828f8c4831e02a33a0fcad16fcce74c8",
+    "8495031": "8495031c2620f4800839f443d1347218b335cce1 6d4c2eae538c98ee1b4f11719f6ba322d2621b71 3770cac1ffa56f21fce9141810db8ee0e0e86d74",
+    "de7165d": "de7165d60f95f60bf72e4636994faa8faf8f8c61 ac91e7ba0f24feb8aa478b00e3a9fa1bb797b79d 978bc7db9367561cb39bc61c2171ee08f750c8fe",
+    "ee851df": "ee851df7133d7c717ac5b74aa93757553e9f910c 6fc58e31adfd311cff1384549c1b6476169c1fad de7165d60f95f60bf72e4636994faa8faf8f8c61",
+    "2916b7a": "2916b7aee9354051c53a0a03a07efbd737a5e6b1 a3024ad7a8eca120253f9af84188d4df07a85f6f ee851df7133d7c717ac5b74aa93757553e9f910c",
+    "aa2de15": "aa2de15d75a7217076efcf6e0657432103e4d8c6 0e1972eb6f2403e0d2a8e0319d2d77a24e86a0b0 2916b7aee9354051c53a0a03a07efbd737a5e6b1",
+    "ffd2687": "ffd26879e973895bc480cbf255905131827c5b8a 9f3432e4aaa6d5d5f1d1677ee6aa8ea02c0efb42 aa2de15d75a7217076efcf6e0657432103e4d8c6",
+    "0fc406b": "0fc406bf5d1178b6bf0516a096eafebacb931a16 a374ea006e878a209e65cf6c4049fdcd374b88d9 ffd26879e973895bc480cbf255905131827c5b8a",
+    "58c6897": "58c68971ce2c6ca81a3bf34d7eba9e3bd24e6450 df1b27c40f41fbe1d91e06285078377a1587069a 0fc406bf5d1178b6bf0516a096eafebacb931a16"
+  },
+  "ascendencia": {
+    "main..origin/main": true,
+    "origin/main..fc297e3": true,
+    "fc297e3..9236355": true,
+    "9236355..6ef0b35": true,
+    "6ef0b35..fbd932c": false,
+    "fbd932c..3770cac": true,
+    "3770cac..8495031": true,
+    "8495031..de7165d": true,
+    "de7165d..ee851df": true,
+    "ee851df..2916b7a": true,
+    "2916b7a..aa2de15": true,
+    "aa2de15..ffd2687": true,
+    "ffd2687..0fc406b": true,
+    "0fc406b..58c6897": true
+  },
+  "baseComunV1V2": "92363556142b55f23d6c2f8afbfda8cc32b0ca8e",
+  "deltas": {
+    "3770cac..8495031": [
+      "A\tservices/logistics-service/src/shipments/shipments.mapping.ts",
+      "M\tservices/logistics-service/src/shipments/shipments.service.ts"
+    ],
+    "de7165d..ee851df": [
+      "M\t.github/workflows/ci.yml",
+      "A\tscripts/check-mdd-quality.mjs"
+    ],
+    "2916b7a..aa2de15": [
+      "M\tservices/crm-service/src/crm/crm.service.ts",
+      "M\tsrc/app/api/crm/campaigns/route.ts"
+    ],
+    "aa2de15..ffd2687": [
+      "A\tservices/crm-service/test/campaign-idempotency-key.test.ts",
+      "A\ttests/crm-campaign-route.test.ts"
+    ],
+    "0fc406b..58c6897": [
+      "M\tREADME.md",
+      "M\tdocs/mdd/BITACORA.md",
+      "M\tdocs/mdd/DECISIONES.md",
+      "A\tdocs/mdd/ENTRADA_AUDITORIA_F15.md",
+      "M\tdocs/mdd/ESTADO_PROYECTO.md",
+      "A\tdocs/mdd/GUIA_DEMOSTRACION.md",
+      "A\tdocs/mdd/INDICE_EVIDENCIAS.md",
+      "A\tdocs/mdd/INFORME_FINAL.md",
+      "M\tdocs/mdd/MATRIZ_CUMPLIMIENTO.md",
+      "M\tdocs/mdd/MATRIZ_TRAZABILIDAD.md",
+      "M\tdocs/mdd/PROMPTS.md",
+      "A\tdocs/mdd/REVISION_PUBLICACION.md",
+      "A\tdocs/mdd/evidencias/f14/prompt-recibido.md"
+    ]
+  },
+  "deltaV1VsReaplicadoFueraDocs": [],
+  "fueraDocsYReadme": 845,
+  "workflowPrevioEsPrefijoExacto": true,
+  "agregadorShellLocal": {
+    "WEB_RESULT=success": 0,
+    "WEB_RESULT=failure": 1,
+    "WEB_RESULT=skipped": 1,
+    "WEB_RESULT=cancelled": 1,
+    "WEB_RESULT=missing": 1,
+    "SERVICES_RESULT=failure": 1,
+    "SERVICES_RESULT=skipped": 1,
+    "SERVICES_RESULT=cancelled": 1,
+    "SERVICES_RESULT=missing": 1,
+    "RELEASE_RESULT=failure": 1,
+    "RELEASE_RESULT=skipped": 1,
+    "RELEASE_RESULT=cancelled": 1,
+    "RELEASE_RESULT=missing": 1,
+    "MDD_RESULT=failure": 1,
+    "MDD_RESULT=skipped": 1,
+    "MDD_RESULT=cancelled": 1,
+    "MDD_RESULT=missing": 1
+  },
+  "enlacesSinFragmentos": {
+    "documentos": 30,
+    "rutas": 1812,
+    "ausentes": []
+  },
+  "publicacion": {
+    "blobsUnicos": {
+      "todasRefs": {
+        "blobs": 2485,
+        "texto": 2317,
+        "rutaConCuenta": 53,
+        "asignacionPasswordLiteralIndicativa": 13,
+        "alMenos5MB": 3
+      },
+      "historiaCandidata": {
+        "blobs": 2485,
+        "texto": 2317,
+        "rutaConCuenta": 53,
+        "asignacionPasswordLiteralIndicativa": 13,
+        "alMenos5MB": 3
+      },
+      "arbolF14": {
+        "blobs": 1686,
+        "texto": 1579,
+        "rutaConCuenta": 34,
+        "asignacionPasswordLiteralIndicativa": 9
+      }
+    },
+    "camposWord": {
+      "docs/Proyecto_Universitario_Tienda_Departamental_Final.docx": [
+        "title",
+        "subject",
+        "creator",
+        "keywords",
+        "lastModifiedBy",
+        "revision",
+        "created",
+        "modified"
+      ]
+    },
+    "archivosEntorno": [
+      ".env.example"
+    ],
+    "archivosAutenticacionPorNombre": [],
+    "logs": 581,
+    "png": 120,
+    "identidadesAutorUnicas": 3,
+    "nombresEntornoHistoricos": [
+      ".env.example"
+    ],
+    "nombresAutenticacionHistoricos": []
+  },
+  "guiaDesdeArchivoGit": {
+    "sha": "58c6897",
+    "destinosLegibles": 36,
+    "destinos": 36,
+    "comandosMdd": [
+      "mdd:check",
+      "mdd:generate",
+      "mdd:test",
+      "mdd:transform",
+      "mdd:validate"
+    ]
+  }
+}

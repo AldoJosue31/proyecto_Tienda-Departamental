@@ -43,3 +43,7 @@ Para trazas detalladas por RF/RNF, regla y caso T-M, consultar la [matriz de tra
 | Quality Gate | [Flujo de jobs](QUALITY_GATE.md#auditoría-dirigida-del-workflow) · [Gate V2](evidencias/f12/v2/gate.json) · [Matriz F13-B](MATRIZ_CONTROL_CALIDAD.md#reevaluación-f13-b) | ¿Qué está acreditado y qué sigue pendiente? |
 
 Las 13 capturas F10 originales están enlazadas en la [matriz de perfiles](pruebas/SIMULACION_USUARIOS.md#matriz-de-resultados-por-perfil). Las comparaciones F11 y F12 se conservan en expedientes distintos.
+
+## Auditoría independiente F15
+
+[Dictámenes y hallazgos](AUDITORIA_FINAL.md) · [Git, publicación y gate](evidencias/f15/inspeccion.json) · [Modelos y pilotos](evidencias/f15/modelos.md) · [Pruebas, simulación y regresión](evidencias/f15/pruebas.md).

@@ -251,3 +251,13 @@ RF-16 y RNF-03 enlazan `CT-F09-SEG-02`, F09-CRM-01 y QG-CR-01 con la reproducci�
 | RF-16/RNF-03 → F09-CRM-01 → QG-CR-01 | [F13-B](evidencias/f13/cierre-13b/README.md) | Corrección y regresiones de `ffd2687`. Certificación conjunta pendiente. |
 | RNF-09/10 → F12/F13/F13-B | [Resultados](RESULTADOS_REGRESION.md) · [Matriz vigente](MATRIZ_CONTROL_CALIDAD.md#reevaluación-f13-b) | Parciales. Identidades, muestra funcional y visual y evidencia operativa diferenciadas. |
 | AC-11/12 → F14 | [Índice](INDICE_EVIDENCIAS.md) · [Guía](GUIA_DEMOSTRACION.md) · [Entrada F15](ENTRADA_AUDITORIA_F15.md) | Recuperación de ruta, artefacto, modelo, prueba y revisión aplicable. |
+
+## Trazabilidad independiente F15
+
+| Requisito o control | Revisión / objeto contrastado | Evidencia y alcance |
+|---|---|---|
+| RF-14 / M-01, RF-10 / M-03, RF-13 / M-05 | Cuatro TS y consumidores conservados en F14 | [Modelos y mutaciones](evidencias/f15/modelos.md). SQL inclusivo y carrera de versión conservan límites propios. |
+| RF-16 / RNF-03 / QG-CR-01 | Corrección aa2de15 y suites ffd2687 | [14 regresiones dirigidas y PostgreSQL histórico](AUDITORIA_FINAL.md#15-seguridad). |
+| RNF-09 y RNF-10 | V2 histórica / mantenimiento | [Regresión](evidencias/f15/pruebas.md). 233 hojas, 10 pares de capturas y p95 de muestra. Acreditación integral parcial. |
+| QG-FU-01 / QG-CI-02 / AC-10 | Candidata funcional ffd2687 | [Gate y pendientes](AUDITORIA_FINAL.md#14-control-de-calidad). Certificación y CI remoto pendientes. |
+| AC-01–AC-12 | Expediente hasta 58c6897 y comprobaciones locales F15 | [Criterios y juicios individuales](AUDITORIA_FINAL.md#17-evaluación-académica-independiente). |

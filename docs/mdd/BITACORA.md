@@ -230,3 +230,7 @@ El catálogo registra 53 casos, 37 ejecutados con 35 aprobados y 2 fallidos, 9 b
 - Se preservaron resultados históricos y alcance dirigido de F13-B. Se realizó validación documental ligera, sin campañas de aplicación ni compilaciones. F15 queda pendiente de autorización.
 
 [Informe](INFORME_FINAL.md) · [Demostración](GUIA_DEMOSTRACION.md) · [Índice](INDICE_EVIDENCIAS.md) · [Entrada F15](ENTRADA_AUDITORIA_F15.md)
+
+## Ejecución MDD-15-01
+
+30 de noviembre de 2026, Ciudad de México. El principal creó la rama local `feature/mdd-fase-15-auditoria-final` desde el checkout limpio de F14, verificó Git, leyó las fuentes iniciales, ejecutó los dos archivos de regresión CRM/BFF (6+8), ensayó el agregador con 17 entradas, inspeccionó historial y privacidad, y contrastó los 36 destinos de la guía desde un archivo Git limpio en memoria. Dos revisores reales trabajaron en UML/pilotos y pruebas/regresión. Confirmaron 7 salidas canónicas, 91/91 MDD, 233 valores y 5/10 PNG idénticos en el contraste histórico. El cotejo del registro local de F09 confirmó el metadato de sesión del tester. Se redactó y verificó el cierre local. El escaneo de enlaces corrigió un falso positivo en directorios implícitos del árbol antes de archivar el resultado. Ninguna campaña Docker, modificación funcional o publicación. [Comandos y resultados](AUDITORIA_FINAL.md#5-verificaciones-realmente-ejecutadas) · [Verificador](evidencias/f15/verificar.py)

@@ -167,3 +167,9 @@ Decisiones del agente principal dentro del [encargo P-MDD-06](PROMPTS.md#p-mdd-0
 | D-14-03 | Reutilizar diagramas y capturas, con flujo de transformación en Mermaid y una demostración de 18 minutos adaptable. | La reconstrucción del flujo se apoya en archivos existentes y protocolos reproducibles. [Guía](GUIA_DEMOSTRACION.md) |
 | D-14-04 | Preservar evidencias adversas y registrar riesgos antes de cualquier publicación. | Rutas locales y metadatos heredados conservados para tratamiento bajo decisión humana. [Revisión](REVISION_PUBLICACION.md) |
 | D-14-05 | Entregar a F15 una entrada de auditoría con criterios pendientes y discrepancias aparentes. | El dictamen F13-B y la aprobación humana conservan su estado. [Entrada](ENTRADA_AUDITORIA_F15.md) |
+
+## F15 · Decisiones de auditoría
+
+- Identificar el software por `ffd2687`, V2 histórica por `8495031` y la documentación de entrada por `58c6897`. La identidad de archivos permite trasladar evidencia solo en su alcance.
+- Aceptar pruebas de sensibilidad a mutaciones históricas tras triangular modelo, hash, prueba actual y salida real archivada. Preservar el doble predicado SQL/TS y la carrera del tablero como hallazgos.
+- Mantener AC-10 y AC-12 parciales y los tres dictámenes independientes. La entrega universitaria puede apoyarse en los expedientes locales. La publicación y autorización técnica conservan condiciones propias. [Informe](AUDITORIA_FINAL.md)

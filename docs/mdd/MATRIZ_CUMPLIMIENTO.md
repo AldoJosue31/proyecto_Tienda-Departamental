@@ -128,3 +128,13 @@ El seguimiento parte del [encargo de auditoría](PROMPTS.md#p-aud-01--auditoría
 | AC-10 | [Acta](ACTA_CONTROL_CALIDAD.md#reevaluación-f13-b) y [entrada de auditoría](ENTRADA_AUDITORIA_F15.md). | Dictamen bloqueado por falta de evidencia y aprobación humana pendiente. |
 | AC-11 | [Informe](INFORME_FINAL.md), [bitácora](BITACORA.md#ejecución-mdd-14-01), [prompts](PROMPTS.md#p-mdd-14--documentación-académica-final) e [índice](INDICE_EVIDENCIAS.md). | Expediente consolidado para revisión independiente. |
 | AC-12 | [README](../../README.md#proyecto-académico-de-desarrollo-basado-en-modelos), [guía](GUIA_DEMOSTRACION.md) y [revisión de publicación](REVISION_PUBLICACION.md). | Presentación local preparada. Pendientes de publicación y autorización conservados. |
+
+## Corte independiente F15
+
+| Estado | Criterios | Base del juicio |
+|---|---|---|
+| CUMPLIDO | AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-11 | Tres cadenas, validaciones por revisión, delegación y simulación acreditadas, pruebas formales, caracterización, diferencial y expediente. |
+| PARCIAL | AC-10 | Controles comprobados; certificación del mantenimiento, CI remoto, acreditación RNF y decisión humana pendientes. |
+| PARCIAL | AC-12 | Guía y navegación comprobadas en distribución local. Demostración integral desde copia limpia, decisión pública y publicación pendientes. |
+
+[Evaluación individual con evidencia, limitación y recomendación](AUDITORIA_FINAL.md#17-evaluación-académica-independiente).

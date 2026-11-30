@@ -3245,3 +3245,12 @@ Los roles conceptuales ordenan actividades del agente principal, salvo delegacio
 - [USR-08 · Repartidor asignado](evidencias/simulacion-usuarios/prompts-perfiles.md#usr-08) · [USR-09 · Repartidor ajeno](evidencias/simulacion-usuarios/prompts-perfiles.md#usr-09) · [USR-10 · Dashboard de administración](evidencias/simulacion-usuarios/prompts-perfiles.md#usr-10) · [USR-11 · Restricciones y cierre de sesión](evidencias/simulacion-usuarios/prompts-perfiles.md#usr-11).
 
 La [matriz por perfil](pruebas/SIMULACION_USUARIOS.md#matriz-de-resultados-por-perfil) vincula cada consigna con casos formales, efectos y capturas.
+
+## P-MDD-15 · Auditoría técnica y académica final independiente
+
+30 de noviembre de 2026. El [mensaje original](evidencias/f15/prompt-recibido.md) se recuperó de la entrada de usuario de esta sesión, conservando sus escapes de presentación. El principal llevó Git, CRM/CI, documentación, privacidad y dictámenes. Delegaciones literales de F15, con configuración heredada:
+
+- `/root/modelos` — «Audita F15 UML, infraestructura MDD y tres pilotos (secciones 6-8). Ejecuta mdd:check primero, validate/test y verificaciones aisladas pertinentes. Escribe evidencia detallada reproducible en web/docs/mdd/evidencias/f15/modelos.md y logs sanitizados si procede. No cambies otros archivos ni hagas commit. Comunica hallazgos.» [Evidencia](evidencias/f15/modelos.md)
+- `/root/pruebas` — «Audita F15 testing/agentes, F10, F11 y F12 (secciones 9–12) contra datos originales, código y git. Escribe evidencia reproducible en web/docs/mdd/evidencias/f15/pruebas.md con números recalculados y limitaciones. No tocar otros archivos ni commit. Comunica hallazgos.» [Evidencia](evidencias/f15/pruebas.md)
+
+[Resultado de F15](AUDITORIA_FINAL.md)
