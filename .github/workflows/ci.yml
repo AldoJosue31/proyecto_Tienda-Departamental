@@ -27,10 +27,38 @@ jobs:
       - run: npm audit --omit=dev --audit-level=high
       - run: npm run build
   release-integration:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 90
+    env:
+      RELEASE_REPORT_PATHS: |
+        docs/verification-domain-dlq-departamental-five-phases.json
+        docs/verification-dependency-security.json
+        docs/verification-ci-gate.json
+        docs/verification-stability.json
+        docs/verification-close-seven.json
+        docs/verification-phases-seven-browser.json
+        docs/verification-inventory-browser-latency.json
+        docs/verification-accounts-browser.json
+        docs/verification-accounts-races.json
+        docs/verification-close-first-three.json
+        docs/verification-close-four-six.json
+        docs/verification-phases-four-six-browser.json
+        docs/verification-accounts-first-five.json
+        docs/verification-five-phases.json
+        docs/verification-final-phases.json
+        docs/verification-dlq-departamental-five-phases.json
+        docs/audit-runtime-integration-*.json
     steps:
       - uses: actions/checkout@v4
+      - name: Clear historical reports from the runner checkout
+        id: prepare-reports
+        shell: bash
+        run: |
+          while IFS= read -r pattern; do
+            while IFS= read -r report; do
+              rm -f -- "$report"
+            done < <(compgen -G "$pattern")
+          done <<< "$RELEASE_REPORT_PATHS"
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -54,32 +82,21 @@ jobs:
           docker compose -p departamental-five-phases --env-file .env.integration -f compose.yaml -f compose.integration.yaml up -d --no-build --wait --wait-timeout 180
       - run: node scripts/audit-release-dependencies.mjs
       - name: Certify the same candidate, sequentially, including 30-minute stability
-        run: npm run certify:release
+        run: |
+          npm run certify:release
+          node -e 'const report = require("./docs/verification-ci-gate.json"); if (report.gitSha !== process.env.GITHUB_SHA) throw new Error("Certification report SHA does not match this run");'
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: ${{ always() && steps.prepare-reports.outcome == 'success' }}
         with:
           name: release-verification
-          path: |
-            docs/verification-domain-dlq-departamental-five-phases.json
-            docs/verification-dependency-security.json
-            docs/verification-ci-gate.json
-            docs/verification-stability.json
-            docs/verification-close-seven.json
-            docs/verification-phases-seven-browser.json
-            docs/verification-inventory-browser-latency.json
-            docs/verification-accounts-browser.json
-            docs/verification-accounts-races.json
-            docs/verification-close-first-three.json
-            docs/verification-close-four-six.json
-            docs/verification-phases-four-six-browser.json
-            docs/verification-accounts-first-five.json
-            docs/verification-five-phases.json
-            docs/verification-final-phases.json
-            docs/verification-dlq-departamental-five-phases.json
-            docs/audit-runtime-integration-*.json
+          path: ${{ env.RELEASE_REPORT_PATHS }}
       - name: Stop integration services
         if: always()
-        run: docker compose -p departamental-five-phases --env-file .env.integration -f compose.yaml -f compose.integration.yaml down
+        shell: bash
+        run: |
+          if [[ -f .env.integration ]]; then
+            docker compose -p departamental-five-phases --env-file .env.integration -f compose.yaml -f compose.integration.yaml down
+          fi
   services:
     runs-on: ubuntu-latest
     strategy:

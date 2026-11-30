@@ -43,6 +43,13 @@ Para la evaluación documental, cotejar SHA y árbol, entradas, locks, oráculos
 
 El dictamen de producto exige los controles obligatorios aplicables. El diagnóstico histórico y la revisión contractual de CRM se registran en QG-CR-01. Desde F13-B las suites estándar de web y CRM ejercitan las dos fronteras. La decisión de producto queda en el acta junto con los pendientes de evidencia. Ante incumplimiento comprobado corresponde **RECHAZADO**. Si no hay incumplimiento comprobado y falta evidencia requerida, corresponde **BLOQUEADO POR FALTA DE EVIDENCIA**. **APROBADO TÉCNICAMENTE** requiere evidencia favorable de todos los criterios obligatorios. La aceptación formal de objetivos, tratamiento de riesgos y autorización de entrega corresponden al responsable humano. [Acta](ACTA_CONTROL_CALIDAD.md).
 
+
+### Compatibilidad del runner de integración
+
+La ejecución [46384615129](https://github.com/AldoJosue31/proyecto_Tienda-Departamental/actions/runs/46384615129), correspondiente a `6f24c965df1cfa14da4e27adfb5b7d7e408bc759`, aprobó doce jobs. `release-integration` falló al instalar Chromium porque `ubuntu-latest` resolvió a Ubuntu 26.04, fuera de las plataformas compatibles con Playwright 1.58.2. El agregador registró el fallo de integración. La limpieza también falló porque la preparación todavía no había generado `.env.integration`.
+
+El job de integración fija `ubuntu-24.04` y conserva la versión de Playwright y la certificación con 30 minutos de estabilidad. La limpieza se ejecuta incluso tras un fallo cuando existe `.env.integration`. El workflow retira los reportes versionados de la lista de subida únicamente en el checkout desechable del runner, antes de ejecutar las verificaciones. El artefacto `release-verification` reúne los reportes generados en ese intento. La certificación completada comprueba el SHA del reporte contra `GITHUB_SHA`. Para acreditar CI, consultar la conclusión y los jobs de esa ejecución junto con el reporte del mismo SHA.
+
 ## Regresión obligatoria de CRM desde F13-B
 
 Los casos de `services/crm-service/test/campaign-idempotency-key.test.ts` se ejecutan en la celda CRM del job `services` y los de `tests/crm-campaign-route.test.ts` en `web`, ambos por `npm test`. Restituir en una copia temporal el comportamiento anterior de cualquiera de las fronteras deja su suite en fallo y el agregador exige ambos jobs exitosos. La idempotencia con persistencia se comprobó por HTTP y PostgreSQL aislado. El resultado de certificación integrada y el remoto conservan sus propios criterios de evidencia. [Ejecuciones y alcance](evidencias/f13/cierre-13b/README.md).
