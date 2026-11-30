@@ -1,6 +1,6 @@
 # Acta de control de calidad · Fase 13
 
-**Estado vigente del mantenimiento F13-B · BLOQUEADO POR FALTA DE EVIDENCIA.** Aprobación humana pendiente. El acta de F13 conserva su dictamen para la revisión histórica. [Reevaluación](#reevaluación-f13-b).
+**Estado vigente del producto · BLOQUEADO POR FALTA DE EVIDENCIA.** Certificación remota aprobada para `652828a58ecb65ae5a972205dad1b18832dbe939`. Aprobación humana **PENDIENTE**. Los cortes F13 y F13-B conservan sus dictámenes históricos. [Cierre remoto](#cierre-documental-de-certificación-remota-f15)
 
 ## Identificación, alcance y aceptación
 
@@ -111,3 +111,17 @@ APROBACIÓN HUMANA: PENDIENTE.
 | Decisión | ______________________________ |
 | Firma | ______________________________ |
 | Observaciones | ______________________________ |
+
+## Cierre documental de certificación remota F15
+
+**Revisión certificada** `652828a58ecb65ae5a972205dad1b18832dbe939`, árbol `9b9c3a662d231a5408ce4634a5da9052cc51ec58`. La ejecución `46386192113` acreditó 14/14 jobs y 14/14 controles de integración, incluida estabilidad de 30 minutos. QG-FU-01 y QG-CI-02 quedan **APROBADOS** en esta revisión. QG-CR-01 conserva la corrección de F13-B, corroborada por las suites web y CRM y por los verificadores integrados que consumen el endpoint. [GitHub Actions](https://github.com/AldoJosue31/proyecto_Tienda-Departamental/actions/runs/46386192113) · [Expediente remoto](evidencias/f15/cierre-remoto-46386192113/README.md)
+
+| Evaluación | Dictamen vigente y fundamento |
+| --- | --- |
+| Gate automatizado | **APROBADO**. Estabilidad de 1.800.005 ms, 1.080 HTTP 200, cero errores y p95 30 ms. Latencia de 12 ventas hasta el Dashboard con p95 1.921 ms y snapshot recuperado tras reconexión. Producción 11/11 con cero hallazgos en la consulta de CI. |
+| RNF-09 | **PARCIAL**. QG-OP-01 y QG-OP-02 acreditados en los escenarios medidos sobre la candidata pública. QG-OP-03 requiere evidencias de retención efectiva y restauración coordinada con RPO/RTO. QG-OP-04 requiere aprobación formal de objetivos. |
+| RNF-10 | **PARCIAL**. QG-FU-02 conserva la equivalencia funcional observada de F12 y el cambio contractual intencional de CRM. QG-VI-01 sigue bloqueado para el alcance visual integral: faltan tamaños, dispositivos, estados y escenas transitorias con condiciones controladas. |
+| Calidad técnica del producto | **BLOQUEADO POR FALTA DE EVIDENCIA**. Se resuelven F15-01 y F15-02 para el SHA certificado. QG-OP-03, QG-OP-04 y QG-VI-01 siguen abiertos. La carrera de Pick & Pack y los avisos de desarrollo siguen registrados. |
+| Autorización de entrega del producto | **PENDIENTE**. QG-AU-01 requiere decisión firmada del responsable y tratamiento de riesgos. La autorización para distribuir el cierre documental tiene ese alcance específico. |
+
+[Matriz de calidad](MATRIZ_CONTROL_CALIDAD.md#cierre-documental-de-certificación-remota-f15) · [Defectos y riesgos](pruebas/REGISTRO_DEFECTOS.md) · [Hallazgos F15 actualizados](AUDITORIA_FINAL.md#cierre-documental-de-certificación-remota-f15)

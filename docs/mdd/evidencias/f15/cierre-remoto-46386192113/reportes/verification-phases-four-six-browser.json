@@ -1,0 +1,35 @@
+{
+  "completedAt": "2026-11-30T09:14:51.833Z",
+  "passed": true,
+  "project": "departamental-five-phases",
+  "scope": "University local SMTP, interactive map and browser GPS emulation; no physical phone claimed",
+  "checks": [
+    {
+      "name": "Dashboard renders real pie, both ranking metrics and accessible data on desktop and mobile",
+      "status": "passed",
+      "passed": true,
+      "milliseconds": 3345
+    },
+    {
+      "name": "CRM presents names, separate inactivity cohorts and the historical coupon discount",
+      "status": "passed",
+      "passed": true,
+      "milliseconds": 1796
+    },
+    {
+      "name": "Employee selector uses accounts and the interactive OpenStreetMap marks demo coordinates",
+      "status": "passed",
+      "passed": true,
+      "milliseconds": 1597
+    },
+    {
+      "name": "Mobile courier starts and stops demo publication, explains permission denial and recovers offline GPS",
+      "status": "passed",
+      "passed": true,
+      "milliseconds": 23992
+    }
+  ],
+  "privacy": {
+    "tracesVideosPasswordsTokensExcluded": true
+  }
+}

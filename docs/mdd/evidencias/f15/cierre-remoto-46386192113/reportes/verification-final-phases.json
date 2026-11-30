@@ -1,0 +1,71 @@
+{
+  "completedAt": "2026-11-30T09:11:16.775Z",
+  "project": "departamental-five-phases",
+  "checks": [
+    {
+      "name": "CRM confirmation persists explicit coupon definition and request idempotency",
+      "passed": true,
+      "milliseconds": 67
+    },
+    {
+      "name": "coupon right exists before real SMTP capture and accepted status reaches CRM",
+      "passed": true,
+      "milliseconds": 277
+    },
+    {
+      "name": "public clients cannot issue rights or impersonate a coupon owner",
+      "passed": true,
+      "milliseconds": 290
+    },
+    {
+      "name": "concurrent orders cannot consume a customer's coupon twice",
+      "passed": true,
+      "milliseconds": 59
+    },
+    {
+      "name": "accepted pre-dispatch cancellation restores the original right",
+      "passed": true,
+      "milliseconds": 1117
+    },
+    {
+      "name": "checkout BFF verifies the coupon and replays the same confirmed order",
+      "passed": true,
+      "milliseconds": 886
+    },
+    {
+      "name": "stock failure releases the reserved coupon without a second use",
+      "passed": true,
+      "milliseconds": 48
+    },
+    {
+      "name": "API recovery completes an interrupted coupon settlement",
+      "passed": true,
+      "milliseconds": 86
+    },
+    {
+      "name": "temporary and persistent delivery failures use bounded retries",
+      "passed": true,
+      "milliseconds": 22
+    },
+    {
+      "name": "simulation and expired delivery never report SMTP acceptance",
+      "passed": true,
+      "milliseconds": 31
+    },
+    {
+      "name": "delivery survives a Notification service restart without duplicate SMTP messages",
+      "passed": true,
+      "milliseconds": 1960
+    },
+    {
+      "name": "logistics tracks packing, courier location, dispatch and delivery with role restrictions",
+      "passed": true,
+      "milliseconds": 141
+    },
+    {
+      "name": "CRM history retains the customer's confirmed price snapshot",
+      "passed": true,
+      "milliseconds": 83
+    }
+  ]
+}

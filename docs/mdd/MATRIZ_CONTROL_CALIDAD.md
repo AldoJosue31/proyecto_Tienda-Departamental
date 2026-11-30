@@ -1,6 +1,6 @@
 # Matriz de control de calidad · Fase 13
 
-El [corte de reevaluación F13-B](#reevaluación-f13-b) registra los resultados del mantenimiento. La matriz F13 conserva los resultados del corte original.
+El [cierre remoto F15](#cierre-documental-de-certificación-remota-f15) registra la evaluación vigente de la candidata pública. Los cortes F13 y F13-B conservan los resultados de sus revisiones.
 
 **Identificadores de revisión.** V2 `8495031c2620f4800839f443d1347218b335cce1` (árbol `6d4c2eae538c98ee1b4f11719f6ba322d2621b71`). CI13 `ee851df7133d7c717ac5b74aa93757553e9f910c` (árbol `6fc58e31adfd311cff1384549c1b6476169c1fad`). Los resultados V2 se aplican a los mismos insumos conservados en CI13. El [expediente](evidencias/f13/README.md) relaciona los SHA con las comprobaciones y el [acta](ACTA_CONTROL_CALIDAD.md) resuelve el dictamen.
 
@@ -52,3 +52,27 @@ El [corte de reevaluación F13-B](#reevaluación-f13-b) registra los resultados 
 | QG-FU-02 y QG-VI-01 | Sí para su alcance / para acreditar RNF-10 | Diferencial histórico V2 y cambio contractual dirigido B13 | APROBADO en selección / BLOQUEADO para cobertura integral | Mantener RNF-10 parcial. |
 | QG-DO-01 | Sí | Registro de revisiones, ejecuciones, prompt y limitaciones en B13 | APROBADO | Expediente local verificable. |
 | QG-AU-01 | Sí para liberar | Decisión de entrega de B13 | PENDIENTE DE APROBACIÓN HUMANA | Dictamen consolidado **BLOQUEADO POR FALTA DE EVIDENCIA**. [Acta](ACTA_CONTROL_CALIDAD.md#reevaluación-f13-b) |
+
+## Cierre documental de certificación remota F15
+
+**Candidata pública** `652828a58ecb65ae5a972205dad1b18832dbe939`, árbol `9b9c3a662d231a5408ce4634a5da9052cc51ec58`. Los siguientes resultados actualizan el alcance aplicable en la rama pública. Las filas históricas conservan la revisión evaluada. [Expediente remoto](evidencias/f15/cierre-remoto-46386192113/README.md)
+
+| Control original | Resultado vigente | Evidencia y límite |
+| --- | --- | --- |
+| QG-MD-01 a QG-MD-03 | APROBADO | Job MDD, regeneración, deriva y 91/91 casos también ejecutados por web. |
+| QG-CO-01 y QG-CO-02 | APROBADO | Lint, tipos, build y 495/495 casos de los once paquetes en CI. El job MDD repite 91 de web. |
+| QG-CR-01 | APROBADO | Suites de web y CRM y flujos de CRM del gate aprobados. Se conserva la verificación dirigida con persistencia de F13-B. |
+| QG-FU-01 | APROBADO | Gate integrado del SHA, 14/14 pasos y 15/15 Playwright. F15-01 resuelto para la entrega pública. |
+| QG-CI-02 | APROBADO | 14/14 jobs, incluido Quality Gate. F15-02 resuelto para la entrega pública. |
+| QG-SE-01 y QG-SE-03 | APROBADO | Producción 11/11, cero hallazgos en la consulta, y revisión de privacidad del material nuevo. |
+| QG-SE-02 | SEGUIMIENTO | Se conserva la consulta histórica de F13-B (uno alto y nueve moderados en el grafo web con desarrollo). La auditoría remota de producción no actualiza ese recuento. |
+| QG-PP-01 | APROBADO en el escenario | La guardia y el recorrido integrados aprobaron. Continúa la ventana interactiva de Pick & Pack. |
+| QG-OP-01 | APROBADO en el escenario | 12 ventas hasta el saldo visible, p95 1.921 ms ante meta propuesta de 3.000 ms y reconexión comprobada. |
+| QG-OP-02 | APROBADO para la candidata pública | 30 min y 5 ms, 1.080 HTTP 200, cero errores y p95 30 ms en lecturas. La serie corresponde a este SHA y entorno. |
+| QG-OP-03 | BLOQUEADO | RNF-09 parcial. Retención efectiva y RPO/RTO coordinado pendientes. |
+| QG-OP-04 | PENDIENTE DE APROBACIÓN HUMANA | RNF-09 parcial. Aprobación de objetivos, alcance y ventana pendientes. |
+| QG-FU-02 y QG-VI-01 | APROBADO en la selección histórica / BLOQUEADO en cobertura integral | RNF-10 parcial. El CI actual cubre sus flujos configurados. Sigue pendiente la comparación visual completa entre revisiones. |
+| QG-DO-01 | APROBADO | Expediente por SHA, huellas, resultados y saneamiento documentados. |
+| QG-AU-01 | PENDIENTE DE APROBACIÓN HUMANA | Dictamen técnico **BLOQUEADO POR FALTA DE EVIDENCIA** por las obligaciones operativas y visuales abiertas. |
+
+[Acta vigente](ACTA_CONTROL_CALIDAD.md#cierre-documental-de-certificación-remota-f15)

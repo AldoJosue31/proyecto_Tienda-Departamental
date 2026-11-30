@@ -13,7 +13,7 @@
 
 ## 2. Resumen
 
-Se aplicó Desarrollo Basado en Modelos (MDD) a una tienda departamental web existente. Tres modelos editables dieron origen a cuatro módulos TypeScript ejecutados en Logistics, Inventory y Realtime. Las mutaciones controladas demostraron efectos en HTTP y persistencia, en el outbox de stock y en la topología RabbitMQ. F12 registró 481/481 pruebas, 13/13 pasos de certificación y 233/233 valores equivalentes V1/V2 en su muestra. F13-B acreditó la corrección de CRM con pruebas dirigidas. El dictamen vigente es **BLOQUEADO POR FALTA DE EVIDENCIA** y la aprobación humana está **PENDIENTE**. [Regresión](RESULTADOS_REGRESION.md) · [Acta](ACTA_CONTROL_CALIDAD.md)
+Se aplicó Desarrollo Basado en Modelos (MDD) a una tienda departamental web existente. Tres modelos editables dieron origen a cuatro módulos TypeScript ejecutados en Logistics, Inventory y Realtime. Las mutaciones controladas demostraron efectos en HTTP y persistencia, en el outbox de stock y en la topología RabbitMQ. F12 registró 481/481 pruebas, 13/13 pasos de certificación y 233/233 valores equivalentes V1/V2 en su muestra. F13-B acreditó la corrección de CRM con pruebas dirigidas. F15 incorporó la certificación remota aprobada de la candidata pública. El dictamen técnico sigue **BLOQUEADO POR FALTA DE EVIDENCIA** por obligaciones de RNF-09 y RNF-10. La aprobación humana está **PENDIENTE**. [Regresión](RESULTADOS_REGRESION.md) · [Expediente remoto](evidencias/f15/cierre-remoto-46386192113/README.md) · [Acta vigente](ACTA_CONTROL_CALIDAD.md#cierre-documental-de-certificación-remota-f15)
 
 ## 3. Introducción
 
@@ -160,7 +160,7 @@ Estas intervenciones y la extracción de mapeos de Logistics conservan sus propi
 
 ## 23. Control de calidad e integración continua
 
-F13 cerró en `2916b7a` con controles implantados en `ee851df` y evidencia base F12 `de7165d`. El job `mdd` comprueba modelos, deriva, regeneración y pruebas. El job `quality-gate` exige éxito de `web`, `services`, `release-integration` y `mdd`. La certificación remota configurada incluye el paso de estabilidad. F13 comprobó localmente el flujo y las condiciones de fallo del agregador. La ejecución remota sigue pendiente. El acta consolida evidencia automática, defectos, requisitos parciales y aprobación humana. [Workflow](../../.github/workflows/ci.yml) · [Quality Gate](QUALITY_GATE.md) · [Matriz de criterios](MATRIZ_CONTROL_CALIDAD.md)
+F13 cerró en `2916b7a` con controles implantados en `ee851df` y evidencia base F12 `de7165d`. El job `mdd` comprueba modelos, deriva, regeneración y pruebas. El job `quality-gate` exige éxito de `web`, `services`, `release-integration` y `mdd`. La certificación remota configurada incluye el paso de estabilidad. F13 comprobó localmente el flujo y las condiciones de fallo del agregador. GitHub Actions certificó la candidata pública `652828a58ecb65ae5a972205dad1b18832dbe939` (árbol `9b9c3a662d231a5408ce4634a5da9052cc51ec58`) en la ejecución `46386192113`. Aprobaron los 14 jobs y los 14 controles integrados con estabilidad. F15-01 y F15-02 quedaron resueltos en ese alcance. El acta consolida evidencia automática, defectos, requisitos parciales y aprobación humana. [Workflow](../../.github/workflows/ci.yml) · [Quality Gate](QUALITY_GATE.md) · [Matriz de criterios](MATRIZ_CONTROL_CALIDAD.md)
 
 ## 24. Resultados cuantitativos
 
@@ -175,19 +175,21 @@ F13 cerró en `2916b7a` con controles implantados en `ee851df` y evidencia base 
 | F12 · V2 histórica | 481/481 = 226 Vitest web + 9 Node + 246 servicios. Incluye las 91 MDD. Lint, tipos y builds 11/11 tras reinstalar físicamente dependencias web para repetir el build. Certificación 13/13 con 15/15 Playwright del gate. Diferencial V1/V2 233/233. [Suites](evidencias/f12/suites.json) · [Gate](evidencias/f12/v2/gate.json) |
 | F13-B · mantenimiento | CRM 25/25, contrato web dirigido 13/13, web estándar 234 Vitest y 9 Node, MDD 91/91 en reconfirmación, seguridad de producción 11/11. HTTP y PostgreSQL acreditaron siete rechazos sin efectos y replay/conflicto dirigido. [Controles](evidencias/f13/cierre-13b/controles-locales.json) · [PostgreSQL](evidencias/f13/cierre-13b/postgres.json) |
 
+| F15 · candidata pública | CI 495/495 de paquetes (234 Vitest web, 9 Node y 252 servicios); 91 MDD repetidas en su job, 15/15 Playwright dentro del gate y 14/14 jobs y controles integrados. Estabilidad 30 min y 5 ms, 1.080 HTTP 200, cero errores, p50 16 ms, p95 30 ms y p99 41 ms. Inventario hasta el Dashboard, p95 1.921 ms en 12 ventas sintéticas. [Expediente remoto](evidencias/f15/cierre-remoto-46386192113/README.md) |
+
 Las suites globales, sus subconjuntos, los casos de navegador y los reintentos conservan sus propios denominadores. Un paso de gate puede contener una suite, y un caso puede cubrir varios perfiles.
 
 ## 25. Defectos y riesgos residuales
 
-F09-CRM-01 está **corregido** y QG-CR-01 **aprobado** para `ffd2687`. Sigue abierta la ventana interactiva de Pick & Pack entre asignación y actualización de la versión del tablero. Los hallazgos de dependencias de desarrollo continúan en seguimiento: en F13-B se registraron uno alto y nueve moderados para el grafo web con desarrollo. La auditoría histórica de producción de ese mantenimiento registró cero hallazgos. El dictamen consolidado sigue **BLOQUEADO POR FALTA DE EVIDENCIA**. La aprobación humana sigue **PENDIENTE**. [Defectos](pruebas/REGISTRO_DEFECTOS.md) · [Acta](ACTA_CONTROL_CALIDAD.md#reevaluación-f13-b)
+F09-CRM-01 está **corregido** y QG-CR-01 **aprobado** para `ffd2687`. Sigue abierta la ventana interactiva de Pick & Pack entre asignación y actualización de la versión del tablero. Los hallazgos de dependencias de desarrollo continúan en seguimiento: en F13-B se registraron uno alto y nueve moderados para el grafo web con desarrollo. La auditoría histórica de producción de ese mantenimiento registró cero hallazgos. El dictamen consolidado sigue **BLOQUEADO POR FALTA DE EVIDENCIA**. La aprobación humana sigue **PENDIENTE**. [Defectos](pruebas/REGISTRO_DEFECTOS.md) · [Acta vigente](ACTA_CONTROL_CALIDAD.md#cierre-documental-de-certificación-remota-f15)
 
 ## 26. Limitaciones
 
-Faltan la certificación integrada completa del mantenimiento y la ejecución remota de GitHub Actions. RNF-09 conserva pendientes metas aprobadas, estabilidad, retención y restauración coordinada. RNF-10 conserva el criterio visual, dispositivos/estados fuera de la muestra y escenas transitorias aún sin normalizar. F12 acreditó el protocolo local de 13 pasos sin estabilidad de 30 minutos. Las mutaciones y perfiles cubren fixtures y fronteras definidos. La revisión de publicación también conserva tareas sobre metadatos y evidencia histórica. [Matriz de calidad](MATRIZ_CONTROL_CALIDAD.md#reevaluación-f13-b) · [Revisión de publicación](REVISION_PUBLICACION.md)
+RNF-09 conserva pendientes metas aprobadas, retención y restauración coordinada con RPO/RTO. La estabilidad de la revisión pública cubre 30 minutos de lecturas del stack aislado. RNF-10 conserva la cobertura de dispositivos y estados fuera de la muestra y las escenas transitorias con condiciones por normalizar. F12 acreditó el protocolo local de 13 pasos sin estabilidad de 30 minutos. Las mutaciones y perfiles cubren fixtures y fronteras definidos. La revisión de publicación conserva las limitaciones de los metadatos y evidencias históricas. [Matriz de calidad](MATRIZ_CONTROL_CALIDAD.md#cierre-documental-de-certificación-remota-f15) · [Revisión de publicación](REVISION_PUBLICACION.md)
 
 ## 27. Cumplimiento de los objetivos académicos
 
-AC-01/02 se respaldan con generación y consumo efectivo en tres pilotos. AC-03/05 se respaldan con la atribución de agentes y el registro de F09. AC-04/06/07 se sustentan en ensayos por revisión y recorridos sintéticos. AC-08/09 tienen evidencia de refactor y contraste acotados. AC-10 conserva el acta y sus criterios pendientes. F14 prepara los expedientes de AC-11 y AC-12 para la revisión independiente y la decisión humana. [Matriz de cumplimiento](MATRIZ_CUMPLIMIENTO.md)
+AC-01/02 se respaldan con generación y consumo efectivo en tres pilotos. AC-03/05 se respaldan con la atribución de agentes y el registro de F09. AC-04/06/07 se sustentan en ensayos por revisión y recorridos sintéticos. AC-08/09 tienen evidencia de refactor y contraste acotados. AC-10 es parcial porque el control de versiones está acreditado y la autorización humana sigue pendiente. AC-11 está cumplido. AC-12 es parcial porque la presentación ya está disponible en GitHub y sigue pendiente el ensayo integral desde copia limpia. El balance académico es **LISTO CON OBSERVACIONES**, con diez criterios cumplidos y dos parciales. [Matriz académica](MATRIZ_CUMPLIMIENTO.md#cierre-documental-de-certificación-remota-f15)
 
 ## 28. Conclusiones
 
@@ -195,7 +197,7 @@ La evidencia enlaza tres requisitos con modelos, transformaciones, código ejecu
 
 ## 29. Trabajo futuro
 
-La auditoría independiente de F15 deberá revisar identidades y aplicabilidad, comprobar los criterios pendientes y escalar las decisiones de liberación. La certificación completa, el resultado remoto, la ventana de Pick & Pack y el cierre operativo y visual de RNF-09/RNF-10 son los principales pendientes técnicos. [Entrada de auditoría](ENTRADA_AUDITORIA_F15.md)
+Para la exposición queda completar los datos de portada, elegir la modalidad y preparar los anexos sobre los tres pilotos, la regresión, el CI y sus límites. Para comprometer una demostración en vivo queda pendiente el ensayo integral desde una copia limpia. El producto conserva el tratamiento de Pick & Pack, el seguimiento de herramientas de desarrollo y las obligaciones operativas y visuales de RNF-09/RNF-10. [Guía](GUIA_DEMOSTRACION.md) · [Acta vigente](ACTA_CONTROL_CALIDAD.md#cierre-documental-de-certificación-remota-f15)
 
 ## 30. Referencias y anexos
 

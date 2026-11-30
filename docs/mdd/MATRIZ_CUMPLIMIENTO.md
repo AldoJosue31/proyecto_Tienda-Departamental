@@ -138,3 +138,13 @@ El seguimiento parte del [encargo de auditoría](PROMPTS.md#p-aud-01--auditoría
 | PARCIAL | AC-12 | Guía y navegación comprobadas en distribución local. Demostración integral desde copia limpia, decisión pública y publicación pendientes. |
 
 [Evaluación individual con evidencia, limitación y recomendación](AUDITORIA_FINAL.md#17-evaluación-académica-independiente).
+
+## Cierre documental de certificación remota F15
+
+| Criterios originales | Resultado vigente | Evidencia y obligación pendiente |
+| --- | --- | --- |
+| AC-01 a AC-09 y AC-11 | **CUMPLIDOS (10)** | Conservan la evidencia de los modelos, transformaciones, IA, ejecución, testing, perfiles, refactor, regresión y documentación descrita en el corte F15. CI amplía AC-04 y AC-07 para la revisión pública certificada. |
+| AC-10 · Controlar y autorizar nuevas versiones | **PARCIAL** | El acta, la revisión candidata, la certificación integrada y CI remoto acreditan el control de versiones. La decisión humana del acta, exigida por el criterio original, está **PENDIENTE**. El dictamen técnico sigue bloqueado por las obligaciones de RNF-09 y RNF-10. |
+| AC-12 · Presentar el proyecto profesionalmente en GitHub | **PARCIAL** | La rama pública, su README, navegación, guía y evidencia remota cubren la parte de presentación y publicación documental autorizada. El criterio original incluye demostración verificable. El ensayo integral de instalación y recorrido en vivo desde una copia limpia sigue pendiente según F15-08. |
+
+[Acta vigente](ACTA_CONTROL_CALIDAD.md#cierre-documental-de-certificación-remota-f15) · [Expediente remoto](evidencias/f15/cierre-remoto-46386192113/README.md) · [Guía de demostración](GUIA_DEMOSTRACION.md)

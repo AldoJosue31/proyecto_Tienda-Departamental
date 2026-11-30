@@ -1,0 +1,274 @@
+{
+  "completedAt": "2026-11-30T09:11:46.441Z",
+  "environment": "integration",
+  "project": "departamental-five-phases",
+  "scope": "Runtime HTTP reads, temporary authentication sessions, Docker status and Redis cache inspection. No end-to-end sales or message delivery.",
+  "checks": [
+    {
+      "name": "active containers running and healthy",
+      "passed": true,
+      "count": 24
+    },
+    {
+      "name": "public catalog JSON via Gateway with allowed CORS",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "unlisted origin does not receive CORS permission or server error",
+      "passed": true,
+      "status": 403
+    },
+    {
+      "name": "JWT required /auth/me",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "name": "JWT required /inventory",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "name": "JWT required /analytics/sales/today",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "name": "JWT required /customers",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "name": "JWT required /shipments",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "name": "JWT required /promotions",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "name": "admin login",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "admin access /auth/me",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "admin access /inventory",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "admin access /analytics/sales/today",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "admin access /promotions",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "admin access /orders",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "admin access /shipments",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "admin access /customers",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "admin access /auth/users",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "customer login",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "customer access /inventory",
+      "passed": true,
+      "status": 403
+    },
+    {
+      "name": "customer access /analytics/sales/today",
+      "passed": true,
+      "status": 403
+    },
+    {
+      "name": "customer access /customers",
+      "passed": true,
+      "status": 403
+    },
+    {
+      "name": "customer access /auth/users",
+      "passed": true,
+      "status": 403
+    },
+    {
+      "name": "Redis contains search responses with TTL",
+      "passed": true,
+      "sampleTtlSeconds": 120
+    }
+  ],
+  "containers": [
+    {
+      "service": "aplicacion-web",
+      "state": "running",
+      "health": "healthy",
+      "imageId": "sha256:ddaf109498da09c822ba8058a17b986b9782494ff413dd31fe4cf77d8ed76137"
+    },
+    {
+      "service": "pasarela-api",
+      "state": "running",
+      "health": "healthy",
+      "imageId": "sha256:4814ee187dc1b048ea8c38da2f5d440aabb82577f957531014b7a1cb3c7b8c1c"
+    },
+    {
+      "service": "servicio-pedidos",
+      "state": "running",
+      "health": "healthy",
+      "imageId": "sha256:dfd296bcba95738a0f991c830a51eaebcb4aea29e43d08653b6ef2df34729836"
+    },
+    {
+      "service": "servicio-notificaciones",
+      "state": "running",
+      "health": "healthy",
+      "imageId": "sha256:4e350ba78998b07cbce09e3c9513d93476f46d3ca99ec3146e70575f31182c50"
+    },
+    {
+      "service": "servicio-clientes",
+      "state": "running",
+      "health": "healthy",
+      "imageId": "sha256:9ac47884dcf5b69e01b71449be20e70be67cd2fe88035170955ab5cb9379a7f2"
+    },
+    {
+      "service": "servicio-analitica",
+      "state": "running",
+      "health": "healthy",
+      "imageId": "sha256:ac50de796d9fe0626196dc4b97edbb9c4f5e46d6dc7b9159e901be65a60541c0"
+    },
+    {
+      "service": "servicio-catalogo",
+      "state": "running",
+      "health": "healthy",
+      "imageId": "sha256:1ff0e8d70f5b94782675b2a5b1c86624aa2187d01994ff4e8c09b52a6287ef2d"
+    },
+    {
+      "service": "servicio-inventario",
+      "state": "running",
+      "health": "healthy",
+      "imageId": "sha256:006a5bcee1c6b7051066125f33d3c5add86065fd4bcc24daaa925d077b8645ef"
+    },
+    {
+      "service": "servicio-logistica",
+      "state": "running",
+      "health": "healthy",
+      "imageId": "sha256:75dc96185825fef6e4eed94c0836ef503f799a92f592c147a7502c4113efba1f"
+    },
+    {
+      "service": "servicio-tiempo-real",
+      "state": "running",
+      "health": "healthy",
+      "imageId": "sha256:aeae3e2ed090110aaf2a77a27fa92a77cd4c3216ac8e07f671514008fc2a4ab8"
+    },
+    {
+      "service": "servicio-precios",
+      "state": "running",
+      "health": "healthy",
+      "imageId": "sha256:34c165ebc67cc58a680c8e4ca490dae89f9aed4452af16f5ebbfd5b79a6ec6b2"
+    },
+    {
+      "service": "servicio-autenticacion",
+      "state": "running",
+      "health": "healthy",
+      "imageId": "sha256:c17f64c3a84994009a12a60d25f4d9ccb783f41d89aec11751bca41035b512da"
+    },
+    {
+      "service": "smtp-capture",
+      "state": "running",
+      "health": "healthy",
+      "imageId": "sha256:28ccd879e7d68e36c5c45680c3c691849fd2b2684e3b802163a3349a65887265"
+    },
+    {
+      "service": "logistics-postgres",
+      "state": "running",
+      "health": "healthy",
+      "imageId": "sha256:a3c40a6a77a9a545ed6d766860c45f82ab8bc254148266e56c4139f91beec635"
+    },
+    {
+      "service": "catalog-redis",
+      "state": "running",
+      "health": "healthy",
+      "imageId": "sha256:bb8953020f6597e47d5d699a9910a25d77a69608dbd58e0f722940598ed85fc0"
+    },
+    {
+      "service": "crm-postgres",
+      "state": "running",
+      "health": "healthy",
+      "imageId": "sha256:a3c40a6a77a9a545ed6d766860c45f82ab8bc254148266e56c4139f91beec635"
+    },
+    {
+      "service": "analytics-postgres",
+      "state": "running",
+      "health": "healthy",
+      "imageId": "sha256:a3c40a6a77a9a545ed6d766860c45f82ab8bc254148266e56c4139f91beec635"
+    },
+    {
+      "service": "inventory-postgres",
+      "state": "running",
+      "health": "healthy",
+      "imageId": "sha256:a3c40a6a77a9a545ed6d766860c45f82ab8bc254148266e56c4139f91beec635"
+    },
+    {
+      "service": "catalog-postgres",
+      "state": "running",
+      "health": "healthy",
+      "imageId": "sha256:a3c40a6a77a9a545ed6d766860c45f82ab8bc254148266e56c4139f91beec635"
+    },
+    {
+      "service": "orders-postgres",
+      "state": "running",
+      "health": "healthy",
+      "imageId": "sha256:a3c40a6a77a9a545ed6d766860c45f82ab8bc254148266e56c4139f91beec635"
+    },
+    {
+      "service": "notification-postgres",
+      "state": "running",
+      "health": "healthy",
+      "imageId": "sha256:a3c40a6a77a9a545ed6d766860c45f82ab8bc254148266e56c4139f91beec635"
+    },
+    {
+      "service": "auth-postgres",
+      "state": "running",
+      "health": "healthy",
+      "imageId": "sha256:a3c40a6a77a9a545ed6d766860c45f82ab8bc254148266e56c4139f91beec635"
+    },
+    {
+      "service": "rabbitmq",
+      "state": "running",
+      "health": "healthy",
+      "imageId": "sha256:b3826771c4e086306dafb2fb44aa8cb89b5d82a056471d711596d13e8b76c660"
+    },
+    {
+      "service": "pricing-postgres",
+      "state": "running",
+      "health": "healthy",
+      "imageId": "sha256:a3c40a6a77a9a545ed6d766860c45f82ab8bc254148266e56c4139f91beec635"
+    }
+  ]
+}

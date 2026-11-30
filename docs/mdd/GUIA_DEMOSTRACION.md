@@ -11,7 +11,7 @@ Utilizar 18 minutos como base, ajustables al tiempo autorizado. Abrir previament
 | 10–12 min | M-05 · RabbitMQ y Realtime | Abrir Dashboard con ADMIN en otro contexto antes del movimiento. Observar la actualización de la misma variante sin recargar. | Mostrar [secuencia](../../models/uml/secuencia/SEQ-06-inventory-rabbitmq-realtime.svg), [efectos USR-10](evidencias/simulacion-usuarios/USR-10/efectos.json) y [mutación del binding](evidencias/f07/mutated.json). |
 | 12–14 min | Pruebas, agentes y simulación | Mostrar el caso formal PP-02 y su evidencia. Explicar el trabajo delegado en F09 y el alcance de Playwright. | Abrir [catálogo](pruebas/CATALOGO_CASOS_PRUEBA.md), [prompt delegado](evidencias/f09/prompt-delegado.md), [once consignas](evidencias/simulacion-usuarios/prompts-perfiles.md) y [resultados](pruebas/SIMULACION_USUARIOS.md). |
 | 14–16 min | Versiones y refactorización | Mostrar el diff de Logistics, la caracterización previa y el antes/después del acuse. | Abrir [sección 21 del informe](INFORME_FINAL.md#21-comparación-v0-candidato-v1-v2-y-mantenimiento), [métricas](refactorizacion/INFORME_REFACTORIZACION.md) y comparar [V0](evidencias/f12/v0/perfiles/USR-08/vista.png) y [V2](evidencias/f12/v2/perfiles/USR-08/vista.png). |
-| 16–18 min | Quality Gate y conclusión | Mostrar el job MDD y sus dependencias en el YAML. Cerrar con los efectos demostrados y los criterios pendientes. | Abrir [Quality Gate](QUALITY_GATE.md), [gate local V2](evidencias/f12/v2/gate.json) y [reevaluación F13-B](ACTA_CONTROL_CALIDAD.md#reevaluación-f13-b). |
+| 16–18 min | Quality Gate y conclusión | Mostrar el job MDD y sus dependencias en el YAML. Cerrar con los efectos demostrados y los criterios pendientes. | Abrir [Quality Gate](QUALITY_GATE.md), [gate local V2](evidencias/f12/v2/gate.json) y [Expediente remoto](evidencias/f15/cierre-remoto-46386192113/README.md). |
 
 Para 15 minutos, sintetizar arquitectura, mostrar un único PIM en pantalla y usar los expedientes para las tres mutaciones. Para 20 minutos, reservar dos minutos para preguntas.
 
@@ -44,4 +44,11 @@ Tener la copia de entrega disponible localmente. Abrir SVG y PNG desde sus archi
 | ¿Cómo se detecta la deriva? | Se derivan dos veces las siete salidas y se cotejan sus bytes con el inventario versionado. [Infraestructura](INFRAESTRUCTURA_MDD.md) |
 | ¿Once perfiles equivalen a once agentes o pruebas? | Son once recorridos sintéticos acreditados con ocho casos Playwright y cinco controles de cookies. F09 sí registra al subagente real `/root/tester`. [Atribución](PROMPTS.md#p-mdd-09--agente-tester-y-casos-formales) |
 | ¿V0, V1 y V2 se comportan igual? | Los oráculos comparados delimitan la afirmación. V1/V2 coincidieron en 233 valores. El acuse mejora respecto a V0 y las capturas tienen comparaciones y límites propios. [Regresión](RESULTADOS_REGRESION.md) |
-| ¿La revisión está aprobada para entrega? | QG-CR-01 aprobó en mantenimiento. El dictamen consolidado sigue bloqueado y la aprobación humana está pendiente. [Acta](ACTA_CONTROL_CALIDAD.md#reevaluación-f13-b) |
+| ¿La revisión está aprobada para entrega? | La candidata pública aprobó la certificación remota. RNF-09 y RNF-10 conservan obligaciones abiertas y la aprobación humana está pendiente. [Acta vigente](ACTA_CONTROL_CALIDAD.md#cierre-documental-de-certificación-remota-f15) |
+
+## Preparación restante para la exposición
+
+1. Completar la portada del informe y preparar los enlaces al SHA certificado, al commit documental, al run y a los reportes. Identificar el SHA al presentar cualquier evidencia.
+2. Abrir los tres pilotos, sus oráculos y capturas, el diferencial histórico V1/V2 y el acta vigente. Tener la copia de los anexos disponible sin red.
+3. Mostrar por separado las 481 pruebas de V2, las 495 de paquetes en CI, la repetición de 91 MDD, los 15 casos Playwright y el ensayo de 30 minutos. Cerrar con AC-10 y AC-12 parciales, RNF-09 y RNF-10 parciales y aprobación humana pendiente.
+4. Si se elige la modalidad en vivo, queda pendiente un ensayo integral de instalación y recorrido desde una copia limpia con fixtures y sesiones separadas. La modalidad documental dispone de evidencias archivadas. [Expediente remoto](evidencias/f15/cierre-remoto-46386192113/README.md)

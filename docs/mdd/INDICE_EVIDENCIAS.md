@@ -47,3 +47,12 @@ Las 13 capturas F10 originales están enlazadas en la [matriz de perfiles](prueb
 ## Auditoría independiente F15
 
 [Dictámenes y hallazgos](AUDITORIA_FINAL.md) · [Git, publicación y gate](evidencias/f15/inspeccion.json) · [Modelos y pilotos](evidencias/f15/modelos.md) · [Pruebas, simulación y regresión](evidencias/f15/pruebas.md).
+
+## Cierre documental de certificación remota F15
+
+| Evidencia | Recurso |
+| --- | --- |
+| Ejecución y artefacto asociados al SHA | [GitHub Actions](https://github.com/AldoJosue31/proyecto_Tienda-Departamental/actions/runs/46386192113) · [Metadatos, jobs y huellas](evidencias/f15/cierre-remoto-46386192113/verificacion-remota.json) |
+| Gate, series, latencias y revisión de privacidad | [Expediente remoto](evidencias/f15/cierre-remoto-46386192113/README.md) · [Gate 14/14](evidencias/f15/cierre-remoto-46386192113/reportes/verification-ci-gate.json) · [Estabilidad](evidencias/f15/cierre-remoto-46386192113/reportes/verification-stability.json) |
+| Dictámenes y hallazgos resueltos | [Acta vigente](ACTA_CONTROL_CALIDAD.md#cierre-documental-de-certificación-remota-f15) · [Matriz de calidad](MATRIZ_CONTROL_CALIDAD.md#cierre-documental-de-certificación-remota-f15) · [Matriz académica](MATRIZ_CUMPLIMIENTO.md#cierre-documental-de-certificación-remota-f15) · [Seguimiento F15](AUDITORIA_FINAL.md#cierre-documental-de-certificación-remota-f15) |
+| Referencia histórica V2 | [481/481 de F12 y gate local 13/13](RESULTADOS_REGRESION.md) |

@@ -2,6 +2,8 @@
 
 **30 de noviembre de 2026 · Base documental `58c6897` · Código candidato `ffd2687` · Aprobación humana PENDIENTE.**
 
+> Esta auditoría conserva su corte original. Los hallazgos y dictámenes vigentes se actualizan en el [cierre remoto](#cierre-documental-de-certificación-remota-f15).
+
 ## 1. Resumen ejecutivo
 
 **LISTO CON OBSERVACIONES para entrega académica. BLOQUEADO POR FALTA DE EVIDENCIA para aprobación técnica. LISTO CON CONDICIONES para publicación.** Tres modelos gobiernan decisiones observables de la tienda preexistente. La auditoría confirmó sus siete salidas y ejecutó 91 pruebas MDD y 14 regresiones CRM/BFF. El principal límite para autorizar el producto es de revisión: la certificación integrada 13/13 corresponde a V2 y el cambio posterior afecta un endpoint usado por dos verificadores de esa certificación. Diez criterios académicos tienen demostración suficiente en su alcance y dos conservan obligaciones pendientes.
@@ -157,3 +159,18 @@ El escaneo detectó rutas con cuenta en 53 blobs históricos y 34 del árbol. El
 ## 23. Conclusión
 
 F15 cierra el examen independiente del plan académico con observaciones trazables. El resultado más fuerte es causal y acotado: cambiar el modelo modifica una decisión de Logistics, una emisión de Inventory o una topología de Realtime. Para aprobar técnicamente la revisión corregida falta una ejecución integrada atribuible a ella. La autoridad humana conserva la decisión de aprobación y publicación. **Aprobación humana PENDIENTE.**
+
+## Cierre documental de certificación remota F15
+
+| Hallazgo original | Estado en la revisión pública `652828a58ecb65ae5a972205dad1b18832dbe939` |
+| --- | --- |
+| F15-01 · Certificación integrada ausente | **RESUELTO**. 14/14 controles aprobados para el SHA de la entrega, incluida la estabilidad. QG-FU-01 aprobado. |
+| F15-02 · CI remoto sin evidencia | **RESUELTO**. Ejecución `46386192113` asociada al mismo SHA, 14/14 jobs aprobados, incluido Quality Gate. QG-CI-02 aprobado. |
+| F15-03 · Privacidad | Se publicó una distribución saneada con custodia local del expediente original. Los reportes nuevos se sometieron a revisión adicional. Conserva las limitaciones del material histórico ya público. |
+| F15-04 a F15-09 | Seguimiento original conservado. F15-05 incorpora la estabilidad de 30 minutos acreditada para la candidata pública; quedan obligaciones operativas y visuales. F15-08 mantiene pendiente el ensayo integral desde una copia limpia. |
+
+**Académico · LISTO CON OBSERVACIONES.** Diez criterios cumplidos. AC-10 y AC-12 siguen **PARCIALES** por la autorización humana y el ensayo de demostración integral, respectivamente. [Matriz](MATRIZ_CUMPLIMIENTO.md#cierre-documental-de-certificación-remota-f15)
+
+**Calidad técnica · BLOQUEADO POR FALTA DE EVIDENCIA.** El gate automatizado aprobó. RNF-09 y RNF-10 siguen parciales y la **aprobación humana está PENDIENTE**. [Acta vigente](ACTA_CONTROL_CALIDAD.md#cierre-documental-de-certificación-remota-f15)
+
+**Publicación · LISTO CON CONDICIONES.** Rama y evidencia documental saneada con autorización expresa para este cierre. La custodia del expediente original y las condiciones del material histórico conservan el alcance de la revisión de privacidad. [Procedencia](PROCEDENCIA_ENTREGA_PUBLICA.md) · [Expediente remoto](evidencias/f15/cierre-remoto-46386192113/README.md)

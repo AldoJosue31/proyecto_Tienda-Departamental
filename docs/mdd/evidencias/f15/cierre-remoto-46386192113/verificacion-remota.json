@@ -1,0 +1,305 @@
+{
+  "revision": {
+    "sha": "652828a58ecb65ae5a972205dad1b18832dbe939",
+    "tree": "9b9c3a662d231a5408ce4634a5da9052cc51ec58"
+  },
+  "run": {
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "head_branch": "entrega/mdd-f15-publica",
+    "head_sha": "652828a58ecb65ae5a972205dad1b18832dbe939",
+    "html_url": "https://github.com/AldoJosue31/proyecto_Tienda-Departamental/actions/runs/46386192113",
+    "id": 46386192113,
+    "run_attempt": 1,
+    "run_started_at": "2026-11-30T08:57:55Z",
+    "status": "completed",
+    "updated_at": "2026-11-30T09:49:13Z",
+    "durationSeconds": 3078
+  },
+  "jobs": [
+    {
+      "completed_at": "2026-11-30T08:58:32Z",
+      "conclusion": "success",
+      "id": 141737021850,
+      "name": "mdd",
+      "started_at": "2026-11-30T08:57:59Z"
+    },
+    {
+      "completed_at": "2026-11-30T09:49:07Z",
+      "conclusion": "success",
+      "id": 141737022217,
+      "name": "release-integration",
+      "started_at": "2026-11-30T08:57:59Z"
+    },
+    {
+      "completed_at": "2026-11-30T08:59:12Z",
+      "conclusion": "success",
+      "id": 141737022225,
+      "name": "web",
+      "started_at": "2026-11-30T08:57:59Z"
+    },
+    {
+      "completed_at": "2026-11-30T08:58:21Z",
+      "conclusion": "success",
+      "id": 141737022250,
+      "name": "services (crm)",
+      "started_at": "2026-11-30T08:57:59Z"
+    },
+    {
+      "completed_at": "2026-11-30T08:58:25Z",
+      "conclusion": "success",
+      "id": 141737022360,
+      "name": "services (pricing)",
+      "started_at": "2026-11-30T08:58:00Z"
+    },
+    {
+      "completed_at": "2026-11-30T08:58:25Z",
+      "conclusion": "success",
+      "id": 141737022468,
+      "name": "services (analytics)",
+      "started_at": "2026-11-30T08:58:00Z"
+    },
+    {
+      "completed_at": "2026-11-30T08:58:19Z",
+      "conclusion": "success",
+      "id": 141737022495,
+      "name": "services (inventory)",
+      "started_at": "2026-11-30T08:57:59Z"
+    },
+    {
+      "completed_at": "2026-11-30T08:58:27Z",
+      "conclusion": "success",
+      "id": 141737022523,
+      "name": "services (realtime)",
+      "started_at": "2026-11-30T08:58:00Z"
+    },
+    {
+      "completed_at": "2026-11-30T08:58:21Z",
+      "conclusion": "success",
+      "id": 141737022543,
+      "name": "services (auth)",
+      "started_at": "2026-11-30T08:57:59Z"
+    },
+    {
+      "completed_at": "2026-11-30T08:58:19Z",
+      "conclusion": "success",
+      "id": 141737022550,
+      "name": "services (catalog)",
+      "started_at": "2026-11-30T08:57:59Z"
+    },
+    {
+      "completed_at": "2026-11-30T08:58:28Z",
+      "conclusion": "success",
+      "id": 141737022575,
+      "name": "services (logistics)",
+      "started_at": "2026-11-30T08:58:00Z"
+    },
+    {
+      "completed_at": "2026-11-30T08:58:20Z",
+      "conclusion": "success",
+      "id": 141737022650,
+      "name": "services (orders)",
+      "started_at": "2026-11-30T08:57:59Z"
+    },
+    {
+      "completed_at": "2026-11-30T08:58:17Z",
+      "conclusion": "success",
+      "id": 141737022662,
+      "name": "services (notification)",
+      "started_at": "2026-11-30T08:57:59Z"
+    },
+    {
+      "completed_at": "2026-11-30T09:49:13Z",
+      "conclusion": "success",
+      "id": 141763652756,
+      "name": "Quality Gate",
+      "started_at": "2026-11-30T09:49:10Z"
+    }
+  ],
+  "artifact": {
+    "digest": "sha256:af8af0cd25095a72f3b0da09a27f136962cc096fa929e3fad15eca9a4616fb42",
+    "expired": false,
+    "id": 15363743808,
+    "name": "release-verification",
+    "size_in_bytes": 22734,
+    "workflow_run": {
+      "head_branch": "entrega/mdd-f15-publica",
+      "head_sha": "652828a58ecb65ae5a972205dad1b18832dbe939",
+      "id": 46386192113
+    }
+  },
+  "reportes": {
+    "audit-runtime-integration-2026-11-30.json": {
+      "sha256Original": "00107dcb78fcc275d8454bdc3b23592b004dc2ef1dbaf595dda4964d455e113f",
+      "sha256Publicado": "c47535f93e64dcdd07893c0f81851776be3a77fc680c9d2506ed5078d9c4ec80"
+    },
+    "verification-accounts-browser.json": {
+      "sha256Original": "2b6ff3f7a0fe6359c1b40ca1916488deee060ebf53b1240a5430500c952eb75e",
+      "sha256Publicado": "2b6ff3f7a0fe6359c1b40ca1916488deee060ebf53b1240a5430500c952eb75e"
+    },
+    "verification-accounts-first-five.json": {
+      "sha256Original": "b7dd3e3b9aefba57ec208ab49aeea9a05972f3dedc69ae447f81e9287f359766",
+      "sha256Publicado": "4f1ac65a27ec885b225ce2563e063887ce0c2d39ed8d3640cd9314822021c081"
+    },
+    "verification-accounts-races.json": {
+      "sha256Original": "afa4e0dc72095de19ae68cf36a3d5cf6f35175ad37bd95b3e7dc076fccf4daa7",
+      "sha256Publicado": "afa4e0dc72095de19ae68cf36a3d5cf6f35175ad37bd95b3e7dc076fccf4daa7"
+    },
+    "verification-ci-gate.json": {
+      "sha256Original": "94457a04787d8acde9d8344c72392ed5614ef07f49b2a521392854ac48e793eb",
+      "sha256Publicado": "94457a04787d8acde9d8344c72392ed5614ef07f49b2a521392854ac48e793eb"
+    },
+    "verification-close-first-three.json": {
+      "sha256Original": "0bd7bfd031286bb87b64a0b5aaba5272a4d8eb6289ac5fd8ccfbe4b05d07a475",
+      "sha256Publicado": "0bd7bfd031286bb87b64a0b5aaba5272a4d8eb6289ac5fd8ccfbe4b05d07a475"
+    },
+    "verification-close-four-six.json": {
+      "sha256Original": "2851d80a309cb701c0ae3602bc46412bb9a42f0d51203714e673597239495e33",
+      "sha256Publicado": "2851d80a309cb701c0ae3602bc46412bb9a42f0d51203714e673597239495e33"
+    },
+    "verification-close-seven.json": {
+      "sha256Original": "6ff15532f0bb62c7bd11b3db896bd17840acc0ee8d63accbcff0d6239d4db9fc",
+      "sha256Publicado": "6ff15532f0bb62c7bd11b3db896bd17840acc0ee8d63accbcff0d6239d4db9fc"
+    },
+    "verification-dependency-security.json": {
+      "sha256Original": "035ca87377fe9c0da6e987ee5c2266417f3111ff5c97df5c335a96578bd072fc",
+      "sha256Publicado": "035ca87377fe9c0da6e987ee5c2266417f3111ff5c97df5c335a96578bd072fc"
+    },
+    "verification-dlq-departamental-five-phases.json": {
+      "sha256Original": "3dabaf719f1d5ae48ea72df24efa0e96c4f8e3083bb52f680d08f68e250ab07b",
+      "sha256Publicado": "3dabaf719f1d5ae48ea72df24efa0e96c4f8e3083bb52f680d08f68e250ab07b"
+    },
+    "verification-domain-dlq-departamental-five-phases.json": {
+      "sha256Original": "0f67b0f893da44c83067c6f653932d928de10f7ec48b14596a9e1a6d4335a5f0",
+      "sha256Publicado": "0f67b0f893da44c83067c6f653932d928de10f7ec48b14596a9e1a6d4335a5f0"
+    },
+    "verification-final-phases.json": {
+      "sha256Original": "362982d1ca5a5b796152609f1a3fca52c085d0c63f1eafe2c3a4c4eb116974c5",
+      "sha256Publicado": "362982d1ca5a5b796152609f1a3fca52c085d0c63f1eafe2c3a4c4eb116974c5"
+    },
+    "verification-five-phases.json": {
+      "sha256Original": "575822619b91674f8d1647baf4ef09d8987e646f038994a749e18a9dab219a3d",
+      "sha256Publicado": "575822619b91674f8d1647baf4ef09d8987e646f038994a749e18a9dab219a3d"
+    },
+    "verification-inventory-browser-latency.json": {
+      "sha256Original": "2e8a717ff2d62bd9dd739e0122fbfb4a0d088e71ceaae6319fd7db47259a78dc",
+      "sha256Publicado": "2e8a717ff2d62bd9dd739e0122fbfb4a0d088e71ceaae6319fd7db47259a78dc"
+    },
+    "verification-phases-four-six-browser.json": {
+      "sha256Original": "7afe661b2a1bdbf625d9068eb7f4e142ddae4b1e3a5ee091fcdb070bf6c5087c",
+      "sha256Publicado": "7afe661b2a1bdbf625d9068eb7f4e142ddae4b1e3a5ee091fcdb070bf6c5087c"
+    },
+    "verification-phases-seven-browser.json": {
+      "sha256Original": "c95664ca0bb512f926fede1726f0f39635f36a526870bda150abdf51d8f5bd8e",
+      "sha256Publicado": "c95664ca0bb512f926fede1726f0f39635f36a526870bda150abdf51d8f5bd8e"
+    },
+    "verification-stability.json": {
+      "sha256Original": "7044a9b9e0bb2c2e76908b55b0e864211d5373ced021a9d530cd9a3495579cb7",
+      "sha256Publicado": "816907b9f09af7cef504c67a442436e467ed80ed48f374635dd85a4ca9902716"
+    }
+  },
+  "pruebas": {
+    "webVitest": 234,
+    "webNode": 9,
+    "servicios": {
+      "analytics": 17,
+      "auth": 36,
+      "catalog": 30,
+      "crm": 25,
+      "inventory": 16,
+      "logistics": 41,
+      "notification": 24,
+      "orders": 23,
+      "pricing": 24,
+      "realtime": 16
+    },
+    "totalPaquetes": 495,
+    "mddRepetidas": 91,
+    "archivosMddComunes": {
+      "tests/mdd/M-05.test.ts": 23,
+      "tests/mdd/M-01.test.ts": 31,
+      "tests/mdd/M-03.test.ts": 21,
+      "tests/mdd/pipeline.test.ts": 16
+    },
+    "ejecucionesSuitesIncluyendoRepeticionMdd": 586,
+    "playwright": {
+      "verification-accounts-browser.json": 5,
+      "verification-phases-four-six-browser.json": 4,
+      "verification-phases-seven-browser.json": 6
+    }
+  },
+  "estabilidad": {
+    "duracionMs": 1800005,
+    "rondas": 180,
+    "muestreosSalud": 30,
+    "contenedoresPorMuestreo": 24,
+    "reiniciosRegistradosConstantes": {
+      "servicio-precios": 1
+    },
+    "latencias": {
+      "requests": 1080,
+      "errors": 0,
+      "minMs": 4,
+      "p50Ms": 16,
+      "p95Ms": 30,
+      "p99Ms": 41,
+      "maxMs": 82
+    },
+    "porRuta": {
+      "/products?search=azul": {
+        "requests": 180,
+        "errors": 0,
+        "minMs": 5,
+        "p50Ms": 16,
+        "p95Ms": 41,
+        "p99Ms": 52,
+        "maxMs": 82
+      },
+      "/products?pageSize=20": {
+        "requests": 180,
+        "errors": 0,
+        "minMs": 4,
+        "p50Ms": 15,
+        "p95Ms": 27,
+        "p99Ms": 48,
+        "maxMs": 78
+      },
+      "/inventory/branches/{fixture}": {
+        "requests": 180,
+        "errors": 0,
+        "minMs": 10,
+        "p50Ms": 18,
+        "p95Ms": 31,
+        "p99Ms": 43,
+        "maxMs": 43
+      },
+      "/shipments": {
+        "requests": 180,
+        "errors": 0,
+        "minMs": 9,
+        "p50Ms": 16,
+        "p95Ms": 26,
+        "p99Ms": 39,
+        "maxMs": 40
+      },
+      "/analytics/sales/by-branch?period=today": {
+        "requests": 180,
+        "errors": 0,
+        "minMs": 9,
+        "p50Ms": 17,
+        "p95Ms": 34,
+        "p99Ms": 38,
+        "maxMs": 39
+      },
+      "web/catalog": {
+        "requests": 180,
+        "errors": 0,
+        "minMs": 7,
+        "p50Ms": 9,
+        "p95Ms": 14,
+        "p99Ms": 23,
+        "maxMs": 24
+      }
+    }
+  }
+}

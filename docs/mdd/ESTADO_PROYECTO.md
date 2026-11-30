@@ -1,8 +1,8 @@
 # Estado del proyecto
 
-**Actualización** 29 de noviembre de 2026, Ciudad de México.
+**Actualización** 30 de noviembre de 2026, Ciudad de México.
 
-**Fases 00–13 y mantenimiento F13-B ejecutados en sus alcances documentados. V1 validada en F08-C. V2 validada en el alcance de regresión de F12 y con dictamen histórico F13 RECHAZADO. F13-B corrigió F09-CRM-01 y su dictamen consolidado es BLOQUEADO POR FALTA DE EVIDENCIA. RNF-09 y RNF-10 parciales. F14 documentada. Aprobación humana y auditoría F15 pendientes.** [Dictamen V1](VALIDACION_V1.md#22-reanudación-y-cierre-de-fase-08-c) · [Dictamen V2](RESULTADOS_REGRESION.md) · [Reevaluación](ACTA_CONTROL_CALIDAD.md#reevaluación-f13-b).
+**F00–F15 documentadas. Certificación remota aprobada para `652828a58ecb65ae5a972205dad1b18832dbe939`. Calidad técnica BLOQUEADO POR FALTA DE EVIDENCIA por RNF-09 y RNF-10 parciales. Preparación académica LISTO CON OBSERVACIONES. Aprobación humana PENDIENTE.** [Cierre remoto](#cierre-documental-de-certificación-remota-f15)
 
 **Rama de Fase 08** `feature/mdd-fase-08-validacion-v1`, desde `5c65a41f3ac7e6525b5f5a77033e2007c44a9d28`. El árbol de pruebas inicial fue `3a2de582e9b75ec855f4427e72d8bf1128b9bc04`. El árbol corregido para empaquetado es `f2c576d69df7752fe175dbeb5cd6c1995d6563fe`.
 
@@ -107,3 +107,9 @@ La [entrada de auditoría](ENTRADA_AUDITORIA_F15.md) identifica revisiones, crit
 ## Fase 15 · Cierre de auditoría independiente
 
 30 de noviembre de 2026. Auditoría local desde `58c6897`, con código de mantenimiento `ffd2687`. F00–F15 tienen expediente. F14 conserva una observación sobre la demostración integral desde una copia limpia. Diez criterios académicos cumplidos y dos parciales (AC-10, AC-12). Académico **LISTO CON OBSERVACIONES**, producto **BLOQUEADO POR FALTA DE EVIDENCIA**, publicación **LISTO CON CONDICIONES**, aprobación humana **PENDIENTE**. Se requieren certificación integrada de esta revisión, CI remoto, acreditación RNF y decisión de privacidad conforme al uso previsto. [Auditoría final](AUDITORIA_FINAL.md)
+
+## Cierre documental de certificación remota F15
+
+GitHub Actions `46386192113` certificó `652828a58ecb65ae5a972205dad1b18832dbe939` en `entrega/mdd-f15-publica`. Resultado **success**, 14/14 jobs y 14/14 controles. El artefacto `15363743808` acredita 30 minutos de estabilidad de lectura, 1.080 HTTP 200, cero errores y p95 30 ms. F15-01 y F15-02 quedan resueltos en la distribución. El cierre documental se incorpora como hijo directo del SHA certificado. [Expediente remoto](evidencias/f15/cierre-remoto-46386192113/README.md)
+
+AC-01 a AC-09 y AC-11 están cumplidos en sus alcances. AC-10 sigue parcial por aprobación humana pendiente y controles obligatorios abiertos. AC-12 sigue parcial por el ensayo integral de instalación y demostración desde una copia limpia. La publicación documental saneada está autorizada para la rama pública de entrega. Continúan las limitaciones de RNF-09 y RNF-10, la ventana de Pick & Pack y el seguimiento de herramientas de desarrollo. [Acta vigente](ACTA_CONTROL_CALIDAD.md#cierre-documental-de-certificación-remota-f15) · [Matriz académica](MATRIZ_CUMPLIMIENTO.md#cierre-documental-de-certificación-remota-f15)
