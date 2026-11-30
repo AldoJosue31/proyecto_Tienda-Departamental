@@ -222,3 +222,17 @@ El catálogo vincula pruebas dirigidas locales y antecedentes por revisión. Los
 | RNF-09 | Se preservan objetivos y mediciones por revisión, con retención y restauración coordinada pendientes. |
 
 [Matriz diferencial](evidencias/f12/MATRIZ_DIFERENCIAL.md) · [Dictamen F12](RESULTADOS_REGRESION.md)
+
+## Quality Gate · Fase 13
+
+| Referencia | Criterios y evidencia de calidad |
+| --- | --- |
+| M-01/RF-14, M-03/RF-10, M-05/RF-13 y AC-01/02 | QG-MD-01 a QG-MD-04 vinculan metamodelos, PIM/PSM, reglas, salidas, contratos y consumidores a la evidencia de F13 y F12. |
+| RF-16 y RNF-03 | QG-CR-01 conserva el oráculo `CT-F09-SEG-02`, el doble F12 y el contrato de campañas. Criterio obligatorio fallido. |
+| RF-14 | QG-PP-01 conserva la guardia de concurrencia y el recorrido sincronizado. HIST-PP-UI sigue abierto. |
+| RNF-02/08 | QG-SE-01 a QG-SE-03 vinculan auditoría de producción, seguimiento de desarrollo y controles sobre evidencias. |
+| RNF-09 | QG-OP-01 a QG-OP-04 conservan la medición F12 y los pendientes de estabilidad, retención, recuperación y aprobación de metas. |
+| RNF-07/10, AC-08/09 | QG-FU-02 y QG-VI-01 conservan la equivalencia funcional del alcance observado, el contraste visual y sus límites. |
+| AC-03/04/05/07/10/11 | QG-CO, QG-CI, QG-DO y QG-AU respaldan suites por SHA, comprobación local del workflow, registros y autorización pendiente. |
+
+[Matriz consolidada](MATRIZ_CONTROL_CALIDAD.md) · [Acta](ACTA_CONTROL_CALIDAD.md).

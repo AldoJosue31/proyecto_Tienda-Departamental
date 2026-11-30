@@ -2,7 +2,7 @@
 
 **Actualización** 29 de noviembre de 2026, Ciudad de México.
 
-**Fases 00–12 ejecutadas en sus alcances documentados. V1 validada en F08-C. V2 validada en el alcance de regresión de F12. RNF-09 y RNF-10 parciales. Fases 13–15 pendientes.** [Dictamen V1](VALIDACION_V1.md#22-reanudación-y-cierre-de-fase-08-c) · [Dictamen V2](RESULTADOS_REGRESION.md).
+**Fases 00–13 ejecutadas en sus alcances documentados. V1 validada en F08-C. V2 validada en el alcance de regresión de F12. Dictamen de calidad F13 RECHAZADO por el contrato obligatorio de CRM. RNF-09 y RNF-10 parciales. Aprobación humana y fases 14–15 pendientes.** [Dictamen V1](VALIDACION_V1.md#22-reanudación-y-cierre-de-fase-08-c) · [Dictamen V2](RESULTADOS_REGRESION.md) · [Acta F13](ACTA_CONTROL_CALIDAD.md).
 
 **Rama de Fase 08** `feature/mdd-fase-08-validacion-v1`, desde `5c65a41f3ac7e6525b5f5a77033e2007c44a9d28`. El árbol de pruebas inicial fue `3a2de582e9b75ec855f4427e72d8bf1128b9bc04`. El árbol corregido para empaquetado es `f2c576d69df7752fe175dbeb5cd6c1995d6563fe`.
 
@@ -89,3 +89,7 @@ F12 conserva la comparación integral V0/V1/V2, incluido RNF-10. F09-CRM-01, la 
 ## Fase 12 · Regresión cruzada
 
 Rama `feature/mdd-fase-12-regresion` desde `978bc7d`. V2 `8495031c2620f4800839f443d1347218b335cce1` aprobó 481/481 casos y los 13 pasos del gate. V0, V1 y V2 aprobaron los seis recorridos comunes. Coincidieron los 233 valores entre V1 y V2. El acuse es la diferencia observada frente a V0 y la restitución corregida quedó confirmada en el gate V2. Se conservaron los tres pilotos. La comparación visual incluye las diez escenas comunes y límites explícitos. F09-CRM-01, la ventana de Pick & Pack y los límites RNF-09/RNF-10 siguen registrados. F13 conserva su autorización separada. [Informe](RESULTADOS_REGRESION.md) · [Matriz](evidencias/f12/MATRIZ_DIFERENCIAL.md)
+
+## Fase 13 · Quality Gate
+
+Rama `feature/mdd-fase-13-quality-gate` desde el cierre F12 `de7165d`. Los controles evaluados están en `ee851df7133d7c717ac5b74aa93757553e9f910c`. Se integraron la verificación MDD y la agregación de jobs a CI. La comprobación local conserva los tres pilotos, los artefactos canónicos y los insumos funcionales de V2. La configuración remota queda pendiente de ejecución. F13 concluyó con acta y matriz. F09-CRM-01 bloquea un dictamen favorable y la ventana de Pick & Pack permanece abierta. El siguiente insumo documental es el expediente F13. [Quality Gate](QUALITY_GATE.md) · [Matriz](MATRIZ_CONTROL_CALIDAD.md) · [Evidencias](evidencias/f13/README.md).

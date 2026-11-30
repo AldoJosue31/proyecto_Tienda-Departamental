@@ -3200,3 +3200,7 @@ El agente principal ejecutó el encargo recibido con base F10 y el código produ
 ## P-MDD-12 · Regresión y reanudación
 
 El agente principal ejecutó el encargo de contraste integral. Tras la interrupción se cotejaron archivos, procesos, Docker, instalaciones y las últimas salidas de cada revisión. Se preservaron las campañas completas de V0/V1 y se reanudó V2 desde su imagen construida y las instalaciones confirmadas. [Encargo](evidencias/f12/prompt-recibido.md) · [Reanudación](evidencias/f12/prompt-reanudacion.md) · [Protocolo](evidencias/f12/PROTOCOLO.md)
+
+## P-MDD-13 · Quality Gate y acta
+
+El agente principal Codex ejecutó el encargo y realizó las comprobaciones, el cotejo de evidencias y el dictamen técnico. Sin delegación. El mensaje archivado corresponde al texto recibido, incluidos sus caracteres de escape. [Encargo literal](evidencias/f13/prompt-recibido.md) · [Actividad y resultados](evidencias/f13/README.md).

@@ -73,3 +73,10 @@ No se observó una regresión funcional crítica nueva en la selección ejecutad
 - **F12-QA-01, fallo transitorio recuperado.** El recorrido de visitante de V2 falló en el primer intento y aprobó con los mismos datos, pasos e imagen. La causa exacta queda sin confirmar. [Primer reporte](../evidencias/f12/v2/browser.json) · [Reintento](../evidencias/f12/v2/retry-USR-01/browser.json)
 - **F12-ENT-01, arranques recuperados.** Los primeros arranques se detuvieron en las comprobaciones de salud de RabbitMQ en V0, Logistics en V1 y Catalog en V2. F12 conservó las salidas y reconfirmó los tres stacks. [Expediente](../evidencias/f12/README.md)
 - **RNF-09 y RNF-10.** Se conservan el alcance de mediciones y las limitaciones visuales y de cobertura declaradas en el dictamen. [Resultados](../RESULTADOS_REGRESION.md)
+
+## Seguimiento de Fase 13
+
+- **F09-CRM-01 permanece abierto.** El doble de F12 conserva su aplicabilidad por identidad de código. La clave es obligatoria en el contrato vigente. QG-CR-01 falla y bloquea un dictamen favorable. La probabilidad de duplicados en operación carece de medición. La decisión de tratamiento y contrato queda pendiente del responsable.
+- **HIST-PP-UI permanece abierto.** El conflicto optimista protege los cambios y permite reintento. Evaluación de severidad media sobre el flujo interactivo, con frecuencia operativa desconocida. La prioridad y el tratamiento corresponden al responsable del tablero.
+
+[Impacto y mitigación](../ACTA_CONTROL_CALIDAD.md#defectos-riesgos-residuales-y-decisión) · [Criterios](../MATRIZ_CONTROL_CALIDAD.md).

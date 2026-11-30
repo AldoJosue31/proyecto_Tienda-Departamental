@@ -95,3 +95,15 @@ El seguimiento parte del [encargo de auditoría](PROMPTS.md#p-aud-01--auditoría
 | AC-10 y AC-11 | Referencias inmutables y decisión técnica reproducible para la revisión candidata. La autorización consolidada corresponde a F13. |
 
 [Informe y dictamen](RESULTADOS_REGRESION.md) · [Evidencias](evidencias/f12/README.md)
+
+## Evidencia añadida en Fase 13
+
+| Requisitos académicos | Resultado |
+| --- | --- |
+| AC-01/02 | Validación, transformaciones, deriva y pruebas MDD en CI. Tres pilotos respaldados por evidencia funcional aplicable de F12. |
+| AC-03/05/11 | Un agente principal, prompt literal, decisiones, matriz y evidencia reproducible por SHA. |
+| AC-04/07 | Verificación local del nuevo control y ensayos negativos. Evidencia histórica de código e integración reutilizada por alcance. CI remoto configurado, pendiente de ejecución. |
+| AC-08/09 | Identidad de los insumos V2 y comparación F12 aplicable. RNF-09 y RNF-10 siguen parciales, con diferencias visuales caracterizadas. |
+| AC-10 | Evaluación de F13 completada. Dictamen técnico de producto RECHAZADO por el criterio obligatorio de CRM. Aprobación humana pendiente. |
+
+[Quality Gate](QUALITY_GATE.md) · [Matriz de control](MATRIZ_CONTROL_CALIDAD.md) · [Acta](ACTA_CONTROL_CALIDAD.md).

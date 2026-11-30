@@ -137,3 +137,13 @@ Decisiones del agente principal dentro del [encargo P-MDD-06](PROMPTS.md#p-mdd-0
 | D-12-03 | Instalar desde los locks de cada revisión. | La instalación principal presentaba entradas distintas del lock. El enlace temporal a la instalación V1 verificada sirvió para pruebas, pero Turbopack falló al resolverlo fuera de su raíz. V2 se construyó con una instalación física aislada. [Resultados](RESULTADOS_REGRESION.md) |
 | D-12-04 | Retener el intento fallido de USR-01 y reintentar solo ese caso. | El segundo ensayo conservó el fixture y el oráculo. V0 y V1 conservaron sus campañas. [Matriz](evidencias/f12/MATRIZ_DIFERENCIAL.md) |
 | D-12-05 | Cotejar píxeles sin máscara y conservar el acuse de V0 como diferencia. | La validación funcional y visual documenta formatos, cuentas, estados y efectos sin equiparar automáticamente todas las capturas. [Comparación](evidencias/f12/visual.json) |
+
+## Fase 13 · Quality Gate
+
+| ID | Decisión | Motivo y comprobación |
+| --- | --- | --- |
+| D-13-01 | Incorporar un job MDD y un job agregado al workflow actual. | Los jobs originales mantienen triggers, permisos, comandos y reportes. `needs` exige cuatro estados `success`. [Quality Gate](QUALITY_GATE.md) |
+| D-13-02 | Verificar deriva antes de regenerar y cotejar Git tras M2M y M2T. | El pipeline conserva su semántica. Los fixtures verifican fail-fast, consistencia y códigos de salida. [Expediente](evidencias/f13/README.md) |
+| D-13-03 | Fijar el código de CI en un commit y registrar su evaluación en el cierre. | Permite citar el SHA y árbol comprobados sin referencia circular y mantener la revisión funcional V2 identificable. [Acta](ACTA_CONTROL_CALIDAD.md) |
+| D-13-04 | Aplicar la evidencia F12 a los mismos insumos y renovar la auditoría de producción. | Los locks y oráculos permanecen idénticos. La fuente de avisos cambia y el nuevo workflow requiere evidencia propia. [Aplicabilidad](evidencias/f13/README.md) |
+| D-13-05 | Mantener el contrato de CRM como obligatorio y elevar la decisión al responsable. | El fallo reproducido con doble es aplicable por identidad de código. La ventana de Pick & Pack y los pendientes RNF-09/10 conservan sus alcances. [Matriz](MATRIZ_CONTROL_CALIDAD.md) · [Acta](ACTA_CONTROL_CALIDAD.md) |

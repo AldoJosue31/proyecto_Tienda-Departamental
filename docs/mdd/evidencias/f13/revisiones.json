@@ -1,0 +1,92 @@
+{
+  "v0": {
+    "sha": "fc297e3c514cd2f0134bfc637f2a018aa6565f75",
+    "tree": "abf1f8b5b6d6940bf5f6999b59a99a5a15783437"
+  },
+  "v1": {
+    "sha": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+    "tree": "1345a9df168f24b43b316b7cb694c40f8d876802"
+  },
+  "v2": {
+    "sha": "8495031c2620f4800839f443d1347218b335cce1",
+    "tree": "6d4c2eae538c98ee1b4f11719f6ba322d2621b71"
+  },
+  "f12": {
+    "sha": "de7165d60f95f60bf72e4636994faa8faf8f8c61",
+    "tree": "ac91e7ba0f24feb8aa478b00e3a9fa1bb797b79d"
+  },
+  "ci": {
+    "sha": "ee851df7133d7c717ac5b74aa93757553e9f910c",
+    "tree": "6fc58e31adfd311cff1384549c1b6476169c1fad"
+  },
+  "operationDelta": [
+    ".github/workflows/ci.yml",
+    "scripts/check-mdd-quality.mjs"
+  ],
+  "unchangedPathspecs": [
+    "package.json",
+    "package-lock.json",
+    ":(glob)services/*/package-lock.json",
+    "compose.yaml",
+    "compose.integration.yaml",
+    "scripts/certify-release.mjs",
+    "scripts/audit-release-dependencies.mjs",
+    "src",
+    "services",
+    "models",
+    "tests",
+    "e2e",
+    ".gitattributes",
+    "docs/mdd/ARQUITECTURA_MDD.md"
+  ],
+  "locks": {
+    "package-lock.json": {
+      "blob": "eb796166d0e26cc802b07cc0060f8bf15b764075",
+      "sha256": "8e9bcfa1114dc0a31a56609bb18654ab8c57e3526fd96654c34eb588875a6460"
+    },
+    "services/analytics-service/package-lock.json": {
+      "blob": "913c6dc49a0aecf564b9853ae7d44fce012c5b5a",
+      "sha256": "863f44c68e3533eb66e820d78f4211774435d94f472affc4b968da031bcb71b5"
+    },
+    "services/auth-service/package-lock.json": {
+      "blob": "f0d3d9acf431e2eb922da1abaad38f9622161133",
+      "sha256": "efa6ed421550f5cf935cb3deaffa1ca835bd8e5decd04ee6f9eee246aeb758f0"
+    },
+    "services/catalog-service/package-lock.json": {
+      "blob": "2f6e9c5e1e4e17750cc85f4fcd727cb619c7e215",
+      "sha256": "534ac8d3e2386c69520dc22fd5793fee83b1837f9fdb4a96289b73ee721bf6c7"
+    },
+    "services/crm-service/package-lock.json": {
+      "blob": "fa2d85affcbaa93c7881c610ad774ed08c637028",
+      "sha256": "01bba30ea8a1c27c3c99bf6a418a3d3526eeac729516e32dd5878cb2faf05ce0"
+    },
+    "services/inventory-service/package-lock.json": {
+      "blob": "8c19a9dcf83ec2f650df5a8c367e60bec0931505",
+      "sha256": "35d24bf59d71a1e05a64fb7f03c1fc1c0e4726df23ed86dc6bfae87d32530290"
+    },
+    "services/logistics-service/package-lock.json": {
+      "blob": "f62f755f548d072d071cee7fdca57e2a06cbab5e",
+      "sha256": "85e8b8161d6cd8a1048b105785e79eead09455c42963fac46a0498f188120ae0"
+    },
+    "services/notification-service/package-lock.json": {
+      "blob": "ea2e0560ec555a747fb6d0e6e44b072d20cd895b",
+      "sha256": "cc0b22c37ea0f9d62437a2195cb37f9adbd9d493b5a08e02f38eba9c2e156b10"
+    },
+    "services/orders-service/package-lock.json": {
+      "blob": "b6f803e874864731093728a2782e056c5272d1ce",
+      "sha256": "6818f25ab540ccdec071894930276407c5a737398cf14bb4159eba892f4838f6"
+    },
+    "services/pricing-service/package-lock.json": {
+      "blob": "473e8e4424f0c1a8226adfc49f90c73187659a23",
+      "sha256": "8b1769524e835f15a9b96dec194ac81f82e09656c4c8959c825b66af9ebbd801"
+    },
+    "services/realtime-service/package-lock.json": {
+      "blob": "6bf310576f558dfb4763b2f1d617c116b3603c1a",
+      "sha256": "9a92666fa605312aea265654e5cb2d9c92440ab2b2ac4d57031a96e47142bedc"
+    }
+  },
+  "f12VisualPairsVerified": 10,
+  "workflowBlob": "43ba36ad0ffc457aae88e933cbd1ab8fbd68ff04",
+  "runnerBlob": "5a0efc76ef2580a7ecefa2400af21e74d018772a",
+  "remoteWorkflowExecuted": false
+}
