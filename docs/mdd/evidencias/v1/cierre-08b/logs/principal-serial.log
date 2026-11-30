@@ -1,0 +1,8 @@
+PASS principal CUSTOMER registers and explicitly confirms email accepted by local SMTP
+PASS principal CUSTOMER buys online, views tracking and cancels a second purchase through UI
+PASS principal EMPLOYEE completes a physical ticket with no customer selected
+PASS principal ADMIN assigns a courier and advances Pendiente to Empacando and Enviado
+PASS principal EMPLOYEE publishes DEMO, ADMIN sees actual OpenStreetMap tiles, and delivery is confirmed
+PASS principal CUSTOMER sees delivered status and ADMIN opens Dashboard and CRM history
+PASS principal CRM sends a coupon only to the designated inactive group, captures SMTP and redeems then cancels
+Browser result: passed. Detailed errors are omitted to keep credentials and invitation links private.

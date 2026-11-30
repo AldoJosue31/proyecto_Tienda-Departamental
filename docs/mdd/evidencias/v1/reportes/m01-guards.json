@@ -1,0 +1,125 @@
+{
+  "shipping": {
+    "status": 422,
+    "code": "TRACKING_REQUIRED",
+    "message": "Asigna un repartidor y una dirección antes de enviar."
+  },
+  "unassigned": {
+    "status": 403,
+    "code": "SHIPMENT_NOT_ASSIGNED",
+    "message": "Solo el repartidor asignado puede confirmar esta entrega."
+  },
+  "stale": {
+    "status": 409,
+    "code": "SHIPMENT_VERSION_CONFLICT",
+    "message": "El envío fue actualizado por otra sesión. Actualiza el tablero e inténtalo de nuevo."
+  },
+  "terminal": {
+    "status": 409,
+    "code": "INVALID_SHIPMENT_TRANSITION",
+    "message": "La transición de estado solicitada no está permitida"
+  },
+  "cancellationHttp": 201,
+  "packed": {
+    "status": "PACKING",
+    "version": 2,
+    "assigned": false,
+    "address": false,
+    "milestones": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "history": [
+      {
+        "from": null,
+        "to": "PENDING",
+        "role": null,
+        "source": "ORDER_EVENT",
+        "correlated": true
+      },
+      {
+        "from": "PENDING",
+        "to": "PACKING",
+        "role": "ADMIN",
+        "source": "OPERATIONS",
+        "correlated": true
+      }
+    ],
+    "events": [
+      {
+        "type": "shipment.status.changed.v1",
+        "state": "PENDING",
+        "version": 1,
+        "published": true,
+        "correlated": true
+      },
+      {
+        "type": "shipment.status.changed.v1",
+        "state": "PACKING",
+        "version": 2,
+        "published": true,
+        "correlated": true
+      }
+    ]
+  },
+  "persisted": {
+    "status": "CANCELLED",
+    "version": 3,
+    "assigned": false,
+    "address": false,
+    "milestones": [
+      true,
+      false,
+      false,
+      true
+    ],
+    "history": [
+      {
+        "from": null,
+        "to": "PENDING",
+        "role": null,
+        "source": "ORDER_EVENT",
+        "correlated": true
+      },
+      {
+        "from": "PENDING",
+        "to": "PACKING",
+        "role": "ADMIN",
+        "source": "OPERATIONS",
+        "correlated": true
+      },
+      {
+        "from": "PACKING",
+        "to": "CANCELLED",
+        "role": null,
+        "source": "SYSTEM",
+        "correlated": true
+      }
+    ],
+    "events": [
+      {
+        "type": "shipment.status.changed.v1",
+        "state": "PENDING",
+        "version": 1,
+        "published": true,
+        "correlated": true
+      },
+      {
+        "type": "shipment.status.changed.v1",
+        "state": "PACKING",
+        "version": 2,
+        "published": true,
+        "correlated": true
+      },
+      {
+        "type": "shipment.status.changed.v1",
+        "state": "CANCELLED",
+        "version": 3,
+        "published": true,
+        "correlated": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+# Inventario anterior al ensayo aislado, copia publica saneada
+# 25 redes preexistentes. 23 con subred privada registrada y 2 sin subred registrada.
+# Se conservan el orden y la presencia de subred por entrada.
+# Los nombres y rangos del host se custodian en el expediente original.
+red-01 subred privada registrada
+red-02 sin subred registrada
+red-03 sin subred registrada
+red-04 subred privada registrada
+red-05 subred privada registrada
+red-06 subred privada registrada
+red-07 subred privada registrada
+red-08 subred privada registrada
+red-09 subred privada registrada
+red-10 subred privada registrada
+red-11 subred privada registrada
+red-12 subred privada registrada
+red-13 subred privada registrada
+red-14 subred privada registrada
+red-15 subred privada registrada
+red-16 subred privada registrada
+red-17 subred privada registrada
+red-18 subred privada registrada
+red-19 subred privada registrada
+red-20 subred privada registrada
+red-21 subred privada registrada
+red-22 subred privada registrada
+red-23 subred privada registrada
+red-24 subred privada registrada
+red-25 subred privada registrada

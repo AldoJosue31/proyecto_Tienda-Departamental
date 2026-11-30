@@ -1,0 +1,11 @@
+
+ RUN  v3.2.7 <copia-f09>/services/inventory-service
+
+ ✓ test/order-cancelled.consumer.spec.ts > settlement of order.cancelled.v1 > processes a delivery before consume resolves and ACKs after restitution 162ms
+ ✓ test/order-cancelled.consumer.spec.ts > settlement of order.cancelled.v1 > ACKs a failed restitution only after confirming a persistent retry 300ms
+ ✓ test/order-cancelled.consumer.spec.ts > settlement of order.cancelled.v1 > requeues the original delivery when retry publication is unconfirmed 111ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  15:09:17
+   Duration  10.98s (transform 3.39s, setup 0ms, collect 5.94s, tests 576ms, environment 1ms, prepare 1.32s)

@@ -1,0 +1,43 @@
+
+ RUN  v3.2.7 <copia-f09>/services/catalog-service
+
+ ✓ test/origin-policy.spec.ts > explicit origins > rejects an unlisted origin without a 500 9ms
+ ✓ test/origin-policy.spec.ts > explicit origins > allows server clients and listed browsers 1ms
+ ✓ test/origin-policy.spec.ts > explicit origins > allows server clients and listed browsers 0ms
+[Nest] 36928  - 29/11/2026, 3:11:36 p.m.   ERROR [HttpExceptionFilter] Unhandled error. correlationId=catalog-proof
+ ✓ test/database-unavailable.spec.ts > Catalog dependency errors > returns a recoverable 503 without exposing connection details 200ms
+[Nest] 36928  - 29/11/2026, 3:11:36 p.m.   ERROR [HttpExceptionFilter] Unhandled error. correlationId=catalog-proof
+ ✓ test/database-unavailable.spec.ts > Catalog dependency errors > returns a recoverable 503 without exposing connection details 106ms
+[Nest] 36928  - 29/11/2026, 3:11:36 p.m.   ERROR [HttpExceptionFilter] Unhandled error. correlationId=catalog-proof
+[Nest] 36928  - 29/11/2026, 3:11:36 p.m.   ERROR [HttpExceptionFilter] Unhandled error. correlationId=catalog-proof
+[Nest] 36928  - 29/11/2026, 3:11:36 p.m.   ERROR [HttpExceptionFilter] Unhandled error. correlationId=eef88386-7903-48a4-9fc9-21cbe5653b5d
+ ✓ test/database-unavailable.spec.ts > Catalog dependency errors > returns a recoverable 503 without exposing connection details 4ms
+ ✓ test/database-unavailable.spec.ts > Catalog dependency errors > returns a recoverable 503 without exposing connection details 1ms
+ ✓ test/database-unavailable.spec.ts > Catalog dependency errors > does not disguise an application exception as a dependency outage 2ms
+ ✓ test/roles.guard.spec.ts > RolesGuard > allows ADMIN for an ADMIN-only mutation 4ms
+ ✓ test/roles.guard.spec.ts > RolesGuard > rejects EMPLOYEE for a catalog mutation 1ms
+ ✓ test/roles.guard.spec.ts > RolesGuard > rejects CUSTOMER for a catalog mutation 1ms
+ ✓ test/roles.guard.spec.ts > RolesGuard > rejects a mutation with no authenticated user 1ms
+ ✓ test/jwt-auth.guard.spec.ts > Catalog JWT validation > accepts the same HS256 issuer and role claims produced by Auth 12ms
+ ✓ test/jwt-auth.guard.spec.ts > Catalog JWT validation > rejects a token with a non-platform issuer 3ms
+ ✓ test/catalog.service.spec.ts > CatalogService > refreshes the authoritative version after Redis reconnects instead of resurrecting stale cached catalog 10ms
+ ✓ test/catalog.service.spec.ts > CatalogService > serves a valid cached search without reading PostgreSQL 3ms
+ ✓ test/catalog.service.spec.ts > CatalogService > loads a cache miss from PostgreSQL and stores a normalized search response 9ms
+ ✓ test/catalog.service.spec.ts > CatalogService > does not reuse an old cached page that has no real filter facets 1ms
+ ✓ test/catalog.service.spec.ts > CatalogService > advances the versioned cache after an ADMIN product mutation 2ms
+ ✓ test/catalog.service.spec.ts > CatalogService > maps a duplicate SKU to the documented conflict response 4ms
+ ✓ test/catalog.service.spec.ts > CatalogService > allows a variant to be deactivated instead of physically deleting it 2ms
+ ✓ test/identity-guard.spec.ts > human JWT guard identity state > requires active Auth identity matching the signed role/version before assigning authUser 29ms
+ ✓ test/identity-guard.spec.ts > human JWT guard identity state > rejects malformed bearer credentials before querying Auth 3ms
+ ✓ test/auth-status.client.spec.ts > identity status authorization > requires a separate strong status credential and an origin-only HTTP(S) URL 6ms
+ ✓ test/auth-status.client.spec.ts > identity status authorization > supports legacy version zero and rejects malformed version claims 17ms
+ ✓ test/auth-status.client.spec.ts > identity status authorization > checks current role and version on every request, including cached identities 13ms
+ ✓ test/auth-status.client.spec.ts > identity status authorization > expires positive cache 30 seconds after request start, without adding response latency 6ms
+ ✓ test/auth-status.client.spec.ts > identity status authorization > deduplicates concurrent status requests without sharing role decisions 1ms
+ ✓ test/auth-status.client.spec.ts > identity status authorization > fails closed on missing, inactive, malformed and mismatched identities 5ms
+ ✓ test/auth-status.client.spec.ts > identity status authorization > does not reuse expired success while Auth is unavailable; reactivation keeps old JWT invalid 3ms
+
+ Test Files  7 passed (7)
+      Tests  30 passed (30)
+   Start at  15:11:29
+   Duration  7.82s (transform 5.10s, setup 0ms, collect 23.32s, tests 499ms, environment 2ms, prepare 10.48s)

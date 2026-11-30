@@ -1,0 +1,150 @@
+{
+  "evaluation": {
+    "sha": "ffd26879e973895bc480cbf255905131827c5b8a",
+    "tree": "9f3432e4aaa6d5d5f1d1677ee6aa8ea02c0efb42"
+  },
+  "baseline": {
+    "sha": "2916b7aee9354051c53a0a03a07efbd737a5e6b1",
+    "tree": "a3024ad7a8eca120253f9af84188d4df07a85f6f"
+  },
+  "functionalCommit": {
+    "sha": "aa2de15d75a7217076efcf6e0657432103e4d8c6",
+    "tree": "0e1972eb6f2403e0d2a8e0319d2d77a24e86a0b0"
+  },
+  "originalReproduction": {
+    "fixture": "../../f09/reproduccion-crm-key.test.ts.txt",
+    "checkoutSha256": "446c240ac2d045aec955efdd7581152302a6d29e009c4eccca62f8a52d0dd2c2",
+    "command": "node node_modules/vitest/vitest.mjs run test/f09-campaign-key.repro.test.ts --reporter=verbose",
+    "before": {
+      "exitCode": 1,
+      "testsFailed": 1,
+      "transactionsForMissingKey": 1
+    },
+    "after": {
+      "exitCode": 0,
+      "testsPassed": 1,
+      "transactionsForMissingKey": 0
+    }
+  },
+  "localCommands": [
+    {
+      "cwd": "services/crm-service",
+      "command": "npm ci --offline --no-audit --no-fund",
+      "exitCode": 0,
+      "installedPackages": 294
+    },
+    {
+      "cwd": ".",
+      "command": "npm ci --offline --no-audit --no-fund",
+      "exitCode": 0,
+      "installedPackages": 443
+    },
+    {
+      "cwd": "services/crm-service",
+      "command": "npm test -- test/campaign-idempotency-key.test.ts",
+      "exitCode": 0,
+      "testsPassed": 6
+    },
+    {
+      "cwd": "services/crm-service",
+      "command": "npm test",
+      "exitCode": 0,
+      "testsPassed": 25
+    },
+    {
+      "cwd": "services/crm-service",
+      "command": "npm run lint",
+      "exitCode": 0
+    },
+    {
+      "cwd": "services/crm-service",
+      "command": "npm run typecheck",
+      "exitCode": 0
+    },
+    {
+      "cwd": "services/crm-service",
+      "command": "npm run build",
+      "exitCode": 0
+    },
+    {
+      "cwd": ".",
+      "command": "npx --no-install vitest run tests/crm-campaign-route.test.ts tests/phase-twelve-notifications.test.ts",
+      "exitCode": 0,
+      "testsPassed": 13
+    },
+    {
+      "cwd": ".",
+      "command": "npm run lint -- src/app/api/crm/campaigns/route.ts tests/crm-campaign-route.test.ts",
+      "exitCode": 0
+    },
+    {
+      "cwd": ".",
+      "command": "npm test",
+      "exitCode": 0,
+      "vitestPassed": 234,
+      "nodeTestPassed": 9
+    },
+    {
+      "cwd": ".",
+      "command": "npm run typecheck",
+      "exitCode": 0
+    },
+    {
+      "cwd": ".",
+      "command": "npm run build",
+      "exitCode": 0
+    },
+    {
+      "cwd": ".",
+      "command": "node scripts/check-mdd-quality.mjs",
+      "exitCode": 1,
+      "reason": "Git porcelain reported ignored CRM node_modules and dist after CRM build; initial mdd:check passed."
+    },
+    {
+      "cwd": ".",
+      "command": "node scripts/check-mdd-quality.mjs",
+      "exitCode": 0,
+      "mddCheckExit": 0,
+      "mddTestExit": 0,
+      "mddTestsPassed": 91
+    },
+    {
+      "cwd": ".",
+      "command": "node docs/mdd/evidencias/f13/cierre-13b/reproducir-postgres.cjs <temporary worktree>",
+      "exitCode": 0
+    }
+  ],
+  "regressionSensitivity": [
+    {
+      "test": "test/campaign-idempotency-key.test.ts",
+      "source": "services/crm-service/src/crm/crm.service.ts",
+      "exitCode": 1,
+      "failures": [
+        "rejects a missing key without opening a transaction",
+        "rejects a empty key without opening a transaction",
+        "rejects a whitespace-only key without opening a transaction"
+      ]
+    },
+    {
+      "test": "tests/crm-campaign-route.test.ts",
+      "source": "src/app/api/crm/campaigns/route.ts",
+      "exitCode": 1,
+      "failures": [
+        "rejects a missing key before forwarding a campaign",
+        "rejects a empty key before forwarding a campaign",
+        "rejects a whitespace-only key before forwarding a campaign"
+      ]
+    }
+  ],
+  "mddArtifactHashes": {
+    "models/psm/M-01.json": "9efcc6613e24f8059ff50b9e2496fb11f8157ba802cea9a7843c9b20836fbe1e",
+    "models/psm/M-03.json": "4d9ca6668bdd369ee0723df401f14b4fbb0385b487a6aec1c39e34f61a2a85b5",
+    "models/psm/M-05.json": "2e3cc52f2c5347eebb79dfcad14aad73d951bde839b2483093ebb35c7d72dfd0",
+    "services/inventory-service/src/generated/stock-event.generated.ts": "803c9eababe464131d26787d3547376050f90e40ed2161bdde9dc85c7ce1959c",
+    "services/inventory-service/src/generated/stock-rules.generated.ts": "db8327e1d285c22be898f197e807002a4dbe88bcc97cb25f6701e967147b6def",
+    "services/logistics-service/src/generated/pick-pack.generated.ts": "eed285e7c3efcf75859414c8ad8c73a297c84e9fad9e411a546837a85894996f",
+    "services/realtime-service/src/generated/stock-binding.generated.ts": "abf0270792434dab6c3f46dd32c6557b976394bbba01cc93e3780b3b487232d7"
+  },
+  "remoteWorkflowExecuted": false,
+  "fullIntegrationCertificationExecuted": false
+}

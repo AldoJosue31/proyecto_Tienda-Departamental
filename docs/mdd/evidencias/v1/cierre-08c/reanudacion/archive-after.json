@@ -1,0 +1,16 @@
+{
+  "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+  "mode": "after",
+  "lockChecked": [
+    ".",
+    "services/inventory-service",
+    "services/orders-service",
+    "services/logistics-service",
+    "services/auth-service",
+    "services/notification-service",
+    "services/pricing-service",
+    "services/analytics-service",
+    "services/crm-service"
+  ],
+  "archiveSha256": "bc895ef35398b9a7a5c52d7b862c0959037e02f850a9f38f3f74582199660f3d"
+}

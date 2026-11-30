@@ -1,0 +1,335 @@
+{
+  "sha": "37b47e363a2142b6eec9e88261beeec88fb6cf2a",
+  "tipoSha": "árbol Git del código y los artefactos evaluados (índice anterior al expediente F04)",
+  "baseSha": "0ba49d972711c43e9bfd41b56198beb1fdbb9cb0",
+  "fase": "04",
+  "versions": {
+    "node": "25.0.0",
+    "npm": "9.7.1",
+    "typescript": "5.9.3",
+    "tsx": "4.23.12",
+    "zod": "4.4.3",
+    "vitest": "4.1.11",
+    "eslint": "9.39.5",
+    "plataforma": "win32"
+  },
+  "comandos": [
+    {
+      "comando": "npm run mdd:validate",
+      "exitCode": 0,
+      "esperado": 0
+    },
+    {
+      "comando": "npm run mdd:transform",
+      "exitCode": 0,
+      "esperado": 0
+    },
+    {
+      "comando": "npm run mdd:generate",
+      "exitCode": 0,
+      "esperado": 0
+    },
+    {
+      "comando": "npm run mdd:check",
+      "exitCode": 0,
+      "esperado": 0
+    },
+    {
+      "comando": "npm run mdd:test",
+      "exitCode": 0,
+      "esperado": 0
+    },
+    {
+      "comando": "npm run lint -- --max-warnings=0 models/metamodels models/transformations scripts/mdd tests/mdd",
+      "exitCode": 0,
+      "esperado": 0
+    },
+    {
+      "comando": "npm run mdd:check [copia limpia del índice, core.autocrlf=true]",
+      "exitCode": 0,
+      "esperado": 0
+    },
+    {
+      "comando": "npm run mdd:transform",
+      "exitCode": 0,
+      "esperado": 0
+    },
+    {
+      "comando": "npm run mdd:generate",
+      "exitCode": 0,
+      "esperado": 0
+    },
+    {
+      "comando": "tsc --noEmit --incremental false [tsconfig de la raíz]",
+      "exitCode": 0,
+      "esperado": 0
+    },
+    {
+      "comando": "npm run lint -- --max-warnings=0 [services/inventory-service]",
+      "exitCode": 0,
+      "esperado": 0
+    },
+    {
+      "comando": "npm run typecheck -- --incremental false [services/inventory-service]",
+      "exitCode": 0,
+      "esperado": 0
+    },
+    {
+      "comando": "npm run build -- --outDir <temporal> --incremental false [services/inventory-service]",
+      "exitCode": 0,
+      "esperado": 0
+    },
+    {
+      "comando": "npm run lint -- --max-warnings=0 [services/logistics-service]",
+      "exitCode": 0,
+      "esperado": 0
+    },
+    {
+      "comando": "npm run typecheck -- --incremental false [services/logistics-service]",
+      "exitCode": 0,
+      "esperado": 0
+    },
+    {
+      "comando": "npm run build -- --outDir <temporal> --incremental false [services/logistics-service]",
+      "exitCode": 0,
+      "esperado": 0
+    },
+    {
+      "comando": "npm run lint -- --max-warnings=0 [services/realtime-service]",
+      "exitCode": 0,
+      "esperado": 0
+    },
+    {
+      "comando": "npm run typecheck -- --incremental false [services/realtime-service]",
+      "exitCode": 0,
+      "esperado": 0
+    },
+    {
+      "comando": "npm run build -- --outDir <temporal> --incremental false [services/realtime-service]",
+      "exitCode": 0,
+      "esperado": 0
+    },
+    {
+      "comando": "npm run test -- test/inventory-stock.consumer.spec.ts [Realtime V0]",
+      "exitCode": 0,
+      "esperado": 0
+    },
+    {
+      "comando": "deriva · check",
+      "exitCode": 1,
+      "esperado": 1
+    },
+    {
+      "comando": "mutacion-M-01 · transform",
+      "exitCode": 0,
+      "esperado": 0
+    },
+    {
+      "comando": "mutacion-M-01 · generate",
+      "exitCode": 0,
+      "esperado": 0
+    },
+    {
+      "comando": "mutacion-M-01 · check",
+      "exitCode": 0,
+      "esperado": 0
+    },
+    {
+      "comando": "mutacion-M-03 · transform",
+      "exitCode": 0,
+      "esperado": 0
+    },
+    {
+      "comando": "mutacion-M-03 · generate",
+      "exitCode": 0,
+      "esperado": 0
+    },
+    {
+      "comando": "mutacion-M-03 · check",
+      "exitCode": 0,
+      "esperado": 0
+    },
+    {
+      "comando": "mutacion-M-05 · transform",
+      "exitCode": 0,
+      "esperado": 0
+    },
+    {
+      "comando": "mutacion-M-05 · generate",
+      "exitCode": 0,
+      "esperado": 0
+    },
+    {
+      "comando": "mutacion-M-05 · check",
+      "exitCode": 0,
+      "esperado": 0
+    }
+  ],
+  "casos": [
+    {
+      "piloto": "transversal",
+      "requisito": "RF-10/13/14",
+      "reglaIds": [],
+      "caso": "F04-DERIVA",
+      "fixture": "PSM corrupto, TS editado, TS ausente y dos sobrantes",
+      "comando": "tsx scripts/mdd/cli.ts check",
+      "exitCode": 1,
+      "esperado": "Cinco diferencias y cero escrituras",
+      "observado": [
+        "changed models/psm/M-01.json esperado=9efcc6613e24f8059ff50b9e2496fb11f8157ba802cea9a7843c9b20836fbe1e observado=455861f87f6a43d4a16ab8a2664db224f54a839244c8e612107c438b9bf76949",
+        "extra models/psm/extra.json esperado=- observado=ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+        "changed services/inventory-service/src/generated/stock-rules.generated.ts esperado=db8327e1d285c22be898f197e807002a4dbe88bcc97cb25f6701e967147b6def observado=fe4eca6c03cf221a4f356dc36adbba5b5a3c5ad04b4cf6f38c673aa89338100d",
+        "missing services/logistics-service/src/generated/pick-pack.generated.ts esperado=eed285e7c3efcf75859414c8ad8c73a297c84e9fad9e411a546837a85894996f observado=-",
+        "extra services/realtime-service/src/generated/extra.generated.ts esperado=- observado=ee916544bbc079aa61704bb191000c7bd6b1c8a1101ba6dbc663ca6e74ada71e"
+      ],
+      "hashes": {
+        "models/psm/M-01.json": "455861f87f6a43d4a16ab8a2664db224f54a839244c8e612107c438b9bf76949",
+        "models/psm/M-03.json": "4d9ca6668bdd369ee0723df401f14b4fbb0385b487a6aec1c39e34f61a2a85b5",
+        "models/psm/M-05.json": "2e3cc52f2c5347eebb79dfcad14aad73d951bde839b2483093ebb35c7d72dfd0",
+        "services/inventory-service/src/generated/stock-event.generated.ts": "803c9eababe464131d26787d3547376050f90e40ed2161bdde9dc85c7ce1959c",
+        "services/inventory-service/src/generated/stock-rules.generated.ts": "fe4eca6c03cf221a4f356dc36adbba5b5a3c5ad04b4cf6f38c673aa89338100d",
+        "services/realtime-service/src/generated/stock-binding.generated.ts": "abf0270792434dab6c3f46dd32c6557b976394bbba01cc93e3780b3b487232d7",
+        "models/psm/extra.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+        "services/realtime-service/src/generated/extra.generated.ts": "ee916544bbc079aa61704bb191000c7bd6b1c8a1101ba6dbc663ca6e74ada71e"
+      },
+      "rutasEvidencia": [
+        "docs/mdd/evidencias/f04/37b47e363a2142b6eec9e88261beeec88fb6cf2a/verificaciones.log"
+      ]
+    },
+    {
+      "piloto": "M-01",
+      "requisito": "RF-14",
+      "reglaIds": [
+        "PP-T02"
+      ],
+      "caso": "F04-MUTACION-M-01",
+      "fixture": "operations[1][1] = PENDING",
+      "comando": "npm run mdd:test; tsx ... transform/generate/check (temporal)",
+      "exitCode": 0,
+      "esperado": "PACKING → SHIPPED con datos completos pasa de null a illegalEdge",
+      "observado": {
+        "efectoVerificadoEnVitest": "PACKING → SHIPPED con datos completos pasa de null a illegalEdge",
+        "archivosDistintos": [
+          "models/psm/M-01.json",
+          "services/logistics-service/src/generated/pick-pack.generated.ts"
+        ]
+      },
+      "hashes": {
+        "models/psm/M-01.json": {
+          "base": "9efcc6613e24f8059ff50b9e2496fb11f8157ba802cea9a7843c9b20836fbe1e",
+          "mutado": "ea956f31390da0f27dd828d5432cd77995b98b3792a0b4565a4622b35bab72cf"
+        },
+        "services/logistics-service/src/generated/pick-pack.generated.ts": {
+          "base": "eed285e7c3efcf75859414c8ad8c73a297c84e9fad9e411a546837a85894996f",
+          "mutado": "f428bca5d4534920bba3e564a6caaeda5dccb58694666a31d5e251258021366a"
+        }
+      },
+      "rutasEvidencia": [
+        "docs/mdd/evidencias/f04/37b47e363a2142b6eec9e88261beeec88fb6cf2a/verificaciones.log"
+      ]
+    },
+    {
+      "piloto": "M-03",
+      "requisito": "RF-10",
+      "reglaIds": [
+        "INV-04"
+      ],
+      "caso": "F04-MUTACION-M-03",
+      "fixture": "low[1] = lt",
+      "comando": "npm run mdd:test; tsx ... transform/generate/check (temporal)",
+      "exitCode": 0,
+      "esperado": "isLowStock(5, 5) pasa de true a false",
+      "observado": {
+        "efectoVerificadoEnVitest": "isLowStock(5, 5) pasa de true a false",
+        "archivosDistintos": [
+          "models/psm/M-03.json",
+          "services/inventory-service/src/generated/stock-rules.generated.ts"
+        ]
+      },
+      "hashes": {
+        "models/psm/M-03.json": {
+          "base": "4d9ca6668bdd369ee0723df401f14b4fbb0385b487a6aec1c39e34f61a2a85b5",
+          "mutado": "2dbf43685aaf4c6dfdf4d3c4fde3d016c6b123ec37499bc4e5c9e55870fcc26a"
+        },
+        "services/inventory-service/src/generated/stock-rules.generated.ts": {
+          "base": "db8327e1d285c22be898f197e807002a4dbe88bcc97cb25f6701e967147b6def",
+          "mutado": "84b8394643f0488083d157532073e2a075df05fd6a690de09ff9bfc6d8290173"
+        }
+      },
+      "rutasEvidencia": [
+        "docs/mdd/evidencias/f04/37b47e363a2142b6eec9e88261beeec88fb6cf2a/verificaciones.log"
+      ]
+    },
+    {
+      "piloto": "M-05",
+      "requisito": "RF-13",
+      "reglaIds": [
+        "EVT-B01",
+        "EVT-B02",
+        "EVT-B03"
+      ],
+      "caso": "F04-MUTACION-M-05",
+      "fixture": "subscription[2] = inventory-stock-prueba",
+      "comando": "npm run mdd:test; tsx ... transform/generate/check (temporal)",
+      "exitCode": 0,
+      "esperado": "Canal instrumentado declara, enlaza y consume la cola temporal y deriva su DLQ; el publicador conserva su hash",
+      "observado": {
+        "efectoVerificadoEnVitest": "Canal instrumentado declara, enlaza y consume la cola temporal y deriva su DLQ; el publicador conserva su hash",
+        "archivosDistintos": [
+          "models/psm/M-05.json",
+          "services/realtime-service/src/generated/stock-binding.generated.ts"
+        ]
+      },
+      "hashes": {
+        "models/psm/M-05.json": {
+          "base": "2e3cc52f2c5347eebb79dfcad14aad73d951bde839b2483093ebb35c7d72dfd0",
+          "mutado": "299539a9dba811aecc72e8864b02f61fbbb8204d885a0c9f94fb9d143e01742e"
+        },
+        "services/realtime-service/src/generated/stock-binding.generated.ts": {
+          "base": "abf0270792434dab6c3f46dd32c6557b976394bbba01cc93e3780b3b487232d7",
+          "mutado": "797ea207063eab296b46673ab210c22e5fe21f0c87a9389c2a48cc98a988b224"
+        }
+      },
+      "rutasEvidencia": [
+        "docs/mdd/evidencias/f04/37b47e363a2142b6eec9e88261beeec88fb6cf2a/verificaciones.log"
+      ]
+    }
+  ],
+  "pruebasMdd": {
+    "aprobadas": 89,
+    "ejecutadas": 89,
+    "archivos": 4,
+    "compilacionEstatica": 0
+  },
+  "determinismo": {
+    "rutas": 7,
+    "primera": {
+      "models/psm/M-01.json": "9efcc6613e24f8059ff50b9e2496fb11f8157ba802cea9a7843c9b20836fbe1e",
+      "models/psm/M-03.json": "4d9ca6668bdd369ee0723df401f14b4fbb0385b487a6aec1c39e34f61a2a85b5",
+      "models/psm/M-05.json": "2e3cc52f2c5347eebb79dfcad14aad73d951bde839b2483093ebb35c7d72dfd0",
+      "services/inventory-service/src/generated/stock-event.generated.ts": "803c9eababe464131d26787d3547376050f90e40ed2161bdde9dc85c7ce1959c",
+      "services/inventory-service/src/generated/stock-rules.generated.ts": "db8327e1d285c22be898f197e807002a4dbe88bcc97cb25f6701e967147b6def",
+      "services/logistics-service/src/generated/pick-pack.generated.ts": "eed285e7c3efcf75859414c8ad8c73a297c84e9fad9e411a546837a85894996f",
+      "services/realtime-service/src/generated/stock-binding.generated.ts": "abf0270792434dab6c3f46dd32c6557b976394bbba01cc93e3780b3b487232d7"
+    },
+    "segunda": {
+      "models/psm/M-01.json": "9efcc6613e24f8059ff50b9e2496fb11f8157ba802cea9a7843c9b20836fbe1e",
+      "models/psm/M-03.json": "4d9ca6668bdd369ee0723df401f14b4fbb0385b487a6aec1c39e34f61a2a85b5",
+      "models/psm/M-05.json": "2e3cc52f2c5347eebb79dfcad14aad73d951bde839b2483093ebb35c7d72dfd0",
+      "services/inventory-service/src/generated/stock-event.generated.ts": "803c9eababe464131d26787d3547376050f90e40ed2161bdde9dc85c7ce1959c",
+      "services/inventory-service/src/generated/stock-rules.generated.ts": "db8327e1d285c22be898f197e807002a4dbe88bcc97cb25f6701e967147b6def",
+      "services/logistics-service/src/generated/pick-pack.generated.ts": "eed285e7c3efcf75859414c8ad8c73a297c84e9fad9e411a546837a85894996f",
+      "services/realtime-service/src/generated/stock-binding.generated.ts": "abf0270792434dab6c3f46dd32c6557b976394bbba01cc93e3780b3b487232d7"
+    },
+    "copiaLimpia": {
+      "models/psm/M-01.json": "9efcc6613e24f8059ff50b9e2496fb11f8157ba802cea9a7843c9b20836fbe1e",
+      "models/psm/M-03.json": "4d9ca6668bdd369ee0723df401f14b4fbb0385b487a6aec1c39e34f61a2a85b5",
+      "models/psm/M-05.json": "2e3cc52f2c5347eebb79dfcad14aad73d951bde839b2483093ebb35c7d72dfd0",
+      "services/inventory-service/src/generated/stock-event.generated.ts": "803c9eababe464131d26787d3547376050f90e40ed2161bdde9dc85c7ce1959c",
+      "services/inventory-service/src/generated/stock-rules.generated.ts": "db8327e1d285c22be898f197e807002a4dbe88bcc97cb25f6701e967147b6def",
+      "services/logistics-service/src/generated/pick-pack.generated.ts": "eed285e7c3efcf75859414c8ad8c73a297c84e9fad9e411a546837a85894996f",
+      "services/realtime-service/src/generated/stock-binding.generated.ts": "abf0270792434dab6c3f46dd32c6557b976394bbba01cc93e3780b3b487232d7"
+    },
+    "iguales": true
+  }
+}

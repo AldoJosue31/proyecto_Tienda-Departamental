@@ -1,0 +1,542 @@
+{
+  "completedAt": "2026-11-28T17:15:08.439Z",
+  "timezone": "America/Mexico_City",
+  "environment": "integration",
+  "project": "departamental-five-phases",
+  "gateway": "http://localhost:8005",
+  "origin": "http://localhost:3105",
+  "scope": "Runtime HTTP reads, temporary authentication sessions, Docker status and Redis cache inspection. No end-to-end sales or message delivery.",
+  "checks": [
+    {
+      "name": "active containers running and healthy",
+      "passed": true,
+      "count": 24,
+      "legacyContainers": 0
+    },
+    {
+      "name": "public catalog JSON via Gateway with allowed CORS",
+      "passed": true,
+      "status": 200,
+      "json": true,
+      "code": null,
+      "allowOrigin": "http://localhost:3105",
+      "correlationId": true
+    },
+    {
+      "name": "unlisted origin does not receive CORS permission or server error",
+      "passed": true,
+      "status": 403,
+      "json": true,
+      "code": "ORIGIN_NOT_ALLOWED",
+      "allowOrigin": "http://localhost:3105",
+      "correlationId": true
+    },
+    {
+      "name": "JWT required /auth/me",
+      "passed": true,
+      "status": 401,
+      "json": true,
+      "code": null,
+      "allowOrigin": "http://localhost:3105",
+      "correlationId": true
+    },
+    {
+      "name": "JWT required /inventory",
+      "passed": true,
+      "status": 401,
+      "json": true,
+      "code": null,
+      "allowOrigin": "http://localhost:3105",
+      "correlationId": true
+    },
+    {
+      "name": "JWT required /analytics/sales/today",
+      "passed": true,
+      "status": 401,
+      "json": true,
+      "code": null,
+      "allowOrigin": "http://localhost:3105",
+      "correlationId": true
+    },
+    {
+      "name": "JWT required /customers",
+      "passed": true,
+      "status": 401,
+      "json": true,
+      "code": null,
+      "allowOrigin": "http://localhost:3105",
+      "correlationId": true
+    },
+    {
+      "name": "JWT required /shipments",
+      "passed": true,
+      "status": 401,
+      "json": true,
+      "code": null,
+      "allowOrigin": "http://localhost:3105",
+      "correlationId": true
+    },
+    {
+      "name": "JWT required /promotions",
+      "passed": true,
+      "status": 401,
+      "json": true,
+      "code": null,
+      "allowOrigin": "http://localhost:3105",
+      "correlationId": true
+    },
+    {
+      "name": "admin login",
+      "passed": true,
+      "status": 200,
+      "json": true,
+      "code": null,
+      "allowOrigin": "http://localhost:3105",
+      "correlationId": true
+    },
+    {
+      "name": "admin access /auth/me",
+      "passed": true,
+      "expected": 200,
+      "status": 200,
+      "json": true,
+      "code": null,
+      "allowOrigin": "http://localhost:3105",
+      "correlationId": true
+    },
+    {
+      "name": "admin access /inventory",
+      "passed": true,
+      "expected": 200,
+      "status": 200,
+      "json": true,
+      "code": null,
+      "allowOrigin": "http://localhost:3105",
+      "correlationId": true
+    },
+    {
+      "name": "admin access /analytics/sales/today",
+      "passed": true,
+      "expected": 200,
+      "status": 200,
+      "json": true,
+      "code": null,
+      "allowOrigin": "http://localhost:3105",
+      "correlationId": true
+    },
+    {
+      "name": "admin access /promotions",
+      "passed": true,
+      "expected": 200,
+      "status": 200,
+      "json": true,
+      "code": null,
+      "allowOrigin": "http://localhost:3105",
+      "correlationId": true
+    },
+    {
+      "name": "admin access /orders",
+      "passed": true,
+      "expected": 200,
+      "status": 200,
+      "json": true,
+      "code": null,
+      "allowOrigin": "http://localhost:3105",
+      "correlationId": true
+    },
+    {
+      "name": "admin access /shipments",
+      "passed": true,
+      "expected": 200,
+      "status": 200,
+      "json": true,
+      "code": null,
+      "allowOrigin": "http://localhost:3105",
+      "correlationId": true
+    },
+    {
+      "name": "admin access /customers",
+      "passed": true,
+      "expected": 200,
+      "status": 200,
+      "json": true,
+      "code": null,
+      "allowOrigin": "http://localhost:3105",
+      "correlationId": true
+    },
+    {
+      "name": "admin access /auth/users",
+      "passed": true,
+      "expected": 200,
+      "status": 200,
+      "json": true,
+      "code": null,
+      "allowOrigin": "http://localhost:3105",
+      "correlationId": true
+    },
+    {
+      "name": "customer login",
+      "passed": true,
+      "status": 200,
+      "json": true,
+      "code": null,
+      "allowOrigin": "http://localhost:3105",
+      "correlationId": true
+    },
+    {
+      "name": "customer access /inventory",
+      "passed": true,
+      "expected": 403,
+      "status": 403,
+      "json": true,
+      "code": "FORBIDDEN",
+      "allowOrigin": "http://localhost:3105",
+      "correlationId": true
+    },
+    {
+      "name": "customer access /analytics/sales/today",
+      "passed": true,
+      "expected": 403,
+      "status": 403,
+      "json": true,
+      "code": "FORBIDDEN",
+      "allowOrigin": "http://localhost:3105",
+      "correlationId": true
+    },
+    {
+      "name": "customer access /customers",
+      "passed": true,
+      "expected": 403,
+      "status": 403,
+      "json": true,
+      "code": "FORBIDDEN",
+      "allowOrigin": "http://localhost:3105",
+      "correlationId": true
+    },
+    {
+      "name": "customer access /auth/users",
+      "passed": true,
+      "expected": 403,
+      "status": 403,
+      "json": true,
+      "code": "FORBIDDEN",
+      "allowOrigin": "http://localhost:3105",
+      "correlationId": true
+    },
+    {
+      "name": "Redis contains search responses with TTL",
+      "passed": true,
+      "keys": 3,
+      "sampleTtlSeconds": 117
+    }
+  ],
+  "containers": [
+    {
+      "service": "aplicacion-web",
+      "state": "running",
+      "health": "healthy",
+      "createdAt": "2026-11-28T17:08:00.195148133Z",
+      "imageId": "sha256:bcf2cc849d409f19ccd1197e4e5a69559b12b1c30ebd7dcc440acca705aa59f8",
+      "networks": [
+        "departamental-five-phases_edge"
+      ]
+    },
+    {
+      "service": "pasarela-api",
+      "state": "running",
+      "health": "healthy",
+      "createdAt": "2026-11-28T17:07:59.864004835Z",
+      "imageId": "sha256:93393a0fb52ddafe691659dc6dd36143ef3c4d5974ab0bc395468fb15e4ca00b",
+      "networks": [
+        "departamental-five-phases_analytics-internal",
+        "departamental-five-phases_auth-internal",
+        "departamental-five-phases_catalog-internal",
+        "departamental-five-phases_crm-internal",
+        "departamental-five-phases_edge",
+        "departamental-five-phases_inventory-internal",
+        "departamental-five-phases_logistics-internal",
+        "departamental-five-phases_orders-internal",
+        "departamental-five-phases_pricing-internal",
+        "departamental-five-phases_realtime-internal"
+      ]
+    },
+    {
+      "service": "servicio-pedidos",
+      "state": "running",
+      "health": "healthy",
+      "createdAt": "2026-11-28T17:07:59.533873136Z",
+      "imageId": "sha256:1e7949079bc65839ccd803dda06301f3db5437f4890cdea6d89c6c4f93849668",
+      "networks": [
+        "departamental-five-phases_auth-internal",
+        "departamental-five-phases_catalog-internal",
+        "departamental-five-phases_events-internal",
+        "departamental-five-phases_inventory-internal",
+        "departamental-five-phases_logistics-internal",
+        "departamental-five-phases_orders-data",
+        "departamental-five-phases_orders-internal",
+        "departamental-five-phases_orders-probe",
+        "departamental-five-phases_pricing-internal"
+      ]
+    },
+    {
+      "service": "servicio-notificaciones",
+      "state": "running",
+      "health": "healthy",
+      "createdAt": "2026-11-28T17:07:59.198020137Z",
+      "imageId": "sha256:07b461066dd5740f57ce3f05b97f4db306839cb4dc567a7681f85e6435a38681",
+      "networks": [
+        "departamental-five-phases_auth-internal",
+        "departamental-five-phases_events-internal",
+        "departamental-five-phases_notification-data",
+        "departamental-five-phases_notification-egress",
+        "departamental-five-phases_notification-internal",
+        "departamental-five-phases_notification-probe"
+      ]
+    },
+    {
+      "service": "servicio-inventario",
+      "state": "running",
+      "health": "healthy",
+      "createdAt": "2026-11-28T17:07:59.016793438Z",
+      "imageId": "sha256:c458cb76539fe24440fa049f3b816ecf257003f1e8324836ea83c78c72381f0a",
+      "networks": [
+        "departamental-five-phases_auth-internal",
+        "departamental-five-phases_events-internal",
+        "departamental-five-phases_inventory-data",
+        "departamental-five-phases_inventory-internal",
+        "departamental-five-phases_inventory-probe"
+      ]
+    },
+    {
+      "service": "servicio-clientes",
+      "state": "running",
+      "health": "healthy",
+      "createdAt": "2026-11-28T17:07:58.788169838Z",
+      "imageId": "sha256:0a7f3f1b05bb83812f477b8b4b1ab983fa2163af6cf5f947d69565785215d9a3",
+      "networks": [
+        "departamental-five-phases_auth-internal",
+        "departamental-five-phases_crm-data",
+        "departamental-five-phases_crm-internal",
+        "departamental-five-phases_crm-probe",
+        "departamental-five-phases_events-internal",
+        "departamental-five-phases_orders-internal",
+        "departamental-five-phases_pricing-internal"
+      ]
+    },
+    {
+      "service": "servicio-logistica",
+      "state": "running",
+      "health": "healthy",
+      "createdAt": "2026-11-28T17:07:58.515576839Z",
+      "imageId": "sha256:d7a9274d5c3b15822f2fe2504c0a1709b963c023c21542341d6be68de401d051",
+      "networks": [
+        "departamental-five-phases_auth-internal",
+        "departamental-five-phases_events-internal",
+        "departamental-five-phases_logistics-data",
+        "departamental-five-phases_logistics-internal",
+        "departamental-five-phases_logistics-probe"
+      ]
+    },
+    {
+      "service": "servicio-precios",
+      "state": "running",
+      "health": "healthy",
+      "createdAt": "2026-11-28T17:07:58.48375304Z",
+      "imageId": "sha256:b14da4067eaaae75e4e334bcf83920baf41e50af5f91ddc8965f37c2be7ffc23",
+      "networks": [
+        "departamental-five-phases_auth-internal",
+        "departamental-five-phases_catalog-internal",
+        "departamental-five-phases_events-internal",
+        "departamental-five-phases_orders-internal",
+        "departamental-five-phases_pricing-data",
+        "departamental-five-phases_pricing-internal",
+        "departamental-five-phases_pricing-probe"
+      ]
+    },
+    {
+      "service": "servicio-analitica",
+      "state": "running",
+      "health": "healthy",
+      "createdAt": "2026-11-28T17:07:58.139527341Z",
+      "imageId": "sha256:3eb51b5afbad3c4907e65b7e0107f80e81831a5a553db728c83cfff0450f0407",
+      "networks": [
+        "departamental-five-phases_analytics-data",
+        "departamental-five-phases_analytics-internal",
+        "departamental-five-phases_analytics-probe",
+        "departamental-five-phases_auth-internal",
+        "departamental-five-phases_catalog-internal",
+        "departamental-five-phases_events-internal",
+        "departamental-five-phases_inventory-internal",
+        "departamental-five-phases_orders-internal"
+      ]
+    },
+    {
+      "service": "servicio-tiempo-real",
+      "state": "running",
+      "health": "healthy",
+      "createdAt": "2026-11-28T17:07:57.860728742Z",
+      "imageId": "sha256:1190710834beb84bbbb5679f5fcd4c9e7b9f763a2a7c3f6bb1e8814f4adeb711",
+      "networks": [
+        "departamental-five-phases_auth-internal",
+        "departamental-five-phases_events-internal",
+        "departamental-five-phases_realtime-internal"
+      ]
+    },
+    {
+      "service": "servicio-catalogo",
+      "state": "running",
+      "health": "healthy",
+      "createdAt": "2026-11-28T17:07:57.750059742Z",
+      "imageId": "sha256:2ec77af43ad8219e7abb81cef906f7c5760981b44abb8dfcebee472aa5096e8e",
+      "networks": [
+        "departamental-five-phases_auth-internal",
+        "departamental-five-phases_catalog-data",
+        "departamental-five-phases_catalog-internal",
+        "departamental-five-phases_catalog-probe"
+      ]
+    },
+    {
+      "service": "servicio-autenticacion",
+      "state": "running",
+      "health": "healthy",
+      "createdAt": "2026-11-28T17:07:57.511635143Z",
+      "imageId": "sha256:c23c1661dcb7d4f2337f903269dfea00aee6d9c8f43c7cbc6f6099863cef2d54",
+      "networks": [
+        "departamental-five-phases_auth-data",
+        "departamental-five-phases_auth-internal",
+        "departamental-five-phases_auth-probe",
+        "departamental-five-phases_events-internal"
+      ]
+    },
+    {
+      "service": "rabbitmq",
+      "state": "running",
+      "health": "healthy",
+      "createdAt": "2026-11-28T17:07:57.152326644Z",
+      "imageId": "sha256:675e71f68c51d4b6c6f43272a0eb102202af3d80d0e8feb0589cdbe1a13178b9",
+      "networks": [
+        "departamental-five-phases_broker-probe",
+        "departamental-five-phases_events-internal"
+      ]
+    },
+    {
+      "service": "pricing-postgres",
+      "state": "running",
+      "health": "healthy",
+      "createdAt": "2026-11-28T17:07:57.134249644Z",
+      "imageId": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "networks": [
+        "departamental-five-phases_pricing-data",
+        "departamental-five-phases_pricing-probe"
+      ]
+    },
+    {
+      "service": "logistics-postgres",
+      "state": "running",
+      "health": "healthy",
+      "createdAt": "2026-11-28T17:07:57.029977045Z",
+      "imageId": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "networks": [
+        "departamental-five-phases_logistics-data",
+        "departamental-five-phases_logistics-probe"
+      ]
+    },
+    {
+      "service": "catalog-postgres",
+      "state": "running",
+      "health": "healthy",
+      "createdAt": "2026-11-28T17:07:56.398711146Z",
+      "imageId": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "networks": [
+        "departamental-five-phases_catalog-data",
+        "departamental-five-phases_catalog-probe"
+      ]
+    },
+    {
+      "service": "auth-postgres",
+      "state": "running",
+      "health": "healthy",
+      "createdAt": "2026-11-28T17:07:56.383343846Z",
+      "imageId": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "networks": [
+        "departamental-five-phases_auth-data",
+        "departamental-five-phases_auth-probe"
+      ]
+    },
+    {
+      "service": "catalog-redis",
+      "state": "running",
+      "health": "healthy",
+      "createdAt": "2026-11-28T17:07:56.372379846Z",
+      "imageId": "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+      "networks": [
+        "departamental-five-phases_catalog-data"
+      ]
+    },
+    {
+      "service": "orders-postgres",
+      "state": "running",
+      "health": "healthy",
+      "createdAt": "2026-11-28T17:07:55.740999544Z",
+      "imageId": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "networks": [
+        "departamental-five-phases_orders-data",
+        "departamental-five-phases_orders-probe"
+      ]
+    },
+    {
+      "service": "inventory-postgres",
+      "state": "running",
+      "health": "healthy",
+      "createdAt": "2026-11-28T17:07:55.734148144Z",
+      "imageId": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "networks": [
+        "departamental-five-phases_inventory-data",
+        "departamental-five-phases_inventory-probe"
+      ]
+    },
+    {
+      "service": "analytics-postgres",
+      "state": "running",
+      "health": "healthy",
+      "createdAt": "2026-11-28T17:07:55.734120844Z",
+      "imageId": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "networks": [
+        "departamental-five-phases_analytics-data",
+        "departamental-five-phases_analytics-probe"
+      ]
+    },
+    {
+      "service": "crm-postgres",
+      "state": "running",
+      "health": "healthy",
+      "createdAt": "2026-11-28T17:07:53.555517937Z",
+      "imageId": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "networks": [
+        "departamental-five-phases_crm-data",
+        "departamental-five-phases_crm-probe"
+      ]
+    },
+    {
+      "service": "notification-postgres",
+      "state": "running",
+      "health": "healthy",
+      "createdAt": "2026-11-28T17:07:53.555093137Z",
+      "imageId": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+      "networks": [
+        "departamental-five-phases_notification-data",
+        "departamental-five-phases_notification-probe"
+      ]
+    },
+    {
+      "service": "smtp-capture",
+      "state": "running",
+      "health": "healthy",
+      "createdAt": "2026-11-28T17:07:53.552924437Z",
+      "imageId": "sha256:b1f1be18af530d939a11ee8820b379e0c88eeec204d904bfad68862adced3a5a",
+      "networks": [
+        "departamental-five-phases_notification-egress"
+      ]
+    }
+  ]
+}

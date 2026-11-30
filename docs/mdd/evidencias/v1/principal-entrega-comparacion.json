@@ -1,0 +1,49 @@
+{
+  "observations": {
+    "v0": {
+      "revision": "fc297e3c514cd2f0134bfc637f2a018aa6565f75",
+      "courierComponentGitBlob": "f98e97fa980628cc19478d42b650c6af1589b9d8",
+      "statuses": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "failed",
+        "skipped",
+        "skipped"
+      ],
+      "failedAtSpecLine": 41,
+      "opensLiveMap": true,
+      "noActiveDeliveriesAfterClick": true,
+      "sql": {
+        "status": "DELIVERED",
+        "version": 5,
+        "deliveredAtRecorded": true
+      }
+    },
+    "v1": {
+      "revision": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe",
+      "courierComponentGitBlob": "f98e97fa980628cc19478d42b650c6af1589b9d8",
+      "statuses": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "failed",
+        "skipped",
+        "skipped"
+      ],
+      "failedAtSpecLine": 41,
+      "opensLiveMap": true,
+      "noActiveDeliveriesAfterClick": true,
+      "sql": {
+        "status": "DELIVERED",
+        "version": 5,
+        "deliveredAtRecorded": true
+      }
+    }
+  },
+  "commonMechanism": "The UI queries the active deliveries after confirming DELIVERED. The empty-state branch replaces the view subtree that owns the success text.",
+  "copyContainsOnlySyntheticData": true,
+  "noUserPayloadOrCredentialsExported": true
+}

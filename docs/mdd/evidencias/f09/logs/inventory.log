@@ -1,0 +1,24 @@
+
+ RUN  v3.2.7 <copia-f09>/services/inventory-service
+
+ ✓ test/auth-status.client.spec.ts > identity status authorization > requires a separate strong status credential and an origin-only HTTP(S) URL 6ms
+ ✓ test/auth-status.client.spec.ts > identity status authorization > supports legacy version zero and rejects malformed version claims 16ms
+ ✓ test/auth-status.client.spec.ts > identity status authorization > checks current role and version on every request, including cached identities 12ms
+ ✓ test/auth-status.client.spec.ts > identity status authorization > expires positive cache 30 seconds after request start, without adding response latency 7ms
+ ✓ test/auth-status.client.spec.ts > identity status authorization > deduplicates concurrent status requests without sharing role decisions 1ms
+ ✓ test/auth-status.client.spec.ts > identity status authorization > fails closed on missing, inactive, malformed and mismatched identities 6ms
+ ✓ test/auth-status.client.spec.ts > identity status authorization > does not reuse expired success while Auth is unavailable; reactivation keeps old JWT invalid 2ms
+ ✓ test/order-cancelled.consumer.spec.ts > settlement of order.cancelled.v1 > processes a delivery before consume resolves and ACKs after restitution 138ms
+ ✓ test/order-cancelled.consumer.spec.ts > settlement of order.cancelled.v1 > ACKs a failed restitution only after confirming a persistent retry 365ms
+ ✓ test/order-cancelled.consumer.spec.ts > settlement of order.cancelled.v1 > requeues the original delivery when retry publication is unconfirmed 144ms
+ ✓ test/identity-guard.spec.ts > human JWT guard identity state > requires active Auth identity matching the signed role/version before assigning authUser 26ms
+ ✓ test/identity-guard.spec.ts > human JWT guard identity state > rejects malformed bearer credentials before querying Auth 2ms
+ ✓ test/inventory.service.spec.ts > InventoryService reservations > confirma exactamente una reserva cuando dos solicitudes compiten por la última unidad 10ms
+ ✓ test/inventory.service.spec.ts > InventoryService reservations > devuelve la reserva anterior con la misma Idempotency-Key y no duplica stock reservado 4ms
+ ✓ test/inventory.service.spec.ts > InventoryService reservations > persiste la liberación de una reserva vencida antes de responder conflicto 6ms
+ ✓ test/inventory.service.spec.ts > InternalOrdersGuard > acepta solo la llave privada configurada para reservas de Orders 1ms
+
+ Test Files  4 passed (4)
+      Tests  16 passed (16)
+   Start at  15:11:29
+   Duration  13.26s (transform 12.35s, setup 0ms, collect 24.44s, tests 753ms, environment 4ms, prepare 5.13s)

@@ -1,0 +1,17 @@
+{
+  "before": {
+    "onHand": 7,
+    "reserved": 0,
+    "revision": 2
+  },
+  "after": {
+    "onHand": 6,
+    "reserved": 0,
+    "revision": 4
+  },
+  "persisted": {
+    "channel": "PHYSICAL",
+    "status": "CONFIRMED"
+  },
+  "shipments": 0
+}

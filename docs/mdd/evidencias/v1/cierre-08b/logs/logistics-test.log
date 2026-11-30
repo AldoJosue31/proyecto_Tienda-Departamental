@@ -1,0 +1,18 @@
+
+> @departamental/[email-redacted] test
+> vitest run
+
+
+ RUN  v3.2.7 <aislado-08b>/run/services/logistics-service
+
+ ✓ test/shipments.service.test.ts (4 tests) 6ms
+ ✓ test/courier-authorization.test.ts (3 tests) 23ms
+ ✓ test/pick-pack-characterization.test.ts (17 tests) 38ms
+ ✓ test/auth-status.client.test.ts (7 tests) 54ms
+ ✓ test/identity-guard.test.ts (2 tests) 33ms
+ ✓ test/shipments.consumer.test.ts (2 tests) 9ms
+
+ Test Files  6 passed (6)
+      Tests  35 passed (35)
+   Start at  17:28:51
+   Duration  6.62s (transform 8.27s, setup 0ms, collect 22.46s, tests 163ms, environment 5ms, prepare 4.40s)

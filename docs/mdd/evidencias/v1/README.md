@@ -1,0 +1,27 @@
+# Evidencias V1 · Fase 08
+
+El [expediente de F08-B](cierre-08b/README.md) contiene la auditoría, el contraste de la confirmación de entrega, los resultados dirigidos y las revisiones de mantenimiento. Las siguientes evidencias conservan la ejecución original de F08.
+
+El [informe](../../VALIDACION_V1.md) y la [matriz comparativa](MATRIZ_V0_V1.md) vinculan resultados a la revisión ejecutada. [Registro de comandos, códigos y huellas](ejecuciones.json) · [Encargo recibido](prompt-recibido.md).
+
+## Reproducción de la candidata
+
+1. Desde el repositorio, exportar `5c65a41f3ac7e6525b5f5a77033e2007c44a9d28` a un directorio desechable mediante `git archive` y extraer el TAR. Usar `git -c core.autocrlf=false archive` cuando se requiera identidad binaria directa con los blobs. La exportación inicial en Windows aplicó CRLF a los PIM y conservó los PSM y TS en LF.
+2. Instalar la raíz y los diez servicios con `npm ci --no-audit --no-fund` y sus lockfiles. Ejecutar los scripts MDD, web y microservicios según el registro. Dejar que termine la construcción paralela antes de repetir un timeout.
+3. La candidata corregida equivale al [parche Docker](reproduccion/candidate-r2.diff) sobre ese commit base. Aplicar el parche en la copia desechable. Comprobar que el blob de `.dockerignore` sea `9a8496cfa6b2dd3d2d5863de1fc4025e6b5b404e` y el árbol de fuentes `f2c576d69df7752fe175dbeb5cd6c1995d6563fe`.
+4. Verificar que `departamental-five-phases` esté ausente y los [puertos y subredes del perfil](preflight.json) estén libres. Generar los secretos de ese proyecto con `node scripts/setup-integration.mjs`. Copiar los overlays de [imágenes](reproduccion/imagenes.yaml) y [subredes](reproduccion/subredes.yaml) como `run/images.yaml` y `run/subnets.yaml`. Para una corrida nueva, elegir etiquetas de imagen propias y reflejarlas también en el adaptador de Inventory y en el recorrido principal.
+5. Ejecutar Compose con `-p departamental-five-phases --env-file .env.integration -f compose.yaml -f compose.integration.yaml -f run/images.yaml -f run/subnets.yaml`. Ejecutar `config --quiet`, `build` y `up -d --no-build --wait --wait-timeout 300`. Verificar etiquetas, IDs, montajes, redes, salud, loopback y respuestas de Kong, web y Mailpit antes de aplicar fixtures.
+6. Ejecutar `node scripts/audit-release-dependencies.mjs` y conservar su código. Ejecutar `npm run certify:release` con Chromium instalado y el árbol ejecutado en `GITHUB_SHA`. El gate respeta ventanas de cuota e incluye 30 minutos de estabilidad. Conservar exclusivamente informes recién escritos para la corrida.
+7. Para M-03, copiar el [adaptador](reproduccion/adapt-inventory.mjs.txt) como `adapt-inventory.mjs` a la copia de V1 y ejecutarlo después del gate. Se usa el [oráculo previo F06](../f06/reproduccion/inventory.mjs) con cambios de proyecto, puertos, archivo dotenv y etiqueta. El adaptador recrea solo Inventory con la misma imagen y el barrido de reservas de 300 s usado en F06. Luego ejecutar `node run/inventory-f08.mjs candidate <ruta-de-salida>`. Retirar el stack de integración con `down --volumes` mediante el mismo prefijo y comprobar que desaparezcan solo sus recursos.
+
+## Recorridos adicionales
+
+Los puertos 3106, 28005 y 18026 de `principal` se reservaron para web, Kong y Mailpit, respectivamente. El proyecto `mdd-f08-v1-principal` usa las imágenes del árbol corregido. `mdd-f08-v0-principal` usa una exportación separada del SHA V0. Web, Inventory, Logistics y Realtime se construyen para V0. Los contextos de los otros siete servicios y Kong coinciden con V1 y permiten compartir sus imágenes locales.
+
+Para reproducir la adaptación, copiar el [auxiliar de fixtures](reproduccion/principal.mjs.txt), el [lanzador](reproduccion/principal.ps1.txt) y el [overlay](reproduccion/principal-overlay.yaml) a un subdirectorio `run-principal` del área desechable. El lanzador usa las carpetas hermanas `src`, `v0` y `v1-principal`, el árbol corregido en `candidate-r2-tree.txt` y los overlays bajo `src/run`. Primero preparar las copias con `-Action prepare` y aplicar el parche de contexto a V1. Ejecutar `-Revision v0 -Action build` para las cuatro imágenes propias de V0. Iniciar cada recorrido mediante `-Action run` y su revisión. La adaptación verifica pertenencia, puertos y credenciales antes de preparar el fixture.
+
+V0 recibe el bloque de sincronización de Pick & Pack de V1 para ejecutar los casos de la serie. El auxiliar compara los dos specs fuera de ese bloque. En V1 se ejecuta también Playwright de M-01 con el proyecto y endpoints adaptados y se omite la mutación histórica. La corrida mantiene Mailpit y el valor base de 1 s para que CRM publique automáticamente en ese recorrido. Se conserva el flujo oficial de cada prueba y el intervalo canónico de Inventory y Logistics.
+
+Si el recorrido interrumpe la serie después de confirmar la entrega, el [comprobador](reproduccion/confirm-delivery.mjs.txt) consulta solo estado, versión y presencia del hito en la fila de fixture. El lanzador conserva el informe inicial y, tras comprobar la entrega y esperar la cuota, ejecuta con `--grep` los dos casos omitidos. `-RepeatPrincipal` habilita una copia nueva de V1 para reconstruir ese estado y suprimir únicamente la repetición de la venta de caja. Los casos mantienen sus aserciones.
+
+El expediente excluye dotenv, fixture privado, cookies, tokens, correo y trazas. Guardar únicamente capturas revisadas. Antes del cierre, retirar las etiquetas de imagen que pertenecen a la corrida y cotejar IDs, arranques, montajes, redes y volúmenes principales.

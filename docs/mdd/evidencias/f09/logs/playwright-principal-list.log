@@ -1,0 +1,9 @@
+Listing tests:
+  flows.spec.ts:12:5 › principal CUSTOMER registers and explicitly confirms email accepted by local SMTP
+  flows.spec.ts:17:5 › principal CUSTOMER buys online, views tracking and cancels a second purchase through UI
+  flows.spec.ts:21:5 › principal EMPLOYEE completes a physical ticket with no customer selected
+  flows.spec.ts:24:5 › principal ADMIN assigns a courier and advances Pendiente to Empacando and Enviado
+  flows.spec.ts:37:5 › principal EMPLOYEE publishes DEMO, ADMIN sees actual OpenStreetMap tiles, and delivery is confirmed
+  flows.spec.ts:46:5 › principal CUSTOMER sees delivered status and ADMIN opens Dashboard and CRM history
+  flows.spec.ts:50:5 › principal CRM sends a coupon only to the designated inactive group, captures SMTP and redeems then cancels
+Total: 7 tests in 1 file

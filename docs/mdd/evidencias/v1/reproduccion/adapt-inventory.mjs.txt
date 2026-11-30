@@ -1,0 +1,43 @@
+import assert from "node:assert/strict";
+import { execFileSync, spawnSync } from "node:child_process";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+
+if (existsSync("run/capture-dashboard.ts") && existsSync("docs/verification-inventory-browser-latency.json")) {
+  const visual = spawnSync(process.execPath, ["--import", "tsx", "run/capture-dashboard.ts"], { encoding: "utf8", timeout: 100000 });
+  writeFileSync("../logs/dashboard-settled.raw", (visual.stdout ?? "") + (visual.stderr ?? ""));
+  writeFileSync("../logs/dashboard-settled.exit", String(visual.status ?? 1));
+}
+
+let source = readFileSync("docs/mdd/evidencias/f06/reproduccion/inventory.mjs", "utf8");
+function change(before, after) {
+  assert.ok(source.includes(before), "Expected runner anchor missing");
+  source = source.replaceAll(before, after);
+}
+change('const project = "mdd-f06-inventory";', 'const project = "departamental-five-phases";');
+change("38603", "3303");
+change("38601", "3301");
+change("[db, null]", '[db, "55433"]');
+change('[project + "-rabbitmq-1", null]', '[project + "-rabbitmq-1", "55672"]');
+change('project + "-app:" + tags[mode]', '"mdd-v1-5c65a41-8ae0d8f8-servicio-inventario:local"');
+change('readFileSync(".env.mdd-f06", "utf8")', 'readFileSync(".env.integration", "utf8")');
+writeFileSync("run/inventory-f08.mjs", source, { flag: "wx" });
+
+const project = "departamental-five-phases";
+const container = project + "-servicio-inventario-1";
+const before = JSON.parse(execFileSync("docker", ["inspect", container], { encoding: "utf8" }))[0];
+assert.equal(before.Config.Labels["com.docker.compose.project"], project);
+assert.equal(before.State.Running, true);
+// Match F06 so the commit action observes expiry before the periodic sweep.
+writeFileSync("run/inventory-expiry.yaml", [
+  "services:", "  servicio-inventario:", "    environment:", '      INVENTORY_RESERVATION_SWEEP_SECONDS: "300"', "",
+].join("\n"), { flag: "wx" });
+const args = ["compose", "-p", project, "--env-file", ".env.integration",
+  "-f", "compose.yaml", "-f", "compose.integration.yaml", "-f", "run/images.yaml", "-f", "run/subnets.yaml",
+  "-f", "run/inventory-expiry.yaml", "up", "-d", "--no-deps", "--no-build", "--wait", "--wait-timeout", "120", "servicio-inventario"];
+console.log("docker " + args.join(" "));
+execFileSync("docker", args, { stdio: "inherit" });
+const after = JSON.parse(execFileSync("docker", ["inspect", container], { encoding: "utf8" }))[0];
+assert.equal(after.Config.Labels["com.docker.compose.project"], project);
+assert.equal(after.Image, before.Image);
+assert.ok(after.Config.Env.includes("INVENTORY_RESERVATION_SWEEP_SECONDS=300"));
+console.log("Same isolated Inventory image, fixture-specific expiry sweep.");

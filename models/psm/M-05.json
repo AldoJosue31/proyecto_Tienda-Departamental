@@ -1,0 +1,103 @@
+{
+  "bindings": [
+    [
+      "EVT-B01",
+      "EVT-B02",
+      "realtime.inventory-stock.v1",
+      "departamental.events",
+      "inventory.stock.changed.v1"
+    ],
+    [
+      "EVT-B01",
+      "EVT-B03",
+      "realtime.inventory-stock.v1.dlq",
+      "departamental.events.dlx",
+      "inventory.stock.changed.v1"
+    ]
+  ],
+  "consume": {
+    "cacheEntries": 5000,
+    "id": "EVT-C01",
+    "ignore": [
+      "branchName"
+    ],
+    "lastUpdatedAt": "dateText",
+    "nackRequeue": false,
+    "noAck": false,
+    "occurredAt": "text",
+    "optional": [
+      "revision"
+    ],
+    "order": "newerStock",
+    "reconnectMs": 1000,
+    "retryQueues": 0
+  },
+  "dashboard": [
+    "EVT-C03",
+    "snapshotMerge"
+  ],
+  "data": {
+    "available": "natural",
+    "branchId": "uuid",
+    "branchName": "text",
+    "lastUpdatedAt": "iso",
+    "onHand": "natural",
+    "reorderPoint": "nullableNatural",
+    "reserved": "natural",
+    "revision": "positive",
+    "variantId": "uuid"
+  },
+  "envelope": {
+    "correlationId": "nullableText",
+    "data": "payload",
+    "eventId": "uuid",
+    "eventType": "eventLiteral",
+    "occurredAt": "iso",
+    "producer": "producerLiteral"
+  },
+  "exchanges": [
+    [
+      "departamental.events",
+      "topic",
+      true
+    ],
+    [
+      "departamental.events.dlx",
+      "topic",
+      true
+    ]
+  ],
+  "id": "M-05",
+  "producer": "inventory-service",
+  "publish": {
+    "confirm": true,
+    "deliveryMode": 2,
+    "id": "EVT-P01",
+    "key": "inventory.stock.changed.v1",
+    "retryCapSeconds": 60
+  },
+  "queues": [
+    {
+      "dlx": "departamental.events.dlx",
+      "durable": true,
+      "name": "realtime.inventory-stock.v1"
+    },
+    {
+      "dlx": null,
+      "durable": true,
+      "name": "realtime.inventory-stock.v1.dlq"
+    }
+  ],
+  "rf": "RF-13",
+  "schema": "psm/1",
+  "socket": {
+    "audience": [
+      "ADMIN",
+      "EMPLOYEE"
+    ],
+    "event": "stock.updated",
+    "id": "EVT-C02"
+  },
+  "version": 1,
+  "wireType": "inventory.stock.changed.v1"
+}

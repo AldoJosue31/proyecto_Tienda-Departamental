@@ -1,0 +1,79 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+hide circle
+skinparam linetype ortho
+title ER-06 · PostgreSQL Logistics
+legend bottom
+* Requerido o parte de clave primaria. PK compuesta cuando se marca en varias columnas.
+Las aristas muestran claves foráneas locales de las migraciones.
+endlegend
+entity "logistics_shipments" as T1 {
+  * id : UUID <<PK>>
+  * order_id : UUID <<UQ>>
+  * customer_id : UUID
+  * branch_id : UUID
+  * currency : CHAR(3)
+  * total : NUMERIC(14, 2)
+  * items : JSONB
+  * status : VARCHAR(16)
+  * version : INTEGER
+    packed_at : TIMESTAMPTZ
+    shipped_at : TIMESTAMPTZ
+    cancelled_at : TIMESTAMPTZ
+  * created_at : TIMESTAMPTZ
+  * updated_at : TIMESTAMPTZ
+    courier_id : UUID <<FK>>
+    delivery_address : VARCHAR(500)
+    channel : VARCHAR(16)
+    delivered_at : TIMESTAMPTZ
+}
+entity "logistics_shipment_transitions" as T2 {
+  * id : UUID <<PK>>
+  * shipment_id : UUID <<FK>>
+    from_status : VARCHAR(16)
+  * to_status : VARCHAR(16)
+    actor_id : UUID
+    actor_role : VARCHAR(16)
+    correlation_id : VARCHAR(128)
+  * source : VARCHAR(32)
+  * created_at : TIMESTAMPTZ
+}
+entity "logistics_processed_events" as T3 {
+  * event_id : UUID <<PK>>
+  * event_type : VARCHAR(120)
+  * occurred_at : TIMESTAMPTZ
+    correlation_id : VARCHAR(128)
+  * projected_at : TIMESTAMPTZ
+}
+entity "logistics_cancelled_orders" as T4 {
+  * order_id : UUID <<PK>>
+  * cancelled_at : TIMESTAMPTZ
+}
+entity "logistics_outbox_events" as T5 {
+  * id : UUID <<PK>>
+  * event_type : VARCHAR(120)
+  * occurred_at : TIMESTAMPTZ
+    correlation_id : VARCHAR(128)
+  * payload : JSONB
+  * delivery_attempts : INTEGER
+  * available_at : TIMESTAMPTZ
+    locked_by : VARCHAR(96)
+    locked_until : TIMESTAMPTZ
+    published_at : TIMESTAMPTZ
+    last_error : VARCHAR(500)
+  * created_at : TIMESTAMPTZ
+}
+entity "logistics_couriers" as T6 {
+  * id : UUID <<PK>>
+  * display_name : VARCHAR(120)
+    last_latitude : NUMERIC(9, 6)
+    last_longitude : NUMERIC(9, 6)
+    last_location_at : TIMESTAMPTZ
+  * created_at : TIMESTAMPTZ
+  * updated_at : TIMESTAMPTZ
+    last_location_source : TEXT
+}
+T6 |o--o{ T1 : courier_id
+T1 ||--o{ T2 : shipment_id
+@enduml

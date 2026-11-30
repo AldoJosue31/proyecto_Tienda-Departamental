@@ -1,0 +1,33 @@
+
+ RUN  v3.2.7 <copia-f09>/services/pricing-service
+
+[Nest] 42572  - 29/11/2026, 3:12:04 p.m.    WARN [PricingOutboxService] Pricing outbox will resume after its dependencies recover.
+ ✓ test/pricing.service.spec.ts > PricingService quote > aplica una sola promoción por prioridad y nunca modifica el precio base 4ms
+ ✓ test/pricing.service.spec.ts > PricingService quote > rechaza porcentajes superiores a 100 antes de escribir en la base 4ms
+ ✓ test/pricing.service.spec.ts > PricingService scheduler > activa y expira transiciones de forma idempotente 5ms
+ ✓ test/pricing.service.spec.ts > PricingService deletion audit > audita antes de borrar para conservar el evento con ON DELETE SET NULL 1ms
+ ✓ test/outbox-recovery.spec.ts > Pricing outbox survives database failure > contains a failed claim and retries after recovery without a stuck flush lock 9ms
+ ✓ test/batch-quote.spec.ts > batch pricing uses authoritative catalog and temporal boundaries > resolves a page with one Catalog request and ignores caller price fields 6ms
+ ✓ test/batch-quote.spec.ts > batch pricing uses authoritative catalog and temporal boundaries > rejects an unavailable variant and duplicate lines 3ms
+ ✓ test/batch-quote.spec.ts > batch pricing uses authoritative catalog and temporal boundaries > prices all lines in one SQL query and invalidates at midnight and expiry 2ms
+ ✓ test/auth-status.client.spec.ts > identity status authorization > requires a separate strong status credential and an origin-only HTTP(S) URL 5ms
+ ✓ test/auth-status.client.spec.ts > identity status authorization > supports legacy version zero and rejects malformed version claims 13ms
+ ✓ test/auth-status.client.spec.ts > identity status authorization > checks current role and version on every request, including cached identities 10ms
+ ✓ test/auth-status.client.spec.ts > identity status authorization > expires positive cache 30 seconds after request start, without adding response latency 5ms
+ ✓ test/auth-status.client.spec.ts > identity status authorization > deduplicates concurrent status requests without sharing role decisions 1ms
+ ✓ test/auth-status.client.spec.ts > identity status authorization > fails closed on missing, inactive, malformed and mismatched identities 5ms
+ ✓ test/auth-status.client.spec.ts > identity status authorization > does not reuse expired success while Auth is unavailable; reactivation keeps old JWT invalid 2ms
+ ✓ test/identity-guard.spec.ts > human JWT guard identity state > requires active Auth identity matching the signed role/version before assigning authUser 24ms
+ ✓ test/identity-guard.spec.ts > human JWT guard identity state > rejects malformed bearer credentials before querying Auth 3ms
+ ✓ test/coupons.service.spec.ts > Coupon rules > uses the better promotion without stacking 8ms
+ ✓ test/coupons.service.spec.ts > Coupon rules > applies the coupon when it provides the better price 1ms
+ ✓ test/coupons.service.spec.ts > Coupon rules > caps a fixed unit discount at the item price 1ms
+ ✓ test/coupons.service.spec.ts > Coupon rules > rejects an expired coupon 1ms
+ ✓ test/coupons.service.spec.ts > Coupon rules > rejects a consumed right 1ms
+ ✓ test/coupons.service.spec.ts > Coupon rules > rejects another order's reservation 1ms
+ ✓ test/coupons.service.spec.ts > Coupon rules > rejects an inapplicable scope 1ms
+
+ Test Files  6 passed (6)
+      Tests  24 passed (24)
+   Start at  15:11:48
+   Duration  16.78s (transform 40.83s, setup 0ms, collect 61.19s, tests 128ms, environment 2ms, prepare 8.84s)

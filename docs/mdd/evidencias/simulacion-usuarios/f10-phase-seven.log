@@ -1,0 +1,3 @@
+PASS EMPLOYEE records receipts and inclusive reorder points from desktop and mobile
+PASS CUSTOMER bags stay separate when the same browser changes accounts
+Browser result: passed. Detailed errors are omitted to keep credentials and invitation links private.

@@ -1,0 +1,894 @@
+{
+  "phase": "05",
+  "pilot": "M-01",
+  "requirement": "RF-14",
+  "rules": [
+    "PP-T01",
+    "PP-T02",
+    "PP-T03",
+    "PP-T04",
+    "PP-T05",
+    "PP-T06"
+  ],
+  "baseGit": "8e31fdc9cae5723f2570f4ef4fc9201ee8893b07",
+  "baselineV0": "fc297e3c514cd2f0134bfc637f2a018aa6565f75",
+  "sourceHashes": {
+    "adapter": "3111328a2ffdcb9a648f7b1415605fc9df8503ad57f98768d73041e3fe5797e5",
+    "adapterGitBlob": "2effa9a7e0bbfa32872d39397797af239260c855",
+    "tests": {
+      "e2e/mdd/pick-pack.spec.ts": "684e8d6d1b10d05ac0d4462e5e8fb766843b0d9a04752e08d2397397885e50dc",
+      "services/logistics-service/test/pick-pack-characterization.test.ts": "77cbed9aa7ef934ee561bb3afef016c1f5f60e84c4414a344f449b992d11afcf"
+    }
+  },
+  "environment": {
+    "node": "25.0.0",
+    "platform": "win32",
+    "playwright": "1.58.2",
+    "before": {
+      "resources": {
+        "containers": 24,
+        "volumes": 11,
+        "networks": 22
+      },
+      "main": 24,
+      "mainUnchanged": true,
+      "compose": "5.7.1",
+      "daemon": "29.9.3",
+      "images": {
+        "web:baseline": "sha256:be48f7f1bb567baf700688d0810b59c4b28cd4e6c982c876d84f28d56dfe17a7",
+        "logistics:baseline": "sha256:21fae310021cfef949df7061e2f036a138a39c9c714bbb7e4a8b846eb0cb1945",
+        "logistics:candidate": "sha256:4f09f7fb31c13fc79f67b27a9365a233f781366c9366d39bab82d6d0d6ab7f5d",
+        "logistics:mutated": "sha256:916c316dd9c68fe0b463b3918a403bf81c47bf7a0a75e46104bbbbccffb127dd"
+      }
+    },
+    "after": {
+      "resources": {
+        "containers": 0,
+        "volumes": 0,
+        "networks": 0
+      },
+      "main": 24,
+      "mainUnchanged": true
+    },
+    "pinnedSupportImages": {
+      "servicio-autenticacion": "sha256:a3f76c38f275c70a8a7c93bc293f51ca543f8ffd1e860cf3621b0f6a64b0499e",
+      "servicio-catalogo": "sha256:17780e5091d34775786915ab06a0270102affd570243bcbc3abe7a7fcf3b92dd",
+      "servicio-inventario": "sha256:d77860a09d9fc7d7a01c42086d3e936b1bbff42b02b7ced5e986929ec33dcfb2",
+      "servicio-precios": "sha256:b4540c180ca0c9c53f8ff5ac21945f725f782978a9706d097022c47499361833",
+      "servicio-pedidos": "sha256:e3bd9e085d84f19a69f2b261e5cdb27e843698958c096e47f9627d268f115ebf",
+      "servicio-tiempo-real": "sha256:19c482c6060857275d1d2d9faecef69a1d3515c99b9049606e1d6d825ee92358",
+      "servicio-analitica": "sha256:5bcb45e92188a404297b4f8f1bde4ed8916c1934107a77abe42c7e6257bed3ec",
+      "servicio-clientes": "sha256:31c96a6f4e9759971e1e776813c0c793bb1e2faa611605e64e87a9d5e458038e",
+      "servicio-notificaciones": "sha256:fea703102111e1530c567bc0e02a573a0fba68af8cbb5da6e798ccdb6fca968f",
+      "pasarela-api": "sha256:3e281b352f620e61d47d75f5979ac7e165a5cc61b8df3585c56fe7ecf1c2cd68"
+    }
+  },
+  "original": {
+    "summary": [
+      {
+        "name": "principal CUSTOMER registers and explicitly confirms email accepted by local SMTP",
+        "status": "passed"
+      },
+      {
+        "name": "principal CUSTOMER buys online, views tracking and cancels a second purchase through UI",
+        "status": "passed"
+      },
+      {
+        "name": "principal EMPLOYEE completes a physical ticket with no customer selected",
+        "status": "passed"
+      },
+      {
+        "name": "principal ADMIN assigns a courier and advances Pendiente to Empacando and Enviado",
+        "status": "failed"
+      }
+    ],
+    "synchronized": [
+      {
+        "name": "principal CUSTOMER registers and explicitly confirms email accepted by local SMTP",
+        "status": "passed"
+      },
+      {
+        "name": "principal CUSTOMER buys online, views tracking and cancels a second purchase through UI",
+        "status": "passed"
+      },
+      {
+        "name": "principal EMPLOYEE completes a physical ticket with no customer selected",
+        "status": "passed"
+      },
+      {
+        "name": "principal ADMIN assigns a courier and advances Pendiente to Empacando and Enviado",
+        "status": "passed"
+      }
+    ],
+    "diagnosis": "diagnostico-http-409.json"
+  },
+  "tests": {
+    "logisticsBefore": 35,
+    "logisticsAfter": 35,
+    "newCharacterizationTests": 17,
+    "mdd": 89,
+    "browserBefore": 2,
+    "browserAfter": 2
+  },
+  "scenarios": {
+    "journey": {
+      "comparacion": "idéntico",
+      "v0": {
+        "actorUI": "ADMIN",
+        "courier": "EMPLOYEE",
+        "tracking": 2,
+        "packed": 3,
+        "shipped": 4,
+        "stale": {
+          "status": 409,
+          "code": "SHIPMENT_VERSION_CONFLICT",
+          "message": "El envío fue actualizado por otra sesión. Actualiza el tablero e inténtalo de nuevo."
+        },
+        "terminal": {
+          "status": 409,
+          "code": "INVALID_SHIPMENT_TRANSITION",
+          "message": "La transición de estado solicitada no está permitida"
+        },
+        "persisted": {
+          "status": "DELIVERED",
+          "version": 5,
+          "assigned": true,
+          "address": true,
+          "milestones": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "history": [
+            {
+              "from": null,
+              "to": "PENDING",
+              "role": null,
+              "source": "ORDER_EVENT",
+              "correlated": true
+            },
+            {
+              "from": "PENDING",
+              "to": "PENDING",
+              "role": "ADMIN",
+              "source": "OPERATIONS",
+              "correlated": true
+            },
+            {
+              "from": "PENDING",
+              "to": "PACKING",
+              "role": "ADMIN",
+              "source": "OPERATIONS",
+              "correlated": true
+            },
+            {
+              "from": "PACKING",
+              "to": "SHIPPED",
+              "role": "ADMIN",
+              "source": "OPERATIONS",
+              "correlated": true
+            },
+            {
+              "from": "SHIPPED",
+              "to": "DELIVERED",
+              "role": "EMPLOYEE",
+              "source": "OPERATIONS",
+              "correlated": true
+            }
+          ],
+          "events": [
+            {
+              "type": "shipment.status.changed.v1",
+              "state": "PENDING",
+              "version": 1,
+              "published": true,
+              "correlated": true
+            },
+            {
+              "type": "shipment.status.changed.v1",
+              "state": "PACKING",
+              "version": 3,
+              "published": true,
+              "correlated": true
+            },
+            {
+              "type": "shipment.status.changed.v1",
+              "state": "SHIPPED",
+              "version": 4,
+              "published": true,
+              "correlated": true
+            },
+            {
+              "type": "shipment.status.changed.v1",
+              "state": "DELIVERED",
+              "version": 5,
+              "published": true,
+              "correlated": true
+            }
+          ]
+        }
+      },
+      "candidato": {
+        "actorUI": "ADMIN",
+        "courier": "EMPLOYEE",
+        "tracking": 2,
+        "packed": 3,
+        "shipped": 4,
+        "stale": {
+          "status": 409,
+          "code": "SHIPMENT_VERSION_CONFLICT",
+          "message": "El envío fue actualizado por otra sesión. Actualiza el tablero e inténtalo de nuevo."
+        },
+        "terminal": {
+          "status": 409,
+          "code": "INVALID_SHIPMENT_TRANSITION",
+          "message": "La transición de estado solicitada no está permitida"
+        },
+        "persisted": {
+          "status": "DELIVERED",
+          "version": 5,
+          "assigned": true,
+          "address": true,
+          "milestones": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "history": [
+            {
+              "from": null,
+              "to": "PENDING",
+              "role": null,
+              "source": "ORDER_EVENT",
+              "correlated": true
+            },
+            {
+              "from": "PENDING",
+              "to": "PENDING",
+              "role": "ADMIN",
+              "source": "OPERATIONS",
+              "correlated": true
+            },
+            {
+              "from": "PENDING",
+              "to": "PACKING",
+              "role": "ADMIN",
+              "source": "OPERATIONS",
+              "correlated": true
+            },
+            {
+              "from": "PACKING",
+              "to": "SHIPPED",
+              "role": "ADMIN",
+              "source": "OPERATIONS",
+              "correlated": true
+            },
+            {
+              "from": "SHIPPED",
+              "to": "DELIVERED",
+              "role": "EMPLOYEE",
+              "source": "OPERATIONS",
+              "correlated": true
+            }
+          ],
+          "events": [
+            {
+              "type": "shipment.status.changed.v1",
+              "state": "PENDING",
+              "version": 1,
+              "published": true,
+              "correlated": true
+            },
+            {
+              "type": "shipment.status.changed.v1",
+              "state": "PACKING",
+              "version": 3,
+              "published": true,
+              "correlated": true
+            },
+            {
+              "type": "shipment.status.changed.v1",
+              "state": "SHIPPED",
+              "version": 4,
+              "published": true,
+              "correlated": true
+            },
+            {
+              "type": "shipment.status.changed.v1",
+              "state": "DELIVERED",
+              "version": 5,
+              "published": true,
+              "correlated": true
+            }
+          ]
+        }
+      }
+    },
+    "guards": {
+      "comparacion": "idéntico",
+      "v0": {
+        "shipping": {
+          "status": 422,
+          "code": "TRACKING_REQUIRED",
+          "message": "Asigna un repartidor y una dirección antes de enviar."
+        },
+        "unassigned": {
+          "status": 403,
+          "code": "SHIPMENT_NOT_ASSIGNED",
+          "message": "Solo el repartidor asignado puede confirmar esta entrega."
+        },
+        "stale": {
+          "status": 409,
+          "code": "SHIPMENT_VERSION_CONFLICT",
+          "message": "El envío fue actualizado por otra sesión. Actualiza el tablero e inténtalo de nuevo."
+        },
+        "terminal": {
+          "status": 409,
+          "code": "INVALID_SHIPMENT_TRANSITION",
+          "message": "La transición de estado solicitada no está permitida"
+        },
+        "cancellationHttp": 201,
+        "packed": {
+          "status": "PACKING",
+          "version": 2,
+          "assigned": false,
+          "address": false,
+          "milestones": [
+            true,
+            false,
+            false,
+            false
+          ],
+          "history": [
+            {
+              "from": null,
+              "to": "PENDING",
+              "role": null,
+              "source": "ORDER_EVENT",
+              "correlated": true
+            },
+            {
+              "from": "PENDING",
+              "to": "PACKING",
+              "role": "ADMIN",
+              "source": "OPERATIONS",
+              "correlated": true
+            }
+          ],
+          "events": [
+            {
+              "type": "shipment.status.changed.v1",
+              "state": "PENDING",
+              "version": 1,
+              "published": true,
+              "correlated": true
+            },
+            {
+              "type": "shipment.status.changed.v1",
+              "state": "PACKING",
+              "version": 2,
+              "published": true,
+              "correlated": true
+            }
+          ]
+        },
+        "persisted": {
+          "status": "CANCELLED",
+          "version": 3,
+          "assigned": false,
+          "address": false,
+          "milestones": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "history": [
+            {
+              "from": null,
+              "to": "PENDING",
+              "role": null,
+              "source": "ORDER_EVENT",
+              "correlated": true
+            },
+            {
+              "from": "PENDING",
+              "to": "PACKING",
+              "role": "ADMIN",
+              "source": "OPERATIONS",
+              "correlated": true
+            },
+            {
+              "from": "PACKING",
+              "to": "CANCELLED",
+              "role": null,
+              "source": "SYSTEM",
+              "correlated": true
+            }
+          ],
+          "events": [
+            {
+              "type": "shipment.status.changed.v1",
+              "state": "PENDING",
+              "version": 1,
+              "published": true,
+              "correlated": true
+            },
+            {
+              "type": "shipment.status.changed.v1",
+              "state": "PACKING",
+              "version": 2,
+              "published": true,
+              "correlated": true
+            },
+            {
+              "type": "shipment.status.changed.v1",
+              "state": "CANCELLED",
+              "version": 3,
+              "published": true,
+              "correlated": true
+            }
+          ]
+        }
+      },
+      "candidato": {
+        "shipping": {
+          "status": 422,
+          "code": "TRACKING_REQUIRED",
+          "message": "Asigna un repartidor y una dirección antes de enviar."
+        },
+        "unassigned": {
+          "status": 403,
+          "code": "SHIPMENT_NOT_ASSIGNED",
+          "message": "Solo el repartidor asignado puede confirmar esta entrega."
+        },
+        "stale": {
+          "status": 409,
+          "code": "SHIPMENT_VERSION_CONFLICT",
+          "message": "El envío fue actualizado por otra sesión. Actualiza el tablero e inténtalo de nuevo."
+        },
+        "terminal": {
+          "status": 409,
+          "code": "INVALID_SHIPMENT_TRANSITION",
+          "message": "La transición de estado solicitada no está permitida"
+        },
+        "cancellationHttp": 201,
+        "packed": {
+          "status": "PACKING",
+          "version": 2,
+          "assigned": false,
+          "address": false,
+          "milestones": [
+            true,
+            false,
+            false,
+            false
+          ],
+          "history": [
+            {
+              "from": null,
+              "to": "PENDING",
+              "role": null,
+              "source": "ORDER_EVENT",
+              "correlated": true
+            },
+            {
+              "from": "PENDING",
+              "to": "PACKING",
+              "role": "ADMIN",
+              "source": "OPERATIONS",
+              "correlated": true
+            }
+          ],
+          "events": [
+            {
+              "type": "shipment.status.changed.v1",
+              "state": "PENDING",
+              "version": 1,
+              "published": true,
+              "correlated": true
+            },
+            {
+              "type": "shipment.status.changed.v1",
+              "state": "PACKING",
+              "version": 2,
+              "published": true,
+              "correlated": true
+            }
+          ]
+        },
+        "persisted": {
+          "status": "CANCELLED",
+          "version": 3,
+          "assigned": false,
+          "address": false,
+          "milestones": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "history": [
+            {
+              "from": null,
+              "to": "PENDING",
+              "role": null,
+              "source": "ORDER_EVENT",
+              "correlated": true
+            },
+            {
+              "from": "PENDING",
+              "to": "PACKING",
+              "role": "ADMIN",
+              "source": "OPERATIONS",
+              "correlated": true
+            },
+            {
+              "from": "PACKING",
+              "to": "CANCELLED",
+              "role": null,
+              "source": "SYSTEM",
+              "correlated": true
+            }
+          ],
+          "events": [
+            {
+              "type": "shipment.status.changed.v1",
+              "state": "PENDING",
+              "version": 1,
+              "published": true,
+              "correlated": true
+            },
+            {
+              "type": "shipment.status.changed.v1",
+              "state": "PACKING",
+              "version": 2,
+              "published": true,
+              "correlated": true
+            },
+            {
+              "type": "shipment.status.changed.v1",
+              "state": "CANCELLED",
+              "version": 3,
+              "published": true,
+              "correlated": true
+            }
+          ]
+        }
+      }
+    }
+  },
+  "mutation": {
+    "rule": "PP-T02",
+    "from": [
+      "PACKING",
+      "PENDING"
+    ],
+    "hashes": {
+      "models/pim/M-01.json": {
+        "canonical": "f443f7822c785141ceacf8b250a873ae0edf9de8816e54e218e4dd884f781e07",
+        "mutated": "d0afb98545fa36333d79f2e13fe7381edd09df9d4b8f3029fc9f2586d245d97d"
+      },
+      "models/psm/M-01.json": {
+        "canonical": "9efcc6613e24f8059ff50b9e2496fb11f8157ba802cea9a7843c9b20836fbe1e",
+        "mutated": "ea956f31390da0f27dd828d5432cd77995b98b3792a0b4565a4622b35bab72cf"
+      },
+      "services/logistics-service/src/generated/pick-pack.generated.ts": {
+        "canonical": "eed285e7c3efcf75859414c8ad8c73a297c84e9fad9e411a546837a85894996f",
+        "mutated": "f428bca5d4534920bba3e564a6caaeda5dccb58694666a31d5e251258021366a"
+      }
+    },
+    "results": [
+      {
+        "command": "validate",
+        "exit": 0
+      },
+      {
+        "command": "transform",
+        "exit": 0
+      },
+      {
+        "command": "generate",
+        "exit": 0
+      },
+      {
+        "command": "check",
+        "exit": 0
+      }
+    ],
+    "canonicalRun": {
+      "mode": "canonical",
+      "http": 200,
+      "code": null,
+      "persisted": {
+        "status": "SHIPPED",
+        "version": 4,
+        "assigned": true,
+        "address": true,
+        "milestones": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "history": [
+          {
+            "from": null,
+            "to": "PENDING",
+            "role": null,
+            "source": "ORDER_EVENT",
+            "correlated": true
+          },
+          {
+            "from": "PENDING",
+            "to": "PENDING",
+            "role": "ADMIN",
+            "source": "OPERATIONS",
+            "correlated": true
+          },
+          {
+            "from": "PENDING",
+            "to": "PACKING",
+            "role": "ADMIN",
+            "source": "OPERATIONS",
+            "correlated": true
+          },
+          {
+            "from": "PACKING",
+            "to": "SHIPPED",
+            "role": "ADMIN",
+            "source": "OPERATIONS",
+            "correlated": true
+          }
+        ],
+        "events": [
+          {
+            "type": "shipment.status.changed.v1",
+            "state": "PENDING",
+            "version": 1,
+            "published": true,
+            "correlated": true
+          },
+          {
+            "type": "shipment.status.changed.v1",
+            "state": "PACKING",
+            "version": 3,
+            "published": true,
+            "correlated": true
+          },
+          {
+            "type": "shipment.status.changed.v1",
+            "state": "SHIPPED",
+            "version": 4,
+            "published": true,
+            "correlated": true
+          }
+        ]
+      }
+    },
+    "variantRun": {
+      "mode": "mutated",
+      "http": 409,
+      "code": "INVALID_SHIPMENT_TRANSITION",
+      "persisted": {
+        "status": "PACKING",
+        "version": 3,
+        "assigned": true,
+        "address": true,
+        "milestones": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "history": [
+          {
+            "from": null,
+            "to": "PENDING",
+            "role": null,
+            "source": "ORDER_EVENT",
+            "correlated": true
+          },
+          {
+            "from": "PENDING",
+            "to": "PENDING",
+            "role": "ADMIN",
+            "source": "OPERATIONS",
+            "correlated": true
+          },
+          {
+            "from": "PENDING",
+            "to": "PACKING",
+            "role": "ADMIN",
+            "source": "OPERATIONS",
+            "correlated": true
+          }
+        ],
+        "events": [
+          {
+            "type": "shipment.status.changed.v1",
+            "state": "PENDING",
+            "version": 1,
+            "published": true,
+            "correlated": true
+          },
+          {
+            "type": "shipment.status.changed.v1",
+            "state": "PACKING",
+            "version": 3,
+            "published": true,
+            "correlated": true
+          }
+        ]
+      }
+    }
+  },
+  "commands": [
+    {
+      "command": "git worktree add --detach <temporal>/v0 fc297e3",
+      "exitCode": 0
+    },
+    {
+      "command": "docker compose -p mdd-f05-pick-pack ... config --quiet",
+      "exitCode": 0
+    },
+    {
+      "command": "docker compose -p mdd-f05-pick-pack ... build aplicacion-web servicio-logistica",
+      "exitCode": 0
+    },
+    {
+      "command": "docker compose -p mdd-f05-pick-pack ... up --no-build --pull never --wait pasarela-api servicio-notificaciones",
+      "exitCode": 0
+    },
+    {
+      "command": "docker compose -p mdd-f05-pick-pack ... up --no-build --pull never --wait aplicacion-web",
+      "exitCode": 0
+    },
+    {
+      "command": "node run/prepare-f05.mjs [copia V0]",
+      "exitCode": 0
+    },
+    {
+      "command": "node run/instrument-v0.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node node_modules/@playwright/test/cli.js test --config playwright.original-f05.config.ts --grep 'registers|buys online|physical ticket|advances Pendiente'",
+      "exitCode": 1
+    },
+    {
+      "command": "node run/trace-409.mjs [copia V0, informe sanitizado]",
+      "exitCode": 0
+    },
+    {
+      "command": "npm test [Logistics original activo]",
+      "exitCode": 0
+    },
+    {
+      "command": "playwright test --config playwright.mdd-pick-pack.config.ts --grep-invert 'demostración HTTP' [preparación de oráculos V0]",
+      "exitCode": 1
+    },
+    {
+      "command": "playwright test --config playwright.mdd-pick-pack.config.ts --grep-invert 'demostración HTTP' [oráculos fijados, V0]",
+      "exitCode": 0
+    },
+    {
+      "command": "playwright test --config playwright.synchronized-f05.config.ts --grep 'registers|buys online|physical ticket|advances Pendiente' [primer selector]",
+      "exitCode": 1
+    },
+    {
+      "command": "playwright test --config playwright.synchronized-f05.config.ts --grep 'registers|buys online|physical ticket|advances Pendiente' [V0 sincronizada]",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run mdd:validate",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run mdd:transform",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run mdd:generate",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run mdd:check",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run mdd:test",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run typecheck -- --incremental false [Logistics, ajuste inicial de tipo]",
+      "exitCode": 2
+    },
+    {
+      "command": "npm test [Logistics candidato]",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run lint -- --max-warnings=0 [Logistics]",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run typecheck -- --incremental false [Logistics]",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run build -- --outDir <temporal>/logistics-dist --incremental false [Logistics]",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run lint -- --max-warnings=0 e2e/mdd/pick-pack.spec.ts e2e/principal/flows.spec.ts playwright.mdd-pick-pack.config.ts",
+      "exitCode": 0
+    },
+    {
+      "command": "tsc --noEmit --incremental false [raíz]",
+      "exitCode": 0
+    },
+    {
+      "command": "docker build --tag mdd-f05-pick-pack-logistics:candidate services/logistics-service [intento inicial]",
+      "exitCode": 1
+    },
+    {
+      "command": "docker build --tag mdd-f05-pick-pack-logistics:candidate services/logistics-service",
+      "exitCode": 0
+    },
+    {
+      "command": "node mutate.mjs <repositorio> [MDD en la copia temporal]",
+      "exitCode": 0
+    },
+    {
+      "command": "docker build --tag mdd-f05-pick-pack-logistics:mutated mutation/services/logistics-service [intento inicial]",
+      "exitCode": 1
+    },
+    {
+      "command": "docker build --tag mdd-f05-pick-pack-logistics:mutated mutation/services/logistics-service",
+      "exitCode": 0
+    },
+    {
+      "command": "docker compose -p mdd-f05-pick-pack ... up --no-deps --no-build --pull never --wait servicio-logistica [candidato]",
+      "exitCode": 0
+    },
+    {
+      "command": "playwright test --config playwright.mdd-pick-pack.config.ts --grep-invert 'demostración HTTP' [candidato]",
+      "exitCode": 0
+    },
+    {
+      "command": "playwright test --config playwright.mdd-pick-pack.config.ts --grep 'demostración HTTP' [política canónica]",
+      "exitCode": 0
+    },
+    {
+      "command": "docker compose -p mdd-f05-pick-pack ... up --no-deps --no-build --pull never --wait servicio-logistica [mutado]",
+      "exitCode": 0
+    },
+    {
+      "command": "playwright test --config playwright.mdd-pick-pack.config.ts --grep 'demostración HTTP' [política mutada]",
+      "exitCode": 0
+    },
+    {
+      "command": "docker compose -p mdd-f05-pick-pack ... up --no-deps --no-build --pull never --wait servicio-logistica [restauración candidata]",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run mdd:check [tras la mutación]",
+      "exitCode": 0
+    },
+    {
+      "command": "docker compose -p mdd-f05-pick-pack ... down --volumes",
+      "exitCode": 0
+    },
+    {
+      "command": "npm run lint -- --max-warnings=0 docs/mdd/evidencias/f05/reproduccion",
+      "exitCode": 0
+    },
+    {
+      "command": "docker image rm <14 etiquetas temporales de F05>",
+      "exitCode": 0
+    }
+  ]
+}

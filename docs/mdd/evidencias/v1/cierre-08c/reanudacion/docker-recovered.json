@@ -1,0 +1,15 @@
+{
+  "at": "2026-11-29T01:24:07.0065889Z",
+  "context": "desktop-linux",
+  "webContainers": 24,
+  "webRunning": 23,
+  "webVolumes": 11,
+  "webNetworks": 22,
+  "sameWebContainerIDs": true,
+  "sameVolumes": true,
+  "sameNetworks": false,
+  "sameStartedAt": false,
+  "sameWebNetworkIDs": true,
+  "mainContainerAlreadyStopped": "web-smtp-capture-1",
+  "integratedBridgeIDChanged": true
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "path": "services/inventory-service/src/events/order-cancelled.consumer.ts",
+    "fc297e3": "e9f5518ba64c8f8e7bc5bbfcbfc00ef867897565",
+    "9236355": "e9f5518ba64c8f8e7bc5bbfcbfc00ef867897565",
+    "33afcb6": "e9f5518ba64c8f8e7bc5bbfcbfc00ef867897565",
+    "6ef0b35": "e2c01da2f9391399eaf48bdc9ae99be871cff9e9",
+    "8495031": "e2c01da2f9391399eaf48bdc9ae99be871cff9e9"
+  },
+  {
+    "path": "services/crm-service/src/crm/crm.service.ts",
+    "fc297e3": "720721c0b9882e8abec92b555a398afde0cc9e59",
+    "9236355": "720721c0b9882e8abec92b555a398afde0cc9e59",
+    "33afcb6": "720721c0b9882e8abec92b555a398afde0cc9e59",
+    "6ef0b35": "720721c0b9882e8abec92b555a398afde0cc9e59",
+    "8495031": "720721c0b9882e8abec92b555a398afde0cc9e59"
+  },
+  {
+    "path": "src/components/courier-workspace.tsx",
+    "fc297e3": "f98e97fa980628cc19478d42b650c6af1589b9d8",
+    "9236355": "f98e97fa980628cc19478d42b650c6af1589b9d8",
+    "33afcb6": "17fa06f437b30a96f68d1d90c14e44db8feddec4",
+    "6ef0b35": "17fa06f437b30a96f68d1d90c14e44db8feddec4",
+    "8495031": "17fa06f437b30a96f68d1d90c14e44db8feddec4"
+  },
+  {
+    "path": "scripts/certify-release.mjs",
+    "fc297e3": "973797029c623062ce03d4dcfa9f854ccec7d412",
+    "9236355": "973797029c623062ce03d4dcfa9f854ccec7d412",
+    "33afcb6": "973797029c623062ce03d4dcfa9f854ccec7d412",
+    "6ef0b35": "973797029c623062ce03d4dcfa9f854ccec7d412",
+    "8495031": "973797029c623062ce03d4dcfa9f854ccec7d412"
+  },
+  {
+    "path": "scripts/verify-close-seven.mjs",
+    "fc297e3": "5a15f3e6df6ec0744ce23c0ff8c436369cd8c544",
+    "9236355": "5a15f3e6df6ec0744ce23c0ff8c436369cd8c544",
+    "33afcb6": "5a15f3e6df6ec0744ce23c0ff8c436369cd8c544",
+    "6ef0b35": "5a15f3e6df6ec0744ce23c0ff8c436369cd8c544",
+    "8495031": "5a15f3e6df6ec0744ce23c0ff8c436369cd8c544"
+  }
+]

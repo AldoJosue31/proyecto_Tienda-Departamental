@@ -1,0 +1,17 @@
+
+> @departamental/[email-redacted] test
+> vitest run
+
+
+ RUN  v3.2.7 <aislado-08b>/run/services/crm-service
+
+ ✓ test/crm.service.test.ts (2 tests) 12ms
+ ✓ test/authoritative-segment.test.ts (2 tests) 12ms
+ ✓ test/inactive-cutoff.test.ts (6 tests) 26ms
+ ✓ test/auth-status.client.test.ts (7 tests) 46ms
+ ✓ test/identity-guard.test.ts (2 tests) 36ms
+
+ Test Files  5 passed (5)
+      Tests  19 passed (19)
+   Start at  17:29:54
+   Duration  5.00s (transform 1.28s, setup 0ms, collect 12.15s, tests 132ms, environment 2ms, prepare 3.79s)

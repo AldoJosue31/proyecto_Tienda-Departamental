@@ -1,0 +1,15 @@
+{
+  "combined": {
+    "file": "e2e/f10/profiles.spec.ts",
+    "assertion": "Publicando ubicaciones ficticias",
+    "actual": "Iniciando recorrido ficticio…",
+    "classification": "La espera de Playwright coincidió con el primer intervalo de 5 s de publicación."
+  },
+  "logout": {
+    "file": "e2e/f10/profiles.spec.ts",
+    "assertion": "URL /login",
+    "actual": "URL /account",
+    "classification": "La navegación inmediata se inició antes de que concluyera el cierre de sesión."
+  },
+  "scope": "Extracto sanitizado de la repetición de diagnóstico con reporter=line. No incluye argumentos, URLs de desafío ni cookies."
+}

@@ -3,14 +3,9 @@ import { connect, type Channel, type ChannelModel, type ConsumeMessage } from "a
 
 import { REALTIME_RUNTIME_CONFIG } from "../auth/token.service";
 import type { RealtimeRuntimeConfig } from "../config/environment";
+import { STOCK_BINDING } from "../generated/stock-binding.generated";
 import { RealtimeGateway } from "./realtime.gateway";
 import type { RealtimeEventEnvelope, StockUpdatedEvent } from "./realtime.types";
-
-const EVENTS_EXCHANGE = "departamental.events";
-const DEAD_LETTER_EXCHANGE = "departamental.events.dlx";
-const QUEUE = "realtime.inventory-stock.v1";
-const DEAD_LETTER_QUEUE = QUEUE + ".dlq";
-const MAX_REMEMBERED_EVENTS = 5_000;
 
 @Injectable()
 export class InventoryStockConsumer implements OnModuleInit, OnModuleDestroy {
@@ -46,21 +41,21 @@ export class InventoryStockConsumer implements OnModuleInit, OnModuleDestroy {
       connection.on("close", () => this.clearConnection(connection));
       channel.on("error", () => this.clearConnection(connection));
       channel.on("close", () => this.clearConnection(connection));
-      await channel.assertExchange(EVENTS_EXCHANGE, "topic", { durable: true });
-      await channel.assertExchange(DEAD_LETTER_EXCHANGE, "topic", { durable: true });
-      await channel.assertQueue(DEAD_LETTER_QUEUE, { durable: true });
-      await channel.bindQueue(DEAD_LETTER_QUEUE, DEAD_LETTER_EXCHANGE, "inventory.stock.changed.v1");
-      await channel.assertQueue(QUEUE, {
-        durable: true,
-        arguments: { "x-dead-letter-exchange": DEAD_LETTER_EXCHANGE },
+      await channel.assertExchange(STOCK_BINDING.exchange, STOCK_BINDING.exchangeType, { durable: STOCK_BINDING.durable });
+      await channel.assertExchange(STOCK_BINDING.dlx, STOCK_BINDING.exchangeType, { durable: STOCK_BINDING.durable });
+      await channel.assertQueue(STOCK_BINDING.dlq, { durable: STOCK_BINDING.durable });
+      await channel.bindQueue(STOCK_BINDING.dlq, STOCK_BINDING.dlx, STOCK_BINDING.routingKey);
+      await channel.assertQueue(STOCK_BINDING.queue, {
+        durable: STOCK_BINDING.durable,
+        arguments: { "x-dead-letter-exchange": STOCK_BINDING.dlx },
       });
-      await channel.bindQueue(QUEUE, EVENTS_EXCHANGE, "inventory.stock.changed.v1");
+      await channel.bindQueue(STOCK_BINDING.queue, STOCK_BINDING.exchange, STOCK_BINDING.routingKey);
       this.connection = connection;
       this.channel = channel;
-      await channel.consume(QUEUE, (message) => this.consume(channel, message), { noAck: false });
+      await channel.consume(STOCK_BINDING.queue, (message) => this.consume(channel, message), { noAck: STOCK_BINDING.noAck });
     } catch {
       this.logger.warn("Realtime event consumer is reconnecting after RabbitMQ becomes available.");
-      const retry = setTimeout(() => void this.connect(), 1_000);
+      const retry = setTimeout(() => void this.connect(), STOCK_BINDING.reconnectMs);
       retry.unref();
     }
   }
@@ -76,7 +71,7 @@ export class InventoryStockConsumer implements OnModuleInit, OnModuleDestroy {
       channel.ack(message);
     } catch {
       this.logger.warn("An invalid inventory event was sent to the Realtime DLQ.");
-      channel.nack(message, false, false);
+      channel.nack(message, false, STOCK_BINDING.nackRequeue);
     }
   }
 
@@ -117,8 +112,8 @@ export class InventoryStockConsumer implements OnModuleInit, OnModuleDestroy {
   private isEnvelope(value: unknown): value is RealtimeEventEnvelope {
     if (typeof value !== "object" || value === null) return false;
     const event = value as Record<string, unknown>;
-    return event.eventType === "inventory.stock.changed.v1"
-      && event.producer === "inventory-service"
+    return event.eventType === STOCK_BINDING.routingKey
+      && event.producer === STOCK_BINDING.producer
       && typeof event.eventId === "string"
       && typeof event.occurredAt === "string"
       && (typeof event.correlationId === "string" || event.correlationId === null)
@@ -127,7 +122,7 @@ export class InventoryStockConsumer implements OnModuleInit, OnModuleDestroy {
 
   private remember(eventId: string): void {
     this.processedEventIds.add(eventId);
-    if (this.processedEventIds.size <= MAX_REMEMBERED_EVENTS) return;
+    if (this.processedEventIds.size <= STOCK_BINDING.cacheEntries) return;
     const oldest = this.processedEventIds.values().next().value;
     if (oldest) this.processedEventIds.delete(oldest);
   }
@@ -139,7 +134,7 @@ export class InventoryStockConsumer implements OnModuleInit, OnModuleDestroy {
     if (previous?.revision !== undefined && (update.revision === undefined || update.revision <= previous.revision)) return false;
     if (previous && previous.revision === undefined && update.revision === undefined && timestamp <= previous.timestamp) return false;
     this.stockVersions.set(key, { revision: update.revision, timestamp });
-    if (this.stockVersions.size > MAX_REMEMBERED_EVENTS) {
+    if (this.stockVersions.size > STOCK_BINDING.cacheEntries) {
       const oldest = this.stockVersions.keys().next().value;
       if (oldest) this.stockVersions.delete(oldest);
     }
@@ -150,7 +145,7 @@ export class InventoryStockConsumer implements OnModuleInit, OnModuleDestroy {
     if (this.connection !== connection) return;
     this.connection = null;
     this.channel = null;
-    const retry = setTimeout(() => void this.connect(), 1_000);
+    const retry = setTimeout(() => void this.connect(), STOCK_BINDING.reconnectMs);
     retry.unref();
   }
 

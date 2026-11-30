@@ -1,0 +1,88 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+hide circle
+skinparam linetype ortho
+title ER-05 · PostgreSQL Orders
+legend bottom
+* Requerido o parte de clave primaria. PK compuesta cuando se marca en varias columnas.
+Las aristas muestran claves foráneas locales de las migraciones.
+endlegend
+entity "orders" as T1 {
+  * id : UUID <<PK>>
+  * customer_id : UUID
+  * created_by : UUID
+  * created_by_role : VARCHAR(16)
+  * branch_id : UUID
+  * status : orders_status
+  * currency : VARCHAR(3)
+  * subtotal : NUMERIC(12, 2)
+  * discount_total : NUMERIC(12, 2)
+  * total : NUMERIC(12, 2)
+    cancellation_reason : VARCHAR(500)
+    cancelled_by : UUID
+    cancelled_by_role : VARCHAR(16)
+    cancelled_at : TIMESTAMPTZ
+  * version : INTEGER
+  * created_at : TIMESTAMPTZ
+  * updated_at : TIMESTAMPTZ
+  * channel : VARCHAR(16)
+    coupon_code : VARCHAR(64)
+}
+entity "order_items" as T2 {
+  * id : UUID <<PK>>
+  * order_id : UUID <<FK>>
+  * product_id : UUID
+  * category_id : UUID
+  * variant_id : UUID
+  * branch_id : UUID
+  * product_name : VARCHAR(200)
+  * sku : VARCHAR(64)
+  * variant_label : VARCHAR(360)
+  * quantity : INTEGER
+  * list_unit_price : NUMERIC(12, 2)
+  * unit_price : NUMERIC(12, 2)
+  * line_discount_total : NUMERIC(12, 2)
+  * line_total : NUMERIC(12, 2)
+  * currency : VARCHAR(3)
+    reservation_id : UUID
+  * created_at : TIMESTAMPTZ
+}
+entity "orders_idempotency" as T3 {
+  * actor_id : UUID <<PK>>
+  * idempotency_key : VARCHAR(200) <<PK>>
+  * request_hash : CHAR(64)
+  * order_id : UUID <<FK>>
+    outcome_code : VARCHAR(80)
+    outcome_message : VARCHAR(500)
+  * created_at : TIMESTAMPTZ
+  * updated_at : TIMESTAMPTZ
+}
+entity "orders_audit_log" as T4 {
+  * id : UUID <<PK>>
+  * order_id : UUID <<FK>>
+    actor_id : UUID
+    actor_role : VARCHAR(16)
+  * action : VARCHAR(80)
+    correlation_id : VARCHAR(128)
+  * result : VARCHAR(32)
+  * created_at : TIMESTAMPTZ
+}
+entity "orders_outbox_events" as T5 {
+  * id : UUID <<PK>>
+  * event_type : VARCHAR(120)
+  * occurred_at : TIMESTAMPTZ
+    correlation_id : VARCHAR(128)
+  * payload : JSONB
+  * delivery_attempts : INTEGER
+  * available_at : TIMESTAMPTZ
+    locked_by : VARCHAR(96)
+    locked_until : TIMESTAMPTZ
+    published_at : TIMESTAMPTZ
+    last_error : VARCHAR(500)
+  * created_at : TIMESTAMPTZ
+}
+T1 ||--o{ T2 : order_id
+T1 ||--o{ T3 : order_id
+T1 ||--o{ T4 : order_id
+@enduml

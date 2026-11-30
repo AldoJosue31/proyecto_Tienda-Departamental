@@ -1,0 +1,8 @@
+
+ RUN  v4.1.11 <aislado-08c>/after-src
+
+
+ Test Files  2 passed (2)
+      Tests  7 passed (7)
+   Start at  00:26:45
+   Duration  374ms (transform 80ms, setup 0ms, import 134ms, tests 16ms, environment 0ms)

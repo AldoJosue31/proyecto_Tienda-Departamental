@@ -1,0 +1,8 @@
+docker compose -p departamental-five-phases --env-file .env.integration -f compose.yaml -f compose.integration.yaml -f run/images.yaml -f run/subnets.yaml -f run/inventory-expiry.yaml up -d --no-deps --no-build --wait --wait-timeout 120 servicio-inventario
+ Container departamental-five-phases-servicio-inventario-1 Recreate
+ Container departamental-five-phases-servicio-inventario-1 Recreated
+ Container departamental-five-phases-servicio-inventario-1 Starting
+ Container departamental-five-phases-servicio-inventario-1 Started
+ Container departamental-five-phases-servicio-inventario-1 Waiting
+ Container departamental-five-phases-servicio-inventario-1 Healthy
+Same isolated Inventory image, fixture-specific expiry sweep.

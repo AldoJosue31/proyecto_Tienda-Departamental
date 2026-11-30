@@ -1,0 +1,14 @@
+[
+  {
+    "request": "http://localhost:8005/health",
+    "status": 200
+  },
+  {
+    "request": "http://localhost:3105/login",
+    "status": 200
+  },
+  {
+    "request": "http://localhost:18025/api/v1/messages",
+    "status": 200
+  }
+]

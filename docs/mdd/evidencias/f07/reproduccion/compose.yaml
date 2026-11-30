@@ -1,0 +1,28 @@
+services:
+  servicio-autenticacion:
+    image: web-servicio-autenticacion:latest
+    ports: !override ["127.0.0.1:38701:3001"]
+    networks: !override [edge, auth-internal, auth-data, events-internal]
+  servicio-inventario:
+    environment:
+      OUTBOX_PUBLISH_INTERVAL_MILLISECONDS: "${F07_INTERVAL_MS:-1000}"
+    image: mdd-f07-inventory:${F07_INVENTORY:?}
+    ports: !override ["127.0.0.1:38703:3003"]
+    networks: !override [edge, auth-internal, inventory-data, events-internal]
+  servicio-tiempo-real:
+    image: mdd-f07-realtime:${F07_REALTIME:?}
+    ports: !override ["127.0.0.1:38706:3006"]
+    networks: !override [edge, auth-internal, events-internal]
+  rabbitmq:
+    ports: !override ["127.0.0.1:38772:15672"]
+    networks: !override [edge, events-internal]
+networks:
+  edge:
+    ipam:
+      config: [{subnet: 10.247.32.0/28}]
+  auth-internal:
+    ipam:
+      config: [{subnet: 10.247.33.0/28}]
+  events-internal:
+    ipam:
+      config: [{subnet: 10.247.34.0/28}]

@@ -1,0 +1,20 @@
+{
+  "directChildOfTemp": true,
+  "ownerMatchesLocalAccount": true,
+  "registeredWorktrees": 0,
+  "activeReferences": 0,
+  "dockerCleanupComplete": true,
+  "originalUserFilesIdentified": false,
+  "onlyJunction": {
+    "path": "principal/node_modules",
+    "target": "run/node_modules"
+  },
+  "dotenvCounts": {
+    "run": 4,
+    "principal": 4,
+    "principal/.phase08": 0
+  },
+  "worktreeRemoved": true,
+  "hostCleanup": "blocked by policy",
+  "stillExistsAfterAutomaticReview": true
+}

@@ -1,0 +1,25 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+title REU-01 · Consulta de catálogo con caché (memoria, figura 8)
+actor Usuario
+participant "Web / Kong" as Web
+participant Catalog
+database Redis
+database PostgreSQL
+Usuario -> Web : buscar texto y filtros
+Web -> Catalog : solicitar catálogo publicado
+Catalog -> Redis : consultar revisión y buscar entrada por filtros
+opt Revisión a validar contra la fuente
+ Catalog -> PostgreSQL : leer revisión vigente cuando corresponde
+end
+alt Acierto válido
+ Redis --> Catalog : respuesta en caché
+else Caché ausente o indisponible
+ Catalog -> PostgreSQL : consultar productos, variantes y facetas
+ PostgreSQL --> Catalog : resultado
+ Catalog -> Redis : intentar guardar con TTL
+end
+Catalog --> Web : resultados
+Web --> Usuario : productos y filtros en URL
+@enduml

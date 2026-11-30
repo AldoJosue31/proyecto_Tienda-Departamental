@@ -1,0 +1,164 @@
+{
+  "observedUtc": "2026-11-29T21:20:02.3301510+00:00",
+  "hostNode": "v25.0.0",
+  "npm": "9.7.1",
+  "dockerClientAndServer": "29.9.3 29.9.3",
+  "compose": "5.7.1",
+  "context": "desktop-linux",
+  "driveCFreeBytes": {
+    "initial": 40675569664,
+    "during": 38292553728,
+    "late": 38003486720,
+    "final": 37993226240
+  },
+  "running": 0,
+  "mainContainers": 24,
+  "mainVolumes": 11,
+  "mainNetworks": 22,
+  "mainContainerStates": [
+    "web-aplicacion-web-1 web-aplicacion-web Exited (0) 18 hours ago",
+    "web-pasarela-api-1 web-pasarela-api Exited (137) 18 hours ago",
+    "web-servicio-pedidos-1 web-servicio-pedidos Exited (0) 18 hours ago",
+    "web-servicio-notificaciones-1 web-servicio-notificaciones Exited (0) 18 hours ago",
+    "web-servicio-catalogo-1 web-servicio-catalogo Exited (0) 18 hours ago",
+    "web-servicio-logistica-1 web-servicio-logistica Exited (0) 18 hours ago",
+    "web-servicio-autenticacion-1 web-servicio-autenticacion Exited (0) 18 hours ago",
+    "web-servicio-analitica-1 web-servicio-analitica Exited (0) 18 hours ago",
+    "web-servicio-clientes-1 web-servicio-clientes Exited (0) 18 hours ago",
+    "web-servicio-inventario-1 web-servicio-inventario Exited (0) 18 hours ago",
+    "web-servicio-precios-1 web-servicio-precios Exited (0) 18 hours ago",
+    "web-servicio-tiempo-real-1 web-servicio-tiempo-real Exited (0) 18 hours ago",
+    "web-catalog-postgres-1 postgres:16-alpine Exited (0) 18 hours ago",
+    "web-catalog-redis-1 redis:7-alpine Exited (0) 18 hours ago",
+    "web-logistics-postgres-1 postgres:16-alpine Exited (0) 18 hours ago",
+    "web-notification-postgres-1 postgres:16-alpine Exited (0) 18 hours ago",
+    "web-orders-postgres-1 postgres:16-alpine Exited (0) 18 hours ago",
+    "web-crm-postgres-1 postgres:16-alpine Exited (0) 18 hours ago",
+    "web-auth-postgres-1 postgres:16-alpine Exited (0) 18 hours ago",
+    "web-inventory-postgres-1 postgres:16-alpine Exited (0) 18 hours ago",
+    "web-rabbitmq-1 rabbitmq:4-management-alpine Exited (0) 18 hours ago",
+    "web-pricing-postgres-1 postgres:16-alpine Exited (0) 18 hours ago",
+    "web-analytics-postgres-1 postgres:16-alpine Exited (0) 18 hours ago",
+    "web-smtp-capture-1 axllent/mailpit:v1.27.10 Exited (255) 20 hours ago"
+  ],
+  "mainVolumeNames": [
+    "web_analytics_postgres_data",
+    "web_auth_postgres_data",
+    "web_catalog_postgres_data",
+    "web_catalog_redis_data",
+    "web_crm_postgres_data",
+    "web_inventory_postgres_data",
+    "web_logistics_postgres_data",
+    "web_notification_postgres_data",
+    "web_orders_postgres_data",
+    "web_pricing_postgres_data",
+    "web_rabbitmq_data"
+  ],
+  "mainNetworkNames": [
+    "red-04",
+    "red-05",
+    "red-06",
+    "red-07",
+    "red-08",
+    "red-09",
+    "red-10",
+    "red-11",
+    "red-12",
+    "red-13",
+    "red-14",
+    "red-15",
+    "red-16",
+    "red-17",
+    "red-18",
+    "red-19",
+    "red-20",
+    "red-21",
+    "red-22",
+    "red-23",
+    "red-24",
+    "red-25"
+  ],
+  "storage": [
+    "TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE",
+    "Images          16        16        3.164GB   0B (0%)",
+    "Containers      24        0         2.163MB   2.163MB (100%)",
+    "Local Volumes   11        11        488.7MB   0B (0%)",
+    "Build Cache     478       0         19.71GB   17.34GB"
+  ],
+  "comparedImages": [
+    {
+      "service": "pasarela-api",
+      "match": false,
+      "localImageConfigId": "sha256:3e281b352f620e61d47d75f5979ac7e165a5cc61b8df3585c56fe7ecf1c2cd68",
+      "validatedImageConfigId": "sha256:b4286e0ece98d7eb265f69b018901a77ca9d26bbba37187e73080f6f5ac12a62"
+    },
+    {
+      "service": "servicio-analitica",
+      "match": false,
+      "localImageConfigId": "sha256:5bcb45e92188a404297b4f8f1bde4ed8916c1934107a77abe42c7e6257bed3ec",
+      "validatedImageConfigId": "sha256:91cea26bbf429c8680b9414e07dc640c6839068323781b7971b257bc01a4f5e7"
+    },
+    {
+      "service": "servicio-autenticacion",
+      "match": false,
+      "localImageConfigId": "sha256:a3f76c38f275c70a8a7c93bc293f51ca543f8ffd1e860cf3621b0f6a64b0499e",
+      "validatedImageConfigId": "sha256:9b63e8f3c500d46faf02272b08569e178d1ed47e1c588df58ffd72774c99c9be"
+    },
+    {
+      "service": "servicio-catalogo",
+      "match": false,
+      "localImageConfigId": "sha256:17780e5091d34775786915ab06a0270102affd570243bcbc3abe7a7fcf3b92dd",
+      "validatedImageConfigId": "sha256:66ce081c739ee7454a3ec44b2ddc1572eeb7836d51a91356e6b42921d46955a1"
+    },
+    {
+      "service": "servicio-clientes",
+      "match": false,
+      "localImageConfigId": "sha256:31c96a6f4e9759971e1e776813c0c793bb1e2faa611605e64e87a9d5e458038e",
+      "validatedImageConfigId": "sha256:a6bb7b15b77dc2057347a176de84fc96f50ce0627137e458de4be41934ead688"
+    },
+    {
+      "service": "servicio-inventario",
+      "match": false,
+      "localImageConfigId": "sha256:d77860a09d9fc7d7a01c42086d3e936b1bbff42b02b7ced5e986929ec33dcfb2",
+      "validatedImageConfigId": "sha256:d37b524c61e62c13a19b6a519967fa7e1ecde3582682840a272c7a6e7a671faf"
+    },
+    {
+      "service": "servicio-logistica",
+      "match": false,
+      "localImageConfigId": "sha256:45ee1ac7b48b4907d7ecbcd29696471eb04f645eb4d99976851dd5b001df9d56",
+      "validatedImageConfigId": "sha256:c91b24dec0996fe165416ac5e12e837e0aa0b9ef8520b286bbd5de537a5e672b"
+    },
+    {
+      "service": "servicio-notificaciones",
+      "match": false,
+      "localImageConfigId": "sha256:fea703102111e1530c567bc0e02a573a0fba68af8cbb5da6e798ccdb6fca968f",
+      "validatedImageConfigId": "sha256:377a14f00659aba7443e1bc41e1dad20cecd4033b6522e3187c4bdf23de51a99"
+    },
+    {
+      "service": "servicio-pedidos",
+      "match": false,
+      "localImageConfigId": "sha256:e3bd9e085d84f19a69f2b261e5cdb27e843698958c096e47f9627d268f115ebf",
+      "validatedImageConfigId": "sha256:a26ac1eada0b3b8219b80c8458e44aa35a896766783285ff2a917d74e215b867"
+    },
+    {
+      "service": "servicio-precios",
+      "match": false,
+      "localImageConfigId": "sha256:b4540c180ca0c9c53f8ff5ac21945f725f782978a9706d097022c47499361833",
+      "validatedImageConfigId": "sha256:e47a4a1ce0e5b161ce0cf13a328be94d1752e29ad5b73e9abf4087900060dd42"
+    },
+    {
+      "service": "servicio-tiempo-real",
+      "match": false,
+      "localImageConfigId": "sha256:19c482c6060857275d1d2d9faecef69a1d3515c99b9049606e1d6d825ee92358",
+      "validatedImageConfigId": "sha256:09c3c8d377a336dd16f8a236522469443e5f1def05f3d7de112f08d3d3e534c6"
+    },
+    {
+      "service": "aplicacion-web",
+      "match": false,
+      "localImageConfigId": "sha256:3668ebe7d2c2d9749b3dbd1e5f5a1d1a25871f23b9581b91f46a66588051760a",
+      "validatedImageConfigId": "sha256:b048480368b9fa89f7c9bf5627006c593af93e28811a87fce15b40a122322cee"
+    }
+  ],
+  "temporaryDockerResourcesCreated": 0,
+  "dockerMutations": 0
+}

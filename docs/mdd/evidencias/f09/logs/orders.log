@@ -1,0 +1,31 @@
+
+ RUN  v3.2.7 <copia-f09>/services/orders-service
+
+ ✓ test/orders.service.spec.ts > OrdersService idempotency and ownership > rechaza una venta física iniciada por un CUSTOMER antes de reservar stock 7ms
+ ✓ test/orders.service.spec.ts > OrdersService idempotency and ownership > accepts an optional physical customer and keeps the staff actor for audit 7ms
+ ✓ test/orders.service.spec.ts > OrdersService idempotency and ownership > devuelve el pedido confirmado previo sin volver a llamar servicios remotos 3ms
+ ✓ test/orders.service.spec.ts > OrdersService idempotency and ownership > impide que un CUSTOMER consulte un pedido ajeno 1ms
+ ✓ test/orders.service.spec.ts > OrdersService idempotency and ownership > lista únicamente los pedidos que pertenecen al CUSTOMER autenticado 1ms
+ ✓ test/orders.service.spec.ts > OrdersService idempotency and ownership > no permite reutilizar la consulta propia para una cuenta operativa 1ms
+ ✓ test/orders.service.spec.ts > OrdersService idempotency and ownership > persiste el rechazo cuando Inventory informa OUT_OF_STOCK 4ms
+ ✓ test/orders.service.spec.ts > OrdersService idempotency and ownership > registra order.cancelled.v1 dentro de la transacción de una venta confirmada 2ms
+ ✓ test/orders.service.spec.ts > OrdersService idempotency and ownership > restaura la orden confirmada cuando Logistics informa que ya fue despachada 4ms
+ ✓ test/orders.service.spec.ts > OrdersService idempotency and ownership > conserva la solicitud pendiente para reintento si Logistics no responde 1ms
+ ✓ test/report-security.spec.ts > private reporting contracts > bounds and validates unique server-owned identities 8ms
+ ✓ test/report-security.spec.ts > private reporting contracts > keeps Analytics and CRM credentials distinct 2ms
+ ✓ test/inventory.client.spec.ts > InventoryClient > envía únicamente el DTO de reserva; la idempotencia y correlación viajan en headers 14ms
+ ✓ test/displayed-price.spec.ts > Orders validates displayed price before stock consumption > rejects changed prices before reservation and records a replayable failure 11ms
+ ✓ test/auth-status.client.spec.ts > identity status authorization > requires a separate strong status credential and an origin-only HTTP(S) URL 5ms
+ ✓ test/auth-status.client.spec.ts > identity status authorization > supports legacy version zero and rejects malformed version claims 15ms
+ ✓ test/auth-status.client.spec.ts > identity status authorization > checks current role and version on every request, including cached identities 10ms
+ ✓ test/auth-status.client.spec.ts > identity status authorization > expires positive cache 30 seconds after request start, without adding response latency 6ms
+ ✓ test/auth-status.client.spec.ts > identity status authorization > deduplicates concurrent status requests without sharing role decisions 23ms
+ ✓ test/auth-status.client.spec.ts > identity status authorization > fails closed on missing, inactive, malformed and mismatched identities 8ms
+ ✓ test/auth-status.client.spec.ts > identity status authorization > does not reuse expired success while Auth is unavailable; reactivation keeps old JWT invalid 22ms
+ ✓ test/identity-guard.spec.ts > human JWT guard identity state > requires active Auth identity matching the signed role/version before assigning authUser 25ms
+ ✓ test/identity-guard.spec.ts > human JWT guard identity state > rejects malformed bearer credentials before querying Auth 3ms
+
+ Test Files  6 passed (6)
+      Tests  23 passed (23)
+   Start at  15:11:29
+   Duration  12.10s (transform 29.49s, setup 0ms, collect 45.18s, tests 195ms, environment 2ms, prepare 9.92s)

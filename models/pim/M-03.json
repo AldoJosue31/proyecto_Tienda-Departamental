@@ -1,0 +1,9 @@
+{
+  "schema":"pim/1","id":"M-03","rf":"RF-10",
+  "stockKey":["variantId","branchId"],"balance":"boundedReserved",
+  "available":["subtract","onHand","reserved"],
+  "low":["falseWhenNull","le","available","reorderPoint"],
+  "quantity":[1,1000000],"thresholdInput":[0,1000000],"revision":[1,9007199254740991],
+  "reservationStates":["RESERVED","COMMITTED","RELEASED","EXPIRED"],
+  "rules":{"INV-01":"uniqueStock","INV-02":"boundedAmounts","INV-03":"netAvailable","INV-04":"reorderEachChange","INV-05":"monotoneRevision","INV-06":"reservationReplay","INV-07":"atomicStockEvents"}
+}

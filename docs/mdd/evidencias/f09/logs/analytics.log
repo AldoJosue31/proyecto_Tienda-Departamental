@@ -1,0 +1,27 @@
+
+ RUN  v3.2.7 <copia-f09>/services/analytics-service
+
+ ✓ test/consumer-recovery.test.ts > durable projection failures > confirms a retry before ack and preserves its message ID 11ms
+ ✓ test/consumer-recovery.test.ts > durable projection failures > retains invalid payloads and exhausted valid retries in DLQ 2ms
+ ✓ test/consumer-recovery.test.ts > durable projection failures > requeues the original when broker confirmation fails 1ms
+ ✓ test/analytics.service.test.ts > AnalyticsService > conserva sucursales con ventas cero y reporta la última proyección 8ms
+ ✓ test/analytics.service.test.ts > AnalyticsService > rechaza límites de ranking distintos de 5, 10 y 20 3ms
+[Nest] 36948  - 29/11/2026, 3:12:03 p.m.    WARN [InventoryReconciliationService] Inventory reconciliation will be retried.
+[Nest] 36948  - 29/11/2026, 3:12:03 p.m.    WARN [InventoryReconciliationService] Inventory reconciliation will be retried.
+ ✓ test/inventory-reconciliation.test.ts > inventory reconciliation recovery > imports every page and records completion only after reaching coverage 28ms
+ ✓ test/inventory-reconciliation.test.ts > inventory reconciliation recovery > keeps a failed import pending and completes on a later retry 6ms
+ ✓ test/inventory-reconciliation.test.ts > inventory reconciliation recovery > does not report complete when the source changes during pagination 2ms
+ ✓ test/auth-status.client.test.ts > identity status authorization > requires a separate strong status credential and an origin-only HTTP(S) URL 8ms
+ ✓ test/auth-status.client.test.ts > identity status authorization > supports legacy version zero and rejects malformed version claims 13ms
+ ✓ test/auth-status.client.test.ts > identity status authorization > checks current role and version on every request, including cached identities 12ms
+ ✓ test/auth-status.client.test.ts > identity status authorization > expires positive cache 30 seconds after request start, without adding response latency 6ms
+ ✓ test/auth-status.client.test.ts > identity status authorization > deduplicates concurrent status requests without sharing role decisions 1ms
+ ✓ test/auth-status.client.test.ts > identity status authorization > fails closed on missing, inactive, malformed and mismatched identities 4ms
+ ✓ test/auth-status.client.test.ts > identity status authorization > does not reuse expired success while Auth is unavailable; reactivation keeps old JWT invalid 4ms
+ ✓ test/identity-guard.test.ts > human JWT guard identity state > requires active Auth identity matching the signed role/version before assigning authUser 23ms
+ ✓ test/identity-guard.test.ts > human JWT guard identity state > rejects malformed bearer credentials before querying Auth 2ms
+
+ Test Files  5 passed (5)
+      Tests  17 passed (17)
+   Start at  15:11:48
+   Duration  15.70s (transform 18.78s, setup 0ms, collect 40.46s, tests 153ms, environment 76ms, prepare 8.93s)

@@ -1,0 +1,32 @@
+{
+  "branch": "feature/mdd-fase-08-validacion-v1",
+  "head": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+  "headTree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+  "testedTree": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe",
+  "testedDockerignoreBlob": "9a8496cfa6b2dd3d2d5863de1fc4025e6b5b404e",
+  "functionalDiff": [
+    ".dockerignore"
+  ],
+  "v0": "fc297e3c514cd2f0134bfc637f2a018aa6565f75",
+  "v0Tree": "abf1f8b5b6d6940bf5f6999b59a99a5a15783437",
+  "phase07": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+  "indexClean": true,
+  "diffCheckExit": 0,
+  "status": [
+    " M .dockerignore",
+    " M docs/mdd/BITACORA.md",
+    " M docs/mdd/DECISIONES.md",
+    " M docs/mdd/ESTADO_PROYECTO.md",
+    " M docs/mdd/MATRIZ_CUMPLIMIENTO.md",
+    " M docs/mdd/MATRIZ_TRAZABILIDAD.md",
+    " M docs/mdd/PROMPTS.md",
+    "?? docs/mdd/VALIDACION_V1.md",
+    "?? docs/mdd/evidencias/v1/"
+  ],
+  "scratchClosure": {
+    "removed": false,
+    "automaticReview": "blocked by policy",
+    "scope": "Phase 08 disposable host copy and disposable dotenv cleanup",
+    "dockerRemovalCompleted": true
+  }
+}

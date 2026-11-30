@@ -1,0 +1,88 @@
+{
+  "completedAt": "2026-11-29T06:59:14.496Z",
+  "passed": true,
+  "environment": "local",
+  "gitSha": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+  "pipelineSha256": "aa97680ae1470ab45b9aa1dbc540283012698ada0bfd716f58cac635515bbddd",
+  "stabilityIncluded": false,
+  "fixtureInitializations": [
+    {
+      "project": "departamental-five-phases",
+      "fixture": "account-suite IP counters",
+      "at": "2026-11-29T06:48:31.141Z"
+    },
+    {
+      "project": "departamental-five-phases",
+      "fixture": "account-suite IP counters",
+      "at": "2026-11-29T06:51:23.740Z"
+    }
+  ],
+  "checks": [
+    {
+      "command": "node scripts/verify-close-first-three.mjs",
+      "passed": true,
+      "milliseconds": 77934
+    },
+    {
+      "command": "node scripts/verify-accounts-first-five.mjs",
+      "passed": true,
+      "milliseconds": 113165
+    },
+    {
+      "command": "node scripts/verify-five-phases.mjs",
+      "passed": true,
+      "milliseconds": 30094
+    },
+    {
+      "command": "node scripts/verify-final-phases.mjs",
+      "passed": true,
+      "milliseconds": 29013
+    },
+    {
+      "command": "npx playwright test --config playwright.accounts.config.ts",
+      "passed": true,
+      "milliseconds": 37750
+    },
+    {
+      "command": "node scripts/verify-accounts-races.mjs",
+      "passed": true,
+      "milliseconds": 11350
+    },
+    {
+      "command": "node scripts/audit-requirements.mjs",
+      "passed": true,
+      "milliseconds": 6973
+    },
+    {
+      "command": "node scripts/audit-projection-dlq.mjs --recover-valid",
+      "passed": true,
+      "milliseconds": 893
+    },
+    {
+      "command": "node scripts/audit-domain-dlq.mjs --recover-valid",
+      "passed": true,
+      "milliseconds": 3017
+    },
+    {
+      "command": "node scripts/verify-close-four-six.mjs",
+      "passed": true,
+      "milliseconds": 36738
+    },
+    {
+      "command": "npx playwright test --config playwright.phases-four-six.config.ts",
+      "passed": true,
+      "milliseconds": 45021
+    },
+    {
+      "command": "node scripts/verify-close-seven.mjs",
+      "passed": true,
+      "milliseconds": 45280
+    },
+    {
+      "command": "npx playwright test --config playwright.phases-seven.config.ts",
+      "passed": true,
+      "milliseconds": 39710
+    }
+  ],
+  "secretsExcluded": true
+}

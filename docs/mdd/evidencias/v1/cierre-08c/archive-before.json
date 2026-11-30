@@ -1,0 +1,9 @@
+{
+  "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+  "mode": "before",
+  "lockChecked": [
+    ".",
+    "services/inventory-service"
+  ],
+  "archiveSha256": "f30c94fbc2171d3dd16ad61cc31e669dcb192d979de7c0abf599f50bc6c614b3"
+}

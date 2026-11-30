@@ -8,6 +8,16 @@ coverage
 .codex-test-results
 playwright-report
 services
+# Next.js typechecks the MDD suites and their service contracts during build.
+!services/inventory-service/src/generated/stock-event.generated.ts
+!services/inventory-service/src/generated/stock-rules.generated.ts
+!services/inventory-service/src/inventory/inventory.types.ts
+!services/logistics-service/src/config/auth-status.ts
+!services/logistics-service/src/config/environment.ts
+!services/logistics-service/src/generated/pick-pack.generated.ts
+!services/logistics-service/src/shipments/shipments.types.ts
+!services/realtime-service/src/generated/stock-binding.generated.ts
+!services/realtime-service/src/realtime/realtime.types.ts
 *.tsbuildinfo
 npm-debug.log
 docs

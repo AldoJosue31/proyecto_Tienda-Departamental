@@ -1,0 +1,80 @@
+{
+  "completedAt": "2026-11-28T17:13:23.031Z",
+  "project": "departamental-five-phases",
+  "checks": [
+    {
+      "name": "private snapshot requires service credential and is absent from Gateway",
+      "passed": true,
+      "milliseconds": 68
+    },
+    {
+      "name": "initial inventory reconciliation covers all authoritative stock",
+      "passed": true,
+      "milliseconds": 84,
+      "rows": 87,
+      "units": 444
+    },
+    {
+      "name": "branches without stock and sales keep their authoritative name",
+      "passed": true,
+      "milliseconds": 241
+    },
+    {
+      "name": "duplicates, reversed revisions and legacy events cannot regress projection",
+      "passed": true,
+      "milliseconds": 2913
+    },
+    {
+      "name": "real PostgreSQL ranking sums two variants into one product",
+      "passed": true,
+      "milliseconds": 20
+    },
+    {
+      "name": "Pricing applies midnight and expiration before its scheduler catches up",
+      "passed": true,
+      "milliseconds": 66
+    },
+    {
+      "name": "API rejects ambiguous promotion dates and unauthorized writes",
+      "passed": true,
+      "milliseconds": 62
+    },
+    {
+      "name": "administrative BFF creates and edits a promotion with cookie authentication",
+      "passed": true,
+      "milliseconds": 181
+    },
+    {
+      "name": "only one of two simultaneous physical orders buys the last unit",
+      "passed": true,
+      "milliseconds": 2641,
+      "realtimeMilliseconds": 1031,
+      "saleToEventMilliseconds": 1132
+    },
+    {
+      "name": "reservation expiry releases stock without another purchase",
+      "passed": true,
+      "milliseconds": 462
+    },
+    {
+      "name": "a disconnected client reads the current version when it reconnects",
+      "passed": true,
+      "milliseconds": 5230
+    },
+    {
+      "name": "campaign preview and confirmation recalculate recipients and deduplicate",
+      "passed": true,
+      "milliseconds": 967
+    },
+    {
+      "name": "CRM APIs reject one- and two-month campaigns",
+      "passed": true,
+      "milliseconds": 4884
+    },
+    {
+      "name": "final reconciliation still matches stock after sales and expiry",
+      "passed": true,
+      "milliseconds": 48
+    }
+  ]
+}

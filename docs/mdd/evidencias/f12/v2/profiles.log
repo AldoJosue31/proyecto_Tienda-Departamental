@@ -1,0 +1,6 @@
+FAIL USR-01 visitor searches and filters, sees variant information and meets access guard
+PASS USR-04 excessive and exhausted checkout keep the stock and reservations consistent
+PASS USR-05 and USR-10 cashier sells through UI and administrator sees an actual socket stock update
+PASS USR-03 USR-07 USR-08 USR-09 purchase, assigned work, courier restriction and delivery
+PASS USR-11 customer is denied operations and socket access, then signs out through UI
+Browser result: failed. Detailed errors are omitted to keep credentials and invitation links private.

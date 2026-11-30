@@ -1,0 +1,80 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+hide circle
+skinparam linetype ortho
+title ER-04 · PostgreSQL Pricing
+legend bottom
+* Requerido o parte de clave primaria. PK compuesta cuando se marca en varias columnas.
+Las aristas muestran claves foráneas locales de las migraciones.
+endlegend
+entity "pricing_promotions" as T1 {
+  * id : UUID <<PK>>
+  * name : VARCHAR(160)
+  * status : pricing_promotion_status
+  * discount_type : pricing_discount_type
+  * discount_value : NUMERIC(12, 2)
+  * priority : INTEGER
+  * starts_at : TIMESTAMPTZ
+  * ends_at : TIMESTAMPTZ
+  * timezone : VARCHAR(64)
+  * created_by : UUID
+  * created_at : TIMESTAMPTZ
+  * updated_at : TIMESTAMPTZ
+}
+entity "pricing_promotion_targets" as T2 {
+  * id : UUID <<PK>>
+  * promotion_id : UUID <<FK>>
+  * scope : pricing_target_scope
+    target_id : UUID
+  * created_at : TIMESTAMPTZ
+}
+entity "pricing_audit_log" as T3 {
+  * id : UUID <<PK>>
+    promotion_id : UUID <<FK>>
+    actor_id : UUID
+    actor_role : VARCHAR(16)
+  * action : VARCHAR(80)
+    correlation_id : VARCHAR(128)
+  * result : VARCHAR(32)
+  * created_at : TIMESTAMPTZ
+}
+entity "pricing_coupon_campaigns" as T4 {
+  * id : UUID <<PK>>
+  * code : VARCHAR(64) <<UQ>>
+  * definition_hash : VARCHAR(64)
+  * discount_type : VARCHAR(16)
+  * discount_value : NUMERIC(12,2)
+  * target_scope : VARCHAR(16)
+    target_id : UUID
+  * valid_until : TIMESTAMPTZ
+  * created_at : TIMESTAMPTZ
+}
+entity "pricing_coupon_rights" as T5 {
+  * campaign_id : UUID <<PK>> <<FK>>
+  * customer_id : UUID <<PK>>
+  * status : VARCHAR(16)
+    order_id : UUID
+    request_hash : VARCHAR(64)
+    prices : JSONB
+  * checked_at : TIMESTAMPTZ
+  * updated_at : TIMESTAMPTZ
+}
+entity "pricing_outbox_events" as T6 {
+  * id : UUID <<PK>>
+  * event_type : VARCHAR(120)
+  * occurred_at : TIMESTAMPTZ
+    correlation_id : VARCHAR(128)
+  * payload : JSONB
+  * delivery_attempts : INTEGER
+  * available_at : TIMESTAMPTZ
+    locked_by : VARCHAR(96)
+    locked_until : TIMESTAMPTZ
+    published_at : TIMESTAMPTZ
+    last_error : VARCHAR(500)
+  * created_at : TIMESTAMPTZ
+}
+T1 ||--o{ T2 : promotion_id
+T1 |o--o{ T3 : promotion_id
+T4 ||--o{ T5 : campaign_id
+@enduml

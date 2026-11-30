@@ -1,0 +1,43 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+title CL-01 · identidad
+skinparam classAttributeIconSize 0
+
+class Usuario {
+ id : UUID
+ role : ADMIN | EMPLOYEE | CUSTOMER
+ accountStatus
+ tokenVersion
+}
+class SesionRenovable {
+ tokenHash
+ familyId
+ expiresAt
+ revokedAt
+}
+class DesafioAlta {
+ purpose : EMAIL_VERIFICATION | EMPLOYEE_INVITATION
+ generation
+ tokenHash
+ expiresAt
+ consumedAt
+ revokedAt
+}
+class OnboardingService {
+ registrarCliente()
+ confirmarCorreo()
+ invitarEmpleado()
+ aceptarInvitacion()
+ cambiarEstadoEmpleado()
+}
+Usuario "1" -- "0..*" SesionRenovable
+Usuario "1" -- "0..*" DesafioAlta
+OnboardingService ..> Usuario
+OnboardingService ..> DesafioAlta
+note right of DesafioAlta
+  Uso único y generación vigente.
+  Alta pública asigna CUSTOMER.
+  La invitación incorpora EMPLOYEE.
+end note
+@enduml

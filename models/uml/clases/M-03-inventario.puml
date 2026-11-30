@@ -1,0 +1,74 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+title M-03 · inventario
+skinparam classAttributeIconSize 0
+
+class Sucursal {
+ id : UUID
+ name
+}
+class Stock {
+ variantId : UUID
+ branchId : UUID
+ onHand : int
+ reserved : int
+ /available : int
+ reorderPoint : int [0..1]
+ revision : bigint
+}
+class Reserva {
+ quantity : int
+ orderId : UUID
+ expiresAt
+ status : EstadoReserva
+}
+enum EstadoReserva {
+ RESERVED
+ COMMITTED
+ RELEASED
+ EXPIRED
+}
+class OperacionReserva {
+ operation : COMMIT | RELEASE
+ actor
+ idempotencyKey
+}
+class Movimiento {
+ type
+ quantity
+ onHandDelta
+ reservedDelta
+ correlationId
+}
+class SnapshotVariante {
+ variantId
+ sku
+ productName
+ variantLabel
+}
+class InventoryService {
+ reserve()
+ commitReservation()
+ releaseReservation()
+ createMovement()
+ expireReservations()
+ restoreCancelledOrder()
+}
+Sucursal "1" -- "0..*" Stock
+Stock "1" -- "0..*" Reserva
+Stock "1" -- "0..*" Movimiento
+Reserva "1" -- "0..*" OperacionReserva
+Reserva ..> EstadoReserva
+Stock ..> SnapshotVariante : lectura por variantId
+InventoryService ..> Stock
+InventoryService ..> Reserva
+note right of Stock
+ INV-01 · Único por variante y sucursal
+ INV-02 · 0 <= reserved <= onHand
+ INV-03 · available = onHand - reserved
+ INV-04 · bajo stock con umbral presente
+ y available <= reorderPoint
+ INV-05 · revisión aumenta por UPDATE
+end note
+@enduml

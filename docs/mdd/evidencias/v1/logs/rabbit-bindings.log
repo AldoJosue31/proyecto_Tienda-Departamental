@@ -1,0 +1,6 @@
+bindings source_name destination_name routing_key
+departamental.events	realtime.inventory-stock.v1	inventory.stock.changed.v1
+departamental.events.dlx	realtime.inventory-stock.v1.dlq	inventory.stock.changed.v1
+queues name durable consumers arguments
+realtime.inventory-stock.v1	true	1	[{"x-dead-letter-exchange","departamental.events.dlx"},{"x-queue-type","classic"}]
+realtime.inventory-stock.v1.dlq	true	0	[{"x-queue-type","classic"}]

@@ -1,0 +1,87 @@
+{
+  "project": "departamental-five-phases",
+  "deployment": "compose.yaml + compose.integration.yaml, exclusividad, loopback y subred 10.246",
+  "configQuietExit": 0,
+  "main": {
+    "starts": {
+      "count": 24,
+      "sha256": "C667E45A02FA77FDAF3FD172F5F4B0B76B952AA6D2F9D5619EB4BAB84B0525CD",
+      "equal": true
+    },
+    "volumes": {
+      "count": 11,
+      "sha256": "0D3D9F0F50CA7BDA8A455DD65CDF4C46A293D99EE3104357774B70E03DF0D96A",
+      "equal": true
+    },
+    "networks": {
+      "count": 22,
+      "sha256": "F9709CCE45C79ACFDDEBB800778F0E367E760D987C404E5E5CD6360AD842B759",
+      "equal": true
+    }
+  },
+  "initialDocker": {
+    "containers": 24,
+    "volumes": 11,
+    "networks": 25
+  },
+  "isolatedContainersPerRevision": 22,
+  "remaining": {
+    "containers": 0,
+    "volumes": 0,
+    "networks": 0,
+    "tags": 0
+  },
+  "runtimeChanges": [
+    "servicio-logistica sha256:12910741c9e0506240b828eee593e14d50feb226f0fb63267bc163900a669f22 running",
+    "servicio-logistica sha256:a83f8c29ef2cbb3c530821fc173b537b512f73d4e4798e50ba4ed70ea58fb924 running"
+  ],
+  "buildV1": {
+    "servicio-logistica": 0,
+    "servicio-inventario": 0,
+    "servicio-tiempo-real": 0,
+    "servicio-autenticacion": 0,
+    "servicio-catalogo": 0,
+    "servicio-precios": 0,
+    "servicio-pedidos": 0,
+    "servicio-analitica": 0,
+    "servicio-clientes": 0,
+    "pasarela-api": 0,
+    "aplicacion-web": 0
+  },
+  "exits": {
+    "docker-build-web-early": 0,
+    "docker-build-support-early": 0,
+    "docker-up-v1": 0,
+    "docker-up-smtp-v1": 0,
+    "docker-reset": 0,
+    "docker-build-v2": 0,
+    "docker-up-v2": 0,
+    "docker-down-v2": 0,
+    "docker-images-down": 0
+  },
+  "diskBytes": {
+    "start": 34314330112,
+    "preflight": 34231218176,
+    "beforeBuildsV1": {
+      "servicio-logistica": 34231275520,
+      "servicio-inventario": 34230931456,
+      "servicio-tiempo-real": 34219814912,
+      "servicio-autenticacion": 33976160256,
+      "servicio-catalogo": 33964007424,
+      "servicio-precios": 33722445824,
+      "servicio-pedidos": 32200437760,
+      "servicio-analitica": 29739601920,
+      "servicio-clientes": 29739732992,
+      "pasarela-api": 29706170368,
+      "aplicacion-web": 29706158080
+    },
+    "minObservedBuild": 29703004160,
+    "runtimeV1": 30670495744,
+    "beforeBuildV2": 30659330048,
+    "runtimeV2": 30667726848,
+    "afterDocker": 30669418496,
+    "final": 30665764864
+  },
+  "temporaryCopyRemoved": false,
+  "temporaryCopyCleanup": "Borrado recursivo rechazado por la revisión automática (blocked by policy). Se retiraron los dos archivos privados de la copia desechable."
+}

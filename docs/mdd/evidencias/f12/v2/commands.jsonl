@@ -1,0 +1,4 @@
+{"command":"node e2e/f10/prepare-fixture.mjs","exit":0}
+{"command":"node node_modules/playwright/cli.js test --config playwright.f10.config.ts profiles","exit":1}
+{"command":"node docs/mdd/evidencias/f12/observar.mjs <temp>\\mdd-f12-5e47ca8c\\logs-v2\\common/observation.json","exit":0}
+{"command":"node node_modules/playwright/cli.js test --config playwright.accounts.config.ts --grep customer registers from checkout","exit":0}

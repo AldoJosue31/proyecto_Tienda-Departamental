@@ -1,0 +1,16 @@
+{
+  "completedAt": "2026-11-30T03:00:43.155Z",
+  "passed": true,
+  "project": "departamental-five-phases",
+  "checks": [
+    {
+      "name": "USR-01 visitor searches and filters, sees variant information and meets access guard",
+      "status": "passed",
+      "passed": true,
+      "milliseconds": 2247
+    }
+  ],
+  "privacy": {
+    "tracesVideosPasswordsTokensExcluded": true
+  }
+}

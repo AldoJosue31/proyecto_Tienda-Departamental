@@ -1,0 +1,43 @@
+
+ RUN  v3.2.7 <copia-f09>/services/logistics-service
+
+ ✓ test/shipments.service.test.ts > transiciones operativas de Logistics > solo permite Pendiente → Empacando → Enviado → Entregado 2ms
+ ✓ test/shipments.service.test.ts > frescura de ubicación de repartidor > distingue señal reciente, anterior y ausente 0ms
+ ✓ test/shipments.service.test.ts > canal de venta y preparación > proyecta solamente ventas online como envíos 0ms
+ ✓ test/shipments.service.test.ts > cancelación comercial antes de despacho > acepta pendientes o en empaque y rechaza envíos ya despachados o entregados 0ms
+ ✓ test/courier-authorization.test.ts > courier identity is authorized before publication > blocks another employee without touching data or outbox 6ms
+ ✓ test/courier-authorization.test.ts > courier identity is authorized before publication > cannot assign a colleague even when a browser supplies a forged name 2ms
+ ✓ test/courier-authorization.test.ts > courier identity is authorized before publication > cannot take over a colleague's shipment by selecting the caller's own account 2ms
+ ✓ test/pick-pack-characterization.test.ts > M-01 · caracterización independiente de la decisión operativa > conserva la tabla completa de pares observada en V0 4ms
+ ✓ test/pick-pack-characterization.test.ts > M-01 · caracterización independiente de la decisión operativa > envío ausente conserva HTTP, código, mensaje y ausencia de efectos 10ms
+ ✓ test/pick-pack-characterization.test.ts > M-01 · caracterización independiente de la decisión operativa > propiedad antes de versión conserva HTTP, código, mensaje y ausencia de efectos 2ms
+ ✓ test/pick-pack-characterization.test.ts > M-01 · caracterización independiente de la decisión operativa > versión antes de entrega conserva HTTP, código, mensaje y ausencia de efectos 1ms
+ ✓ test/pick-pack-characterization.test.ts > M-01 · caracterización independiente de la decisión operativa > entrega sin asignación propia conserva HTTP, código, mensaje y ausencia de efectos 1ms
+ ✓ test/pick-pack-characterization.test.ts > M-01 · caracterización independiente de la decisión operativa > dirección ausente antes de arista conserva HTTP, código, mensaje y ausencia de efectos 1ms
+ ✓ test/pick-pack-characterization.test.ts > M-01 · caracterización independiente de la decisión operativa > repartidor ausente conserva HTTP, código, mensaje y ausencia de efectos 2ms
+ ✓ test/pick-pack-characterization.test.ts > M-01 · caracterización independiente de la decisión operativa > salto de PENDING conserva HTTP, código, mensaje y ausencia de efectos 1ms
+ ✓ test/pick-pack-characterization.test.ts > M-01 · caracterización independiente de la decisión operativa > repetición con versión antigua conserva HTTP, código, mensaje y ausencia de efectos 1ms
+ ✓ test/pick-pack-characterization.test.ts > M-01 · caracterización independiente de la decisión operativa > repetición con versión actual conserva HTTP, código, mensaje y ausencia de efectos 1ms
+ ✓ test/pick-pack-characterization.test.ts > M-01 · caracterización independiente de la decisión operativa > terminal cancelado conserva HTTP, código, mensaje y ausencia de efectos 1ms
+ ✓ test/pick-pack-characterization.test.ts > M-01 · caracterización independiente de la decisión operativa > terminal entregado conserva HTTP, código, mensaje y ausencia de efectos 1ms
+ ✓ test/pick-pack-characterization.test.ts > M-01 · caracterización independiente de la decisión operativa > PENDING → PACKING conserva UPDATE, hito, historial y outbox 3ms
+ ✓ test/pick-pack-characterization.test.ts > M-01 · caracterización independiente de la decisión operativa > PACKING → SHIPPED conserva UPDATE, hito, historial y outbox 1ms
+ ✓ test/pick-pack-characterization.test.ts > M-01 · caracterización independiente de la decisión operativa > SHIPPED → DELIVERED conserva UPDATE, hito, historial y outbox 2ms
+ ✓ test/pick-pack-characterization.test.ts > M-01 · caracterización independiente de la decisión operativa > SHIPPED → DELIVERED conserva UPDATE, hito, historial y outbox 2ms
+ ✓ test/pick-pack-characterization.test.ts > M-01 · caracterización independiente de la decisión operativa > mantiene el 409 independiente del UPDATE condicional 2ms
+ ✓ test/shipments.consumer.test.ts > contrato de eventos de Orders > conserva el canal físico para que Logistics no lo convierta en envío 4ms
+ ✓ test/shipments.consumer.test.ts > contrato de eventos de Orders > envía a DLQ un pedido completado sin canal o con un canal inválido 2ms
+ ✓ test/auth-status.client.test.ts > identity status authorization > requires a separate strong status credential and an origin-only HTTP(S) URL 5ms
+ ✓ test/auth-status.client.test.ts > identity status authorization > supports legacy version zero and rejects malformed version claims 13ms
+ ✓ test/auth-status.client.test.ts > identity status authorization > checks current role and version on every request, including cached identities 9ms
+ ✓ test/auth-status.client.test.ts > identity status authorization > expires positive cache 30 seconds after request start, without adding response latency 6ms
+ ✓ test/auth-status.client.test.ts > identity status authorization > deduplicates concurrent status requests without sharing role decisions 1ms
+ ✓ test/auth-status.client.test.ts > identity status authorization > fails closed on missing, inactive, malformed and mismatched identities 4ms
+ ✓ test/auth-status.client.test.ts > identity status authorization > does not reuse expired success while Auth is unavailable; reactivation keeps old JWT invalid 2ms
+ ✓ test/identity-guard.test.ts > human JWT guard identity state > requires active Auth identity matching the signed role/version before assigning authUser 24ms
+ ✓ test/identity-guard.test.ts > human JWT guard identity state > rejects malformed bearer credentials before querying Auth 2ms
+
+ Test Files  6 passed (6)
+      Tests  35 passed (35)
+   Start at  15:11:48
+   Duration  17.10s (transform 16.83s, setup 0ms, collect 69.46s, tests 133ms, environment 3ms, prepare 8.62s)

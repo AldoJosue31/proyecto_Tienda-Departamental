@@ -1,0 +1,86 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+hide circle
+skinparam linetype ortho
+title ER-08 · PostgreSQL Notification
+legend bottom
+* Requerido o parte de clave primaria. PK compuesta cuando se marca en varias columnas.
+Las aristas muestran claves foráneas locales de las migraciones.
+endlegend
+entity "notification_received_events" as T1 {
+  * event_id : UUID <<PK>>
+  * event_type : VARCHAR(120)
+  * received_at : TIMESTAMPTZ
+}
+entity "notification_deliveries" as T2 {
+  * id : UUID <<PK>>
+  * campaign_id : UUID
+  * customer_id : UUID
+  * coupon_code : VARCHAR(64)
+  * coupon_valid_until : TIMESTAMPTZ
+    correlation_id : VARCHAR(128)
+    email : VARCHAR(320)
+  * status : VARCHAR(20)
+  * attempts : INTEGER
+    next_retry_at : TIMESTAMPTZ
+    locked_until : TIMESTAMPTZ
+    provider_message_id : VARCHAR(255)
+    failure_code : VARCHAR(64)
+  * created_at : TIMESTAMPTZ
+  * updated_at : TIMESTAMPTZ
+}
+entity "notification_outbox_events" as T3 {
+  * id : UUID <<PK>>
+  * notification_id : UUID
+  * event_type : VARCHAR(120)
+    correlation_id : VARCHAR(128)
+  * payload : JSONB
+  * occurred_at : TIMESTAMPTZ
+  * available_at : TIMESTAMPTZ
+    published_at : TIMESTAMPTZ
+    locked_by : VARCHAR(160)
+    locked_until : TIMESTAMPTZ
+  * delivery_attempts : INTEGER
+    last_error : VARCHAR(500)
+}
+entity "notification_onboarding_received_events" as T4 {
+  * event_id : UUID <<PK>>
+  * event_type : VARCHAR(120)
+  * received_at : TIMESTAMPTZ
+}
+entity "notification_onboarding_deliveries" as T5 {
+  * id : UUID <<PK>>
+  * challenge_id : UUID
+  * user_id : UUID
+  * purpose : VARCHAR(32)
+  * generation : INTEGER
+  * expires_at : TIMESTAMPTZ
+    correlation_id : VARCHAR(128)
+    encrypted_content : JSONB
+  * status : VARCHAR(20)
+  * attempts : INTEGER
+    next_retry_at : TIMESTAMPTZ
+    locked_until : TIMESTAMPTZ
+    provider_message_id : VARCHAR(255)
+    failure_code : VARCHAR(64)
+  * created_at : TIMESTAMPTZ
+  * updated_at : TIMESTAMPTZ
+}
+entity "notification_onboarding_outbox_events" as T6 {
+  * id : UUID <<PK>>
+  * delivery_id : UUID <<FK>>
+  * event_type : VARCHAR(120)
+  * attempt : INTEGER
+    correlation_id : VARCHAR(128)
+  * payload : JSONB
+  * occurred_at : TIMESTAMPTZ
+  * available_at : TIMESTAMPTZ
+    published_at : TIMESTAMPTZ
+    locked_by : VARCHAR(160)
+    locked_until : TIMESTAMPTZ
+  * delivery_attempts : INTEGER
+    last_error : VARCHAR(500)
+}
+T5 ||--o{ T6 : delivery_id
+@enduml

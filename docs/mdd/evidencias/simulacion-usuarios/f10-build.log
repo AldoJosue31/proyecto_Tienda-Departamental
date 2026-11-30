@@ -1,0 +1,1009 @@
+build 6ef0b35 => aplicacion-web pasarela-api servicio-analitica servicio-autenticacion servicio-catalogo servicio-clientes servicio-inventario servicio-logistica servicio-notificaciones servicio-pedidos servicio-precios servicio-tiempo-real
+aplicacion-web C: 37874688000
+ Image departamental-five-phases-aplicacion-web Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 6.43kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.42kB 0.0s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/node:22-alpine
+#3 DONE 1.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 826B 0.0s done
+#4 DONE 0.1s
+
+#5 [dependencies 1/4] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#5 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a 0.0s done
+#5 DONE 0.1s
+
+#6 [internal] load build context
+#6 transferring context: 33.73MB 3.6s done
+#6 DONE 3.6s
+
+#7 [dependencies 4/4] RUN npm ci
+#7 CACHED
+
+#8 [dependencies 2/4] WORKDIR /app
+#8 CACHED
+
+#9 [dependencies 3/4] COPY package.json package-lock.json ./
+#9 CACHED
+
+#10 [build 3/5] COPY --from=dependencies /app/node_modules ./node_modules
+#10 CACHED
+
+#11 [build 4/5] COPY . ./
+#11 DONE 1.2s
+
+#12 [build 5/5] RUN npm run build
+#12 1.512
+#12 1.512 > web@0.1.0 build
+#12 1.512 > next build
+#12 1.512
+#12 2.462 ▲ Next.js 16.4.6 (Turbopack)
+#12 2.625 ✓ Running next.config.ts took 161ms
+#12 2.643
+#12 2.720   Creating an optimized production build ...
+#12 14.89 ✓ Compiled successfully in 12.2s
+#12 14.90   Running TypeScript ...
+#12 29.99   Finished TypeScript in 15.1s ...
+#12 29.99   Collecting page data using 7 workers ...
+#12 32.13   Generating static pages using 7 workers (0/49) ...
+#12 32.25   Generating static pages using 7 workers (12/49)
+#12 32.46   Generating static pages using 7 workers (24/49)
+#12 32.98   Generating static pages using 7 workers (36/49)
+#12 33.17 ✓ Generating static pages using 7 workers (49/49) in 1040ms
+#12 33.18   Finalizing page optimization ...
+#12 33.21
+#12 33.24 Route (app)
+#12 33.24 ┌ ƒ /
+#12 33.24 ├ ○ /_not-found
+#12 33.24 ├ ○ /accept-invitation
+#12 33.24 ├ ƒ /account
+#12 33.24 ├ ƒ /api/auth/email-verification/confirm
+#12 33.24 ├ ƒ /api/auth/email-verification/resend
+#12 33.24 ├ ƒ /api/auth/employee-invitations/accept
+#12 33.24 ├ ƒ /api/auth/employees
+#12 33.24 ├ ƒ /api/auth/employees/[id]/invitation/resend
+#12 33.24 ├ ƒ /api/auth/employees/[id]/status
+#12 33.24 ├ ƒ /api/auth/employees/invitations
+#12 33.24 ├ ƒ /api/auth/onboarding/context
+#12 33.24 ├ ƒ /api/auth/register
+#12 33.24 ├ ƒ /api/catalog
+#12 33.24 ├ ƒ /api/catalog/products/[id]
+#12 33.24 ├ ƒ /api/catalog/resolve
+#12 33.24 ├ ƒ /api/checkout
+#12 33.24 ├ ƒ /api/checkout/branches
+#12 33.24 ├ ƒ /api/checkout/coupon
+#12 33.24 ├ ƒ /api/crm/campaigns
+#12 33.24 ├ ƒ /api/crm/campaigns/[id]
+#12 33.24 ├ ƒ /api/crm/customers
+#12 33.24 ├ ƒ /api/crm/customers/[id]
+#12 33.24 ├ ƒ /api/crm/segments/inactive
+#12 33.24 ├ ƒ /api/dashboard/analytics
+#12 33.24 ├ ƒ /api/dashboard/inventory
+#12 33.24 ├ ƒ /api/delivery/location
+#12 33.24 ├ ƒ /api/delivery/shipments
+#12 33.24 ├ ƒ /api/operations/couriers
+#12 33.24 ├ ƒ /api/operations/inventory
+#12 33.24 ├ ƒ /api/operations/inventory/movements
+#12 33.24 ├ ƒ /api/operations/sales
+#12 33.24 ├ ƒ /api/operations/shipments
+#12 33.24 ├ ƒ /api/operations/shipments/[id]
+#12 33.24 ├ ƒ /api/operations/shipments/[id]/route-estimate
+#12 33.24 ├ ƒ /api/operations/shipments/[id]/status
+#12 33.24 ├ ƒ /api/operations/shipments/[id]/tracking
+#12 33.24 ├ ƒ /api/orders/[id]/cancel
+#12 33.24 ├ ƒ /api/orders/mine
+#12 33.24 ├ ƒ /api/orders/shipments
+#12 33.24 ├ ƒ /api/pricing/cart
+#12 33.24 ├ ƒ /api/promotions
+#12 33.24 ├ ƒ /api/promotions/[id]
+#12 33.24 ├ ƒ /catalog/manage
+#12 33.24 ├ ƒ /checkout
+#12 33.24 ├ ƒ /crm
+#12 33.24 ├ ƒ /dashboard
+#12 33.24 ├ ƒ /delivery
+#12 33.24 ├ ƒ /forbidden
+#12 33.24 ├ ƒ /login
+#12 33.24 ├ ƒ /operations
+#12 33.24 ├ ƒ /operations/inventory
+#12 33.24 ├ ƒ /operations/sales
+#12 33.24 ├ ƒ /orders
+#12 33.24 ├ ƒ /orders/[id]
+#12 33.24 ├ ƒ /promotions
+#12 33.24 ├ ƒ /register
+#12 33.24 ├ ƒ /users
+#12 33.24 └ ƒ /verify-email
+#12 33.24
+#12 33.24
+#12 33.24 ƒ Proxy (Middleware)
+#12 33.24
+#12 33.24 ○  (Static)   prerendered as static content
+#12 33.24 ƒ  (Dynamic)  server-rendered on demand
+#12 33.24
+#12 33.42 npm notice
+#12 33.42 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#12 33.42 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#12 33.42 npm notice To update run: npm install -g npm@12.2.3
+#12 33.42 npm notice
+#12 DONE 33.6s
+
+#13 [runtime 3/8] COPY --chown=node:node --from=build /app/package.json ./package.json
+#13 CACHED
+
+#14 [production-dependencies 1/1] RUN npm prune --omit=dev --ignore-scripts
+#14 CACHED
+
+#15 [runtime 4/8] COPY --chown=node:node --from=production-dependencies /app/node_modules ./node_modules
+#15 CACHED
+
+#16 [runtime 5/8] COPY --chown=node:node --from=build /app/public ./public
+#16 CACHED
+
+#17 [runtime 6/8] COPY --chown=node:node --from=build /app/.next ./.next
+#17 DONE 0.9s
+
+#18 [runtime 7/8] COPY --chown=node:node --from=build /app/scripts/secured-web-server.mjs /app/scripts/web-client-ip.mjs /app/scripts/web-mutation-origin.mjs ./scripts/
+#18 DONE 0.2s
+
+#19 [runtime 8/8] RUN test -s ./scripts/secured-web-server.mjs && test -s ./scripts/web-client-ip.mjs && test -s ./.next/BUILD_ID && node --check ./scripts/secured-web-server.mjs
+#19 DONE 0.5s
+
+#20 exporting to image
+#20 exporting layers
+#20 exporting layers 6.4s done
+#20 exporting manifest sha256:0d1bcf69bfdcd70b42237b97e4555c09ddb2ef247f761506ae7cc8ad3fd783db 0.0s done
+#20 exporting config sha256:ea719a6423f9318a15fbb7ab87d49a305c33eebb4f842b35334c09ab833f01a7 0.0s done
+#20 exporting attestation manifest sha256:f778a6d2f7efa7068d5fa11094c35c8e4c0aaee1ccff04b39628085b16c56a66
+#20 exporting attestation manifest sha256:f778a6d2f7efa7068d5fa11094c35c8e4c0aaee1ccff04b39628085b16c56a66 0.0s done
+#20 exporting manifest list sha256:66c5b1fc2d4a2f5c9f4e9c382f3734565cdd25376bdf15ac9d8b5ea40e8170f0 0.0s done
+#20 naming to docker.io/library/departamental-five-phases-aplicacion-web:latest done
+#20 unpacking to docker.io/library/departamental-five-phases-aplicacion-web:latest
+#20 unpacking to docker.io/library/departamental-five-phases-aplicacion-web:latest 23.6s done
+#20 DONE 30.3s
+
+#21 resolving provenance for metadata file
+#21 DONE 0.1s
+ Image departamental-five-phases-aplicacion-web Built
+exit 0
+pasarela-api C: 37362085888
+ Image departamental-five-phases-pasarela-api Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 5.91kB 0.2s done
+#1 DONE 0.2s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 750B 0.1s done
+#2 DONE 0.2s
+
+#3 [internal] load metadata for docker.io/library/kong:3.9@sha256:92035d16d7ff86b7bc12fb1d0090d29357d924238b1880f78735f3f2fea6b631
+#3 DONE 2.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 274B 0.0s done
+#5 DONE 0.0s
+
+#6 [1/5] FROM docker.io/library/kong:3.9@sha256:92035d16d7ff86b7bc12fb1d0090d29357d924238b1880f78735f3f2fea6b631
+#6 resolve docker.io/library/kong:3.9@sha256:92035d16d7ff86b7bc12fb1d0090d29357d924238b1880f78735f3f2fea6b631
+#6 resolve docker.io/library/kong:3.9@sha256:92035d16d7ff86b7bc12fb1d0090d29357d924238b1880f78735f3f2fea6b631 0.1s done
+#6 DONE 0.1s
+
+#7 [3/5] COPY docker-entrypoint.sh /usr/local/bin/departamental-kong-entrypoint.sh
+#7 CACHED
+
+#8 [4/5] RUN tr -d '\r' < /usr/local/bin/departamental-kong-entrypoint.sh > /usr/local/bin/departamental-kong-entrypoint.sh.normalized && mv /usr/local/bin/departamental-kong-entrypoint.sh.normalized /usr/local/bin/departamental-kong-entrypoint.sh && chmod 0555 /usr/local/bin/departamental-kong-entrypoint.sh
+#8 CACHED
+
+#9 [2/5] COPY kong.yml.template /usr/local/share/departamental/kong.yml.template
+#9 CACHED
+
+#10 [5/5] COPY plugins/onboarding-client-ip /usr/local/share/lua/5.1/kong/plugins/onboarding-client-ip
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers 0.0s done
+#11 exporting manifest sha256:9d5a4b8c38da3492408e7fd0e708ab8519d3b5c76ee5fc50847f065f6cc71de4 0.0s done
+#11 exporting config sha256:b4286e0ece98d7eb265f69b018901a77ca9d26bbba37187e73080f6f5ac12a62
+#11 exporting config sha256:b4286e0ece98d7eb265f69b018901a77ca9d26bbba37187e73080f6f5ac12a62 0.0s done
+#11 exporting attestation manifest sha256:fe3ed493308c5a80c3b109962872d68bb6088a56958731db76466f8fe55362bd 0.0s done
+#11 exporting manifest list sha256:11c0c286f2f6fd2403390f4470d3b811695bdb3d31c90e43c9bdc3cb083a1a40
+#11 exporting manifest list sha256:11c0c286f2f6fd2403390f4470d3b811695bdb3d31c90e43c9bdc3cb083a1a40 0.1s done
+#11 naming to docker.io/library/departamental-five-phases-pasarela-api:latest done
+#11 unpacking to docker.io/library/departamental-five-phases-pasarela-api:latest
+#11 unpacking to docker.io/library/departamental-five-phases-pasarela-api:latest 0.2s done
+#11 DONE 0.5s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+ Image departamental-five-phases-pasarela-api Built
+exit 0
+servicio-analitica C: 36973051904
+ Image departamental-five-phases-servicio-analitica Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 705B 0.1s done
+#1 DONE 0.1s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 904B 0.0s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/node:22-alpine
+#3 DONE 1.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B 0.0s done
+#4 DONE 0.1s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [build 1/7] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#6 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#6 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a 0.1s done
+#6 DONE 0.1s
+
+#5 [internal] load build context
+#5 transferring context: 1.85kB 0.0s done
+#5 DONE 0.1s
+
+#7 [runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#7 CACHED
+
+#8 [build 4/7] RUN npm ci
+#8 CACHED
+
+#9 [build 6/7] COPY src ./src
+#9 CACHED
+
+#10 [build 7/7] RUN npm run build
+#10 CACHED
+
+#11 [build 5/7] COPY tsconfig.json tsconfig.build.json ./
+#11 CACHED
+
+#12 [runtime 5/8] COPY --from=build /app/dist ./dist
+#12 CACHED
+
+#13 [runtime 6/8] COPY migrations ./migrations
+#13 CACHED
+
+#14 [build 2/7] WORKDIR /app
+#14 CACHED
+
+#15 [runtime 7/8] COPY docker-entrypoint.sh ./docker-entrypoint.sh
+#15 CACHED
+
+#16 [build 3/7] COPY package.json package-lock.json ./
+#16 CACHED
+
+#17 [runtime 8/8] RUN tr -d '\r' < ./docker-entrypoint.sh > ./docker-entrypoint.sh.normalized && mv ./docker-entrypoint.sh.normalized ./docker-entrypoint.sh && chmod 0555 ./docker-entrypoint.sh
+#17 CACHED
+
+#18 exporting to image
+#18 exporting layers done
+#18 exporting manifest sha256:13b54543758ee0bcfeb7688f58acfabb0cadd2e2a40a4ba6aaac94a6222e0edb 0.0s done
+#18 exporting config sha256:91cea26bbf429c8680b9414e07dc640c6839068323781b7971b257bc01a4f5e7 0.0s done
+#18 exporting attestation manifest sha256:5106a25767712640b2ceb4514a383921fea78932604c762ac3ef776906d2073e
+#18 exporting attestation manifest sha256:5106a25767712640b2ceb4514a383921fea78932604c762ac3ef776906d2073e 0.1s done
+#18 exporting manifest list sha256:0fba8a72388dcd130e60d3d557334b7cac0c291e11b8f792d5ea848a6fd432a2
+#18 exporting manifest list sha256:0fba8a72388dcd130e60d3d557334b7cac0c291e11b8f792d5ea848a6fd432a2 0.1s done
+#18 naming to docker.io/library/departamental-five-phases-servicio-analitica:latest 0.0s done
+#18 unpacking to docker.io/library/departamental-five-phases-servicio-analitica:latest
+#18 unpacking to docker.io/library/departamental-five-phases-servicio-analitica:latest 6.1s done
+#18 DONE 6.7s
+
+#19 resolving provenance for metadata file
+#19 DONE 0.1s
+ Image departamental-five-phases-servicio-analitica Built
+exit 0
+servicio-autenticacion C: 36379160576
+ Image departamental-five-phases-servicio-autenticacion Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 711B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 916B 0.0s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/node:22-alpine
+#3 DONE 0.7s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 97B 0.0s done
+#4 DONE 0.1s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [build 1/7] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#6 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#6 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a 0.2s done
+#6 DONE 0.3s
+
+#5 [internal] load build context
+#5 transferring context: 2.36kB 0.4s done
+#5 DONE 0.5s
+
+#7 [build 3/7] COPY package.json package-lock.json ./
+#7 CACHED
+
+#8 [build 5/7] COPY tsconfig.json tsconfig.build.json ./
+#8 CACHED
+
+#9 [build 6/7] COPY src ./src
+#9 CACHED
+
+#10 [runtime 6/8] COPY migrations ./migrations
+#10 CACHED
+
+#11 [build 2/7] WORKDIR /app
+#11 CACHED
+
+#12 [build 4/7] RUN npm ci
+#12 CACHED
+
+#13 [runtime 5/8] COPY --from=build /app/dist ./dist
+#13 CACHED
+
+#14 [runtime 7/8] COPY docker-entrypoint.sh ./docker-entrypoint.sh
+#14 CACHED
+
+#15 [runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#15 CACHED
+
+#16 [build 7/7] RUN npm run build
+#16 CACHED
+
+#17 [runtime 8/8] RUN tr -d '\r' < ./docker-entrypoint.sh > ./docker-entrypoint.sh.normalized && mv ./docker-entrypoint.sh.normalized ./docker-entrypoint.sh && chmod 0555 ./docker-entrypoint.sh
+#17 CACHED
+
+#18 exporting to image
+#18 exporting layers 0.0s done
+#18 exporting manifest sha256:ae6dc0bb4fdc0973f577f77e4a69d5da1d5b6d722d2bbfb357deaacfb84fc90b 0.0s done
+#18 exporting config sha256:9b63e8f3c500d46faf02272b08569e178d1ed47e1c588df58ffd72774c99c9be
+#18 exporting config sha256:9b63e8f3c500d46faf02272b08569e178d1ed47e1c588df58ffd72774c99c9be 0.0s done
+#18 exporting attestation manifest sha256:d61c4d97b45ae18a99bf29a68016de1d11acc9e346d5d964f321fe8ca6d0c09a
+#18 exporting attestation manifest sha256:d61c4d97b45ae18a99bf29a68016de1d11acc9e346d5d964f321fe8ca6d0c09a 0.1s done
+#18 exporting manifest list sha256:3d9131c9f442db26775b1777d07b72a5d8a9231f07fd40674ee2e0edbaa2019d 0.1s done
+#18 naming to docker.io/library/departamental-five-phases-servicio-autenticacion:latest
+#18 naming to docker.io/library/departamental-five-phases-servicio-autenticacion:latest done
+#18 unpacking to docker.io/library/departamental-five-phases-servicio-autenticacion:latest
+#18 unpacking to docker.io/library/departamental-five-phases-servicio-autenticacion:latest 3.8s done
+#18 DONE 4.2s
+
+#19 resolving provenance for metadata file
+#19 DONE 0.1s
+ Image departamental-five-phases-servicio-autenticacion Built
+exit 0
+servicio-catalogo C: 36233027584
+ Image departamental-five-phases-servicio-catalogo Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 697B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 916B 0.0s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/node:22-alpine
+#3 DONE 1.9s
+
+#4 [internal] load .dockerignore
+#4 transferring context:
+#4 transferring context: 2B 0.0s done
+#4 DONE 0.3s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [build 1/7] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#6 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#6 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a 0.5s done
+#6 DONE 0.6s
+
+#5 [internal] load build context
+#5 transferring context: 1.74kB 0.1s done
+#5 DONE 0.3s
+
+#7 [build 3/7] COPY package.json package-lock.json ./
+#7 CACHED
+
+#8 [build 6/7] COPY src ./src
+#8 CACHED
+
+#9 [runtime 5/8] COPY --from=build /app/dist ./dist
+#9 CACHED
+
+#10 [runtime 7/8] COPY docker-entrypoint.sh ./docker-entrypoint.sh
+#10 CACHED
+
+#11 [build 2/7] WORKDIR /app
+#11 CACHED
+
+#12 [runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#12 CACHED
+
+#13 [build 5/7] COPY tsconfig.json tsconfig.build.json ./
+#13 CACHED
+
+#14 [build 7/7] RUN npm run build
+#14 CACHED
+
+#15 [build 4/7] RUN npm ci
+#15 CACHED
+
+#16 [runtime 6/8] COPY migrations ./migrations
+#16 CACHED
+
+#17 [runtime 8/8] RUN tr -d '\r' < ./docker-entrypoint.sh > ./docker-entrypoint.sh.normalized && mv ./docker-entrypoint.sh.normalized ./docker-entrypoint.sh && chmod 0555 ./docker-entrypoint.sh
+#17 CACHED
+
+#18 exporting to image
+#18 exporting layers 0.0s done
+#18 exporting manifest sha256:c27841cf363ce40ca1e2a07362f67729ddb0a146aa5d180e70b17f12c07dc8e0 0.1s done
+#18 exporting config sha256:66ce081c739ee7454a3ec44b2ddc1572eeb7836d51a91356e6b42921d46955a1
+#18 exporting config sha256:66ce081c739ee7454a3ec44b2ddc1572eeb7836d51a91356e6b42921d46955a1 0.0s done
+#18 exporting attestation manifest sha256:5ea93e4d2ec1788c35bfd0763dbb3563d305a9f5347b2eb2bab0b11200479d4b
+#18 exporting attestation manifest sha256:5ea93e4d2ec1788c35bfd0763dbb3563d305a9f5347b2eb2bab0b11200479d4b 0.1s done
+#18 exporting manifest list sha256:e76297fd01e213008cd47a5af91abdf6b46ae64afeb55c4578c8ebbe92197a92 0.1s done
+#18 naming to docker.io/library/departamental-five-phases-servicio-catalogo:latest
+#18 naming to docker.io/library/departamental-five-phases-servicio-catalogo:latest 0.0s done
+#18 unpacking to docker.io/library/departamental-five-phases-servicio-catalogo:latest
+#18 unpacking to docker.io/library/departamental-five-phases-servicio-catalogo:latest 3.5s done
+#18 DONE 4.0s
+
+#19 resolving provenance for metadata file
+#19 DONE 0.0s
+ Image departamental-five-phases-servicio-catalogo Built
+exit 0
+servicio-clientes C: 35970215936
+ Image departamental-five-phases-servicio-clientes Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 689B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 904B 0.0s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/node:22-alpine
+#3 DONE 0.4s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.1s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [build 1/7] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#6 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a 0.1s done
+#6 DONE 0.1s
+
+#5 [internal] load build context
+#5 transferring context: 1.96kB 0.0s done
+#5 DONE 0.1s
+
+#7 [runtime 6/8] COPY migrations ./migrations
+#7 CACHED
+
+#8 [build 7/7] RUN npm run build
+#8 CACHED
+
+#9 [runtime 5/8] COPY --from=build /app/dist ./dist
+#9 CACHED
+
+#10 [build 3/7] COPY package.json package-lock.json ./
+#10 CACHED
+
+#11 [build 5/7] COPY tsconfig.json tsconfig.build.json ./
+#11 CACHED
+
+#12 [runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#12 CACHED
+
+#13 [build 4/7] RUN npm ci
+#13 CACHED
+
+#14 [build 6/7] COPY src ./src
+#14 CACHED
+
+#15 [runtime 7/8] COPY docker-entrypoint.sh ./docker-entrypoint.sh
+#15 CACHED
+
+#16 [build 2/7] WORKDIR /app
+#16 CACHED
+
+#17 [runtime 8/8] RUN tr -d '\r' < ./docker-entrypoint.sh > ./docker-entrypoint.sh.normalized && mv ./docker-entrypoint.sh.normalized ./docker-entrypoint.sh && chmod 0555 ./docker-entrypoint.sh
+#17 CACHED
+
+#18 exporting to image
+#18 exporting layers done
+#18 exporting manifest sha256:737f1be71fc9f2cad677aff26486de052fe9cee33536afcf5da0efd2057a3098 0.0s done
+#18 exporting config sha256:a6bb7b15b77dc2057347a176de84fc96f50ce0627137e458de4be41934ead688 0.0s done
+#18 exporting attestation manifest sha256:3c400158a96aa510e2bd4f59689962f7250f0b20fc745bfe136114a979afdadc
+#18 exporting attestation manifest sha256:3c400158a96aa510e2bd4f59689962f7250f0b20fc745bfe136114a979afdadc 0.3s done
+#18 exporting manifest list sha256:33ca5053b8e39036acee93ada9ea79b2c89bfdb064f592d0f66129aa9af41c45
+#18 exporting manifest list sha256:33ca5053b8e39036acee93ada9ea79b2c89bfdb064f592d0f66129aa9af41c45 0.1s done
+#18 naming to docker.io/library/departamental-five-phases-servicio-clientes:latest
+#18 naming to docker.io/library/departamental-five-phases-servicio-clientes:latest 0.0s done
+#18 unpacking to docker.io/library/departamental-five-phases-servicio-clientes:latest
+#18 unpacking to docker.io/library/departamental-five-phases-servicio-clientes:latest 2.4s done
+#18 DONE 3.1s
+
+#19 resolving provenance for metadata file
+#19 DONE 0.1s
+ Image departamental-five-phases-servicio-clientes Built
+exit 0
+servicio-inventario C: 35936034816
+ Image departamental-five-phases-servicio-inventario Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 709B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile:
+#2 transferring dockerfile: 916B 0.0s done
+#2 DONE 0.3s
+
+#3 [internal] load metadata for docker.io/library/node:22-alpine
+#3 DONE 0.3s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.7s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [build 1/7] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#6 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#6 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a 0.2s done
+#6 DONE 0.3s
+
+#5 [internal] load build context
+#5 transferring context: 2.26kB 0.0s done
+#5 DONE 0.1s
+
+#7 [build 2/7] WORKDIR /app
+#7 CACHED
+
+#8 [build 7/7] RUN npm run build
+#8 CACHED
+
+#9 [runtime 7/8] COPY docker-entrypoint.sh ./docker-entrypoint.sh
+#9 CACHED
+
+#10 [build 3/7] COPY package.json package-lock.json ./
+#10 CACHED
+
+#11 [build 4/7] RUN npm ci
+#11 CACHED
+
+#12 [build 5/7] COPY tsconfig.json tsconfig.build.json ./
+#12 CACHED
+
+#13 [runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#13 CACHED
+
+#14 [build 6/7] COPY src ./src
+#14 CACHED
+
+#15 [runtime 5/8] COPY --from=build /app/dist ./dist
+#15 CACHED
+
+#16 [runtime 6/8] COPY migrations ./migrations
+#16 CACHED
+
+#17 [runtime 8/8] RUN tr -d '\r' < ./docker-entrypoint.sh > ./docker-entrypoint.sh.normalized && mv ./docker-entrypoint.sh.normalized ./docker-entrypoint.sh && chmod 0555 ./docker-entrypoint.sh
+#17 CACHED
+
+#18 exporting to image
+#18 exporting layers done
+#18 exporting manifest sha256:4cfb6a64a2927917980d2d0f6b88fe32a19771bf5fed13fc790c35f2991c6c37 0.1s done
+#18 exporting config sha256:d37b524c61e62c13a19b6a519967fa7e1ecde3582682840a272c7a6e7a671faf 0.0s done
+#18 exporting attestation manifest sha256:aa5169c602eba03c7db520f3304e11cb6f189faed037d7a87ea8e32d7970829a 0.1s done
+#18 exporting manifest list sha256:207467ec958886910a3189009f6c571f9c3a1de4a62b8cc22f27609d5c5e22b8
+#18 exporting manifest list sha256:207467ec958886910a3189009f6c571f9c3a1de4a62b8cc22f27609d5c5e22b8 0.1s done
+#18 naming to docker.io/library/departamental-five-phases-servicio-inventario:latest 0.0s done
+#18 unpacking to docker.io/library/departamental-five-phases-servicio-inventario:latest
+#18 unpacking to docker.io/library/departamental-five-phases-servicio-inventario:latest 3.1s done
+#18 DONE 3.5s
+
+#19 resolving provenance for metadata file
+#19 DONE 0.2s
+ Image departamental-five-phases-servicio-inventario Built
+exit 0
+servicio-logistica C: 35900686336
+ Image departamental-five-phases-servicio-logistica Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 705B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 904B 0.0s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/node:22-alpine
+#3 DONE 0.9s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B 0.0s done
+#4 DONE 0.1s
+
+#5 [build 1/7] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#5 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a 0.1s done
+#5 DONE 0.1s
+
+#6 [internal] load build context
+#6 transferring context: 2.02kB 0.0s done
+#6 DONE 0.1s
+
+#7 [build 3/7] COPY package.json package-lock.json ./
+#7 CACHED
+
+#8 [build 5/7] COPY tsconfig.json tsconfig.build.json ./
+#8 CACHED
+
+#9 [build 2/7] WORKDIR /app
+#9 CACHED
+
+#10 [build 6/7] COPY src ./src
+#10 CACHED
+
+#11 [build 7/7] RUN npm run build
+#11 CACHED
+
+#12 [runtime 7/8] COPY docker-entrypoint.sh ./docker-entrypoint.sh
+#12 CACHED
+
+#13 [runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#13 CACHED
+
+#14 [build 4/7] RUN npm ci
+#14 CACHED
+
+#15 [runtime 5/8] COPY --from=build /app/dist ./dist
+#15 CACHED
+
+#16 [runtime 6/8] COPY migrations ./migrations
+#16 CACHED
+
+#17 [runtime 8/8] RUN tr -d '\r' < ./docker-entrypoint.sh > ./docker-entrypoint.sh.normalized && mv ./docker-entrypoint.sh.normalized ./docker-entrypoint.sh && chmod 0555 ./docker-entrypoint.sh
+#17 CACHED
+
+#18 exporting to image
+#18 exporting layers done
+#18 exporting manifest sha256:f124508606b02f3ea82632a7eae70cb2c2630c12c9dccaaefe287b21b18bf808 0.0s done
+#18 exporting config sha256:c91b24dec0996fe165416ac5e12e837e0aa0b9ef8520b286bbd5de537a5e672b
+#18 exporting config sha256:c91b24dec0996fe165416ac5e12e837e0aa0b9ef8520b286bbd5de537a5e672b 0.0s done
+#18 exporting attestation manifest sha256:54d0e514fe8edba2e1fdd8ede90e50c867621ecc390e2418ee2fa49d22b713ec 0.1s done
+#18 exporting manifest list sha256:70ca74edd1228bea709165a3245ede652fa8a7576dc25939f93d010033576fa9
+#18 exporting manifest list sha256:70ca74edd1228bea709165a3245ede652fa8a7576dc25939f93d010033576fa9 0.1s done
+#18 naming to docker.io/library/departamental-five-phases-servicio-logistica:latest 0.0s done
+#18 unpacking to docker.io/library/departamental-five-phases-servicio-logistica:latest
+#18 unpacking to docker.io/library/departamental-five-phases-servicio-logistica:latest 10.1s done
+#18 DONE 10.5s
+
+#19 resolving provenance for metadata file
+#19 DONE 0.1s
+ Image departamental-five-phases-servicio-logistica Built
+exit 0
+servicio-notificaciones C: 35556093952
+ Image departamental-five-phases-servicio-notificaciones Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.32kB 0.1s done
+#1 DONE 0.1s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 904B 0.0s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/node:22-alpine
+#3 DONE 0.4s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B 0.0s done
+#4 DONE 0.1s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [build 1/7] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#6 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a 0.1s done
+#6 DONE 0.2s
+
+#5 [internal] load build context
+#5 transferring context: 1.99kB 0.1s done
+#5 DONE 0.1s
+
+#7 [runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#7 CACHED
+
+#8 [build 5/7] COPY tsconfig.json tsconfig.build.json ./
+#8 CACHED
+
+#9 [runtime 5/8] COPY --from=build /app/dist ./dist
+#9 CACHED
+
+#10 [runtime 6/8] COPY migrations ./migrations
+#10 CACHED
+
+#11 [build 3/7] COPY package.json package-lock.json ./
+#11 CACHED
+
+#12 [build 6/7] COPY src ./src
+#12 CACHED
+
+#13 [build 4/7] RUN npm ci
+#13 CACHED
+
+#14 [build 7/7] RUN npm run build
+#14 CACHED
+
+#15 [runtime 7/8] COPY docker-entrypoint.sh ./docker-entrypoint.sh
+#15 CACHED
+
+#16 [build 2/7] WORKDIR /app
+#16 CACHED
+
+#17 [runtime 8/8] RUN tr -d '\r' < ./docker-entrypoint.sh > ./docker-entrypoint.sh.normalized && mv ./docker-entrypoint.sh.normalized ./docker-entrypoint.sh && chmod 0555 ./docker-entrypoint.sh
+#17 CACHED
+
+#18 exporting to image
+#18 exporting layers done
+#18 exporting manifest sha256:c88b8d9425cd7b5603e46db20267ea6d3f53608ce3f15f68d0d174173e028151 0.0s done
+#18 exporting config sha256:377a14f00659aba7443e1bc41e1dad20cecd4033b6522e3187c4bdf23de51a99 0.0s done
+#18 exporting attestation manifest sha256:67ee0f35e57f80bd805871cb3508712c1bd0f7039377e967d8e259e226207fd8
+#18 exporting attestation manifest sha256:67ee0f35e57f80bd805871cb3508712c1bd0f7039377e967d8e259e226207fd8 0.1s done
+#18 exporting manifest list sha256:df371ba6ebb13f29a5edbf51dafd21f9a7b982fa6d8598b1e814e216741fda9a 0.1s done
+#18 naming to docker.io/library/departamental-five-phases-servicio-notificaciones:latest
+#18 naming to docker.io/library/departamental-five-phases-servicio-notificaciones:latest 0.0s done
+#18 unpacking to docker.io/library/departamental-five-phases-servicio-notificaciones:latest
+#18 unpacking to docker.io/library/departamental-five-phases-servicio-notificaciones:latest 10.6s done
+#18 DONE 11.3s
+
+#19 resolving provenance for metadata file
+#19 DONE 0.2s
+ Image departamental-five-phases-servicio-notificaciones Built
+exit 0
+servicio-pedidos C: 35532636160
+ Image departamental-five-phases-servicio-pedidos Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.44kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 908B 0.0s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/node:22-alpine
+#3 DONE 0.4s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B 0.0s done
+#4 DONE 0.1s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [build 1/7] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#6 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#6 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a 0.1s done
+#6 DONE 0.2s
+
+#5 [internal] load build context
+#5 transferring context: 2.15kB 0.0s done
+#5 DONE 0.1s
+
+#7 [build 6/7] COPY src ./src
+#7 CACHED
+
+#8 [runtime 6/8] COPY migrations ./migrations
+#8 CACHED
+
+#9 [runtime 5/8] COPY --from=build /app/dist ./dist
+#9 CACHED
+
+#10 [build 2/7] WORKDIR /app
+#10 CACHED
+
+#11 [runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#11 CACHED
+
+#12 [build 4/7] RUN npm ci
+#12 CACHED
+
+#13 [runtime 7/8] COPY docker-entrypoint.sh ./docker-entrypoint.sh
+#13 CACHED
+
+#14 [build 3/7] COPY package.json package-lock.json ./
+#14 CACHED
+
+#15 [build 5/7] COPY tsconfig.json tsconfig.build.json ./
+#15 CACHED
+
+#16 [build 7/7] RUN npm run build
+#16 CACHED
+
+#17 [runtime 8/8] RUN tr -d '\r' < ./docker-entrypoint.sh > ./docker-entrypoint.sh.normalized && mv ./docker-entrypoint.sh.normalized ./docker-entrypoint.sh && chmod 0555 ./docker-entrypoint.sh
+#17 CACHED
+
+#18 exporting to image
+#18 exporting layers
+#18 exporting layers done
+#18 exporting manifest sha256:2886519cd974e60027029abb3573ee15e727dd074bf6edd2b05176e4b469c632 0.0s done
+#18 exporting config sha256:a26ac1eada0b3b8219b80c8458e44aa35a896766783285ff2a917d74e215b867 0.0s done
+#18 exporting attestation manifest sha256:762f1868c577e92f3e94ade7f1eac53aa4c7d91f546b25340b2b2133a3baacd2
+#18 exporting attestation manifest sha256:762f1868c577e92f3e94ade7f1eac53aa4c7d91f546b25340b2b2133a3baacd2 0.1s done
+#18 exporting manifest list sha256:de71694c6a4951350b3825cfbc785a83ca3f2b66dbd2b3e1153ee9efc958b89e 0.1s done
+#18 naming to docker.io/library/departamental-five-phases-servicio-pedidos:latest
+#18 naming to docker.io/library/departamental-five-phases-servicio-pedidos:latest 0.0s done
+#18 unpacking to docker.io/library/departamental-five-phases-servicio-pedidos:latest
+#18 unpacking to docker.io/library/departamental-five-phases-servicio-pedidos:latest 5.7s done
+#18 DONE 6.1s
+
+#19 resolving provenance for metadata file
+#19 DONE 0.1s
+ Image departamental-five-phases-servicio-pedidos Built
+exit 0
+servicio-precios C: 35269840896
+ Image departamental-five-phases-servicio-precios Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 693B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 908B 0.0s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/node:22-alpine
+#3 DONE 0.5s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [build 1/7] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#6 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a 0.1s done
+#6 DONE 0.1s
+
+#5 [internal] load build context
+#5 transferring context: 2.08kB 0.0s done
+#5 DONE 0.1s
+
+#7 [build 2/7] WORKDIR /app
+#7 CACHED
+
+#8 [build 3/7] COPY package.json package-lock.json ./
+#8 CACHED
+
+#9 [runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#9 CACHED
+
+#10 [runtime 5/8] COPY --from=build /app/dist ./dist
+#10 CACHED
+
+#11 [build 4/7] RUN npm ci
+#11 CACHED
+
+#12 [build 5/7] COPY tsconfig.json tsconfig.build.json ./
+#12 CACHED
+
+#13 [build 6/7] COPY src ./src
+#13 CACHED
+
+#14 [build 7/7] RUN npm run build
+#14 CACHED
+
+#15 [runtime 6/8] COPY migrations ./migrations
+#15 CACHED
+
+#16 [runtime 7/8] COPY docker-entrypoint.sh ./docker-entrypoint.sh
+#16 CACHED
+
+#17 [runtime 8/8] RUN tr -d '\r' < ./docker-entrypoint.sh > ./docker-entrypoint.sh.normalized && mv ./docker-entrypoint.sh.normalized ./docker-entrypoint.sh && chmod 0555 ./docker-entrypoint.sh
+#17 CACHED
+
+#18 exporting to image
+#18 exporting layers 0.0s done
+#18 exporting manifest sha256:90d7d11186b88911326ad41a43193f75131446d580c698f30b77b74be4304b11 0.0s done
+#18 exporting config sha256:e47a4a1ce0e5b161ce0cf13a328be94d1752e29ad5b73e9abf4087900060dd42 0.1s done
+#18 exporting attestation manifest sha256:e317046546064b49518e908c2d7ea1db84dbcdc5cb3df434fe7d2391c33481c7 0.1s done
+#18 exporting manifest list sha256:24bafa7a177d6de5352822e73cce1513f0a694d57d0321fd51d2433c177a41bf
+#18 exporting manifest list sha256:24bafa7a177d6de5352822e73cce1513f0a694d57d0321fd51d2433c177a41bf 0.1s done
+#18 naming to docker.io/library/departamental-five-phases-servicio-precios:latest
+#18 naming to docker.io/library/departamental-five-phases-servicio-precios:latest 0.0s done
+#18 unpacking to docker.io/library/departamental-five-phases-servicio-precios:latest
+#18 unpacking to docker.io/library/departamental-five-phases-servicio-precios:latest 5.1s done
+#18 DONE 5.7s
+
+#19 resolving provenance for metadata file
+#19 DONE 0.1s
+ Image departamental-five-phases-servicio-precios Built
+exit 0
+servicio-tiempo-real C: 35256467456
+ Image departamental-five-phases-servicio-tiempo-real Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 711B 0.1s done
+#1 DONE 0.1s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 653B 0.1s done
+#2 DONE 0.2s
+
+#3 [internal] load metadata for docker.io/library/node:22-alpine
+#3 DONE 0.8s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B 0.0s done
+#4 DONE 0.1s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [build 1/7] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#6 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a 0.1s done
+#6 DONE 0.1s
+
+#5 [internal] load build context
+#5 transferring context: 1.02kB 0.1s done
+#5 DONE 0.1s
+
+#7 [build 2/7] WORKDIR /app
+#7 CACHED
+
+#8 [build 3/7] COPY package.json package-lock.json ./
+#8 CACHED
+
+#9 [runtime 4/5] RUN npm ci --omit=dev && npm cache clean --force
+#9 CACHED
+
+#10 [build 4/7] RUN npm ci
+#10 CACHED
+
+#11 [build 5/7] COPY tsconfig.json tsconfig.build.json ./
+#11 CACHED
+
+#12 [build 6/7] COPY src ./src
+#12 CACHED
+
+#13 [build 7/7] RUN npm run build
+#13 CACHED
+
+#14 [runtime 5/5] COPY --from=build /app/dist ./dist
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:dbcc3168b44c0fda1a97cab33fb7aa1092531fd04341c07c5f52fc8dc632daf6 0.0s done
+#15 exporting config sha256:09c3c8d377a336dd16f8a236522469443e5f1def05f3d7de112f08d3d3e534c6 0.0s done
+#15 exporting attestation manifest sha256:09ad5c0fc7930a3b6179946cbac964dcfc0fea5bfcd40b669785421fe3251fad
+#15 exporting attestation manifest sha256:09ad5c0fc7930a3b6179946cbac964dcfc0fea5bfcd40b669785421fe3251fad 0.1s done
+#15 exporting manifest list sha256:f537d800a2d6990dcece523b87b7ebc7623226971ae5a93a13758937bc950a8b
+#15 exporting manifest list sha256:f537d800a2d6990dcece523b87b7ebc7623226971ae5a93a13758937bc950a8b 0.1s done
+#15 naming to docker.io/library/departamental-five-phases-servicio-tiempo-real:latest 0.0s done
+#15 unpacking to docker.io/library/departamental-five-phases-servicio-tiempo-real:latest
+#15 unpacking to docker.io/library/departamental-five-phases-servicio-tiempo-real:latest 2.5s done
+#15 DONE 2.9s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.0s
+ Image departamental-five-phases-servicio-tiempo-real Built
+exit 0

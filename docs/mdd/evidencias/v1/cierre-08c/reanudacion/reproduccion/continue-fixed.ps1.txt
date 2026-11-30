@@ -1,0 +1,15 @@
+param([string]$Revision)
+$ErrorActionPreference='Stop'
+$area=$PSScriptRoot
+function Run([string]$Name,[scriptblock]$Action) {
+  & $Action *> "$area/logs/$Name.log"
+  $code=$LASTEXITCODE
+  $code | Set-Content "$area/logs/$Name.exit"
+  return $code
+}
+if ((Run 'archive-after-prep' {pwsh -NoProfile -File "$area/prepare-archive.ps1" -Mode after -Revision $Revision}) -ne 0) {exit 1}
+if ((Run 'archive-build-fixed-prep' {pwsh -NoProfile -File "$area/prepare-archive.ps1" -Mode after -Revision $Revision -ImageOnly}) -ne 0) {exit 1}
+if ((Run 'guarded-build-fixed' {pwsh -NoProfile -File "$area/guarded-build.ps1" -Mode build-fixed -Revision $Revision}) -ne 0) {exit 1}
+if ((Run 'directed-local' {pwsh -NoProfile -File "$area/check-fixed.ps1" -Revision $Revision}) -ne 0) {exit 1}
+if ((Run 'driver-after' {pwsh -NoProfile -File "$area/compose-phase.ps1" -Mode after -Revision $Revision}) -ne 0) {exit 1}
+exit (Run 'driver-gate' {pwsh -NoProfile -File "$area/compose-phase.ps1" -Mode gate -Revision $Revision})

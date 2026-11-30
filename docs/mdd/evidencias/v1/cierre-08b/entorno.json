@@ -1,0 +1,23 @@
+{
+  "capturedAt": "2026-11-28T23:32:52.9404742Z",
+  "os": {
+    "Caption": "Microsoft Windows 11 Pro",
+    "Version": "10.0.26200",
+    "BuildNumber": "26200"
+  },
+  "cpu": {
+    "Name": "Intel(R) Core(TM) i3-10100F CPU @ 3.60GHz",
+    "NumberOfCores": 4,
+    "NumberOfLogicalProcessors": 8
+  },
+  "ramBytes": 17040076800,
+  "git": "git version 2.40.0.windows.1",
+  "node": "v25.0.0",
+  "npm": "9.7.1",
+  "next": "16.4.6",
+  "typescript": "5.9.3",
+  "playwright": "1.58.2",
+  "docker": "29.9.3",
+  "compose": "5.7.1",
+  "dockerVm": "8 cores, 8256704512 bytes"
+}

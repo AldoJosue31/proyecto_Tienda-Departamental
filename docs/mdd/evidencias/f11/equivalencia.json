@@ -1,0 +1,47 @@
+{
+  "equal": true,
+  "browser": [
+    {
+      "name": "USR-05 and USR-10 cashier sells through UI and administrator sees an actual socket stock update",
+      "status": "passed",
+      "passed": true
+    },
+    {
+      "name": "USR-03 USR-07 USR-08 USR-09 purchase, assigned work, courier restriction and delivery",
+      "status": "passed",
+      "passed": true
+    }
+  ],
+  "comparison": [
+    {
+      "report": "observacion.json",
+      "values": 199,
+      "sha256": "e5e6f557fc946b88f950f24e532925144314493647ab267c9e5ad337f8eb56b4"
+    },
+    {
+      "report": "perfiles/USR-05/efectos.json",
+      "values": 9,
+      "sha256": "877df980aab4e0e2ee2247528c33646dc9f5914dce03cacef2c081b5ffcf0c47"
+    },
+    {
+      "report": "perfiles/USR-07/efectos.json",
+      "values": 2,
+      "sha256": "3eccff1d0cd2d6fa8ae91c315cb4f0904c833065272c60056e24fc4d58f55fa0"
+    },
+    {
+      "report": "perfiles/USR-08/efectos.json",
+      "values": 3,
+      "sha256": "e61cdcc1f60949cb2d3996316e0c062dc2b8e6993854e60b2eeea2917e143152"
+    },
+    {
+      "report": "perfiles/USR-09/efectos.json",
+      "values": 2,
+      "sha256": "f4b65a78e5294d65363d53e04d902cce4b1e577478d67fbcdb9f91f8934dc185"
+    },
+    {
+      "report": "perfiles/USR-10/efectos.json",
+      "values": 4,
+      "sha256": "bc417eecb8ecbec20de6055a5a360057662c1034c24b00dc7e756051bebbeb65"
+    }
+  ]
+}

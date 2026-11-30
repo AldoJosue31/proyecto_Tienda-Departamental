@@ -1,0 +1,22 @@
+{
+  "completedAt": "2026-11-29T22:06:51.984Z",
+  "passed": true,
+  "project": "departamental-five-phases",
+  "checks": [
+    {
+      "name": "USR-05 and USR-10 cashier sells through UI and administrator sees an actual socket stock update",
+      "status": "passed",
+      "passed": true,
+      "milliseconds": 19414
+    },
+    {
+      "name": "USR-03 USR-07 USR-08 USR-09 purchase, assigned work, courier restriction and delivery",
+      "status": "passed",
+      "passed": true,
+      "milliseconds": 26646
+    }
+  ],
+  "privacy": {
+    "tracesVideosPasswordsTokensExcluded": true
+  }
+}

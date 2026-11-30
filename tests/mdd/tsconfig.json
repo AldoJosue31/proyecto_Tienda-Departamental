@@ -1,0 +1,19 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "strict": true,
+    "noEmit": true,
+    "incremental": false
+  },
+  "include": [
+    "*.ts",
+    "../../scripts/mdd/*.ts",
+    "../../models/metamodels/*.ts",
+    "../../models/transformations/*.ts",
+    "../../services/logistics-service/src/generated/pick-pack.generated.ts",
+    "../../services/inventory-service/src/generated/stock-rules.generated.ts",
+    "../../services/inventory-service/src/generated/stock-event.generated.ts",
+    "../../services/realtime-service/src/generated/stock-binding.generated.ts"
+  ],
+  "exclude": ["../../node_modules"]
+}

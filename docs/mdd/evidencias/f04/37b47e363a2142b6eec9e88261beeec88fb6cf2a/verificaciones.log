@@ -1,0 +1,245 @@
+Árbol de verificación: 37b47e363a2142b6eec9e88261beeec88fb6cf2a
+Commit base: 0ba49d972711c43e9bfd41b56198beb1fdbb9cb0
+{"node":"25.0.0","npm":"9.7.1","typescript":"5.9.3","tsx":"4.23.12","zod":"4.4.3","vitest":"4.1.11","eslint":"9.39.5","plataforma":"win32"}
+
+$ npm run mdd:validate
+> web@0.1.0 mdd:validate
+> tsx scripts/mdd/cli.ts validate
+
+valid models/pim/M-01.json
+valid models/pim/M-03.json
+valid models/pim/M-05.json
+valid models/psm/M-01.json
+valid models/psm/M-03.json
+valid models/psm/M-05.json
+exit=0
+
+$ npm run mdd:transform
+> web@0.1.0 mdd:transform
+> tsx scripts/mdd/cli.ts transform
+
+unchanged models/psm/M-01.json
+unchanged models/psm/M-03.json
+unchanged models/psm/M-05.json
+exit=0
+
+$ npm run mdd:generate
+> web@0.1.0 mdd:generate
+> tsx scripts/mdd/cli.ts generate
+
+unchanged services/inventory-service/src/generated/stock-event.generated.ts
+unchanged services/inventory-service/src/generated/stock-rules.generated.ts
+unchanged services/logistics-service/src/generated/pick-pack.generated.ts
+unchanged services/realtime-service/src/generated/stock-binding.generated.ts
+exit=0
+
+$ npm run mdd:check
+> web@0.1.0 mdd:check
+> tsx scripts/mdd/cli.ts check
+
+ok models/psm/M-01.json sha256=9efcc6613e24f8059ff50b9e2496fb11f8157ba802cea9a7843c9b20836fbe1e
+ok models/psm/M-03.json sha256=4d9ca6668bdd369ee0723df401f14b4fbb0385b487a6aec1c39e34f61a2a85b5
+ok models/psm/M-05.json sha256=2e3cc52f2c5347eebb79dfcad14aad73d951bde839b2483093ebb35c7d72dfd0
+ok services/inventory-service/src/generated/stock-event.generated.ts sha256=803c9eababe464131d26787d3547376050f90e40ed2161bdde9dc85c7ce1959c
+ok services/inventory-service/src/generated/stock-rules.generated.ts sha256=db8327e1d285c22be898f197e807002a4dbe88bcc97cb25f6701e967147b6def
+ok services/logistics-service/src/generated/pick-pack.generated.ts sha256=eed285e7c3efcf75859414c8ad8c73a297c84e9fad9e411a546837a85894996f
+ok services/realtime-service/src/generated/stock-binding.generated.ts sha256=abf0270792434dab6c3f46dd32c6557b976394bbba01cc93e3780b3b487232d7
+exit=0
+
+$ npm run mdd:test
+> web@0.1.0 mdd:test
+> vitest run tests/mdd && tsc -p tests/mdd/tsconfig.json
+
+
+ RUN  v4.1.11 <repositorio>
+
+
+ Test Files  4 passed (4)
+      Tests  89 passed (89)
+   Start at  01:03:37
+   Duration  4.83s (transform 483ms, setup 0ms, import 1.69s, tests 3.54s, environment 1ms)
+exit=0
+
+$ npm run lint -- --max-warnings=0 models/metamodels models/transformations scripts/mdd tests/mdd
+> web@0.1.0 lint
+> eslint --max-warnings=0 models/metamodels models/transformations scripts/mdd tests/mdd
+exit=0
+
+$ npm run mdd:check [copia limpia del índice, core.autocrlf=true]
+> web@0.1.0 mdd:check
+> tsx scripts/mdd/cli.ts check
+
+ok models/psm/M-01.json sha256=9efcc6613e24f8059ff50b9e2496fb11f8157ba802cea9a7843c9b20836fbe1e
+ok models/psm/M-03.json sha256=4d9ca6668bdd369ee0723df401f14b4fbb0385b487a6aec1c39e34f61a2a85b5
+ok models/psm/M-05.json sha256=2e3cc52f2c5347eebb79dfcad14aad73d951bde839b2483093ebb35c7d72dfd0
+ok services/inventory-service/src/generated/stock-event.generated.ts sha256=803c9eababe464131d26787d3547376050f90e40ed2161bdde9dc85c7ce1959c
+ok services/inventory-service/src/generated/stock-rules.generated.ts sha256=db8327e1d285c22be898f197e807002a4dbe88bcc97cb25f6701e967147b6def
+ok services/logistics-service/src/generated/pick-pack.generated.ts sha256=eed285e7c3efcf75859414c8ad8c73a297c84e9fad9e411a546837a85894996f
+ok services/realtime-service/src/generated/stock-binding.generated.ts sha256=abf0270792434dab6c3f46dd32c6557b976394bbba01cc93e3780b3b487232d7
+exit=0
+
+$ npm run mdd:transform
+> web@0.1.0 mdd:transform
+> tsx scripts/mdd/cli.ts transform
+
+unchanged models/psm/M-01.json
+unchanged models/psm/M-03.json
+unchanged models/psm/M-05.json
+exit=0
+
+$ npm run mdd:generate
+> web@0.1.0 mdd:generate
+> tsx scripts/mdd/cli.ts generate
+
+unchanged services/inventory-service/src/generated/stock-event.generated.ts
+unchanged services/inventory-service/src/generated/stock-rules.generated.ts
+unchanged services/logistics-service/src/generated/pick-pack.generated.ts
+unchanged services/realtime-service/src/generated/stock-binding.generated.ts
+exit=0
+
+$ tsc --noEmit --incremental false [tsconfig de la raíz]
+
+exit=0
+
+$ npm run lint -- --max-warnings=0 [services/inventory-service]
+> @departamental/inventory-service@0.1.0 lint
+> eslint src test --max-warnings=0
+exit=0
+
+$ npm run typecheck -- --incremental false [services/inventory-service]
+> @departamental/inventory-service@0.1.0 typecheck
+> tsc --noEmit --incremental false
+exit=0
+
+$ npm run build -- --outDir <temporal> --incremental false [services/inventory-service]
+> @departamental/inventory-service@0.1.0 build
+> tsc -p tsconfig.build.json --outDir <temporal>\build-inventory-service --incremental false
+exit=0
+
+$ npm run lint -- --max-warnings=0 [services/logistics-service]
+> @departamental/logistics-service@0.1.0 lint
+> eslint src test --max-warnings=0
+exit=0
+
+$ npm run typecheck -- --incremental false [services/logistics-service]
+> @departamental/logistics-service@0.1.0 typecheck
+> tsc --noEmit --incremental false
+exit=0
+
+$ npm run build -- --outDir <temporal> --incremental false [services/logistics-service]
+> @departamental/logistics-service@0.1.0 build
+> tsc -p tsconfig.build.json --outDir <temporal>\build-logistics-service --incremental false
+exit=0
+
+$ npm run lint -- --max-warnings=0 [services/realtime-service]
+> @departamental/realtime-service@0.1.0 lint
+> eslint src test --max-warnings=0
+exit=0
+
+$ npm run typecheck -- --incremental false [services/realtime-service]
+> @departamental/realtime-service@0.1.0 typecheck
+> tsc --noEmit --incremental false
+exit=0
+
+$ npm run build -- --outDir <temporal> --incremental false [services/realtime-service]
+> @departamental/realtime-service@0.1.0 build
+> tsc -p tsconfig.build.json --outDir <temporal>\build-realtime-service --incremental false
+exit=0
+
+$ npm run test -- test/inventory-stock.consumer.spec.ts [Realtime V0]
+> @departamental/realtime-service@0.1.0 test
+> vitest run test/inventory-stock.consumer.spec.ts
+
+
+ RUN  v3.2.7 <repositorio>/services/realtime-service
+
+ ✓ test/inventory-stock.consumer.spec.ts (1 test) 6ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  01:04:49
+   Duration  2.54s (transform 135ms, setup 0ms, collect 1.57s, tests 6ms, environment 1ms, prepare 315ms)
+exit=0
+
+$ deriva · check
+changed models/psm/M-01.json esperado=9efcc6613e24f8059ff50b9e2496fb11f8157ba802cea9a7843c9b20836fbe1e observado=455861f87f6a43d4a16ab8a2664db224f54a839244c8e612107c438b9bf76949
+ok models/psm/M-03.json sha256=4d9ca6668bdd369ee0723df401f14b4fbb0385b487a6aec1c39e34f61a2a85b5
+ok models/psm/M-05.json sha256=2e3cc52f2c5347eebb79dfcad14aad73d951bde839b2483093ebb35c7d72dfd0
+extra models/psm/extra.json esperado=- observado=ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356
+ok services/inventory-service/src/generated/stock-event.generated.ts sha256=803c9eababe464131d26787d3547376050f90e40ed2161bdde9dc85c7ce1959c
+changed services/inventory-service/src/generated/stock-rules.generated.ts esperado=db8327e1d285c22be898f197e807002a4dbe88bcc97cb25f6701e967147b6def observado=fe4eca6c03cf221a4f356dc36adbba5b5a3c5ad04b4cf6f38c673aa89338100d
+missing services/logistics-service/src/generated/pick-pack.generated.ts esperado=eed285e7c3efcf75859414c8ad8c73a297c84e9fad9e411a546837a85894996f observado=-
+extra services/realtime-service/src/generated/extra.generated.ts esperado=- observado=ee916544bbc079aa61704bb191000c7bd6b1c8a1101ba6dbc663ca6e74ada71e
+ok services/realtime-service/src/generated/stock-binding.generated.ts sha256=abf0270792434dab6c3f46dd32c6557b976394bbba01cc93e3780b3b487232d7
+exit=1
+
+$ mutacion-M-01 · transform
+written models/psm/M-01.json
+written models/psm/M-03.json
+written models/psm/M-05.json
+exit=0
+
+$ mutacion-M-01 · generate
+written services/inventory-service/src/generated/stock-event.generated.ts
+written services/inventory-service/src/generated/stock-rules.generated.ts
+written services/logistics-service/src/generated/pick-pack.generated.ts
+written services/realtime-service/src/generated/stock-binding.generated.ts
+exit=0
+
+$ mutacion-M-01 · check
+ok models/psm/M-01.json sha256=ea956f31390da0f27dd828d5432cd77995b98b3792a0b4565a4622b35bab72cf
+ok models/psm/M-03.json sha256=4d9ca6668bdd369ee0723df401f14b4fbb0385b487a6aec1c39e34f61a2a85b5
+ok models/psm/M-05.json sha256=2e3cc52f2c5347eebb79dfcad14aad73d951bde839b2483093ebb35c7d72dfd0
+ok services/inventory-service/src/generated/stock-event.generated.ts sha256=803c9eababe464131d26787d3547376050f90e40ed2161bdde9dc85c7ce1959c
+ok services/inventory-service/src/generated/stock-rules.generated.ts sha256=db8327e1d285c22be898f197e807002a4dbe88bcc97cb25f6701e967147b6def
+ok services/logistics-service/src/generated/pick-pack.generated.ts sha256=f428bca5d4534920bba3e564a6caaeda5dccb58694666a31d5e251258021366a
+ok services/realtime-service/src/generated/stock-binding.generated.ts sha256=abf0270792434dab6c3f46dd32c6557b976394bbba01cc93e3780b3b487232d7
+exit=0
+
+$ mutacion-M-03 · transform
+written models/psm/M-01.json
+written models/psm/M-03.json
+written models/psm/M-05.json
+exit=0
+
+$ mutacion-M-03 · generate
+written services/inventory-service/src/generated/stock-event.generated.ts
+written services/inventory-service/src/generated/stock-rules.generated.ts
+written services/logistics-service/src/generated/pick-pack.generated.ts
+written services/realtime-service/src/generated/stock-binding.generated.ts
+exit=0
+
+$ mutacion-M-03 · check
+ok models/psm/M-01.json sha256=9efcc6613e24f8059ff50b9e2496fb11f8157ba802cea9a7843c9b20836fbe1e
+ok models/psm/M-03.json sha256=2dbf43685aaf4c6dfdf4d3c4fde3d016c6b123ec37499bc4e5c9e55870fcc26a
+ok models/psm/M-05.json sha256=2e3cc52f2c5347eebb79dfcad14aad73d951bde839b2483093ebb35c7d72dfd0
+ok services/inventory-service/src/generated/stock-event.generated.ts sha256=803c9eababe464131d26787d3547376050f90e40ed2161bdde9dc85c7ce1959c
+ok services/inventory-service/src/generated/stock-rules.generated.ts sha256=84b8394643f0488083d157532073e2a075df05fd6a690de09ff9bfc6d8290173
+ok services/logistics-service/src/generated/pick-pack.generated.ts sha256=eed285e7c3efcf75859414c8ad8c73a297c84e9fad9e411a546837a85894996f
+ok services/realtime-service/src/generated/stock-binding.generated.ts sha256=abf0270792434dab6c3f46dd32c6557b976394bbba01cc93e3780b3b487232d7
+exit=0
+
+$ mutacion-M-05 · transform
+written models/psm/M-01.json
+written models/psm/M-03.json
+written models/psm/M-05.json
+exit=0
+
+$ mutacion-M-05 · generate
+written services/inventory-service/src/generated/stock-event.generated.ts
+written services/inventory-service/src/generated/stock-rules.generated.ts
+written services/logistics-service/src/generated/pick-pack.generated.ts
+written services/realtime-service/src/generated/stock-binding.generated.ts
+exit=0
+
+$ mutacion-M-05 · check
+ok models/psm/M-01.json sha256=9efcc6613e24f8059ff50b9e2496fb11f8157ba802cea9a7843c9b20836fbe1e
+ok models/psm/M-03.json sha256=4d9ca6668bdd369ee0723df401f14b4fbb0385b487a6aec1c39e34f61a2a85b5
+ok models/psm/M-05.json sha256=299539a9dba811aecc72e8864b02f61fbbb8204d885a0c9f94fb9d143e01742e
+ok services/inventory-service/src/generated/stock-event.generated.ts sha256=803c9eababe464131d26787d3547376050f90e40ed2161bdde9dc85c7ce1959c
+ok services/inventory-service/src/generated/stock-rules.generated.ts sha256=db8327e1d285c22be898f197e807002a4dbe88bcc97cb25f6701e967147b6def
+ok services/logistics-service/src/generated/pick-pack.generated.ts sha256=eed285e7c3efcf75859414c8ad8c73a297c84e9fad9e411a546837a85894996f
+ok services/realtime-service/src/generated/stock-binding.generated.ts sha256=797ea207063eab296b46673ab210c22e5fe21f0c87a9389c2a48cc98a988b224
+exit=0
+
+Todos los controles cumplieron el código esperado.

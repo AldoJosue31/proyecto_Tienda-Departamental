@@ -1,0 +1,97 @@
+param([string]$Repository,[string]$Revision)
+$ErrorActionPreference='Stop'
+$area=$PSScriptRoot
+$logs=Join-Path $area 'logs'
+$project='departamental-five-phases'
+Set-Location (Join-Path $area 'run')
+function Run-Step([string]$Name,[scriptblock]$Action){
+  $start=[DateTime]::UtcNow
+  & $Action *> "$logs/$Name.log"
+  $code=$LASTEXITCODE
+  $code|Set-Content "$logs/$Name.exit"
+  [ordered]@{id=$Name;exit=$code;start=$start.ToString('o');end=[DateTime]::UtcNow.ToString('o')}|ConvertTo-Json -Compress|Add-Content "$area/browser-commands.jsonl"
+  return $code
+}
+while(!(Test-Path "$logs/docker-up.exit")){
+  if((Test-Path "$logs/docker-build.exit") -and [int](Get-Content "$logs/docker-build.exit")){exit 1}
+  Start-Sleep -Seconds 3
+}
+$int=@('compose','-p',$project,'--env-file','.env.integration','-f','compose.yaml','-f','compose.integration.yaml','-f','run/images.yaml','-f','run/subnets.yaml')
+function Record-Stack([string]$Project,[string]$File){
+  $ids=@(docker ps -q --filter "label=com.docker.compose.project=$Project")
+  if($LASTEXITCODE -or $ids.Count -ne 24){throw 'Incomplete isolated deployment'}
+  $images=@(docker inspect @ids | ConvertFrom-Json | ForEach-Object {
+    if($_.Config.Labels.'com.docker.compose.project' -ne $Project){throw 'Wrong project'}
+    foreach($m in $_.Mounts){if($m.Type -ne 'volume' -or $m.Name -notlike "$($Project)_*"){throw 'Shared mount'}}
+    foreach($name in $_.NetworkSettings.Networks.PSObject.Properties.Name){if($name -notlike "$($Project)_*"){throw 'Shared network'}}
+    [ordered]@{id=$_.Id;service=$_.Config.Labels.'com.docker.compose.service';image=$_.Image;state=$_.State.Status;health=$_.State.Health.Status;ports=$_.NetworkSettings.Ports}
+  })
+  $images|ConvertTo-Json -Depth 8|Set-Content -Encoding utf8NoBOM "$area/$File"
+}
+$env:GITHUB_SHA=$Revision
+$env:CI='true'
+try {
+  if([int](Get-Content "$logs/docker-up.exit")){
+    $owned=@(docker ps -aq --filter "label=com.docker.compose.project=$project")
+    if($LASTEXITCODE -or $owned.Count -ne 24){throw 'Cannot retry initial isolated stack'}
+    if((Run-Step 'docker-up-retry' {docker @int up -d --no-build --wait --wait-timeout 300}) -ne 0){throw 'Isolated stack startup failed'}
+  }
+  Record-Stack $project 'runtime-gate.json'
+  $pkgList='web','auth','catalog','inventory','pricing','orders','realtime','analytics','logistics','crm','notification'
+  foreach($pkg in $pkgList){
+    $step=if($pkg -eq 'web'){'ci'}else{'build'}
+    while(!(Test-Path "$logs/$pkg-$step.exit")){
+      if((Test-Path "$logs/$pkg-ci.exit") -and [int](Get-Content "$logs/$pkg-ci.exit")){throw "Install failed for $pkg"}
+      Start-Sleep -Seconds 3
+    }
+    if([int](Get-Content "$logs/$pkg-$step.exit")){throw "Prerequisite failed for $pkg"}
+  }
+  [DateTime]::UtcNow.ToString('o')|Set-Content "$area/gate-start.txt"
+  $null=Run-Step 'gate' {npm.cmd run certify:release -- --skip-stability}
+} finally {
+  if((Run-Step 'docker-down-integration' {docker @int down --volumes}) -ne 0){throw 'Could not remove integration project'}
+}
+$project='mdd-f08-b-principal-662ef561'
+foreach($kind in 'ps','volume','network'){
+  $found=if($kind -eq 'ps'){docker ps -aq --filter "label=com.docker.compose.project=$project"}else{docker $kind ls -q --filter "label=com.docker.compose.project=$project"}
+  if($LASTEXITCODE -or $found){throw 'Principal project is already present'}
+}
+$source=Join-Path $area 'principal'
+$helper=Join-Path $area 'helper'
+New-Item -ItemType Directory -Path $source,$helper|Out-Null
+tar -xf "$area/tested.tar" -C $source
+if($LASTEXITCODE){exit $LASTEXITCODE}
+Set-Location $source
+New-Item -ItemType Junction -Path "$source/node_modules" -Target "$area/run/node_modules"|Out-Null
+New-Item -ItemType Directory -Path "$source/run"|Out-Null
+$prior=Join-Path $Repository 'docs/mdd/evidencias/v1/reproduccion'
+Copy-Item -LiteralPath "$prior/principal.mjs.txt" -Destination "$helper/principal.mjs"
+$verify=Get-Content -LiteralPath "$prior/confirm-delivery.mjs.txt" -Raw
+$verify.Replace('mdd-f08-v[01]-principal','mdd-f08-b-principal-662ef561')|Set-Content -Encoding utf8NoBOM "$helper/confirm-delivery.mjs"
+Copy-Item -LiteralPath "$area/run/run/images.yaml" -Destination 'run/images.yaml'
+(Get-Content -LiteralPath "$area/run/run/subnets.yaml" -Raw).Replace('10.242','10.244')|Set-Content -Encoding ascii 'run/subnets.yaml'
+Copy-Item -LiteralPath "$prior/principal-overlay.yaml" -Destination 'run/ports.yaml'
+if((Run-Step 'principal-env' {node "$helper/principal.mjs" configure $source $project}) -ne 0){throw 'Fixture environment preparation failed'}
+$argsPrincipal=@('compose','-p',$project,'--env-file','.env.f08-principal','-f','compose.yaml','-f','compose.integration.yaml','-f','run/images.yaml','-f','run/subnets.yaml','-f','run/ports.yaml')
+$model=docker @argsPrincipal config --format json | ConvertFrom-Json
+if($LASTEXITCODE){throw 'Principal configuration invalid'}
+$published=@($model.services.PSObject.Properties|ForEach-Object {$_.Value.ports}|Where-Object {$_}|ForEach-Object {"$($_.host_ip):$($_.published)"}|Sort-Object)
+if(Compare-Object $published @('127.0.0.1:18026','127.0.0.1:28005','127.0.0.1:3106')){throw 'Unexpected published ports'}
+if(Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue|Where-Object LocalPort -in @(18026,28005,3106)){throw 'Port occupied'}
+$inUse=@(docker network inspect $(docker network ls -q) --format '{{range .IPAM.Config}}{{.Subnet}} {{end}}')
+foreach($asset in @($model.volumes.PSObject.Properties)+@($model.networks.PSObject.Properties)){
+  if($asset.Value.name -notlike "$($project)_*" -or $asset.Value.external){throw 'Shared resource'}
+  foreach($sub in $asset.Value.ipam.config.subnet){if($sub -and ($inUse -match [regex]::Escape($sub))){throw 'Subnet occupied'}}
+}
+try{
+  if((Run-Step 'principal-up' {docker @argsPrincipal up -d --no-build --wait --wait-timeout 300}) -ne 0){
+    if((Run-Step 'principal-up-retry' {docker @argsPrincipal up -d --no-build --wait --wait-timeout 300}) -ne 0){throw 'Principal stack startup failed'}
+  }
+  Record-Stack $project 'runtime-principal.json'
+  if((Run-Step 'principal-fixture' {node "$helper/principal.mjs" fixture $source $project}) -ne 0){throw 'Principal fixture failed'}
+  $browser=Run-Step 'principal-serial' {node node_modules/@playwright/test/cli.js test --config playwright.phase08-principal.config.ts}
+  $sql=Run-Step 'principal-delivery-sql' {node "$helper/confirm-delivery.mjs" $source $project}
+} finally {
+  if((Run-Step 'docker-down-principal' {docker @argsPrincipal down --volumes}) -ne 0){throw 'Could not remove principal project'}
+}
+if($browser -or $sql -or [int](Get-Content "$logs/gate.exit")){exit 1}

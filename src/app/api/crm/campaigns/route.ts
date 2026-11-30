@@ -14,7 +14,10 @@ export async function POST(request: Request) {
     if (!input || !Number.isInteger(input.months) || input.months < 3 || input.months > 60 || typeof input.couponCode !== "string" || typeof input.validUntil !== "string") {
       return Response.json({ code: "INVALID_REQUEST", message: "La campaña debe incluir segmento, cupón y vigencia.", correlationId }, { status: 400, headers: { "X-Correlation-Id": correlationId } });
     }
-    const idempotencyKey = request.headers.get("Idempotency-Key")?.trim() || crypto.randomUUID();
+    const idempotencyKey = request.headers.get("Idempotency-Key")?.trim();
+    if (!idempotencyKey) {
+      return Response.json({ code: "IDEMPOTENCY_KEY_REQUIRED", message: "El encabezado Idempotency-Key es obligatorio", correlationId }, { status: 400, headers: { "X-Correlation-Id": correlationId } });
+    }
     const result = await createCampaign(input, idempotencyKey);
     return Response.json(result, { status: 202, headers: { "Cache-Control": "private, no-store", "X-Correlation-Id": correlationId } });
   } catch (error) {

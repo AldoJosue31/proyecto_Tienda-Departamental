@@ -1,0 +1,60 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+hide circle
+skinparam linetype ortho
+title ER-02 · PostgreSQL Catalog
+legend bottom
+* Requerido o parte de clave primaria. PK compuesta cuando se marca en varias columnas.
+Las aristas muestran claves foráneas locales de las migraciones.
+endlegend
+entity "catalog_categories" as T1 {
+  * id : UUID <<PK>>
+  * name : VARCHAR(120)
+  * slug : VARCHAR(140)
+  * created_at : TIMESTAMPTZ
+  * updated_at : TIMESTAMPTZ
+}
+entity "catalog_brands" as T2 {
+  * id : UUID <<PK>>
+  * name : VARCHAR(120)
+  * slug : VARCHAR(140)
+  * created_at : TIMESTAMPTZ
+  * updated_at : TIMESTAMPTZ
+}
+entity "catalog_products" as T3 {
+  * id : UUID <<PK>>
+  * category_id : UUID <<FK>>
+  * brand_id : UUID <<FK>>
+  * name : VARCHAR(200)
+  * slug : VARCHAR(220)
+    description : TEXT
+  * tags : TEXT
+    image_url : VARCHAR(2048)
+  * status : catalog_status
+  * catalog_version : INTEGER
+  * created_at : TIMESTAMPTZ
+  * updated_at : TIMESTAMPTZ
+}
+entity "catalog_product_variants" as T4 {
+  * id : UUID <<PK>>
+  * product_id : UUID <<FK>>
+  * sku : VARCHAR(64)
+    size : VARCHAR(120)
+    color : VARCHAR(120)
+    material : VARCHAR(120)
+  * list_price : NUMERIC(12, 2)
+  * currency : VARCHAR(3)
+  * status : catalog_status
+  * created_at : TIMESTAMPTZ
+  * updated_at : TIMESTAMPTZ
+}
+entity "catalog_metadata" as T5 {
+  * key : TEXT <<PK>>
+  * value : BIGINT
+  * updated_at : TIMESTAMPTZ
+}
+T1 ||--o{ T3 : category_id
+T2 ||--o{ T3 : brand_id
+T3 ||--o{ T4 : product_id
+@enduml

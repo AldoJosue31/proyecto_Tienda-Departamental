@@ -16,8 +16,8 @@ const DEAD_LETTER_QUEUE = QUEUE + ".dlq";
 export class OrderCancelledConsumer implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new Logger(OrderCancelledConsumer.name);
   private connection: ChannelModel | null = null;
-  private channel: ConfirmChannel | null = null;
   private retryTimer: NodeJS.Timeout | null = null;
+  private stopping = false;
 
   constructor(
     private readonly inventory: InventoryService,
@@ -34,19 +34,26 @@ export class OrderCancelledConsumer implements OnModuleInit, OnModuleDestroy {
   }
 
   async onModuleDestroy(): Promise<void> {
+    this.stopping = true;
     if (this.retryTimer) clearTimeout(this.retryTimer);
-    this.channel = null;
     const connection = this.connection;
     this.connection = null;
     if (connection) await connection.close().catch(() => undefined);
   }
 
   private async start(): Promise<void> {
-    if (this.channel || this.config.environment === "test") return;
+    if (this.connection || this.stopping || this.config.environment === "test") return;
+    let opening: ChannelModel | undefined;
     try {
       const connection = await connect(this.config.rabbitmqUrl);
+      if (this.stopping) {
+        await connection.close();
+        return;
+      }
+      opening = connection;
+      this.connection = connection;
       connection.on("error", () => this.clearConnection(connection));
-      connection.on("close", () => this.clearConnection(connection));
+      connection.on("close", () => this.clearConnection(connection, false));
       const channel = await connection.createConfirmChannel();
       channel.on("error", () => this.clearConnection(connection));
       channel.on("close", () => this.clearConnection(connection));
@@ -71,19 +78,22 @@ export class OrderCancelledConsumer implements OnModuleInit, OnModuleDestroy {
         },
       });
       await channel.prefetch(8);
-      await channel.consume(QUEUE, (message) => void this.handle(message), { noAck: false });
-      this.connection = connection;
-      this.channel = channel;
+      // A delivery can arrive before consume resolves. Delivery tags belong to this channel.
+      await channel.consume(QUEUE, (message) => {
+        if (!message) {
+          this.clearConnection(connection);
+          return;
+        }
+        void this.handle(channel, message).catch(() => this.clearConnection(connection));
+      }, { noAck: false });
     } catch {
+      if (opening) this.clearConnection(opening);
       this.logger.warn("Inventory event consumer will retry its RabbitMQ connection.");
       this.scheduleReconnect();
     }
   }
 
-  private async handle(message: ConsumeMessage | null): Promise<void> {
-    if (!message) return;
-    const channel = this.channel;
-    if (!channel) return;
+  private async handle(channel: ConfirmChannel, message: ConsumeMessage): Promise<void> {
     let event: OrderCancelledEvent;
     try {
       event = this.decode(message);
@@ -93,7 +103,6 @@ export class OrderCancelledConsumer implements OnModuleInit, OnModuleDestroy {
     }
     try {
       await this.inventory.restoreCancelledOrder(event);
-      channel.ack(message);
     } catch {
       const retries = this.retryCount(message);
       if (retries >= this.config.consumerRetryLimit) {
@@ -110,11 +119,12 @@ export class OrderCancelledConsumer implements OnModuleInit, OnModuleDestroy {
           headers: { ...message.properties.headers, "x-retry-count": retries + 1 },
         });
         await channel.waitForConfirms();
-        channel.ack(message);
       } catch {
         channel.nack(message, false, true);
+        return;
       }
     }
+    channel.ack(message);
   }
 
   private decode(message: ConsumeMessage): OrderCancelledEvent {
@@ -148,16 +158,15 @@ export class OrderCancelledConsumer implements OnModuleInit, OnModuleDestroy {
     return typeof value === "object" && value !== null;
   }
 
-  private clearConnection(connection: ChannelModel): void {
-    if (this.connection === connection) {
-      this.connection = null;
-      this.channel = null;
-      this.scheduleReconnect();
-    }
+  private clearConnection(connection: ChannelModel, close = true): void {
+    if (this.connection !== connection) return;
+    this.connection = null;
+    if (close) void connection.close().catch(() => undefined);
+    this.scheduleReconnect();
   }
 
   private scheduleReconnect(): void {
-    if (this.retryTimer || this.config.environment === "test") return;
+    if (this.retryTimer || this.stopping || this.config.environment === "test") return;
     this.retryTimer = setTimeout(() => {
       this.retryTimer = null;
       void this.start();

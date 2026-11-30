@@ -1,0 +1,53 @@
+{
+  "completedAt": "2026-11-28T23:53:53.389Z",
+  "passed": true,
+  "project": "mdd-f08-b-principal-662ef561",
+  "scope": "Designated synthetic university fixture in principal; no destructive faults or concurrency load",
+  "checks": [
+    {
+      "name": "principal CUSTOMER registers and explicitly confirms email accepted by local SMTP",
+      "status": "passed",
+      "passed": true,
+      "milliseconds": 6247
+    },
+    {
+      "name": "principal CUSTOMER buys online, views tracking and cancels a second purchase through UI",
+      "status": "passed",
+      "passed": true,
+      "milliseconds": 17364
+    },
+    {
+      "name": "principal EMPLOYEE completes a physical ticket with no customer selected",
+      "status": "passed",
+      "passed": true,
+      "milliseconds": 2713
+    },
+    {
+      "name": "principal ADMIN assigns a courier and advances Pendiente to Empacando and Enviado",
+      "status": "passed",
+      "passed": true,
+      "milliseconds": 5229
+    },
+    {
+      "name": "principal EMPLOYEE publishes DEMO, ADMIN sees actual OpenStreetMap tiles, and delivery is confirmed",
+      "status": "passed",
+      "passed": true,
+      "milliseconds": 18091
+    },
+    {
+      "name": "principal CUSTOMER sees delivered status and ADMIN opens Dashboard and CRM history",
+      "status": "passed",
+      "passed": true,
+      "milliseconds": 18386
+    },
+    {
+      "name": "principal CRM sends a coupon only to the designated inactive group, captures SMTP and redeems then cancels",
+      "status": "passed",
+      "passed": true,
+      "milliseconds": 16424
+    }
+  ],
+  "privacy": {
+    "tracesVideosPasswordsTokensExcluded": true
+  }
+}

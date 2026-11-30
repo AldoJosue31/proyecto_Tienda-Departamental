@@ -1,0 +1,17 @@
+
+Error: ENOENT: no such file or directory, open '<copia-f09>\.env.phase-seven-fixture'
+
+   at flows.spec.ts:8
+
+   6 | const env=Object.fromEntries(readFileSync(".env.integration","utf8").split(/\r?\n/).map(line=>{const at=line.indexOf("=");return[line.slice(0,at),line.slice(at+1)];}));
+   7 | type Variant={id:string;sku:string;size:string;color:string;material:string};
+>  8 | const fixture=JSON.parse(readFileSync(".env.phase-seven-fixture","utf8")) as {product:{id:string;name:string;category:{slug:string};brand:{slug:string}};variants:Variant[];branches:{id:string;name:string}[];otherCustomerEmail:string};
+     |                                      ^
+   9 | test.describe.configure({mode:"serial"});
+  10 | const inventory=pool("inventory"),orders=pool("orders"),logistics=pool("logistics");
+  11 | test.afterAll(async()=>{await Promise.all([inventory.end(),orders.end(),logistics.end()]);});
+    at Object.<anonymous> (<copia-f09>\e2e\phases-seven\flows.spec.ts:8:38)
+
+Error: No tests found
+Listing tests:
+Total: 0 tests in 0 files

@@ -1,0 +1,44 @@
+
+ RUN  v3.2.7 <copia-f09>/services/auth-service
+
+ ✓ test/onboarding.service.spec.ts > Onboarding transactional behavior > returns the same generic response for duplicate mail without changing its identity or credentials 7ms
+ ✓ test/onboarding.service.spec.ts > Onboarding transactional behavior > refuses activation in another browser until that recipient chooses a fresh password 3ms
+ ✓ test/onboarding.service.spec.ts > Onboarding transactional behavior > replaces the unconfirmed password from another browser and consumes only the valid challenge 6ms
+ ✓ test/onboarding.service.spec.ts > Onboarding transactional behavior > rejects a consumed or expired link before modifying the account 1ms
+ ✓ test/onboarding.service.spec.ts > Onboarding transactional behavior > invalidates access version, all refresh sessions and all pending invitations together on disable 2ms
+ ✓ test/onboarding.service.spec.ts > Onboarding transactional behavior > rejects stale administrative versions without revoking a newer session 2ms
+ ✓ test/onboarding.service.spec.ts > Onboarding transactional behavior > returns the prior employee invitation on an identical idempotent retry 2ms
+ ✓ test/onboarding.service.spec.ts > Onboarding transactional behavior > reports pending identities as inactive for downstream session authorization 1ms
+ ✓ test/auth.service.spec.ts > AuthService > never checks a null invite password or starts sessions for pending accounts 10ms
+ ✓ test/auth.service.spec.ts > AuthService > checks state and version again before committing a login session 2ms
+ ✓ test/auth.service.spec.ts > AuthService > creates a session for a valid active user without returning the password hash 4ms
+ ✓ test/auth.service.spec.ts > AuthService > rotates a valid refresh token without requiring an access-token user 8ms
+ ✓ test/auth.service.spec.ts > AuthService > revokes a family when a previously rotated refresh token is reused 2ms
+ ✓ test/auth.service.spec.ts > AuthService > revokes the supplied refresh session without an access token 2ms
+ ✓ test/auth.service.spec.ts > AuthService > does not reveal whether a syntactically valid logout token exists 3ms
+ ✓ test/auth.service.spec.ts > AuthService > requires a valid access-token user when logout has no refresh token 3ms
+ ✓ test/auth.service.spec.ts > AuthService > revokes the full user session set only when logout has an authenticated user and no refresh token 1ms
+ ✓ test/auth.service.spec.ts > AuthService > revokes the refresh family when its account is no longer active 2ms
+ ✓ test/roles.guard.spec.ts > RolesGuard > permite el endpoint administrativo a ADMIN 4ms
+ ✓ test/roles.guard.spec.ts > RolesGuard > deniega el endpoint administrativo a EMPLOYEE 3ms
+ ✓ test/roles.guard.spec.ts > RolesGuard > deniega el endpoint administrativo a CUSTOMER 1ms
+ ✓ test/optional-jwt-auth.guard.spec.ts > OptionalJwtAuthGuard > allows a request without an access token 5ms
+ ✓ test/optional-jwt-auth.guard.spec.ts > OptionalJwtAuthGuard > allows an expired or malformed access token without resolving a user 2ms
+ ✓ test/optional-jwt-auth.guard.spec.ts > OptionalJwtAuthGuard > attaches the current user when the optional access token is valid 2ms
+ ✓ test/token.service.spec.ts > TokenService > issues the identity version and supports legacy version-zero claims only 21ms
+ ✓ test/token.service.spec.ts > TokenService > issues an HS256 access token with the agreed issuer and role claims 3ms
+ ✓ test/token.service.spec.ts > TokenService > rejects a token with a different issuer even when it uses the same secret 2ms
+ ✓ test/token.service.spec.ts > TokenService > uses the same literal base64url HMAC key configured in Kong 3ms
+ ✓ test/onboarding.security.spec.ts > Onboarding security contracts > allows long phrases but refuses bcrypt truncation in UTF-8 4ms
+ ✓ test/onboarding.security.spec.ts > Onboarding security contracts > rejects public role escalation and injected internal identity fields 10ms
+ ✓ test/onboarding.security.spec.ts > Onboarding security contracts > requires a boolean and integer version for status changes 2ms
+ ✓ test/onboarding.security.spec.ts > Onboarding security contracts > allows customer return paths while blocking external and administrative destinations 3ms
+ ✓ test/onboarding.security.spec.ts > Onboarding security contracts > encrypts tokens with a purpose- and generation-bound authenticated envelope 4ms
+ ✓ test/onboarding.security.spec.ts > Onboarding security contracts > trusts a fresh signed BFF IP and ignores spoofed, expired and XFF-only headers 4ms
+ ✓ test/onboarding.security.spec.ts > Onboarding security contracts > requires public HTTPS and a dedicated AES-256 key 8ms
+ ✓ test/onboarding.security.spec.ts > Onboarding security contracts > rejects delivery result events outside the onboarding contract 1ms
+
+ Test Files  6 passed (6)
+      Tests  36 passed (36)
+   Start at  15:09:15
+   Duration  12.54s (transform 23.50s, setup 0ms, collect 48.58s, tests 156ms, environment 2ms, prepare 6.85s)

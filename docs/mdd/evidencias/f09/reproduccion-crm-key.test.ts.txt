@@ -1,0 +1,26 @@
+import { expect, it, vi } from "vitest";
+
+import { CrmService } from "../src/crm/crm.service";
+
+it("rejects a campaign without an explicit Idempotency-Key before beginning work", async () => {
+  const stop = new Error("synthetic stop before database access");
+  const withTransaction = vi.fn().mockRejectedValue(stop);
+  const service = new CrmService({ withTransaction } as never);
+  const admin = "f0900000-0000-4000-8000-000000000005";
+  const campaign = {
+    months: 3,
+    couponCode: "F09-CRM",
+    validUntil: "2099-01-01T00:00:00Z",
+    discountType: "PERCENTAGE",
+    discountValue: 10,
+    targetScope: "ALL",
+  };
+
+  // Positive control shows the synthetic payload reaches the transaction.
+  await expect(service.createCampaign(campaign, admin, "f09-explicit", null)).rejects.toBe(stop);
+  expect(withTransaction).toHaveBeenCalledTimes(1);
+  withTransaction.mockClear();
+
+  await expect(service.createCampaign(campaign, admin, undefined, null)).rejects.toThrow();
+  expect(withTransaction, "the missing required key reached the transaction").not.toHaveBeenCalled();
+});

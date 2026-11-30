@@ -1,0 +1,124 @@
+param([ValidateSet('build-before','build-fixed','build-gate-image','before','after','gate','gate-retry','cleanup')][string]$Mode,[string]$Revision)
+$ErrorActionPreference='Stop'
+$area=$PSScriptRoot
+$project='departamental-five-phases'
+$logs="$area/logs"
+Set-Location "$area/src"
+function Step([string]$name,[scriptblock]$action) {
+  $start=[DateTime]::UtcNow
+  & $action *> "$logs/$name.log"
+  $code=$LASTEXITCODE
+  $code|Set-Content "$logs/$name.exit"
+  [ordered]@{id=$name;exit=$code;start=$start.ToString('o');end=[DateTime]::UtcNow.ToString('o');revision=$Revision}|ConvertTo-Json -Compress|Add-Content "$area/commands.jsonl"
+  return $code
+}
+function Ensure-Unused {
+  $label="label=com.docker.compose.project=$project"
+  foreach ($kind in 'container','network','volume') {
+    $remaining=if ($kind -eq 'container') { @(docker container ls -aq --filter $label) } else { @(docker $kind ls -q --filter $label) }
+    if ($LASTEXITCODE -or $remaining.Count) { throw "Unexpected existing $kind under $project" }
+  }
+}
+$baseline=if (Test-Path -LiteralPath "$area/docker-after-user-restart.json") {"$area/docker-after-user-restart.json"} else {"$area/docker-before.json"}
+$before=Get-Content -LiteralPath $baseline -Raw|ConvertFrom-Json
+if ((docker context show) -ne $before.context) { throw 'Unexpected Docker context' }
+if ($Mode -eq 'cleanup') {
+  Ensure-Unused
+  $pattern='^mdd-f08c-54792e31-(?:(?:aplicacion-web|pasarela-api|servicio-autenticacion|servicio-catalogo|servicio-precios|servicio-pedidos|servicio-tiempo-real|servicio-analitica|servicio-logistica|servicio-clientes|servicio-notificaciones):local|servicio-inventario:(?:before|fixed))$'
+  $tags=@(docker image ls --format '{{.Repository}}:{{.Tag}}'|Where-Object {$_ -cmatch $pattern}|Sort-Object -Unique)
+  $code=0
+  if ($tags.Count) { $code=Step 'docker-own-image-cleanup' {docker image rm @tags} }
+  $remaining=@(docker image ls --format '{{.Repository}}:{{.Tag}}'|Where-Object {$_ -cmatch $pattern})
+  $webIds=@(docker ps -aq --filter label=com.docker.compose.project=web)
+  $after=[ordered]@{
+    context=(docker context show)
+    containers=@(docker ps -a --no-trunc --format '{{.ID}} {{.Names}} {{.State}}'|Sort-Object)
+    starts=@(docker inspect @webIds --format '{{.Id}} {{.Image}} {{.State.StartedAt}} {{.RestartCount}}'|Sort-Object)
+    volumes=@(docker volume ls --format '{{.Name}}'|Sort-Object)
+    networks=@(docker network ls --no-trunc --format '{{.ID}} {{.Name}}'|Sort-Object)
+  }
+  $after|ConvertTo-Json -Depth 6|Set-Content -Encoding utf8NoBOM "$area/docker-after.json"
+  $identity={($_ -split ' ')[0,1] -join ' '}
+  $same=[ordered]@{
+    containerIDsAndNames=-not (Compare-Object @($before.containers|ForEach-Object $identity) @($after.containers|ForEach-Object $identity))
+    volumes=-not (Compare-Object $before.volumes $after.volumes)
+    networks=-not (Compare-Object @($before.networks|Where-Object {$_ -like '* web_*'}) @($after.networks|Where-Object {$_ -like '* web_*'}))
+  }
+  [ordered]@{baseline=(Split-Path -Leaf $baseline);same=$same;integratedNetworkDifference=@(Compare-Object @($before.networks|Where-Object {$_ -notlike '* web_*'}) @($after.networks|Where-Object {$_ -notlike '* web_*'})|ForEach-Object {$_.InputObject});sameStarts=(-not (Compare-Object $before.starts $after.starts));sameContainerStates=(-not (Compare-Object $before.containers $after.containers));webContainers=$webIds.Count;webRunning=@(docker ps -q --filter label=com.docker.compose.project=web).Count;webVolumes=@($after.volumes|Where-Object {$_ -like 'web_*'}).Count;webNetworks=@($after.networks|Where-Object {$_ -like '* web_*'}).Count;isolatedProjectEmpty=$true;removed=$tags;remaining=$remaining;exit=$code} | ConvertTo-Json -Depth 6 | Tee-Object -FilePath "$area/docker-cotejo.json"
+  if ($remaining.Count -or ($same.Values -contains $false)) { exit 1 }
+  exit $code
+}
+if ((git rev-parse HEAD) -ne $Revision) { throw 'Unexpected worktree commit' }
+if ($Mode -eq 'before') { Set-Location "$area/before-src" }
+if ($Mode -in 'after','gate','gate-retry') { Set-Location "$area/after-src" }
+if ($Mode -eq 'build-before') { Set-Location "$area/before-image" }
+if ($Mode -in 'build-fixed','build-gate-image') { Set-Location "$area/after-image" }
+if ((Get-Content -LiteralPath '.archive-revision' -Raw).Trim() -ne $Revision) {
+  throw 'Unexpected test archive'
+}
+$executionRoot=(Get-Location).Path
+Ensure-Unused
+if ($Mode -in 'before','after','gate','gate-retry' -and (Test-Path -LiteralPath '.env.integration')) {
+  $envArchive=Join-Path $area ('previous-'+$Mode+'.env')
+  if (Test-Path -LiteralPath $envArchive) { throw 'Existing environment archive' }
+  Move-Item -LiteralPath '.env.integration' -Destination $envArchive
+}
+if (!(Test-Path -LiteralPath '.env.integration')) {
+  if ((Step "setup-$Mode" {node scripts/setup-integration.mjs}) -ne 0) { exit 1 }
+  (Get-Content -LiteralPath '.env.integration' -Raw).Replace('DATA_NETWORK_PREFIX=10.242','DATA_NETWORK_PREFIX=10.245')|Set-Content -Encoding utf8NoBOM -NoNewline '.env.integration'
+}
+$variant=if ($Mode -in 'before','build-before') {'before'} else {'fixed'}
+$compose=@('compose','-p',$project,'--env-file','.env.integration','-f','compose.yaml','-f','compose.integration.yaml','-f',"$area/images-$variant.yaml",'-f',"$area/subnets.yaml")
+if ($Mode -in 'before','after') { $compose+=@('-f',"$area/sync.yaml") }
+$model= docker @compose config --format json|ConvertFrom-Json
+if ($LASTEXITCODE -or $model.name -ne $project) { throw 'Invalid Compose project' }
+if ($model.services.PSObject.Properties.Count -eq 0) { throw 'No services' }
+$ports=@($model.services.PSObject.Properties|ForEach-Object {$_.Value.ports}|Where-Object {$_})
+if (($ports|Where-Object host_ip -ne '127.0.0.1') -or (Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue|Where-Object LocalPort -in @($ports.published))) { throw 'Non-isolated or occupied port' }
+$outside=@(docker network inspect $(docker network ls -q) --format '{{range .IPAM.Config}}{{.Subnet}} {{end}}')
+foreach ($item in @($model.networks.PSObject.Properties)+@($model.volumes.PSObject.Properties)) {
+  if ($item.Value.name -notlike "$($project)_*" -or $item.Value.external) { throw 'Non-isolated resource' }
+  foreach ($sub in $item.Value.ipam.config.subnet) { if ($sub -and ($outside -match [regex]::Escape($sub))) { throw 'Conflicting subnet' } }
+}
+$binds=@($model.services.PSObject.Properties|ForEach-Object {$_.Value.volumes}|Where-Object type -eq 'bind')
+if ($Mode -in 'before','after') {
+  if ($binds.Count -ne 1 -or $binds[0].target -ne '/run/f08c-sync.cjs' -or !$binds[0].read_only -or (Resolve-Path -LiteralPath $binds[0].source).Path -ne (Resolve-Path -LiteralPath "$area/sync.cjs").Path) { throw 'Unexpected bind mount' }
+} elseif ($binds) { throw 'Unexpected bind mount in official environment' }
+if ($Mode -in 'build-before','build-gate-image') { exit (Step $Mode {docker @compose build}) }
+if ($Mode -eq 'build-fixed') { exit (Step $Mode {docker @compose build servicio-inventario}) }
+$result=1
+try {
+  if ((Step "up-$Mode" {docker @compose up -d --no-build --wait --wait-timeout 300}) -ne 0) {
+    if ((Step "up-$Mode-retry" {docker @compose up -d --no-build --wait --wait-timeout 300}) -ne 0) { throw 'Could not start the isolated stack' }
+  }
+  $ids=@(docker ps -q --filter "label=com.docker.compose.project=$project")
+  if ($ids.Count -ne 24) { throw 'Expected 24 running isolated containers' }
+  $state=docker inspect @ids|ConvertFrom-Json
+  if ($LASTEXITCODE) { throw 'Cannot verify isolated containers' }
+  $state|ForEach-Object {
+    foreach ($mount in $_.Mounts) {
+      if ($mount.Type -eq 'volume' -and $mount.Name -like "$($project)_*") { continue }
+      if ($Mode -in 'before','after' -and $mount.Type -eq 'bind' -and $mount.Destination -eq '/run/f08c-sync.cjs' -and !$mount.RW) { continue }
+      throw 'Unexpected live mount'
+    }
+    if ($_.NetworkSettings.Networks.PSObject.Properties.Name|Where-Object {$_ -notlike "$($project)_*"}) {throw 'Non-isolated live network'}
+    [ordered]@{service=$_.Config.Labels.'com.docker.compose.service';container=$_.Id;image=$_.Image;health=$_.State.Health.Status}
+  } | ConvertTo-Json -Depth 6 | Set-Content -Encoding utf8NoBOM "$area/runtime-$Mode.json"
+  $env:GITHUB_SHA=$Revision
+  $env:CI='true'
+  if ($Mode -in 'gate','gate-retry') {
+    $result=Step "$Mode-official" {npm.cmd run certify:release -- --skip-stability}
+    Copy-Item -LiteralPath 'docs/verification-ci-gate.json' -Destination "$area/$Mode-official.json"
+    foreach ($report in 'verification-close-seven.json','verification-accounts-browser.json','verification-phases-four-six-browser.json','verification-phases-seven-browser.json','verification-inventory-browser-latency.json') {
+      $file=Get-Item -LiteralPath "docs/$report" -ErrorAction SilentlyContinue
+      if ($file -and $file.LastWriteTimeUtc -ge (Get-Item "$logs/$Mode-official.log").CreationTimeUtc.AddSeconds(-2)) { Copy-Item -LiteralPath $file.FullName -Destination "$area/$Mode-$report" }
+    }
+  } else {
+    $rounds=if ($Mode -eq 'before') {1} else {3}
+    $result=Step "regression-$Mode" {node "$area/regression.mjs" $executionRoot $rounds "$area/regression-$Mode.json" $Revision}
+    $null=Step "sync-$Mode" {docker logs "$project-servicio-inventario-1"}
+  }
+} finally {
+  if ((Step "down-$Mode" {docker @compose down --volumes}) -ne 0) {throw 'Isolated cleanup failed'}
+}
+exit $result

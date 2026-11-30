@@ -1,0 +1,6 @@
+CHECK anonymous selection and safe checkout return
+CHECK validation and customer-only registration
+CHECK opening the mail does not consume the token and explicit confirmation does
+CHECK login merges the guest bag once and checkout creates an owned order
+PASS customer registers from checkout, confirms by SMTP, signs in and buys without losing the guest bag
+Browser result: passed. Detailed errors are omitted to keep credentials and invitation links private.

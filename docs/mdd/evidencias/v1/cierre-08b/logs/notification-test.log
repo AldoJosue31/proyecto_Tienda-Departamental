@@ -1,0 +1,18 @@
+
+> @departamental/[email-redacted] test
+> vitest run
+
+
+ RUN  v3.2.7 <aislado-08b>/run/services/notification-service
+
+ ✓ test/auth-onboarding.client.test.ts (3 tests) 22ms
+[Nest] 2240  - 28/11/2026, 5:30:04 p.m.     LOG [EmailProvider] Coupon delivery simulated. notificationId=[uuid-sintético]
+ ✓ test/onboarding.crypto.test.ts (5 tests) 16ms
+ ✓ test/email.provider.test.ts (3 tests) 22ms
+ ✓ test/onboarding-delivery.test.ts (8 tests) 65ms
+ ✓ test/notification-delivery.test.ts (5 tests) 20ms
+
+ Test Files  5 passed (5)
+      Tests  24 passed (24)
+   Start at  17:30:00
+   Duration  4.19s (transform 1.16s, setup 0ms, collect 8.65s, tests 145ms, environment 2ms, prepare 2.61s)

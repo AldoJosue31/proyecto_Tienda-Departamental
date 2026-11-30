@@ -1,0 +1,44 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+title CL-05 · pedidos
+skinparam classAttributeIconSize 0
+
+class Pedido {
+ customerId : UUID
+ branchId : UUID
+ channel : ONLINE | PHYSICAL
+ status
+ version
+ currency
+ subtotal
+ discountTotal
+ total
+}
+class LineaHistorica {
+ variantId
+ sku
+ productName
+ quantity
+ unitPrice
+ reservationId
+}
+class SolicitudIdempotente {
+ actorId
+ idempotencyKey
+ requestHash
+}
+class OrdersService {
+ create()
+ cancel()
+ listMine()
+}
+Pedido "1" -- "0..*" LineaHistorica
+Pedido "1" -- "0..*" SolicitudIdempotente
+OrdersService ..> Pedido
+note right of Pedido
+ total = subtotal - discountTotal.
+ En caja, sin cliente elegido se guarda el ID del operador.
+ Los snapshots se conservan en Orders.
+end note
+@enduml

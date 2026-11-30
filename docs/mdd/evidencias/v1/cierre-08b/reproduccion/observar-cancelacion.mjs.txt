@@ -1,0 +1,28 @@
+import { pool, project } from "../scripts/release-test-support.mjs";
+import assert from "node:assert/strict";
+assert.equal(project,"departamental-five-phases");
+const orders=pool("orders"), inventory=pool("inventory"), logistics=pool("logistics");
+try{
+  const event=(await orders.query(
+    "SELECT id, correlation_id, published_at IS NOT NULL AS published, delivery_attempts, payload FROM orders_outbox_events WHERE event_type=$1 AND payload->>'cancellationReason'=$2 ORDER BY occurred_at DESC LIMIT 1",
+    ["order.cancelled.v1","Certificación de proyección tardía"],
+  )).rows[0];
+  if(!event){
+    console.log(JSON.stringify({syntheticCancellationFound:false}));
+  }else{
+    const item=event.payload.items[0];
+    const [stock, processed, shipment] = await Promise.all([
+      inventory.query("SELECT on_hand,reserved FROM inventory_stock WHERE variant_id=$1 AND branch_id=$2",[item.variantId,item.branchId]),
+      inventory.query("SELECT 1 FROM inventory_processed_events WHERE event_id=$1",[event.id]),
+      logistics.query("SELECT status,version FROM logistics_shipments WHERE order_id=$1",[event.payload.orderId]),
+    ]);
+    console.log(JSON.stringify({
+      syntheticCancellationFound:true,
+      orders:{published:event.published,attempts:event.delivery_attempts},
+      inventory:{stock:stock.rows[0]??null,processed:processed.rowCount===1},
+      logistics:shipment.rows[0]??null,
+    }));
+  }
+}finally{
+  await Promise.all([orders.end(),inventory.end(),logistics.end()]);
+}

@@ -1,0 +1,390 @@
+Fase 05 · verificación de M-01
+Base de trabajo: 8e31fdc9cae5723f2570f4ef4fc9201ee8893b07
+Base de aplicación: fc297e3c514cd2f0134bfc637f2a018aa6565f75
+
+$ docker compose -p mdd-f05-pick-pack ... build aplicacion-web servicio-logistica
+
+#35 [aplicacion-web] exporting to image
+#35 exporting layers
+#35 exporting layers 28.5s done
+#35 exporting manifest sha256:57945ebd47c1b1dafd6d46810a395567a4d704fc4e3625a0dd193ee94f3d57c0 0.0s done
+#35 exporting config sha256:49a8babe514bf0eb4076152f6290b24846defed1d1034e5bb548badbe956ee27 0.0s done
+#35 exporting attestation manifest sha256:71e542f17d0b3c55bcd62c29f74f4c14ba3999dc0ee4742f3a2b268183c732e0
+#35 exporting attestation manifest sha256:71e542f17d0b3c55bcd62c29f74f4c14ba3999dc0ee4742f3a2b268183c732e0 0.0s done
+#35 exporting manifest list sha256:be48f7f1bb567baf700688d0810b59c4b28cd4e6c982c876d84f28d56dfe17a7 0.0s done
+#35 naming to docker.io/library/mdd-f05-pick-pack-web:baseline done
+#35 unpacking to docker.io/library/mdd-f05-pick-pack-web:baseline
+#35 unpacking to docker.io/library/mdd-f05-pick-pack-web:baseline 25.3s done
+#35 DONE 54.1s
+
+#36 [aplicacion-web] resolving provenance for metadata file
+#36 DONE 0.1s
+ Image mdd-f05-pick-pack-logistics:baseline Built
+ Image mdd-f05-pick-pack-web:baseline Built
+exit=0
+
+$ docker compose -p mdd-f05-pick-pack ... up --no-build --pull never --wait pasarela-api servicio-notificaciones
+ Container mdd-f05-pick-pack-catalog-redis-1 Healthy
+ Container mdd-f05-pick-pack-crm-postgres-1 Healthy
+ Container mdd-f05-pick-pack-servicio-notificaciones-1 Healthy
+ Container mdd-f05-pick-pack-rabbitmq-1 Healthy
+ Container mdd-f05-pick-pack-servicio-pedidos-1 Healthy
+ Container mdd-f05-pick-pack-servicio-analitica-1 Healthy
+ Container mdd-f05-pick-pack-analytics-postgres-1 Healthy
+ Container mdd-f05-pick-pack-pasarela-api-1 Healthy
+exit=0
+
+$ docker compose -p mdd-f05-pick-pack ... up --no-build --pull never --wait aplicacion-web
+ Container mdd-f05-pick-pack-catalog-postgres-1 Healthy
+ Container mdd-f05-pick-pack-servicio-pedidos-1 Healthy
+ Container mdd-f05-pick-pack-servicio-catalogo-1 Healthy
+ Container mdd-f05-pick-pack-pricing-postgres-1 Healthy
+ Container mdd-f05-pick-pack-servicio-tiempo-real-1 Healthy
+ Container mdd-f05-pick-pack-catalog-redis-1 Healthy
+ Container mdd-f05-pick-pack-aplicacion-web-1 Healthy
+exit=0
+
+$ node run/prepare-f05.mjs [copia V0]
+PASS designated university article and branch inventory prepared through owner APIs
+exit=0
+
+$ node node_modules/@playwright/test/cli.js test --config playwright.original-f05.config.ts --grep 'registers|buys online|physical ticket|advances Pendiente'
+PASS principal CUSTOMER registers and explicitly confirms email accepted by local SMTP
+PASS principal CUSTOMER buys online, views tracking and cancels a second purchase through UI
+PASS principal EMPLOYEE completes a physical ticket with no customer selected
+FAIL principal ADMIN assigns a courier and advances Pendiente to Empacando and Enviado (EXPECTED_200_RECEIVED_409)
+Browser result: failed. Detailed errors are omitted to keep credentials and invitation links private.
+exit=1
+
+$ node run/trace-409.mjs [copia V0, informe sanitizado]
+    "outbox": 1
+  },
+  "directReplay": {
+    "http": 409,
+    "code": "SHIPMENT_VERSION_CONFLICT",
+    "message": "El envío fue actualizado por otra sesión. Actualiza el tablero e inténtalo de nuevo.",
+    "correlationPreserved": true
+  }
+}
+exit=0
+
+$ npm test [Logistics original activo]
+> @departamental/logistics-service@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.7 <repositorio>/services/logistics-service
+
+ ✓ test/shipments.service.test.ts (4 tests) 7ms
+ ✓ test/courier-authorization.test.ts (3 tests) 12ms
+ ✓ test/pick-pack-characterization.test.ts (17 tests) 39ms
+ ✓ test/identity-guard.test.ts (2 tests) 34ms
+ ✓ test/auth-status.client.test.ts (7 tests) 70ms
+ ✓ test/shipments.consumer.test.ts (2 tests) 9ms
+
+ Test Files  6 passed (6)
+      Tests  35 passed (35)
+   Start at  01:16:12
+   Duration  4.28s (transform 925ms, setup 0ms, collect 17.03s, tests 171ms, environment 3ms, prepare 3.68s)
+exit=0
+
+$ playwright test --config playwright.mdd-pick-pack.config.ts --grep-invert 'demostración HTTP' [preparación de oráculos V0]
+CHECK El guard rechaza CUSTOMER antes de actualizar el envío
+CHECK Esperar asignación exitosa y versión actualizada antes de empaque
+CHECK Empaque y despacho reales por BFF, Gateway y Logistics
+PASS preparación y despacho en navegador, entrega asignada y efectos confirmados
+FAIL guardias, concurrencia y cancelación sin efectos duplicados (EXPECTED_200_RECEIVED_201)
+Browser result: failed. Detailed errors are omitted to keep credentials and invitation links private.
+exit=1
+
+El POST web de cancelación se comprobó como 201 antes de fijar el oráculo.
+
+$ playwright test --config playwright.mdd-pick-pack.config.ts --grep-invert 'demostración HTTP' [oráculos fijados, V0]
+CHECK El guard rechaza CUSTOMER antes de actualizar el envío
+CHECK Esperar asignación exitosa y versión actualizada antes de empaque
+CHECK Empaque y despacho reales por BFF, Gateway y Logistics
+PASS preparación y despacho en navegador, entrega asignada y efectos confirmados
+PASS guardias, concurrencia y cancelación sin efectos duplicados
+Browser result: passed. Detailed errors are omitted to keep credentials and invitation links private.
+exit=0
+
+$ playwright test --config playwright.synchronized-f05.config.ts --grep 'registers|buys online|physical ticket|advances Pendiente' [primer selector]
+PASS principal CUSTOMER registers and explicitly confirms email accepted by local SMTP
+PASS principal CUSTOMER buys online, views tracking and cancels a second purchase through UI
+PASS principal EMPLOYEE completes a physical ticket with no customer selected
+FAIL principal ADMIN assigns a courier and advances Pendiente to Empacando and Enviado (AMBIGUOUS_LOCATOR)
+Browser result: failed. Detailed errors are omitted to keep credentials and invitation links private.
+exit=1
+
+$ playwright test --config playwright.synchronized-f05.config.ts --grep 'registers|buys online|physical ticket|advances Pendiente' [V0 sincronizada]
+PASS principal CUSTOMER registers and explicitly confirms email accepted by local SMTP
+PASS principal CUSTOMER buys online, views tracking and cancels a second purchase through UI
+PASS principal EMPLOYEE completes a physical ticket with no customer selected
+PASS principal ADMIN assigns a courier and advances Pendiente to Empacando and Enviado
+Browser result: passed. Detailed errors are omitted to keep credentials and invitation links private.
+exit=0
+
+$ npm run mdd:validate
+> web@0.1.0 mdd:validate
+> tsx scripts/mdd/cli.ts validate
+
+valid models/pim/M-01.json
+valid models/pim/M-03.json
+valid models/pim/M-05.json
+valid models/psm/M-01.json
+valid models/psm/M-03.json
+valid models/psm/M-05.json
+exit=0
+
+$ npm run mdd:transform
+> web@0.1.0 mdd:transform
+> tsx scripts/mdd/cli.ts transform
+
+unchanged models/psm/M-01.json
+unchanged models/psm/M-03.json
+unchanged models/psm/M-05.json
+exit=0
+
+$ npm run mdd:generate
+> web@0.1.0 mdd:generate
+> tsx scripts/mdd/cli.ts generate
+
+unchanged services/inventory-service/src/generated/stock-event.generated.ts
+unchanged services/inventory-service/src/generated/stock-rules.generated.ts
+unchanged services/logistics-service/src/generated/pick-pack.generated.ts
+unchanged services/realtime-service/src/generated/stock-binding.generated.ts
+exit=0
+
+$ npm run mdd:check
+> web@0.1.0 mdd:check
+> tsx scripts/mdd/cli.ts check
+
+ok models/psm/M-01.json sha256=9efcc6613e24f8059ff50b9e2496fb11f8157ba802cea9a7843c9b20836fbe1e
+ok models/psm/M-03.json sha256=4d9ca6668bdd369ee0723df401f14b4fbb0385b487a6aec1c39e34f61a2a85b5
+ok models/psm/M-05.json sha256=2e3cc52f2c5347eebb79dfcad14aad73d951bde839b2483093ebb35c7d72dfd0
+ok services/inventory-service/src/generated/stock-event.generated.ts sha256=803c9eababe464131d26787d3547376050f90e40ed2161bdde9dc85c7ce1959c
+ok services/inventory-service/src/generated/stock-rules.generated.ts sha256=db8327e1d285c22be898f197e807002a4dbe88bcc97cb25f6701e967147b6def
+ok services/logistics-service/src/generated/pick-pack.generated.ts sha256=eed285e7c3efcf75859414c8ad8c73a297c84e9fad9e411a546837a85894996f
+ok services/realtime-service/src/generated/stock-binding.generated.ts sha256=abf0270792434dab6c3f46dd32c6557b976394bbba01cc93e3780b3b487232d7
+exit=0
+
+$ npm run mdd:test
+> web@0.1.0 mdd:test
+> vitest run tests/mdd && tsc -p tests/mdd/tsconfig.json
+
+
+ RUN  v4.1.11 <repositorio>
+
+
+ Test Files  4 passed (4)
+      Tests  89 passed (89)
+   Start at  01:25:44
+   Duration  7.23s (transform 749ms, setup 0ms, import 2.78s, tests 5.17s, environment 1ms)
+exit=0
+
+$ npm run typecheck -- --incremental false [Logistics, ajuste inicial de tipo]
+> @departamental/logistics-service@0.1.0 typecheck
+> tsc --noEmit --incremental false
+
+src/shipments/shipments.service.ts(198,43): error TS2556: A spread argument must either have a tuple type or be passed to a rest parameter.
+exit=2
+
+$ npm test [Logistics candidato]
+> @departamental/logistics-service@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.7 <repositorio>/services/logistics-service
+
+ ✓ test/shipments.service.test.ts (4 tests) 7ms
+ ✓ test/pick-pack-characterization.test.ts (17 tests) 36ms
+ ✓ test/courier-authorization.test.ts (3 tests) 12ms
+ ✓ test/auth-status.client.test.ts (7 tests) 46ms
+ ✓ test/identity-guard.test.ts (2 tests) 35ms
+ ✓ test/shipments.consumer.test.ts (2 tests) 10ms
+
+ Test Files  6 passed (6)
+      Tests  35 passed (35)
+   Start at  01:25:05
+   Duration  3.68s (transform 1.13s, setup 0ms, collect 12.04s, tests 146ms, environment 4ms, prepare 2.77s)
+exit=0
+
+$ npm run lint -- --max-warnings=0 [Logistics]
+> @departamental/logistics-service@0.1.0 lint
+> eslint src test --max-warnings=0
+exit=0
+
+$ npm run typecheck -- --incremental false [Logistics]
+> @departamental/logistics-service@0.1.0 typecheck
+> tsc --noEmit --incremental false
+exit=0
+
+$ npm run build -- --outDir <temporal>/logistics-dist --incremental false [Logistics]
+> @departamental/logistics-service@0.1.0 build
+> tsc -p tsconfig.build.json --outDir <temporal>/logistics-dist --incremental false
+exit=0
+
+$ npm run lint -- --max-warnings=0 e2e/mdd/pick-pack.spec.ts e2e/principal/flows.spec.ts playwright.mdd-pick-pack.config.ts
+> web@0.1.0 lint
+> eslint --max-warnings=0 e2e/mdd/pick-pack.spec.ts e2e/principal/flows.spec.ts playwright.mdd-pick-pack.config.ts
+exit=0
+
+$ tsc --noEmit --incremental false [raíz]
+
+exit=0
+
+$ docker build --tag mdd-f05-pick-pack-logistics:candidate services/logistics-service [intento inicial]
+3.356 > tsc -p tsconfig.build.json
+3.356
+10.24 src/shipments/shipments.service.ts(198,43): error TS2556: A spread argument must either have a tuple type or be passed to a rest parameter.
+------
+Dockerfile:7
+--------------------
+   5 |     COPY tsconfig.json tsconfig.build.json ./
+   6 |     COPY src ./src
+   7 | >>> RUN npm run build
+   8 |
+   9 |     FROM node:22-alpine AS runtime
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c npm run build" did not complete successfully: exit code: 2
+exit=1
+
+$ docker build --tag mdd-f05-pick-pack-logistics:candidate services/logistics-service
+#19 exporting layers 0.9s done
+#19 exporting manifest sha256:e937d58bd8210062f054e6cc16e1da7ada43778be475a1cd62f40938c8f42ec8 0.1s done
+#19 exporting config sha256:8475e7f8b44ce648c8d59f5cee26783344b7780c3b81244036dd6ebd708938ae 0.0s done
+#19 exporting attestation manifest sha256:9bc3b0d6fdc2f653c0193795eacb3a6e56dbfd641e57e7d7009ee131d81c53b5
+#19 exporting attestation manifest sha256:9bc3b0d6fdc2f653c0193795eacb3a6e56dbfd641e57e7d7009ee131d81c53b5 0.1s done
+#19 exporting manifest list sha256:4f09f7fb31c13fc79f67b27a9365a233f781366c9366d39bab82d6d0d6ab7f5d 0.1s done
+#19 naming to docker.io/library/mdd-f05-pick-pack-logistics:candidate
+#19 naming to docker.io/library/mdd-f05-pick-pack-logistics:candidate 0.1s done
+#19 unpacking to docker.io/library/mdd-f05-pick-pack-logistics:candidate
+#19 unpacking to docker.io/library/mdd-f05-pick-pack-logistics:candidate 0.8s done
+#19 DONE 2.3s
+exit=0
+
+$ node mutate.mjs <repositorio> [MDD en la copia temporal]
+fixture M-01: validate exit=0
+valid models/pim/M-01.json
+valid models/pim/M-03.json
+valid models/pim/M-05.json
+fixture M-01: transform exit=0
+written models/psm/M-01.json
+written models/psm/M-03.json
+written models/psm/M-05.json
+fixture M-01: generate exit=0
+written services/inventory-service/src/generated/stock-event.generated.ts
+written services/inventory-service/src/generated/stock-rules.generated.ts
+written services/logistics-service/src/generated/pick-pack.generated.ts
+written services/realtime-service/src/generated/stock-binding.generated.ts
+fixture M-01: check exit=0
+ok models/psm/M-01.json sha256=ea956f31390da0f27dd828d5432cd77995b98b3792a0b4565a4622b35bab72cf
+ok models/psm/M-03.json sha256=4d9ca6668bdd369ee0723df401f14b4fbb0385b487a6aec1c39e34f61a2a85b5
+ok models/psm/M-05.json sha256=2e3cc52f2c5347eebb79dfcad14aad73d951bde839b2483093ebb35c7d72dfd0
+ok services/inventory-service/src/generated/stock-event.generated.ts sha256=803c9eababe464131d26787d3547376050f90e40ed2161bdde9dc85c7ce1959c
+ok services/inventory-service/src/generated/stock-rules.generated.ts sha256=db8327e1d285c22be898f197e807002a4dbe88bcc97cb25f6701e967147b6def
+ok services/logistics-service/src/generated/pick-pack.generated.ts sha256=f428bca5d4534920bba3e564a6caaeda5dccb58694666a31d5e251258021366a
+ok services/realtime-service/src/generated/stock-binding.generated.ts sha256=abf0270792434dab6c3f46dd32c6557b976394bbba01cc93e3780b3b487232d7
+exit=0
+
+$ docker build --tag mdd-f05-pick-pack-logistics:mutated mutation/services/logistics-service [intento inicial]
+0.631 > tsc -p tsconfig.build.json
+0.631
+3.491 src/shipments/shipments.service.ts(198,43): error TS2556: A spread argument must either have a tuple type or be passed to a rest parameter.
+------
+Dockerfile:7
+--------------------
+   5 |     COPY tsconfig.json tsconfig.build.json ./
+   6 |     COPY src ./src
+   7 | >>> RUN npm run build
+   8 |
+   9 |     FROM node:22-alpine AS runtime
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c npm run build" did not complete successfully: exit code: 2
+exit=1
+
+$ docker build --tag mdd-f05-pick-pack-logistics:mutated mutation/services/logistics-service
+#17 exporting layers 1.0s done
+#17 exporting manifest sha256:cb4a69dc388732ec3b70c59f37535652bf3c363ad1867ca98f768290e0d9cc69 0.1s done
+#17 exporting config sha256:bf91c32e2b502aa540ce0bf11b31b8cfe9ca5f80579f741afddbef330a4f4e9f 0.1s done
+#17 exporting attestation manifest sha256:8d5b8b28d865b57aa08c671046504c00f0fe2c7ed7aa25e290cb3dfbb0758b70 0.1s done
+#17 exporting manifest list sha256:916c316dd9c68fe0b463b3918a403bf81c47bf7a0a75e46104bbbbccffb127dd
+#17 exporting manifest list sha256:916c316dd9c68fe0b463b3918a403bf81c47bf7a0a75e46104bbbbccffb127dd 0.1s done
+#17 naming to docker.io/library/mdd-f05-pick-pack-logistics:mutated 0.0s done
+#17 unpacking to docker.io/library/mdd-f05-pick-pack-logistics:mutated
+#17 unpacking to docker.io/library/mdd-f05-pick-pack-logistics:mutated 0.4s done
+#17 DONE 2.0s
+exit=0
+
+$ playwright test --config playwright.mdd-pick-pack.config.ts --grep-invert 'demostración HTTP' [candidato]
+CHECK El guard rechaza CUSTOMER antes de actualizar el envío
+CHECK Esperar asignación exitosa y versión actualizada antes de empaque
+CHECK Empaque y despacho reales por BFF, Gateway y Logistics
+PASS preparación y despacho en navegador, entrega asignada y efectos confirmados
+PASS guardias, concurrencia y cancelación sin efectos duplicados
+Browser result: passed. Detailed errors are omitted to keep credentials and invitation links private.
+exit=0
+
+$ playwright test --config playwright.mdd-pick-pack.config.ts --grep 'demostración HTTP' [política canónica]
+PASS demostración HTTP de PP-T02 con el modelo elegido
+Browser result: passed. Detailed errors are omitted to keep credentials and invitation links private.
+exit=0
+
+$ docker compose -p mdd-f05-pick-pack ... up --no-deps --no-build --pull never --wait servicio-logistica [mutado]
+Container mdd-f05-pick-pack-servicio-logistica-1 Recreate
+ Container mdd-f05-pick-pack-servicio-logistica-1 Recreated
+ Container mdd-f05-pick-pack-servicio-logistica-1 Starting
+ Container mdd-f05-pick-pack-servicio-logistica-1 Started
+ Container mdd-f05-pick-pack-servicio-logistica-1 Waiting
+ Container mdd-f05-pick-pack-servicio-logistica-1 Healthy
+exit=0
+
+$ playwright test --config playwright.mdd-pick-pack.config.ts --grep 'demostración HTTP' [política mutada]
+PASS demostración HTTP de PP-T02 con el modelo elegido
+Browser result: passed. Detailed errors are omitted to keep credentials and invitation links private.
+exit=0
+
+$ docker compose -p mdd-f05-pick-pack ... up --no-deps --no-build --pull never --wait servicio-logistica [restauración candidata]
+Container mdd-f05-pick-pack-servicio-logistica-1 Recreate
+ Container mdd-f05-pick-pack-servicio-logistica-1 Recreated
+ Container mdd-f05-pick-pack-servicio-logistica-1 Starting
+ Container mdd-f05-pick-pack-servicio-logistica-1 Started
+ Container mdd-f05-pick-pack-servicio-logistica-1 Waiting
+ Container mdd-f05-pick-pack-servicio-logistica-1 Healthy
+exit=0
+
+$ npm run mdd:check [tras la mutación]
+> web@0.1.0 mdd:check
+> tsx scripts/mdd/cli.ts check
+
+ok models/psm/M-01.json sha256=9efcc6613e24f8059ff50b9e2496fb11f8157ba802cea9a7843c9b20836fbe1e
+ok models/psm/M-03.json sha256=4d9ca6668bdd369ee0723df401f14b4fbb0385b487a6aec1c39e34f61a2a85b5
+ok models/psm/M-05.json sha256=2e3cc52f2c5347eebb79dfcad14aad73d951bde839b2483093ebb35c7d72dfd0
+ok services/inventory-service/src/generated/stock-event.generated.ts sha256=803c9eababe464131d26787d3547376050f90e40ed2161bdde9dc85c7ce1959c
+ok services/inventory-service/src/generated/stock-rules.generated.ts sha256=db8327e1d285c22be898f197e807002a4dbe88bcc97cb25f6701e967147b6def
+ok services/logistics-service/src/generated/pick-pack.generated.ts sha256=eed285e7c3efcf75859414c8ad8c73a297c84e9fad9e411a546837a85894996f
+ok services/realtime-service/src/generated/stock-binding.generated.ts sha256=abf0270792434dab6c3f46dd32c6557b976394bbba01cc93e3780b3b487232d7
+exit=0
+
+$ docker compose -p mdd-f05-pick-pack ... down --volumes
+ Network mdd-f05-pick-pack_analytics-data Removed
+ Network mdd-f05-pick-pack_events-internal Removed
+ Network mdd-f05-pick-pack_auth-data Removed
+ Network mdd-f05-pick-pack_logistics-data Removed
+ Network mdd-f05-pick-pack_crm-data Removed
+ Network mdd-f05-pick-pack_edge Removed
+ Network mdd-f05-pick-pack_inventory-data Removed
+ Network mdd-f05-pick-pack_pricing-internal Removed
+ Network mdd-f05-pick-pack_auth-internal Removed
+ Network mdd-f05-pick-pack_inventory-internal Removed
+ Network mdd-f05-pick-pack_pricing-data Removed
+exit=0
+
+Comparación de informes Playwright normalizados: journey y guards idénticos.
+Proyecto principal: 24 IDs y estados iguales antes y después. Proyecto F05: cero contenedores, redes y volúmenes.
+
+$ npm run lint -- --max-warnings=0 docs/mdd/evidencias/f05/reproduccion
+exit=0
+
+$ docker image rm <14 etiquetas temporales de F05>
+exit=0

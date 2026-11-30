@@ -1,0 +1,24 @@
+
+> @departamental/[email-redacted] test
+> vitest run
+
+
+ RUN  v3.2.7 <aislado-f08>/src/services/catalog-service
+
+ ✓ test/origin-policy.spec.ts (3 tests) 42ms
+[Nest] 22944  - 28/11/2026, 10:55:53 a.m.   ERROR [HttpExceptionFilter] Unhandled error. correlationId=catalog-proof
+[Nest] 22944  - 28/11/2026, 10:55:53 a.m.   ERROR [HttpExceptionFilter] Unhandled error. correlationId=catalog-proof
+[Nest] 22944  - 28/11/2026, 10:55:53 a.m.   ERROR [HttpExceptionFilter] Unhandled error. correlationId=catalog-proof
+[Nest] 22944  - 28/11/2026, 10:55:53 a.m.   ERROR [HttpExceptionFilter] Unhandled error. correlationId=catalog-proof
+[Nest] 22944  - 28/11/2026, 10:55:53 a.m.   ERROR [HttpExceptionFilter] Unhandled error. correlationId=[uuid-sintético]
+ ✓ test/database-unavailable.spec.ts (5 tests) 61ms
+ ✓ test/roles.guard.spec.ts (4 tests) 51ms
+ ✓ test/identity-guard.spec.ts (2 tests) 43ms
+ ✓ test/jwt-auth.guard.spec.ts (2 tests) 58ms
+ ✓ test/auth-status.client.spec.ts (7 tests) 416ms
+ ✓ test/catalog.service.spec.ts (7 tests) 112ms
+
+ Test Files  7 passed (7)
+      Tests  30 passed (30)
+   Start at  10:55:41
+   Duration  13.08s (transform 7.97s, setup 0ms, collect 44.88s, tests 782ms, environment 10ms, prepare 12.59s)

@@ -1,0 +1,16 @@
+
+> @departamental/[email-redacted] test
+> vitest run
+
+
+ RUN  v3.2.7 <aislado-f08>/src/services/inventory-service
+
+ ✓ test/identity-guard.spec.ts (2 tests) 452ms
+   ✓ human JWT guard identity state > requires active Auth identity matching the signed role/version before assigning authUser  387ms
+ ✓ test/auth-status.client.spec.ts (7 tests) 650ms
+ ✓ test/inventory.service.spec.ts (4 tests) 44ms
+
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+   Start at  10:55:35
+   Duration  22.00s (transform 7.64s, setup 0ms, collect 41.51s, tests 1.15s, environment 1ms, prepare 5.68s)

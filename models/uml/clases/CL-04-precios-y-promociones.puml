@@ -1,0 +1,46 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+title CL-04 · precios-y-promociones
+skinparam classAttributeIconSize 0
+
+class Promocion {
+ startsAt
+ endsAt
+ timezone
+ priority
+ discountType
+ discountValue
+}
+class AlcancePromocion {
+ scope : ALL | CATEGORY | PRODUCT | VARIANT
+ targetId : UUID [0..1]
+}
+class CampanaCupon {
+ id
+ code
+ expiresAt
+}
+class DerechoCupon {
+ customerId
+ orderId [0..1]
+ status : AVAILABLE | RESERVED | USED
+}
+class PricingService {
+ quote()
+ actualizarEstados()
+}
+class CouponsService {
+ issue()
+ reserve()
+ settle()
+}
+Promocion "1" -- "0..*" AlcancePromocion
+CampanaCupon "1" -- "0..*" DerechoCupon
+PricingService ..> Promocion
+CouponsService ..> DerechoCupon
+note bottom of Promocion
+ startsAt <= instante < endsAt.
+ Selección por prioridad, descuento y desempate.
+end note
+@enduml

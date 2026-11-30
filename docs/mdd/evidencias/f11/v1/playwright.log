@@ -1,0 +1,3 @@
+PASS USR-05 and USR-10 cashier sells through UI and administrator sees an actual socket stock update
+PASS USR-03 USR-07 USR-08 USR-09 purchase, assigned work, courier restriction and delivery
+Browser result: passed. Detailed errors are omitted to keep credentials and invitation links private.

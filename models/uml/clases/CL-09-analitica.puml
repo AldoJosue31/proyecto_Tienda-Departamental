@@ -1,0 +1,36 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+title CL-09 · analitica
+skinparam classAttributeIconSize 0
+
+class PedidoProyectado {
+ orderId
+ branchId
+ status
+ total
+}
+class LineaProyectada {
+ variantId
+ categoryId [0..1]
+ quantity
+ lineTotal
+}
+class StockProyectado {
+ variantId
+ branchId
+ available
+ revision
+}
+class SucursalProyectada
+class AnalyticsService {
+ proyectarEvento()
+ reconciliarInventario()
+ consultarIndicadores()
+}
+SucursalProyectada "1" -- "0..*" PedidoProyectado
+SucursalProyectada "1" -- "0..*" StockProyectado
+PedidoProyectado "1" -- "0..*" LineaProyectada
+AnalyticsService ..> PedidoProyectado
+AnalyticsService ..> StockProyectado
+@enduml

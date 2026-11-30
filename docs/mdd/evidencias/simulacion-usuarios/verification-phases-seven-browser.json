@@ -1,0 +1,23 @@
+{
+  "completedAt": "2026-11-29T21:33:23.566Z",
+  "passed": true,
+  "project": "departamental-five-phases",
+  "scope": "Complete inventory and physical/online browser flows with synthetic articles",
+  "checks": [
+    {
+      "name": "EMPLOYEE records receipts and inclusive reorder points from desktop and mobile",
+      "status": "passed",
+      "passed": true,
+      "milliseconds": 5670
+    },
+    {
+      "name": "CUSTOMER bags stay separate when the same browser changes accounts",
+      "status": "passed",
+      "passed": true,
+      "milliseconds": 9051
+    }
+  ],
+  "privacy": {
+    "tracesVideosPasswordsTokensExcluded": true
+  }
+}

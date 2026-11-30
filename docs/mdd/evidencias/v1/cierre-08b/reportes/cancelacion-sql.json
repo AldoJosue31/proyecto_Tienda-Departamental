@@ -1,0 +1,18 @@
+{
+  "syntheticCancellationFound": true,
+  "orders": {
+    "published": true,
+    "attempts": 3
+  },
+  "inventory": {
+    "stock": {
+      "on_hand": 6,
+      "reserved": 0
+    },
+    "processed": false
+  },
+  "logistics": {
+    "status": "CANCELLED",
+    "version": 1
+  }
+}

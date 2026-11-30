@@ -1,0 +1,13 @@
+{
+  "mainEqual": true,
+  "mainContainers": 24,
+  "mainVolumes": 11,
+  "mainNetworks": 22,
+  "isolatedResources": 0,
+  "remainingImageTags": 0,
+  "initialC": 37924130816,
+  "duringC": 34608795648,
+  "endC": 34338955264,
+  "engine": "29.9.3",
+  "context": "desktop-linux"
+}

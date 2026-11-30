@@ -1,0 +1,41 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+title ARQ-01 · Componentes de la plataforma
+skinparam componentStyle uml2
+actor Navegador
+component "Next.js\nInterfaz y BFF" as W
+component "Kong\nGateway HTTP y Socket.IO" as K
+package "Microservicios NestJS" {
+ component "Auth" as Auth
+ component "Catalog" as Catalog
+ component "Inventory" as Inventory
+ component "Pricing" as Pricing
+ component "Orders" as Orders
+ component "Realtime" as Realtime
+ component "Analytics" as Analytics
+ component "Logistics" as Logistics
+ component "CRM" as CRM
+ component "Notification" as Notification
+}
+Navegador --> W : HTTP
+Navegador ..> K : Socket.IO
+W --> K : HTTP
+K --> Auth
+K --> Catalog
+K --> Inventory
+K --> Pricing
+K --> Orders
+K --> Analytics
+K --> Logistics
+K --> CRM
+K ..> Realtime : Socket.IO
+note bottom of Notification
+ API de salud interna y procesamiento
+ de correo mediante el broker.
+end note
+legend bottom
+ Las flechas HTTP desde Kong exponen contratos seleccionados.
+ Véanse ARQ-02 para HTTP privado, DEP-01 para persistencia y EVT-01 para AMQP.
+endlegend
+@enduml

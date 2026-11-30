@@ -1,0 +1,50 @@
+{
+  "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+  "project": "departamental-five-phases",
+  "parallelDuplicatesPerRound": 2,
+  "requested": 1,
+  "rounds": [
+    {
+      "iteration": 1,
+      "initial": {
+        "onHand": 7,
+        "reserved": 0
+      },
+      "initialQueues": {
+        "dlq": {
+          "consumers": 0,
+          "ready": 0,
+          "unacknowledged": 0
+        },
+        "retry": {
+          "consumers": 0,
+          "ready": 0,
+          "unacknowledged": 0
+        },
+        "main": {
+          "consumers": 1,
+          "ready": 0,
+          "unacknowledged": 0
+        }
+      },
+      "brokerStopped": true,
+      "afterSale": {
+        "onHand": 6,
+        "reserved": 0
+      },
+      "reservationsAfterSale": [
+        {
+          "status": "COMMITTED",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "passed": false,
+  "failure": {
+    "name": "AssertionError",
+    "expected": 200,
+    "actual": 201,
+    "at": "    at status (file:///<aislado-08c>/regression.mjs:17:10)"
+  }
+}

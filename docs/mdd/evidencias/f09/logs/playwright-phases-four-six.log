@@ -1,0 +1,17 @@
+
+Error: ENOENT: no such file or directory, open '<copia-f09>\.env.phases-four-six-fixture'
+
+   at flows.spec.ts:3
+
+  1 | import {readFileSync} from "node:fs";
+  2 | import {test,expect,env,auth,orders,signIn,capture,assertIsolation} from "../accounts/helpers";
+> 3 | const fixture=Object.fromEntries(readFileSync(".env.phases-four-six-fixture","utf8").split(/\r?\n/).filter(Boolean).map(line=>{const at=line.indexOf("=");return[line.slice(0,at),line.slice(at+1)];}));
+    |                                              ^
+  4 | test.describe.configure({mode:"serial"});test.beforeAll(assertIsolation);test.afterAll(async()=>{await auth.end();await orders.end();});
+  5 | test("Dashboard renders real pie, both ranking metrics and accessible data on desktop and mobile",async({page})=>{
+  6 |   await signIn(page,"admin@departamental.local",env.SEED_ADMIN_PASSWORD,"/dashboard");
+    at Object.<anonymous> (<copia-f09>\e2e\phases-four-six\flows.spec.ts:3:46)
+Listing tests:
+
+Error: No tests found
+Total: 0 tests in 0 files

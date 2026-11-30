@@ -1,0 +1,16 @@
+
+> @departamental/inventory-service@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.7 <aislado-f12>/v2/services/inventory-service
+
+ ✓ test/auth-status.client.spec.ts (7 tests) 46ms
+ ✓ test/identity-guard.spec.ts (2 tests) 37ms
+ ✓ test/order-cancelled.consumer.spec.ts (3 tests) 318ms
+ ✓ test/inventory.service.spec.ts (4 tests) 19ms
+
+ Test Files  4 passed (4)
+      Tests  16 passed (16)
+   Start at  21:02:53
+   Duration  4.65s (transform 744ms, setup 0ms, collect 9.40s, tests 420ms, environment 4ms, prepare 1.83s)

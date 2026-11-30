@@ -101,3 +101,42 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+  mdd:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/check-mdd-quality.mjs
+  quality-gate:
+    name: Quality Gate
+    needs: [web, services, release-integration, mdd]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Consolidate required job results
+        env:
+          WEB_RESULT: ${{ needs.web.result }}
+          SERVICES_RESULT: ${{ needs.services.result }}
+          RELEASE_RESULT: ${{ needs.release-integration.result }}
+          MDD_RESULT: ${{ needs.mdd.result }}
+        shell: bash
+        run: |
+          passed=true
+          {
+            printf '## Automated Quality Gate\n\nCommit `%s`\n\n' "$GITHUB_SHA"
+            printf '| Required job | Result |\n| --- | --- |\n'
+            for entry in "web=$WEB_RESULT" "services=$SERVICES_RESULT" "release-integration=$RELEASE_RESULT" "mdd=$MDD_RESULT"; do
+              result=${entry#*=}
+              printf '| %s | %s |\n' "${entry%%=*}" "${result:-missing}"
+              if [[ "$result" != success ]]; then passed=false; fi
+            done
+            printf '\nAutomated checks passed: **%s**. Human approval is recorded separately.\n' "$passed"
+          } >> "$GITHUB_STEP_SUMMARY"
+          [[ "$passed" == true ]]

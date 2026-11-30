@@ -1,0 +1,27 @@
+
+ RUN  v3.2.7 <copia-f09>/services/crm-service
+
+ ✓ test/inactive-cutoff.test.ts > inactive calendar cutoff in Mexico City > clamps 2026-05-31T18:00:00.123Z to 2026-02-28T18:00:00.123Z 8ms
+ ✓ test/inactive-cutoff.test.ts > inactive calendar cutoff in Mexico City > clamps 2024-05-31T18:00:00.000Z to 2024-02-29T18:00:00.000Z 2ms
+ ✓ test/inactive-cutoff.test.ts > inactive calendar cutoff in Mexico City > clamps 2026-03-31T18:00:00.000Z to 2025-12-31T18:00:00.000Z 2ms
+ ✓ test/inactive-cutoff.test.ts > inactive calendar cutoff in Mexico City > clamps 2026-06-01T02:00:00.000Z to 2026-03-01T02:00:00.000Z 2ms
+ ✓ test/inactive-cutoff.test.ts > inactive calendar cutoff in Mexico City > rejects a 1-month segment before consulting data 4ms
+ ✓ test/inactive-cutoff.test.ts > inactive calendar cutoff in Mexico City > rejects a 2-month segment before consulting data 1ms
+ ✓ test/crm.service.test.ts > CrmService > segmenta por defecto compras cuya última actividad supera tres meses 10ms
+ ✓ test/crm.service.test.ts > CrmService > rechaza periodos de segmentación fuera del rango soportado 2ms
+ ✓ test/authoritative-segment.test.ts > authoritative inactive customers > separates old purchasers and old registrations without purchases, excluding recent purchases and registrations 12ms
+ ✓ test/authoritative-segment.test.ts > authoritative inactive customers > does not fall back to delayed CRM data when Orders or Auth cannot be verified 3ms
+ ✓ test/identity-guard.test.ts > human JWT guard identity state > requires active Auth identity matching the signed role/version before assigning authUser 24ms
+ ✓ test/identity-guard.test.ts > human JWT guard identity state > rejects malformed bearer credentials before querying Auth 3ms
+ ✓ test/auth-status.client.test.ts > identity status authorization > requires a separate strong status credential and an origin-only HTTP(S) URL 5ms
+ ✓ test/auth-status.client.test.ts > identity status authorization > supports legacy version zero and rejects malformed version claims 16ms
+ ✓ test/auth-status.client.test.ts > identity status authorization > checks current role and version on every request, including cached identities 20ms
+ ✓ test/auth-status.client.test.ts > identity status authorization > expires positive cache 30 seconds after request start, without adding response latency 9ms
+ ✓ test/auth-status.client.test.ts > identity status authorization > deduplicates concurrent status requests without sharing role decisions 2ms
+ ✓ test/auth-status.client.test.ts > identity status authorization > fails closed on missing, inactive, malformed and mismatched identities 7ms
+ ✓ test/auth-status.client.test.ts > identity status authorization > does not reuse expired success while Auth is unavailable; reactivation keeps old JWT invalid 10ms
+
+ Test Files  5 passed (5)
+      Tests  19 passed (19)
+   Start at  15:09:19
+   Duration  7.44s (transform 1.96s, setup 0ms, collect 19.88s, tests 151ms, environment 2ms, prepare 3.79s)

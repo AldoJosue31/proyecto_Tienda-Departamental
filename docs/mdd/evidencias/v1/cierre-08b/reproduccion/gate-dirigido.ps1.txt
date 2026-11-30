@@ -1,0 +1,60 @@
+param([string]$Revision)
+$ErrorActionPreference='Stop'
+$area=$PSScriptRoot
+$logs=Join-Path $area 'logs'
+$project='departamental-five-phases'
+$principal='mdd-f08-b-principal-662ef561'
+$until=[DateTime]::UtcNow.AddMinutes(25)
+while (!(Test-Path "$logs/docker-down-principal.exit")) {
+  if ([DateTime]::UtcNow -gt $until) { throw 'Principal did not release its resources' }
+  Start-Sleep -Seconds 5
+}
+if ([int](Get-Content "$logs/docker-down-principal.exit")) { throw 'Principal resources still active' }
+Set-Location "$area/run"
+$before=Get-Content "$area/docker-before.json" -Raw|ConvertFrom-Json
+if ((docker context show) -ne $before.context) { throw 'Unexpected Docker context' }
+foreach ($name in $project,$principal) {
+  $labels="label=com.docker.compose.project=$name"
+  if ((docker ps -aq --filter $labels) -or (docker volume ls -q --filter $labels) -or (docker network ls -q --filter $labels)) { throw 'Existing Compose resources' }
+}
+$compose=@('compose','-p',$project,'--env-file','.env.integration','-f','compose.yaml','-f','compose.integration.yaml','-f','run/images.yaml','-f','run/subnets.yaml')
+$model=docker @compose config --format json|ConvertFrom-Json
+if ($LASTEXITCODE) { throw 'Compose configuration rejected' }
+$published=@($model.services.PSObject.Properties|ForEach-Object {$_.Value.ports}|Where-Object {$_})
+if (($published|Where-Object host_ip -ne '127.0.0.1') -or (Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue|Where-Object LocalPort -in @($published.published))) { throw 'Unexpected or occupied port' }
+$inUse=@(docker network inspect $(docker network ls -q) --format '{{range .IPAM.Config}}{{.Subnet}} {{end}}')
+foreach ($asset in @($model.volumes.PSObject.Properties)+@($model.networks.PSObject.Properties)) {
+  if ($asset.Value.name -notlike "$($project)_*" -or $asset.Value.external) { throw 'Shared Compose resource' }
+  foreach ($sub in $asset.Value.ipam.config.subnet) { if ($sub -and ($inUse -match [regex]::Escape($sub))) { throw 'Subnet occupied' } }
+}
+function Step([string]$Name,[scriptblock]$Action){
+  $start=[DateTime]::UtcNow
+  & $Action *> "$logs/$Name.log"
+  $code=$LASTEXITCODE
+  $code|Set-Content "$logs/$Name.exit"
+  [ordered]@{id=$Name;exit=$code;start=$start.ToString('o');end=[DateTime]::UtcNow.ToString('o')}|ConvertTo-Json -Compress|Add-Content "$area/browser-commands.jsonl"
+  return $code
+}
+$env:GITHUB_SHA=$Revision
+$env:CI='true'
+$result=1
+try {
+  if ((Step 'gate-focused-up' {docker @compose up -d --no-build --wait --wait-timeout 300}) -ne 0) {
+    if ((Step 'gate-focused-up-retry' {docker @compose up -d --no-build --wait --wait-timeout 300}) -ne 0) { throw 'Isolated stack did not start' }
+  }
+  $result=Step 'gate-focused-seven-api' {node scripts/verify-close-seven.mjs}
+  Copy-Item -LiteralPath 'docs/verification-close-seven.json' -Destination "$area/gate-fases-siete-dirigida.json"
+  if ($result) {
+    $null=Step 'gate-focused-rabbit-state' {docker exec "$project-rabbitmq-1" rabbitmqctl list_queues name consumers messages_ready messages_unacknowledged}
+    $null=Step 'gate-focused-orders-sql' {docker exec "$project-orders-postgres-1" psql -U orders_service -d orders_service -A -F '|' -c "SELECT event_type,published_at IS NOT NULL AS published,delivery_attempts,count(*) FROM orders_outbox_events WHERE event_type='order.cancelled.v1' GROUP BY 1,2,3 ORDER BY 1,2,3"}
+    $null=Step 'gate-focused-inventory-log' {docker logs --tail 100 "$project-servicio-inventario-1"}
+  } else {
+    Start-Sleep -Seconds 61
+    $result=Step 'gate-focused-seven-browser' {npx.cmd playwright test --config playwright.phases-seven.config.ts}
+    Copy-Item -LiteralPath 'docs/verification-phases-seven-browser.json' -Destination "$area/gate-fases-siete-browser.json"
+  }
+} finally {
+  if ((Step 'gate-focused-down' {docker @compose down --volumes}) -ne 0) { throw 'Isolated Compose resources could not be removed' }
+  $result|Set-Content "$logs/gate-focused-driver.exit"
+}
+exit $result

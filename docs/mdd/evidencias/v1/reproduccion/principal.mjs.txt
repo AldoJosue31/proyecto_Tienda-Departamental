@@ -1,0 +1,121 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const [operation, source, project, synchronizedPrincipalSpec] = process.argv.slice(2);
+const ports = { web: "3106", gateway: "28005", mailpit: "18026" };
+assert.ok(["configure", "fixture", "m01"].includes(operation), "Use configure, fixture or m01.");
+assert.match(project ?? "", /^mdd-f08-[a-z0-9-]+$/);
+const sandbox = realpathSync(path.dirname(path.dirname(fileURLToPath(import.meta.url))));
+const root = realpathSync(source);
+assert.ok(path.relative(sandbox, root) && !path.relative(sandbox, root).startsWith("..") &&
+  !path.isAbsolute(path.relative(sandbox, root)), "Source must be inside the F08 disposable directory.");
+assert.ok(!existsSync(path.join(root, ".git")), "Use an archived snapshot.");
+process.chdir(root);
+
+const read = file => readFileSync(file, "utf8");
+const create = (file, text) => writeFileSync(file, text, { flag: "wx", mode: 0o600 });
+function replaceOnce(text, from, to) {
+  assert.ok(text.includes(from) && text.indexOf(from) === text.lastIndexOf(from), "Expected one target in tracked runner.");
+  return text.replace(from, () => to);
+}
+
+if (operation === "configure") {
+  assert.ok(!existsSync(".env.integration") && !existsSync(".env") && !existsSync(".env.f08-principal"));
+  execFileSync(process.execPath, ["scripts/setup-integration.mjs"], { stdio: "inherit" });
+  const replacements = {
+    COMPOSE_PROJECT_NAME: project,
+    WEB_HOST_PORT: ports.web,
+    DATA_NETWORK_PREFIX: project.includes("v0") ? "10.246" : "10.244",
+    RABBITMQ_HOSTNAME: project + "-rabbit",
+    PUBLIC_GATEWAY_URL: "http://localhost:" + ports.gateway,
+    CORS_ALLOWED_ORIGIN: "http://localhost:" + ports.web,
+    APP_PUBLIC_ORIGIN: "http://localhost:" + ports.web,
+  };
+  let env = read(".env.integration");
+  for (const [key, value] of Object.entries(replacements)) {
+    assert.ok(new RegExp("^" + key + "=[^\\r\\n]*$", "m").test(env), "Missing setup key " + key);
+    env = env.replace(new RegExp("^" + key + "=[^\\r\\n]*$", "m"), key + "=" + value);
+  }
+  create(".env.f08-principal", env);
+  create(".env", env);
+  console.log("Prepared isolated principal dotenv files without printing credentials.");
+  process.exit(0);
+}
+
+for (const [service, port] of [["pasarela-api", ports.gateway], ["aplicacion-web", ports.web], ["smtp-capture", ports.mailpit],
+  ["auth-postgres", null], ["logistics-postgres", null]]) {
+  const args = ["inspect", "--format", '{{json .Config.Labels}}|{{json .State.Running}}|{{json .NetworkSettings.Ports}}',
+    project + "-" + service + "-1"];
+  const [labels, running, ports] = execFileSync("docker", args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] })
+    .trim().split("|").map(value => JSON.parse(value));
+  assert.equal(labels["com.docker.compose.project"], project);
+  assert.equal(labels["com.docker.compose.service"], service);
+  assert.equal(running, true);
+  assert.deepEqual(Object.values(ports).flatMap(bindings => bindings ?? []), port ? [{ HostIp: "127.0.0.1", HostPort: port }] : []);
+}
+
+mkdirSync(".phase08", { recursive: true });
+if (operation === "fixture") {
+  assert.ok(!existsSync(".env.principal-fixture"), "Fixture exists, use freshly provisioned data.");
+  assert.ok(read(".env") === read(".env.f08-principal"), "Use the isolated principal credentials.");
+  assert.ok(new RegExp("^COMPOSE_PROJECT_NAME=" + project + "$", "m").test(read(".env")), "Principal project credential scope mismatch.");
+  let preparer = read("scripts/prepare-principal-demo.mjs");
+  const start = preparer.indexOf("const release=JSON.parse(");
+  const end = preparer.indexOf("const env=Object.fromEntries(");
+  assert.ok(start > 0 && end > start);
+  preparer = preparer.slice(0, start) + "const release={releaseId:" + JSON.stringify(project) + "};\n" + preparer.slice(end);
+  preparer = replaceOnce(preparer, "http://localhost:8000", "http://127.0.0.1:" + ports.gateway);
+  preparer = replaceOnce(preparer, '"web-auth-postgres-1"', JSON.stringify(project + "-auth-postgres-1"));
+  assert.ok(!preparer.includes("web-auth-postgres-1") && !preparer.includes("docs/release-fases-7-9.json"));
+  create(".phase08/prepare-principal-isolated.mjs", preparer);
+  execFileSync(process.execPath, [".phase08/prepare-principal-isolated.mjs"], { stdio: "inherit" });
+  const lineEnding = /\r\n/g;
+  let principal = read("e2e/principal/flows.spec.ts").replaceAll(lineEnding, "\n");
+  if (synchronizedPrincipalSpec) {
+    assert.ok(project.includes("v0"), "The V1 fixture synchronization is only injected into the isolated V0 rerun.");
+    const referencePath = realpathSync(synchronizedPrincipalSpec);
+    assert.ok(!path.relative(sandbox, referencePath).startsWith("..") &&
+      !path.isAbsolute(path.relative(sandbox, referencePath)), "The V1 reference must be an archived file.");
+    const synchronized = read(referencePath).replaceAll(lineEnding, "\n");
+    const changedBlock = / if\(shipment\.status==="PENDING"\)\{\n[\s\S]*?\n \}\n/;
+    assert.match(principal, changedBlock);
+    assert.match(synchronized, changedBlock);
+    assert.ok(!principal.includes("assignedVersion") && synchronized.includes("assignedVersion"));
+    assert.equal(principal.replace(changedBlock, ""), synchronized.replace(changedBlock, ""));
+    principal = synchronized;
+  }
+  assert.equal([...principal.matchAll(/\b3005\b/g)].length, 3);
+  assert.equal([...principal.matchAll(/\b18000\b/g)].length, 4);
+  principal = principal.replace(/\b3005\b/g, ports.web).replace(/\b18000\b/g, ports.mailpit);
+  create(".phase08/flows.spec.ts", principal);
+  let config = read("playwright.principal.config.ts");
+  config = replaceOnce(config, 'testDir:"./e2e/principal"', 'testDir:"./.phase08",testMatch:"flows.spec.ts"');
+  config = replaceOnce(config, "http://localhost:3005", "http://localhost:" + ports.web);
+  config = replaceOnce(config, 'project:"web"', 'project:' + JSON.stringify(project));
+  config = replaceOnce(config, "docs/verification-principal-browser.json", ".phase08/principal-browser.json");
+  create("playwright.phase08-principal.config.ts", config);
+  console.log("Principal runner prepared with isolated web and Mailpit endpoints.");
+} else {
+  const fixture = JSON.parse(read(".env.principal-fixture"));
+  assert.equal(fixture.releaseId, project);
+  assert.ok(read(".env") === read(".env.f08-principal"));
+  create(".phase08/.env.principal-fixture", JSON.stringify(fixture));
+  create(".phase08/.env.mdd-f05", read(".env.f08-principal"));
+  mkdirSync(".phase08/report");
+  let spec = read("e2e/mdd/pick-pack.spec.ts");
+  spec = replaceOnce(spec, '"mdd-f05-pick-pack"', JSON.stringify(project));
+  spec = replaceOnce(spec, "http://localhost:33005", "http://localhost:" + ports.web);
+  spec = replaceOnce(spec, "http://127.0.0.1:38005", "http://127.0.0.1:" + ports.gateway);
+  spec = replaceOnce(spec, '"33005"', JSON.stringify(ports.web));
+  spec = replaceOnce(spec, '"38005"', JSON.stringify(ports.gateway));
+  create(".phase08/pick-pack.spec.ts", spec);
+  let config = read("playwright.mdd-pick-pack.config.ts");
+  config = replaceOnce(config, './e2e/mdd', './.phase08');
+  config = replaceOnce(config, 'http://localhost:33005', "http://localhost:" + ports.web);
+  config = replaceOnce(config, '"mdd-f05-pick-pack"', JSON.stringify(project));
+  create("playwright.phase08-m01.config.ts", config);
+  console.log("M01 runner prepared with endpoint and project adaptation only.");
+}

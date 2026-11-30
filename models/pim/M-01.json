@@ -1,0 +1,10 @@
+{
+  "schema":"pim/1","id":"M-01","rf":"RF-14",
+  "states":["PENDING","PACKING","SHIPPED","DELIVERED","CANCELLED"],
+  "terminal":["CANCELLED","DELIVERED"],
+  "initial":{"normal":"PENDING","priorCancellation":"CANCELLED"},
+  "roles":["ADMIN","EMPLOYEE"],
+  "checks":["ownership","version","deliveryActor","dispatchData","edge"],
+  "operations":[["PP-T01","PENDING","PACKING","packed"],["PP-T02","PACKING","SHIPPED","shipped"],["PP-T03","SHIPPED","DELIVERED","delivered"]],
+  "boundaries":[["PP-T04",["PENDING","PACKING"],"cancel"],["PP-T05",["PENDING","PACKING","SHIPPED"],"assign"],["PP-T06",["SHIPPED"],"locate"]]
+}

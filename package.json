@@ -14,23 +14,28 @@
     "test:accounts-browser": "playwright test --config playwright.accounts.config.ts",
     "test:phases-four-six-browser": "playwright test --config playwright.phases-four-six.config.ts",
     "test:phases-seven-browser": "playwright test --config playwright.phases-seven.config.ts",
-    "certify:release": "node scripts/certify-release.mjs"
+    "certify:release": "node scripts/certify-release.mjs",
+    "mdd:validate": "tsx scripts/mdd/cli.ts validate",
+    "mdd:transform": "tsx scripts/mdd/cli.ts transform",
+    "mdd:generate": "tsx scripts/mdd/cli.ts generate",
+    "mdd:check": "tsx scripts/mdd/cli.ts check",
+    "mdd:test": "vitest run tests/mdd && tsc -p tests/mdd/tsconfig.json"
   },
   "dependencies": {
-    "@next/env": "16.3.8",
+    "@next/env": "16.4.6",
     "@tabler/icons-react": "^3.46.0",
     "@tanstack/react-query": "^5.102.8",
     "chart.js": "^4.5.1",
     "ioredis": "^6.0.0",
     "leaflet": "1.9.4",
-    "next": "16.3.8",
+    "next": "16.4.6",
     "pg": "^8.23.0",
     "react": "19.2.8",
     "react-chartjs-2": "^5.3.1",
     "react-dom": "19.2.8",
     "sileo": "^0.1.5",
     "socket.io-client": "^4.8.3",
-    "zod": "^4.4.3"
+    "zod": "^4.6.6"
   },
   "devDependencies": {
     "@playwright/test": "1.58.2",
@@ -41,7 +46,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.3.8",
+    "eslint-config-next": "16.4.6",
     "tailwindcss": "^4",
     "tsx": "^4.23.12",
     "typescript": "^5",

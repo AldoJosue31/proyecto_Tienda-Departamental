@@ -1,0 +1,3 @@
+
+> @departamental/[mail-redacted] build
+> tsc -p tsconfig.build.json

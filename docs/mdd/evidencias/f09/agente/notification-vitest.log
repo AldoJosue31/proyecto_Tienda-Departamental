@@ -1,0 +1,20 @@
+Fase 09 | Evidencia sanitizada por /root/tester
+Fecha local: 2026-11-29 America/Mexico_City
+Revisión base: fbd932c9e7cb454d2465df687da515ee2656b66d
+Directorio de trabajo: services/notification-service
+Invocación: npm run test -- --reporter=verbose
+Variables del comando: NO_COLOR=1, FORCE_COLOR=0
+Node 25.0.0, npm 9.7.1, Vitest instalado 3.2.7
+Código de salida: 0
+Extracto por lista permitida. Se excluyeron rutas absolutas, PID, identificador del fixture y mensajes de servicio.
+
+> @departamental/notification-service@0.1.0 test
+> vitest run
+✓ test/notification-delivery.test.ts (5 tests) 12ms
+✓ test/auth-onboarding.client.test.ts (3 tests) 58ms
+✓ test/onboarding.crypto.test.ts (5 tests) 18ms
+✓ test/onboarding-delivery.test.ts (8 tests) 767ms
+✓ test/email.provider.test.ts (3 tests) 22ms
+Test Files  5 passed (5)
+Tests  24 passed (24)
+Duration  7.22s (transform 5.89s, setup 0ms, collect 20.19s, tests 877ms, environment 2ms, prepare 5.46s)

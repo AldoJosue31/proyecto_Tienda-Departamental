@@ -1,0 +1,35 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+title CL-10 · tiempo-real
+skinparam classAttributeIconSize 0
+
+class InventoryStockConsumer {
+ processedEventIds
+ stockVersions
+}
+class CourierTrackingConsumer
+class RealtimeGateway {
+ broadcastStockUpdated()
+ broadcastCourierLocationUpdated()
+}
+class StockUpdatedEvent {
+ eventId
+ variantId
+ branchId
+ available
+ revision [0..1]
+}
+class ConexionOperativa {
+ userId
+ role : ADMIN | EMPLOYEE
+}
+InventoryStockConsumer ..> StockUpdatedEvent : valida y traduce
+InventoryStockConsumer ..> RealtimeGateway
+CourierTrackingConsumer ..> RealtimeGateway
+RealtimeGateway "1" -- "0..*" ConexionOperativa
+note bottom of RealtimeGateway
+ Estado volátil y revalidación de identidad.
+ Emite eventos por Socket.IO.
+end note
+@enduml

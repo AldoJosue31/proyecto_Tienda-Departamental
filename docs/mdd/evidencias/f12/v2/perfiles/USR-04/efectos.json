@@ -1,0 +1,18 @@
+{
+  "initial": {
+    "onHand": 1,
+    "reserved": 0,
+    "revision": 2
+  },
+  "excessive": {
+    "onHand": 1,
+    "reserved": 0,
+    "revision": 2
+  },
+  "depleted": {
+    "onHand": 0,
+    "reserved": 0,
+    "revision": 4
+  },
+  "rejectedHttp": 409
+}

@@ -1,0 +1,281 @@
+{
+  "operational": {
+    "status": 200,
+    "body": {
+      "shipment": {
+        "deliveredAt": "2026-11-29T22:32:39.562Z",
+        "courierId": "9b8026ea-511d-430d-9e5a-bb996655dc01",
+        "id": "1d19cc9a-7c21-4f1a-858f-ee802640de34",
+        "orderId": "aa3f0ed1-17e4-4b1d-aae1-dad5df856eac",
+        "customerId": "31ce4fc5-b340-4d43-803b-88e0b7a1f67b",
+        "branchId": "b1000000-0000-4000-8000-000000000001",
+        "channel": "ONLINE",
+        "currency": "MXN",
+        "total": 274,
+        "items": [
+          {
+            "sku": "F10-120000A0-SAL",
+            "quantity": 2,
+            "lineTotal": 274,
+            "productId": "a326b145-ca3d-4934-babe-831f917d2ad1",
+            "variantId": "cda75ccc-5b88-4112-9784-38d688e47042",
+            "productName": "Prenda QA 120000a0",
+            "variantLabel": "S · Azul · Lino"
+          }
+        ],
+        "status": "DELIVERED",
+        "version": 5,
+        "packedAt": "2026-11-29T22:32:32.319Z",
+        "shippedAt": "2026-11-29T22:32:32.417Z",
+        "cancelledAt": null,
+        "createdAt": "2026-11-29T22:32:22.321Z",
+        "updatedAt": "2026-11-29T22:32:39.562Z"
+      },
+      "transitions": [
+        {
+          "id": "30390af3-ae94-455d-a396-379ca3bb6107",
+          "fromStatus": "SHIPPED",
+          "toStatus": "DELIVERED",
+          "actorId": "9b8026ea-511d-430d-9e5a-bb996655dc01",
+          "actorRole": "EMPLOYEE",
+          "source": "OPERATIONS",
+          "createdAt": "2026-11-29T22:32:39.562Z"
+        },
+        {
+          "id": "0e316b6a-4218-44ea-889f-078f1d444eec",
+          "fromStatus": "PACKING",
+          "toStatus": "SHIPPED",
+          "actorId": "9b8026ea-511d-430d-9e5a-bb996655dc01",
+          "actorRole": "EMPLOYEE",
+          "source": "OPERATIONS",
+          "createdAt": "2026-11-29T22:32:32.417Z"
+        },
+        {
+          "id": "3f9f9bdc-8822-4a62-8085-87fb8a663961",
+          "fromStatus": "PENDING",
+          "toStatus": "PACKING",
+          "actorId": "9b8026ea-511d-430d-9e5a-bb996655dc01",
+          "actorRole": "EMPLOYEE",
+          "source": "OPERATIONS",
+          "createdAt": "2026-11-29T22:32:32.319Z"
+        },
+        {
+          "id": "ea824179-45b2-4b54-ba25-6e2f00971a1f",
+          "fromStatus": "PENDING",
+          "toStatus": "PENDING",
+          "actorId": "4cc16d40-7880-4857-b5ed-fad7c98065c9",
+          "actorRole": "ADMIN",
+          "source": "OPERATIONS",
+          "createdAt": "2026-11-29T22:32:30.318Z"
+        },
+        {
+          "id": "6e365328-3053-4637-a61a-3d0a344f5406",
+          "fromStatus": null,
+          "toStatus": "PENDING",
+          "actorId": null,
+          "actorRole": null,
+          "source": "ORDER_EVENT",
+          "createdAt": "2026-11-29T22:32:22.321Z"
+        }
+      ],
+      "tracking": {
+        "courier": {
+          "id": "9b8026ea-511d-430d-9e5a-bb996655dc01",
+          "name": "Repartidor QA asignado"
+        },
+        "location": {
+          "latitude": 19.4283,
+          "longitude": -99.1388,
+          "recordedAt": "2026-11-29T22:32:38.414Z",
+          "source": "DEMO"
+        },
+        "locationFreshness": "RECENT",
+        "deliveryAddress": "Destino ficticio QA, Centro CDMX"
+      }
+    }
+  },
+  "personal": {
+    "status": 200,
+    "body": {
+      "shipment": {
+        "deliveredAt": "2026-11-29T22:32:39.562Z",
+        "courierId": "9b8026ea-511d-430d-9e5a-bb996655dc01",
+        "id": "1d19cc9a-7c21-4f1a-858f-ee802640de34",
+        "orderId": "aa3f0ed1-17e4-4b1d-aae1-dad5df856eac",
+        "customerId": "31ce4fc5-b340-4d43-803b-88e0b7a1f67b",
+        "branchId": "b1000000-0000-4000-8000-000000000001",
+        "channel": "ONLINE",
+        "currency": "MXN",
+        "total": 274,
+        "items": [
+          {
+            "sku": "F10-120000A0-SAL",
+            "quantity": 2,
+            "lineTotal": 274,
+            "productId": "a326b145-ca3d-4934-babe-831f917d2ad1",
+            "variantId": "cda75ccc-5b88-4112-9784-38d688e47042",
+            "productName": "Prenda QA 120000a0",
+            "variantLabel": "S · Azul · Lino"
+          }
+        ],
+        "status": "DELIVERED",
+        "version": 5,
+        "packedAt": "2026-11-29T22:32:32.319Z",
+        "shippedAt": "2026-11-29T22:32:32.417Z",
+        "cancelledAt": null,
+        "createdAt": "2026-11-29T22:32:22.321Z",
+        "updatedAt": "2026-11-29T22:32:39.562Z"
+      },
+      "transitions": [
+        {
+          "id": "30390af3-ae94-455d-a396-379ca3bb6107",
+          "fromStatus": "SHIPPED",
+          "toStatus": "DELIVERED",
+          "actorId": null,
+          "actorRole": null,
+          "source": "OPERATIONS",
+          "createdAt": "2026-11-29T22:32:39.562Z"
+        },
+        {
+          "id": "0e316b6a-4218-44ea-889f-078f1d444eec",
+          "fromStatus": "PACKING",
+          "toStatus": "SHIPPED",
+          "actorId": null,
+          "actorRole": null,
+          "source": "OPERATIONS",
+          "createdAt": "2026-11-29T22:32:32.417Z"
+        },
+        {
+          "id": "3f9f9bdc-8822-4a62-8085-87fb8a663961",
+          "fromStatus": "PENDING",
+          "toStatus": "PACKING",
+          "actorId": null,
+          "actorRole": null,
+          "source": "OPERATIONS",
+          "createdAt": "2026-11-29T22:32:32.319Z"
+        },
+        {
+          "id": "ea824179-45b2-4b54-ba25-6e2f00971a1f",
+          "fromStatus": "PENDING",
+          "toStatus": "PENDING",
+          "actorId": null,
+          "actorRole": null,
+          "source": "OPERATIONS",
+          "createdAt": "2026-11-29T22:32:30.318Z"
+        },
+        {
+          "id": "6e365328-3053-4637-a61a-3d0a344f5406",
+          "fromStatus": null,
+          "toStatus": "PENDING",
+          "actorId": null,
+          "actorRole": null,
+          "source": "ORDER_EVENT",
+          "createdAt": "2026-11-29T22:32:22.321Z"
+        }
+      ]
+    }
+  },
+  "stock": {
+    "status": 200,
+    "balance": {
+      "on_hand": 0,
+      "reserved": 0,
+      "reorder_point": 2
+    },
+    "listed": true
+  },
+  "stockBinding": {
+    "source_name": "departamental.events",
+    "destination_name": "realtime.inventory-stock.v1",
+    "routing_key": "inventory.stock.changed.v1"
+  },
+  "statusOutbox": [
+    {
+      "type": "shipment.status.changed.v1",
+      "payload": {
+        "status": "PENDING",
+        "channel": "ONLINE",
+        "orderId": "aa3f0ed1-17e4-4b1d-aae1-dad5df856eac",
+        "version": 1,
+        "branchId": "b1000000-0000-4000-8000-000000000001",
+        "packedAt": null,
+        "shippedAt": null,
+        "updatedAt": "2026-11-29T22:32:22.321Z",
+        "customerId": "31ce4fc5-b340-4d43-803b-88e0b7a1f67b",
+        "shipmentId": "1d19cc9a-7c21-4f1a-858f-ee802640de34",
+        "cancelledAt": null,
+        "previousStatus": null
+      },
+      "published": true
+    },
+    {
+      "type": "shipment.status.changed.v1",
+      "payload": {
+        "status": "PACKING",
+        "channel": "ONLINE",
+        "orderId": "aa3f0ed1-17e4-4b1d-aae1-dad5df856eac",
+        "version": 3,
+        "branchId": "b1000000-0000-4000-8000-000000000001",
+        "packedAt": "2026-11-29T22:32:32.319Z",
+        "shippedAt": null,
+        "updatedAt": "2026-11-29T22:32:32.319Z",
+        "customerId": "31ce4fc5-b340-4d43-803b-88e0b7a1f67b",
+        "shipmentId": "1d19cc9a-7c21-4f1a-858f-ee802640de34",
+        "cancelledAt": null,
+        "previousStatus": "PENDING"
+      },
+      "published": true
+    },
+    {
+      "type": "shipment.status.changed.v1",
+      "payload": {
+        "status": "SHIPPED",
+        "channel": "ONLINE",
+        "orderId": "aa3f0ed1-17e4-4b1d-aae1-dad5df856eac",
+        "version": 4,
+        "branchId": "b1000000-0000-4000-8000-000000000001",
+        "packedAt": "2026-11-29T22:32:32.319Z",
+        "shippedAt": "2026-11-29T22:32:32.417Z",
+        "updatedAt": "2026-11-29T22:32:32.417Z",
+        "customerId": "31ce4fc5-b340-4d43-803b-88e0b7a1f67b",
+        "shipmentId": "1d19cc9a-7c21-4f1a-858f-ee802640de34",
+        "cancelledAt": null,
+        "previousStatus": "PACKING"
+      },
+      "published": true
+    },
+    {
+      "type": "shipment.status.changed.v1",
+      "payload": {
+        "status": "DELIVERED",
+        "channel": "ONLINE",
+        "orderId": "aa3f0ed1-17e4-4b1d-aae1-dad5df856eac",
+        "version": 5,
+        "branchId": "b1000000-0000-4000-8000-000000000001",
+        "packedAt": "2026-11-29T22:32:32.319Z",
+        "shippedAt": "2026-11-29T22:32:32.417Z",
+        "updatedAt": "2026-11-29T22:32:39.562Z",
+        "customerId": "31ce4fc5-b340-4d43-803b-88e0b7a1f67b",
+        "shipmentId": "1d19cc9a-7c21-4f1a-858f-ee802640de34",
+        "cancelledAt": null,
+        "previousStatus": "SHIPPED"
+      },
+      "published": true
+    }
+  ],
+  "trackingOutbox": {
+    "type": "shipment.tracking.updated.v1",
+    "payload": {
+      "location": {
+        "source": "DEMO",
+        "latitude": 19.4283,
+        "longitude": -99.1388,
+        "recordedAt": "2026-11-29T22:32:38.414Z"
+      },
+      "courierId": "9b8026ea-511d-430d-9e5a-bb996655dc01",
+      "updatedAt": "2026-11-29T22:32:38.414Z",
+      "shipmentId": "1d19cc9a-7c21-4f1a-858f-ee802640de34"
+    },
+    "published": true
+  }
+}

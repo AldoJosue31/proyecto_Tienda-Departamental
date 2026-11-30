@@ -1,0 +1,4 @@
+event_type|published|delivery_attempts|count
+order.cancelled.v1|t|1|2
+order.cancelled.v1|t|3|1
+(2 rows)

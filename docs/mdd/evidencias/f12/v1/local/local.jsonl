@@ -1,0 +1,7 @@
+{"scope":".","name":"mdd-validate","command":"npm run mdd:validate","exit":0,"seconds":3.4}
+{"scope":".","name":"mdd-transform-1","command":"npm run mdd:transform","exit":0,"seconds":2.3}
+{"scope":".","name":"mdd-generate-1","command":"npm run mdd:generate","exit":0,"seconds":1.6}
+{"scope":".","name":"mdd-transform-2","command":"npm run mdd:transform","exit":0,"seconds":1.6}
+{"scope":".","name":"mdd-generate-2","command":"npm run mdd:generate","exit":0,"seconds":1.6}
+{"scope":".","name":"mdd-check","command":"npm run mdd:check","exit":0,"seconds":1.7}
+{"scope":".","name":"mdd-test","command":"npm run mdd:test","exit":0,"seconds":11.1}

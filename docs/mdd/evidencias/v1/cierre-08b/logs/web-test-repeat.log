@@ -1,0 +1,30 @@
+
+> [email-redacted] test
+> vitest run && node --test scripts/web-client-ip.test.mjs scripts/web-mutation-origin.test.mjs
+
+
+ RUN  v4.1.11 <aislado-08b>/run
+
+
+ Test Files  36 passed (36)
+      Tests  226 passed (226)
+   Start at  17:31:17
+   Duration  19.96s (transform 2.46s, setup 0ms, import 8.13s, tests 9.62s, environment 8ms)
+
+✔ normalizes socket addresses and rejects malformed addresses (11.982ms)
+✔ ignores forwarding claims when the actual peer is not a configured proxy (1.2702ms)
+✔ walks trusted proxies from the socket side and stops before an attacker-controlled prefix (0.6787ms)
+✔ supports explicit IPv6 trust and fails closed on oversized, malformed or ambiguous chains (0.5192ms)
+✔ rejects proxy-CIDR typos rather than accidentally trusting every address (1.46ms)
+✔ replaces forged authentication headers with the signed socket identity (1.6612ms)
+✔ never retains user-supplied authentication headers when signing is unavailable (0.2502ms)
+✔ a cross-site cookie purchase cannot cross the BFF boundary (2.4297ms)
+✔ the same protection covers staff writes while public reads and server callers remain valid (0.6657ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 276.8861

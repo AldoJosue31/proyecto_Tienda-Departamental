@@ -1,0 +1,146 @@
+{
+  "completedAt": "2026-11-28T17:04:14.026Z",
+  "passed": false,
+  "scope": "Production dependency graph in eleven projects; rejects high and critical",
+  "checks": [
+    {
+      "project": "auth",
+      "passed": false,
+      "counts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 1,
+        "high": 3,
+        "critical": 0,
+        "total": 4
+      }
+    },
+    {
+      "project": "catalog",
+      "passed": false,
+      "counts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 1,
+        "high": 3,
+        "critical": 0,
+        "total": 4
+      }
+    },
+    {
+      "project": "web",
+      "passed": false,
+      "counts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 1,
+        "critical": 1,
+        "total": 2
+      }
+    },
+    {
+      "project": "inventory",
+      "passed": false,
+      "counts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 1,
+        "high": 3,
+        "critical": 0,
+        "total": 4
+      }
+    },
+    {
+      "project": "pricing",
+      "passed": false,
+      "counts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 1,
+        "high": 3,
+        "critical": 0,
+        "total": 4
+      }
+    },
+    {
+      "project": "orders",
+      "passed": false,
+      "counts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 1,
+        "high": 3,
+        "critical": 0,
+        "total": 4
+      }
+    },
+    {
+      "project": "realtime",
+      "passed": false,
+      "counts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 1,
+        "high": 3,
+        "critical": 0,
+        "total": 4
+      }
+    },
+    {
+      "project": "analytics",
+      "passed": false,
+      "counts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 1,
+        "high": 3,
+        "critical": 0,
+        "total": 4
+      }
+    },
+    {
+      "project": "logistics",
+      "passed": false,
+      "counts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 1,
+        "high": 3,
+        "critical": 0,
+        "total": 4
+      }
+    },
+    {
+      "project": "crm",
+      "passed": false,
+      "counts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 1,
+        "high": 3,
+        "critical": 0,
+        "total": 4
+      }
+    },
+    {
+      "project": "notification",
+      "passed": false,
+      "counts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 2,
+        "high": 3,
+        "critical": 0,
+        "total": 5
+      }
+    }
+  ],
+  "developmentToolingAdvisory": {
+    "id": "GHSA-vfj7-8cjw-p6xm",
+    "url": "https://github.com/advisories/GHSA-vfj7-8cjw-p6xm",
+    "rootDevOnly": true,
+    "patchedVersionAvailable": false,
+    "handling": "Production images omit dev dependencies. CI lint uses fixed repository patterns; no user glob input is accepted. This remains an upstream development-tool advisory, not a claim of zero findings in npm audit including dev dependencies."
+  }
+}

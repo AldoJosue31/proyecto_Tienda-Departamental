@@ -1,0 +1,36 @@
+Local inventory seed completed.
+[Nest] 1  - 11/29/2026, 6:27:31 AM     LOG [NestFactory] Starting Nest application...
+[Nest] 1  - 11/29/2026, 6:27:31 AM     LOG [InstanceLoader] AppModule dependencies initialized +17ms
+[Nest] 1  - 11/29/2026, 6:27:31 AM     LOG [RoutesResolver] InventoryController {/inventory}: +11ms
+[Nest] 1  - 11/29/2026, 6:27:31 AM     LOG [RouterExplorer] Mapped {/inventory, GET} route +3ms
+[Nest] 1  - 11/29/2026, 6:27:31 AM     LOG [RouterExplorer] Mapped {/inventory/branches, GET} route +1ms
+[Nest] 1  - 11/29/2026, 6:27:31 AM     LOG [RouterExplorer] Mapped {/inventory/branches/:branchId, GET} route +1ms
+[Nest] 1  - 11/29/2026, 6:27:31 AM     LOG [RouterExplorer] Mapped {/inventory/low-stock, GET} route +0ms
+[Nest] 1  - 11/29/2026, 6:27:31 AM     LOG [RouterExplorer] Mapped {/inventory/movements, POST} route +1ms
+[Nest] 1  - 11/29/2026, 6:27:31 AM     LOG [RouterExplorer] Mapped {/inventory/reservations, POST} route +1ms
+[Nest] 1  - 11/29/2026, 6:27:31 AM     LOG [RouterExplorer] Mapped {/inventory/reservations/:id/commit, POST} route +0ms
+[Nest] 1  - 11/29/2026, 6:27:31 AM     LOG [RouterExplorer] Mapped {/inventory/reservations/:id/release, POST} route +1ms
+[Nest] 1  - 11/29/2026, 6:27:31 AM     LOG [RoutesResolver] InventorySnapshotController {/internal/inventory}: +0ms
+[Nest] 1  - 11/29/2026, 6:27:31 AM     LOG [RouterExplorer] Mapped {/internal/inventory/snapshot, GET} route +1ms
+[Nest] 1  - 11/29/2026, 6:27:31 AM     LOG [RoutesResolver] HealthController {/health}: +0ms
+[Nest] 1  - 11/29/2026, 6:27:31 AM     LOG [RouterExplorer] Mapped {/health, GET} route +0ms
+[Nest] 1  - 11/29/2026, 6:27:31 AM     LOG [NestApplication] Nest application successfully started +22ms
+[F08C] initial-subscription-ready
+[Nest] 1  - 11/29/2026, 6:28:15 AM    WARN [OrderCancelledConsumer] Inventory event consumer will retry its RabbitMQ connection.
+[Nest] 1  - 11/29/2026, 6:28:16 AM    WARN [InventoryOutboxService] An Inventory outbox event will be retried.
+[Nest] 1  - 11/29/2026, 6:28:16 AM    WARN [InventoryOutboxService] An Inventory outbox event will be retried.
+[Nest] 1  - 11/29/2026, 6:28:19 AM    WARN [InventoryOutboxService] An Inventory outbox event will be retried.
+[Nest] 1  - 11/29/2026, 6:28:19 AM    WARN [InventoryOutboxService] An Inventory outbox event will be retried.
+[F08C] first-real-delivery-before-consume-resolves 2
+[Nest] 1  - 11/29/2026, 6:28:38 AM    WARN [InventoryOutboxService] An Inventory outbox event will be retried.
+[Nest] 1  - 11/29/2026, 6:28:38 AM    WARN [InventoryOutboxService] An Inventory outbox event will be retried.
+[Nest] 1  - 11/29/2026, 6:28:40 AM    WARN [OrderCancelledConsumer] Inventory event consumer will retry its RabbitMQ connection.
+[Nest] 1  - 11/29/2026, 6:28:41 AM    WARN [InventoryOutboxService] An Inventory outbox event will be retried.
+[Nest] 1  - 11/29/2026, 6:28:41 AM    WARN [InventoryOutboxService] An Inventory outbox event will be retried.
+[F08C] first-real-delivery-before-consume-resolves 3
+[Nest] 1  - 11/29/2026, 6:29:00 AM    WARN [InventoryOutboxService] An Inventory outbox event will be retried.
+[Nest] 1  - 11/29/2026, 6:29:00 AM    WARN [InventoryOutboxService] An Inventory outbox event will be retried.
+[Nest] 1  - 11/29/2026, 6:29:03 AM    WARN [InventoryOutboxService] An Inventory outbox event will be retried.
+[Nest] 1  - 11/29/2026, 6:29:03 AM    WARN [InventoryOutboxService] An Inventory outbox event will be retried.
+[Nest] 1  - 11/29/2026, 6:29:03 AM    WARN [OrderCancelledConsumer] Inventory event consumer will retry its RabbitMQ connection.
+[F08C] first-real-delivery-before-consume-resolves 4

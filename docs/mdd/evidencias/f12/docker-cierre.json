@@ -1,0 +1,42 @@
+{
+  "project": "departamental-five-phases",
+  "main": {
+    "containers": {
+      "count": 24,
+      "before": "C667E45A02FA77FDAF3FD172F5F4B0B76B952AA6D2F9D5619EB4BAB84B0525CD",
+      "after": "C667E45A02FA77FDAF3FD172F5F4B0B76B952AA6D2F9D5619EB4BAB84B0525CD",
+      "equal": true
+    },
+    "volumes": {
+      "count": 11,
+      "before": "0D3D9F0F50CA7BDA8A455DD65CDF4C46A293D99EE3104357774B70E03DF0D96A",
+      "after": "0D3D9F0F50CA7BDA8A455DD65CDF4C46A293D99EE3104357774B70E03DF0D96A",
+      "equal": true
+    },
+    "networks": {
+      "count": 22,
+      "before": "F9709CCE45C79ACFDDEBB800778F0E367E760D987C404E5E5CD6360AD842B759",
+      "after": "F9709CCE45C79ACFDDEBB800778F0E367E760D987C404E5E5CD6360AD842B759",
+      "equal": true
+    }
+  },
+  "remaining": {
+    "containers": 0,
+    "volumes": 0,
+    "networks": 0,
+    "images": 0
+  },
+  "diskBytes": {
+    "preflight": 30672371712,
+    "resume": 27374505984,
+    "final": 24802377728
+  },
+  "downExit": 0,
+  "temporaryPrivateFilesRemoved": [
+    "v2/.env.browser-fixture",
+    "v2/.env.integration",
+    "v2/.env.phase-seven-fixture",
+    "v2/.env.phases-four-six-fixture"
+  ],
+  "temporaryArchivesRetained": true
+}

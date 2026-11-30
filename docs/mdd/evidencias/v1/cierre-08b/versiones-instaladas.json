@@ -1,0 +1,414 @@
+{
+  "revision": "33afcb6c275a9d9f88ca30ebbc2090575058d413",
+  "packageCount": 11,
+  "allMatchLock": true,
+  "installed": {
+    ".": [
+      {
+        "name": "@next/env",
+        "route": "node_modules/@next/env",
+        "version": "16.4.6",
+        "direct": "production",
+        "developmentOnly": false
+      },
+      {
+        "name": "eslint-config-next",
+        "route": "node_modules/eslint-config-next",
+        "version": "16.4.6",
+        "direct": "development",
+        "developmentOnly": true
+      },
+      {
+        "name": "next",
+        "route": "node_modules/next",
+        "version": "16.4.6",
+        "direct": "production",
+        "developmentOnly": false
+      },
+      {
+        "name": "zod",
+        "route": "node_modules/zod",
+        "version": "4.6.6",
+        "direct": "production",
+        "developmentOnly": false
+      }
+    ],
+    "services/analytics-service": [
+      {
+        "name": "@nestjs/platform-express",
+        "route": "node_modules/@nestjs/platform-express",
+        "version": "11.2.9",
+        "direct": "production",
+        "developmentOnly": false
+      },
+      {
+        "name": "body-parser",
+        "route": "node_modules/body-parser",
+        "version": "2.4.0",
+        "direct": null,
+        "developmentOnly": false
+      },
+      {
+        "name": "express",
+        "route": "node_modules/express",
+        "version": "5.2.1",
+        "direct": null,
+        "developmentOnly": false
+      },
+      {
+        "name": "multer",
+        "route": "node_modules/multer",
+        "version": "2.5.0",
+        "direct": null,
+        "developmentOnly": false
+      },
+      {
+        "name": "qs",
+        "route": "node_modules/qs",
+        "version": "6.17.1",
+        "direct": null,
+        "developmentOnly": false
+      }
+    ],
+    "services/auth-service": [
+      {
+        "name": "@nestjs/platform-express",
+        "route": "node_modules/@nestjs/platform-express",
+        "version": "11.2.9",
+        "direct": "production",
+        "developmentOnly": false
+      },
+      {
+        "name": "body-parser",
+        "route": "node_modules/body-parser",
+        "version": "2.4.0",
+        "direct": null,
+        "developmentOnly": false
+      },
+      {
+        "name": "express",
+        "route": "node_modules/express",
+        "version": "5.2.1",
+        "direct": null,
+        "developmentOnly": false
+      },
+      {
+        "name": "multer",
+        "route": "node_modules/multer",
+        "version": "2.5.0",
+        "direct": null,
+        "developmentOnly": false
+      },
+      {
+        "name": "qs",
+        "route": "node_modules/qs",
+        "version": "6.17.1",
+        "direct": null,
+        "developmentOnly": false
+      }
+    ],
+    "services/catalog-service": [
+      {
+        "name": "@nestjs/platform-express",
+        "route": "node_modules/@nestjs/platform-express",
+        "version": "11.2.9",
+        "direct": "production",
+        "developmentOnly": false
+      },
+      {
+        "name": "body-parser",
+        "route": "node_modules/body-parser",
+        "version": "2.4.0",
+        "direct": null,
+        "developmentOnly": false
+      },
+      {
+        "name": "express",
+        "route": "node_modules/express",
+        "version": "5.2.1",
+        "direct": null,
+        "developmentOnly": false
+      },
+      {
+        "name": "multer",
+        "route": "node_modules/multer",
+        "version": "2.5.0",
+        "direct": null,
+        "developmentOnly": false
+      },
+      {
+        "name": "qs",
+        "route": "node_modules/qs",
+        "version": "6.17.1",
+        "direct": null,
+        "developmentOnly": false
+      }
+    ],
+    "services/crm-service": [
+      {
+        "name": "@nestjs/platform-express",
+        "route": "node_modules/@nestjs/platform-express",
+        "version": "11.2.9",
+        "direct": "production",
+        "developmentOnly": false
+      },
+      {
+        "name": "body-parser",
+        "route": "node_modules/body-parser",
+        "version": "2.4.0",
+        "direct": null,
+        "developmentOnly": false
+      },
+      {
+        "name": "express",
+        "route": "node_modules/express",
+        "version": "5.2.1",
+        "direct": null,
+        "developmentOnly": false
+      },
+      {
+        "name": "multer",
+        "route": "node_modules/multer",
+        "version": "2.5.0",
+        "direct": null,
+        "developmentOnly": false
+      },
+      {
+        "name": "qs",
+        "route": "node_modules/qs",
+        "version": "6.17.1",
+        "direct": null,
+        "developmentOnly": false
+      }
+    ],
+    "services/inventory-service": [
+      {
+        "name": "@nestjs/platform-express",
+        "route": "node_modules/@nestjs/platform-express",
+        "version": "11.2.9",
+        "direct": "production",
+        "developmentOnly": false
+      },
+      {
+        "name": "body-parser",
+        "route": "node_modules/body-parser",
+        "version": "2.4.0",
+        "direct": null,
+        "developmentOnly": false
+      },
+      {
+        "name": "express",
+        "route": "node_modules/express",
+        "version": "5.2.1",
+        "direct": null,
+        "developmentOnly": false
+      },
+      {
+        "name": "multer",
+        "route": "node_modules/multer",
+        "version": "2.5.0",
+        "direct": null,
+        "developmentOnly": false
+      },
+      {
+        "name": "qs",
+        "route": "node_modules/qs",
+        "version": "6.17.1",
+        "direct": null,
+        "developmentOnly": false
+      }
+    ],
+    "services/logistics-service": [
+      {
+        "name": "@nestjs/platform-express",
+        "route": "node_modules/@nestjs/platform-express",
+        "version": "11.2.9",
+        "direct": "production",
+        "developmentOnly": false
+      },
+      {
+        "name": "body-parser",
+        "route": "node_modules/body-parser",
+        "version": "2.4.0",
+        "direct": null,
+        "developmentOnly": false
+      },
+      {
+        "name": "express",
+        "route": "node_modules/express",
+        "version": "5.2.1",
+        "direct": null,
+        "developmentOnly": false
+      },
+      {
+        "name": "multer",
+        "route": "node_modules/multer",
+        "version": "2.5.0",
+        "direct": null,
+        "developmentOnly": false
+      },
+      {
+        "name": "qs",
+        "route": "node_modules/qs",
+        "version": "6.17.1",
+        "direct": null,
+        "developmentOnly": false
+      }
+    ],
+    "services/notification-service": [
+      {
+        "name": "@nestjs/platform-express",
+        "route": "node_modules/@nestjs/platform-express",
+        "version": "11.2.9",
+        "direct": "production",
+        "developmentOnly": false
+      },
+      {
+        "name": "body-parser",
+        "route": "node_modules/body-parser",
+        "version": "2.4.0",
+        "direct": null,
+        "developmentOnly": false
+      },
+      {
+        "name": "express",
+        "route": "node_modules/express",
+        "version": "5.2.1",
+        "direct": null,
+        "developmentOnly": false
+      },
+      {
+        "name": "multer",
+        "route": "node_modules/multer",
+        "version": "2.5.0",
+        "direct": null,
+        "developmentOnly": false
+      },
+      {
+        "name": "nodemailer",
+        "route": "node_modules/nodemailer",
+        "version": "10.1.4",
+        "direct": "production",
+        "developmentOnly": false
+      },
+      {
+        "name": "qs",
+        "route": "node_modules/qs",
+        "version": "6.17.1",
+        "direct": null,
+        "developmentOnly": false
+      }
+    ],
+    "services/orders-service": [
+      {
+        "name": "@nestjs/platform-express",
+        "route": "node_modules/@nestjs/platform-express",
+        "version": "11.2.9",
+        "direct": "production",
+        "developmentOnly": false
+      },
+      {
+        "name": "body-parser",
+        "route": "node_modules/body-parser",
+        "version": "2.4.0",
+        "direct": null,
+        "developmentOnly": false
+      },
+      {
+        "name": "express",
+        "route": "node_modules/express",
+        "version": "5.2.1",
+        "direct": null,
+        "developmentOnly": false
+      },
+      {
+        "name": "multer",
+        "route": "node_modules/multer",
+        "version": "2.5.0",
+        "direct": null,
+        "developmentOnly": false
+      },
+      {
+        "name": "qs",
+        "route": "node_modules/qs",
+        "version": "6.17.1",
+        "direct": null,
+        "developmentOnly": false
+      }
+    ],
+    "services/pricing-service": [
+      {
+        "name": "@nestjs/platform-express",
+        "route": "node_modules/@nestjs/platform-express",
+        "version": "11.2.9",
+        "direct": "production",
+        "developmentOnly": false
+      },
+      {
+        "name": "body-parser",
+        "route": "node_modules/body-parser",
+        "version": "2.4.0",
+        "direct": null,
+        "developmentOnly": false
+      },
+      {
+        "name": "express",
+        "route": "node_modules/express",
+        "version": "5.2.1",
+        "direct": null,
+        "developmentOnly": false
+      },
+      {
+        "name": "multer",
+        "route": "node_modules/multer",
+        "version": "2.5.0",
+        "direct": null,
+        "developmentOnly": false
+      },
+      {
+        "name": "qs",
+        "route": "node_modules/qs",
+        "version": "6.17.1",
+        "direct": null,
+        "developmentOnly": false
+      }
+    ],
+    "services/realtime-service": [
+      {
+        "name": "@nestjs/platform-express",
+        "route": "node_modules/@nestjs/platform-express",
+        "version": "11.2.9",
+        "direct": "production",
+        "developmentOnly": false
+      },
+      {
+        "name": "body-parser",
+        "route": "node_modules/body-parser",
+        "version": "2.4.0",
+        "direct": null,
+        "developmentOnly": false
+      },
+      {
+        "name": "express",
+        "route": "node_modules/express",
+        "version": "5.2.1",
+        "direct": null,
+        "developmentOnly": false
+      },
+      {
+        "name": "multer",
+        "route": "node_modules/multer",
+        "version": "2.5.0",
+        "direct": null,
+        "developmentOnly": false
+      },
+      {
+        "name": "qs",
+        "route": "node_modules/qs",
+        "version": "6.17.1",
+        "direct": null,
+        "developmentOnly": false
+      }
+    ]
+  }
+}

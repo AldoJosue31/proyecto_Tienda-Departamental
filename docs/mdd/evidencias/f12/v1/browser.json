@@ -1,0 +1,40 @@
+{
+  "completedAt": "2026-11-29T22:32:45.656Z",
+  "passed": true,
+  "project": "departamental-five-phases",
+  "checks": [
+    {
+      "name": "USR-01 visitor searches and filters, sees variant information and meets access guard",
+      "status": "passed",
+      "passed": true,
+      "milliseconds": 2274
+    },
+    {
+      "name": "USR-04 excessive and exhausted checkout keep the stock and reservations consistent",
+      "status": "passed",
+      "passed": true,
+      "milliseconds": 18221
+    },
+    {
+      "name": "USR-05 and USR-10 cashier sells through UI and administrator sees an actual socket stock update",
+      "status": "passed",
+      "passed": true,
+      "milliseconds": 10713
+    },
+    {
+      "name": "USR-03 USR-07 USR-08 USR-09 purchase, assigned work, courier restriction and delivery",
+      "status": "passed",
+      "passed": true,
+      "milliseconds": 23197
+    },
+    {
+      "name": "USR-11 customer is denied operations and socket access, then signs out through UI",
+      "status": "passed",
+      "passed": true,
+      "milliseconds": 5622
+    }
+  ],
+  "privacy": {
+    "tracesVideosPasswordsTokensExcluded": true
+  }
+}

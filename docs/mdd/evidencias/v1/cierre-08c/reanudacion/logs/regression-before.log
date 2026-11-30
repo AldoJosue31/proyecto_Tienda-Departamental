@@ -1,0 +1,2 @@
+    at expectStock (file:///<aislado-08c>/regression.mjs:30:10)
+{"revision":"33afcb6c275a9d9f88ca30ebbc2090575058d413","passed":false,"rounds":[{"iteration":1,"passed":false,"stock":{"onHand":6,"reserved":0},"acknowledged":false}]}

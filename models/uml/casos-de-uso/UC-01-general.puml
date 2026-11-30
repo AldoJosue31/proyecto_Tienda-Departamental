@@ -1,0 +1,39 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+title UC-01 · Casos de uso de la tienda
+left to right direction
+actor Visitante as V
+actor "Cliente pendiente" as P
+actor "Cliente autenticado" as C
+actor Administrador as A
+actor Empleado as E
+actor "Servicio interno" as S
+rectangle "Plataforma departamental" {
+ usecase "Explorar catálogo y bolsa" as Browse
+ usecase "Registrar y verificar cuenta" as Reg
+ usecase "Gestionar sesión" as Session
+ usecase "Comprar y consultar\no cancelar pedidos propios" as Buy
+ usecase "Gestionar ventas físicas\ny existencias" as Stock
+ usecase "Preparar, despachar\ny entregar pedidos" as Ship
+ usecase "Administrar catálogo, promociones\ny personal" as Admin
+ usecase "Consultar Dashboard\ny gestionar campañas" as Dash
+ usecase "Procesar proyecciones,\neventos y correos" as Events
+}
+V -- Browse
+V -- Reg
+V -- Session
+P -- Reg
+C -- Browse
+C -- Session
+C -- Buy
+A -- Session
+E -- Session
+E -- Stock
+E -- Ship
+A -- Stock
+A -- Ship
+A -- Admin
+A -- Dash
+S -- Events
+@enduml

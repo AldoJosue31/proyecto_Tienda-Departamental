@@ -1,0 +1,18 @@
+
+> @departamental/auth-service@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.7 <aislado-f12>/v2/services/auth-service
+
+ ✓ test/auth.service.spec.ts (10 tests) 79ms
+ ✓ test/roles.guard.spec.ts (3 tests) 27ms
+ ✓ test/onboarding.service.spec.ts (8 tests) 82ms
+ ✓ test/optional-jwt-auth.guard.spec.ts (3 tests) 42ms
+ ✓ test/token.service.spec.ts (4 tests) 100ms
+ ✓ test/onboarding.security.spec.ts (8 tests) 40ms
+
+ Test Files  6 passed (6)
+      Tests  36 passed (36)
+   Start at  21:01:03
+   Duration  8.35s (transform 2.79s, setup 0ms, collect 24.82s, tests 370ms, environment 4ms, prepare 4.26s)

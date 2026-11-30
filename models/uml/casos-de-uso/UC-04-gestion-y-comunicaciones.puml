@@ -1,0 +1,26 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+title UC-04 · Gestión, campañas e indicadores
+left to right direction
+actor Administrador as A
+actor "Servicios internos" as S
+actor "Transporte SMTP" as E
+rectangle "Gestión departamental" {
+ usecase "Editar productos y variantes" as C
+ usecase "Programar promociones" as P
+ usecase "Consultar indicadores y stock vivo" as D
+ usecase "Consultar historial y segmento" as G
+ usecase "Confirmar campaña" as Camp
+ usecase "Actualizar proyecciones" as Proj
+ usecase "Procesar correos y registrar resultado" as Mail
+}
+A -- C
+A -- P
+A -- D
+A -- G
+A -- Camp
+S -- Proj
+S -- Mail
+Mail -- E
+@enduml

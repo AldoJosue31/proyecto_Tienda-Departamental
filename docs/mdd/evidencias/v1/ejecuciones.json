@@ -1,0 +1,1401 @@
+{
+  "v0": {
+    "commit": "fc297e3c514cd2f0134bfc637f2a018aa6565f75",
+    "tree": "abf1f8b5b6d6940bf5f6999b59a99a5a15783437"
+  },
+  "candidataInicial": {
+    "commit": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+    "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04"
+  },
+  "candidataCorregida": {
+    "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+    "tree": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe",
+    "patch": "reproduccion/candidate-r2.diff",
+    "blobs": {
+      "ignore": "9a8496cfa6b2dd3d2d5863de1fc4025e6b5b404e",
+      "candidateChange": "M\t.dockerignore"
+    }
+  },
+  "archiveHashes": {
+    "candidate.tar": "d5eb28fe18f7553c7d8707b06a69459f716ccdaf316d8db29ef283fc9d62c428",
+    "v0.tar": "99946776f2cac22c54c12532a28a63bf89931064256c106801ed8c59dd691850"
+  },
+  "gateUsesTreeInGithubSha": true,
+  "revisions": {
+    "reportes/verification-*.json": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe",
+    "reportes/audit-runtime-integration-*.json": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe",
+    "reportes/v1-dependency-security.json": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+    "reportes/v0-*.json": "abf1f8b5b6d6940bf5f6999b59a99a5a15783437",
+    "reportes/v1-principal-browser.json": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe",
+    "reportes/v1-repeat-*.json": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe",
+    "reportes/m01-*.json": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe"
+  },
+  "commands": [
+    {
+      "id": "analytics-build",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/analytics-service",
+      "command": "npm run build",
+      "exitCode": 0,
+      "end": "2026-11-28T16:59:25.903Z",
+      "evidence": "logs/analytics-build.log"
+    },
+    {
+      "id": "analytics-lint",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/analytics-service",
+      "command": "npm run lint",
+      "exitCode": 0,
+      "end": "2026-11-28T16:58:42.575Z",
+      "evidence": "logs/analytics-lint.log"
+    },
+    {
+      "id": "analytics-test",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/analytics-service",
+      "command": "npm run test",
+      "exitCode": 0,
+      "end": "2026-11-28T16:59:13.899Z",
+      "testCounts": {
+        "vitestPassed": 17,
+        "vitestFailed": 0,
+        "nodePassed": null,
+        "nodeFailed": null
+      },
+      "evidence": "logs/analytics-test.log"
+    },
+    {
+      "id": "analytics-typecheck",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/analytics-service",
+      "command": "npm run typecheck",
+      "exitCode": 0,
+      "end": "2026-11-28T16:58:56.248Z",
+      "evidence": "logs/analytics-typecheck.log"
+    },
+    {
+      "id": "audit-release-dependencies",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src",
+      "command": "node scripts/audit-release-dependencies.mjs",
+      "exitCode": 1,
+      "end": "2026-11-28T17:04:14.130Z",
+      "evidence": "logs/audit-release-dependencies.log"
+    },
+    {
+      "id": "auth-build",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/auth-service",
+      "command": "npm run build",
+      "exitCode": 0,
+      "end": "2026-11-28T16:56:12.685Z",
+      "evidence": "logs/auth-build.log"
+    },
+    {
+      "id": "auth-lint",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/auth-service",
+      "command": "npm run lint",
+      "exitCode": 0,
+      "end": "2026-11-28T16:55:12.608Z",
+      "evidence": "logs/auth-lint.log"
+    },
+    {
+      "id": "auth-test",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/auth-service",
+      "command": "npm run test",
+      "exitCode": 0,
+      "end": "2026-11-28T16:55:56.921Z",
+      "testCounts": {
+        "vitestPassed": 36,
+        "vitestFailed": 0,
+        "nodePassed": null,
+        "nodeFailed": null
+      },
+      "evidence": "logs/auth-test.log"
+    },
+    {
+      "id": "auth-typecheck",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/auth-service",
+      "command": "npm run typecheck",
+      "exitCode": 0,
+      "end": "2026-11-28T16:55:30.484Z",
+      "evidence": "logs/auth-typecheck.log"
+    },
+    {
+      "id": "browser-smoke",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src",
+      "command": "Playwright chromium.launch() y browser.version()",
+      "exitCode": 0,
+      "end": "2026-11-28T17:06:11.559Z",
+      "evidence": "logs/browser-smoke.log"
+    },
+    {
+      "id": "catalog-build",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/catalog-service",
+      "command": "npm run build",
+      "exitCode": 0,
+      "end": "2026-11-28T16:56:12.139Z",
+      "evidence": "logs/catalog-build.log"
+    },
+    {
+      "id": "catalog-lint",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/catalog-service",
+      "command": "npm run lint",
+      "exitCode": 0,
+      "end": "2026-11-28T16:55:13.526Z",
+      "evidence": "logs/catalog-lint.log"
+    },
+    {
+      "id": "catalog-test",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/catalog-service",
+      "command": "npm run test",
+      "exitCode": 0,
+      "end": "2026-11-28T16:55:55.379Z",
+      "testCounts": {
+        "vitestPassed": 30,
+        "vitestFailed": 0,
+        "nodePassed": null,
+        "nodeFailed": null
+      },
+      "evidence": "logs/catalog-test.log"
+    },
+    {
+      "id": "catalog-typecheck",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/catalog-service",
+      "command": "npm run typecheck",
+      "exitCode": 0,
+      "end": "2026-11-28T16:55:32.348Z",
+      "evidence": "logs/catalog-typecheck.log"
+    },
+    {
+      "id": "certify",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe",
+      "cwd": "src",
+      "command": "npm run certify:release",
+      "exitCode": 0,
+      "end": "2026-11-28T17:53:38.127Z",
+      "evidence": "logs/certify.log"
+    },
+    {
+      "id": "compose-base",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src",
+      "command": "docker compose -p departamental-five-phases --env-file .env.integration -f compose.yaml config --quiet",
+      "exitCode": 0,
+      "end": "2026-11-28T16:56:06.480Z",
+      "evidence": "logs/compose-base.log"
+    },
+    {
+      "id": "compose-integration-r2",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe",
+      "cwd": "src",
+      "command": "docker compose -p departamental-five-phases --env-file .env.integration -f compose.yaml -f compose.integration.yaml -f run/images.yaml -f run/subnets.yaml config --quiet",
+      "exitCode": 0,
+      "end": "2026-11-28T17:07:50.146Z",
+      "evidence": "logs/compose-integration-r2.log"
+    },
+    {
+      "id": "compose-integration",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src",
+      "command": "docker compose -p departamental-five-phases --env-file .env.integration -f compose.yaml -f compose.integration.yaml -f run/images.yaml config --quiet",
+      "exitCode": 0,
+      "end": "2026-11-28T16:54:24.519Z",
+      "evidence": "logs/compose-integration.log"
+    },
+    {
+      "id": "compose-release",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src",
+      "command": "docker compose -p departamental-five-phases --env-file .env.integration -f compose.yaml -f compose.release.yaml config --quiet",
+      "exitCode": 0,
+      "end": "2026-11-28T16:56:08.832Z",
+      "evidence": "logs/compose-release.log"
+    },
+    {
+      "id": "compose-release46",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src",
+      "command": "docker compose -p departamental-five-phases --env-file .env.integration -f compose.yaml -f compose.release.yaml -f compose.release-fases-4-6.yaml config --quiet",
+      "exitCode": 0,
+      "end": "2026-11-28T16:56:10.339Z",
+      "evidence": "logs/compose-release46.log"
+    },
+    {
+      "id": "compose-release79",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src",
+      "command": "docker compose -p departamental-five-phases --env-file .env.integration -f compose.yaml -f compose.university.yaml -f compose.release-fases-7-9.yaml config --quiet",
+      "exitCode": 0,
+      "end": "2026-11-28T16:56:12.096Z",
+      "evidence": "logs/compose-release79.log"
+    },
+    {
+      "id": "compose-university",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src",
+      "command": "docker compose -p departamental-five-phases --env-file .env.integration -f compose.yaml -f compose.university.yaml config --quiet",
+      "exitCode": 0,
+      "end": "2026-11-28T16:56:14.056Z",
+      "evidence": "logs/compose-university.log"
+    },
+    {
+      "id": "contracts-f07",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src",
+      "command": "npm exec -- vitest run tests/phase-seven-realtime.test.ts tests/phase-six-eventing.test.ts tests/physical-sales-contract.test.ts",
+      "exitCode": 0,
+      "end": "2026-11-28T17:02:42.666Z",
+      "testCounts": {
+        "vitestPassed": 9,
+        "vitestFailed": 0,
+        "nodePassed": null,
+        "nodeFailed": null
+      },
+      "evidence": "logs/contracts-f07.log"
+    },
+    {
+      "id": "contracts",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src",
+      "command": "npm exec -- vitest run tests/phase-six-eventing.test.ts tests/phase-seven-realtime.test.ts",
+      "start": "2026-11-28T17:01:57.7164669Z",
+      "seconds": 5.4,
+      "exitCode": 0,
+      "end": "2026-11-28T17:02:03.087Z",
+      "testCounts": {
+        "vitestPassed": 7,
+        "vitestFailed": 0,
+        "nodePassed": null,
+        "nodeFailed": null
+      },
+      "evidence": "logs/contracts.log"
+    },
+    {
+      "id": "crm-build",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/crm-service",
+      "command": "npm run build",
+      "exitCode": 0,
+      "end": "2026-11-28T16:59:27.092Z",
+      "evidence": "logs/crm-build.log"
+    },
+    {
+      "id": "crm-lint",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/crm-service",
+      "command": "npm run lint",
+      "exitCode": 0,
+      "end": "2026-11-28T16:58:45.174Z",
+      "evidence": "logs/crm-lint.log"
+    },
+    {
+      "id": "crm-test",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/crm-service",
+      "command": "npm run test",
+      "exitCode": 0,
+      "end": "2026-11-28T16:59:15.645Z",
+      "testCounts": {
+        "vitestPassed": 19,
+        "vitestFailed": 0,
+        "nodePassed": null,
+        "nodeFailed": null
+      },
+      "evidence": "logs/crm-test.log"
+    },
+    {
+      "id": "crm-typecheck",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/crm-service",
+      "command": "npm run typecheck",
+      "exitCode": 0,
+      "end": "2026-11-28T16:58:58.906Z",
+      "evidence": "logs/crm-typecheck.log"
+    },
+    {
+      "id": "dashboard-settled",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe",
+      "cwd": "src",
+      "command": "node --import tsx run/capture-dashboard.ts",
+      "exitCode": 0,
+      "end": "2026-11-28T17:53:47.463Z",
+      "evidence": "logs/dashboard-settled.log"
+    },
+    {
+      "id": "docker-build-r2",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe",
+      "cwd": "src",
+      "command": "docker compose -p departamental-five-phases --env-file .env.integration -f compose.yaml -f compose.integration.yaml -f run/images.yaml -f run/subnets.yaml build aplicacion-web",
+      "exitCode": 0,
+      "end": "2026-11-28T17:07:47.389Z",
+      "evidence": "logs/docker-build-r2.log"
+    },
+    {
+      "id": "docker-build",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src",
+      "command": "docker compose -p departamental-five-phases --env-file .env.integration -f compose.yaml -f compose.integration.yaml -f run/images.yaml build",
+      "exitCode": 1,
+      "end": "2026-11-28T17:04:23.899Z",
+      "evidence": "logs/docker-build.log"
+    },
+    {
+      "id": "docker-down-integration",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe",
+      "cwd": "src",
+      "command": "docker compose -p departamental-five-phases --env-file .env.integration -f compose.yaml -f compose.integration.yaml -f run/images.yaml -f run/subnets.yaml down --volumes",
+      "exitCode": 0,
+      "end": "2026-11-28T17:54:35.162Z",
+      "evidence": "logs/docker-down-integration.log"
+    },
+    {
+      "id": "docker-images-cleanup",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe",
+      "cwd": "src",
+      "command": "docker image rm <etiquetas comprobadas de F08>",
+      "exitCode": 0,
+      "end": "2026-11-28T18:10:39.566Z",
+      "evidence": "logs/docker-images-cleanup.log"
+    },
+    {
+      "id": "docker-up-r2-retry",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe",
+      "cwd": "src",
+      "command": "docker compose -p departamental-five-phases --env-file .env.integration -f compose.yaml -f compose.integration.yaml -f run/images.yaml -f run/subnets.yaml up -d --no-build --wait --wait-timeout 300",
+      "exitCode": 0,
+      "end": "2026-11-28T17:09:26.674Z",
+      "evidence": "logs/docker-up-r2-retry.log"
+    },
+    {
+      "id": "docker-up-r2",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe",
+      "cwd": "src",
+      "command": "docker compose -p departamental-five-phases --env-file .env.integration -f compose.yaml -f compose.integration.yaml -f run/images.yaml -f run/subnets.yaml up -d --no-build --wait --wait-timeout 300",
+      "exitCode": 1,
+      "end": "2026-11-28T17:08:21.425Z",
+      "evidence": "logs/docker-up-r2.log"
+    },
+    {
+      "id": "install-analytics",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/analytics-service",
+      "command": "npm ci --no-audit --no-fund",
+      "exitCode": 0,
+      "end": "2026-11-28T16:58:30.183Z",
+      "evidence": "logs/install-analytics.log"
+    },
+    {
+      "id": "install-auth",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/auth-service",
+      "command": "npm ci --no-audit --no-fund",
+      "exitCode": 0,
+      "end": "2026-11-28T16:54:42.897Z",
+      "evidence": "logs/install-auth.log"
+    },
+    {
+      "id": "install-catalog",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/catalog-service",
+      "command": "npm ci --no-audit --no-fund",
+      "exitCode": 0,
+      "end": "2026-11-28T16:54:45.914Z",
+      "evidence": "logs/install-catalog.log"
+    },
+    {
+      "id": "install-crm",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/crm-service",
+      "command": "npm ci --no-audit --no-fund",
+      "exitCode": 0,
+      "end": "2026-11-28T16:58:30.838Z",
+      "evidence": "logs/install-crm.log"
+    },
+    {
+      "id": "install-inventory",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/inventory-service",
+      "command": "npm ci --no-audit --no-fund",
+      "exitCode": 0,
+      "end": "2026-11-28T16:54:45.065Z",
+      "evidence": "logs/install-inventory.log"
+    },
+    {
+      "id": "install-logistics",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/logistics-service",
+      "command": "npm ci --no-audit --no-fund",
+      "exitCode": 0,
+      "end": "2026-11-28T16:58:29.598Z",
+      "evidence": "logs/install-logistics.log"
+    },
+    {
+      "id": "install-notification",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/notification-service",
+      "command": "npm ci --no-audit --no-fund",
+      "exitCode": 0,
+      "end": "2026-11-28T16:59:44.119Z",
+      "evidence": "logs/install-notification.log"
+    },
+    {
+      "id": "install-orders",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/orders-service",
+      "command": "npm ci --no-audit --no-fund",
+      "exitCode": 0,
+      "end": "2026-11-28T16:57:00.171Z",
+      "evidence": "logs/install-orders.log"
+    },
+    {
+      "id": "install-pricing",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/pricing-service",
+      "command": "npm ci --no-audit --no-fund",
+      "exitCode": 0,
+      "end": "2026-11-28T16:56:59.235Z",
+      "evidence": "logs/install-pricing.log"
+    },
+    {
+      "id": "install-realtime",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/realtime-service",
+      "command": "npm ci --no-audit --no-fund",
+      "exitCode": 0,
+      "end": "2026-11-28T16:56:59.964Z",
+      "evidence": "logs/install-realtime.log"
+    },
+    {
+      "id": "install-web",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src",
+      "command": "npm ci --no-audit --no-fund",
+      "exitCode": 0,
+      "end": "2026-11-28T16:58:07.167Z",
+      "evidence": "logs/install-web.log"
+    },
+    {
+      "id": "inventory-build",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/inventory-service",
+      "command": "npm run build",
+      "exitCode": 0,
+      "end": "2026-11-28T16:56:14.729Z",
+      "evidence": "logs/inventory-build.log"
+    },
+    {
+      "id": "inventory-integrated-adapt",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe",
+      "cwd": "src",
+      "command": "node <adaptador-F06>; docker compose up --no-deps --no-build --wait servicio-inventario con barrido de 300 s",
+      "exitCode": 0,
+      "end": "2026-11-28T17:53:56.480Z",
+      "evidence": "logs/inventory-integrated-adapt.log"
+    },
+    {
+      "id": "inventory-integrated",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe",
+      "cwd": "src",
+      "command": "node run/inventory-f08.mjs candidate <resultado>",
+      "exitCode": 0,
+      "end": "2026-11-28T17:54:14.529Z",
+      "evidence": "logs/inventory-integrated.log"
+    },
+    {
+      "id": "inventory-lint",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/inventory-service",
+      "command": "npm run lint",
+      "exitCode": 0,
+      "end": "2026-11-28T16:55:12.728Z",
+      "evidence": "logs/inventory-lint.log"
+    },
+    {
+      "id": "inventory-test",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/inventory-service",
+      "command": "npm run test",
+      "exitCode": 0,
+      "end": "2026-11-28T16:55:58.222Z",
+      "testCounts": {
+        "vitestPassed": 13,
+        "vitestFailed": 0,
+        "nodePassed": null,
+        "nodeFailed": null
+      },
+      "evidence": "logs/inventory-test.log"
+    },
+    {
+      "id": "inventory-typecheck",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/inventory-service",
+      "command": "npm run typecheck",
+      "exitCode": 0,
+      "end": "2026-11-28T16:55:29.963Z",
+      "evidence": "logs/inventory-typecheck.log"
+    },
+    {
+      "id": "logistics-build",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/logistics-service",
+      "command": "npm run build",
+      "exitCode": 0,
+      "end": "2026-11-28T16:59:24.452Z",
+      "evidence": "logs/logistics-build.log"
+    },
+    {
+      "id": "logistics-lint",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/logistics-service",
+      "command": "npm run lint",
+      "exitCode": 0,
+      "end": "2026-11-28T16:58:42.256Z",
+      "evidence": "logs/logistics-lint.log"
+    },
+    {
+      "id": "logistics-location-pk",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe",
+      "cwd": "src",
+      "command": "docker exec -i departamental-five-phases-logistics-postgres-1 psql (<consulta de clave primaria>)",
+      "exitCode": 0,
+      "end": "2026-11-28T17:15:16.341Z",
+      "evidence": "logs/logistics-location-pk.log"
+    },
+    {
+      "id": "logistics-test",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/logistics-service",
+      "command": "npm run test",
+      "exitCode": 0,
+      "end": "2026-11-28T16:59:11.491Z",
+      "testCounts": {
+        "vitestPassed": 35,
+        "vitestFailed": 0,
+        "nodePassed": null,
+        "nodeFailed": null
+      },
+      "evidence": "logs/logistics-test.log"
+    },
+    {
+      "id": "logistics-typecheck",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/logistics-service",
+      "command": "npm run typecheck",
+      "exitCode": 0,
+      "end": "2026-11-28T16:58:56.246Z",
+      "evidence": "logs/logistics-typecheck.log"
+    },
+    {
+      "id": "mdd-check-r2",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe",
+      "cwd": "src",
+      "command": "npm run mdd:check",
+      "exitCode": 0,
+      "end": "2026-11-28T17:13:43.122Z",
+      "evidence": "logs/mdd-check-r2.log"
+    },
+    {
+      "id": "mdd-check",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src",
+      "command": "npm run mdd:check",
+      "start": "2026-11-28T16:58:24.8517649Z",
+      "seconds": 4.4,
+      "exitCode": 0,
+      "end": "2026-11-28T16:58:29.207Z",
+      "evidence": "logs/mdd-check.log"
+    },
+    {
+      "id": "mdd-generate-repeat",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src",
+      "command": "npm run mdd:generate",
+      "start": "2026-11-28T16:58:52.9689509Z",
+      "seconds": 3.9,
+      "exitCode": 0,
+      "end": "2026-11-28T16:58:56.830Z",
+      "evidence": "logs/mdd-generate-repeat.log"
+    },
+    {
+      "id": "mdd-generate",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src",
+      "command": "npm run mdd:generate",
+      "start": "2026-11-28T16:58:19.9604653Z",
+      "seconds": 4.9,
+      "exitCode": 0,
+      "end": "2026-11-28T16:58:24.848Z",
+      "evidence": "logs/mdd-generate.log"
+    },
+    {
+      "id": "mdd-test-repeat",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src",
+      "command": "npm run mdd:test",
+      "start": "2026-11-28T17:04:24.2468942Z",
+      "seconds": 11.5,
+      "exitCode": 0,
+      "end": "2026-11-28T17:04:35.773Z",
+      "testCounts": {
+        "vitestPassed": 91,
+        "vitestFailed": 0,
+        "nodePassed": null,
+        "nodeFailed": null
+      },
+      "evidence": "logs/mdd-test-repeat.log"
+    },
+    {
+      "id": "mdd-test",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src",
+      "command": "npm run mdd:test",
+      "start": "2026-11-28T16:58:29.2108094Z",
+      "seconds": 16,
+      "exitCode": 1,
+      "end": "2026-11-28T16:58:45.241Z",
+      "testCounts": {
+        "vitestPassed": 90,
+        "vitestFailed": 1,
+        "nodePassed": null,
+        "nodeFailed": null
+      },
+      "evidence": "logs/mdd-test.log"
+    },
+    {
+      "id": "mdd-transform-repeat",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src",
+      "command": "npm run mdd:transform",
+      "start": "2026-11-28T16:58:45.2578673Z",
+      "seconds": 7.7,
+      "exitCode": 0,
+      "end": "2026-11-28T16:58:52.961Z",
+      "evidence": "logs/mdd-transform-repeat.log"
+    },
+    {
+      "id": "mdd-transform",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src",
+      "command": "npm run mdd:transform",
+      "start": "2026-11-28T16:58:16.1326745Z",
+      "seconds": 3.8,
+      "exitCode": 0,
+      "end": "2026-11-28T16:58:19.956Z",
+      "evidence": "logs/mdd-transform.log"
+    },
+    {
+      "id": "mdd-validate",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src",
+      "command": "npm run mdd:validate",
+      "start": "2026-11-28T16:58:10.2124083Z",
+      "seconds": 5.9,
+      "exitCode": 0,
+      "end": "2026-11-28T16:58:16.071Z",
+      "evidence": "logs/mdd-validate.log"
+    },
+    {
+      "id": "notification-build",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/notification-service",
+      "command": "npm run build",
+      "exitCode": 0,
+      "end": "2026-11-28T17:00:23.609Z",
+      "evidence": "logs/notification-build.log"
+    },
+    {
+      "id": "notification-lint",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/notification-service",
+      "command": "npm run lint",
+      "exitCode": 0,
+      "end": "2026-11-28T16:59:55.544Z",
+      "evidence": "logs/notification-lint.log"
+    },
+    {
+      "id": "notification-test",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/notification-service",
+      "command": "npm run test",
+      "exitCode": 0,
+      "end": "2026-11-28T17:00:15.267Z",
+      "testCounts": {
+        "vitestPassed": 24,
+        "vitestFailed": 0,
+        "nodePassed": null,
+        "nodeFailed": null
+      },
+      "evidence": "logs/notification-test.log"
+    },
+    {
+      "id": "notification-typecheck",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/notification-service",
+      "command": "npm run typecheck",
+      "exitCode": 0,
+      "end": "2026-11-28T17:00:07.726Z",
+      "evidence": "logs/notification-typecheck.log"
+    },
+    {
+      "id": "orders-build",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/orders-service",
+      "command": "npm run build",
+      "exitCode": 0,
+      "end": "2026-11-28T16:57:58.514Z",
+      "evidence": "logs/orders-build.log"
+    },
+    {
+      "id": "orders-lint",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/orders-service",
+      "command": "npm run lint",
+      "exitCode": 0,
+      "end": "2026-11-28T16:57:16.597Z",
+      "evidence": "logs/orders-lint.log"
+    },
+    {
+      "id": "orders-test",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/orders-service",
+      "command": "npm run test",
+      "exitCode": 0,
+      "end": "2026-11-28T16:57:47.880Z",
+      "testCounts": {
+        "vitestPassed": 23,
+        "vitestFailed": 0,
+        "nodePassed": null,
+        "nodeFailed": null
+      },
+      "evidence": "logs/orders-test.log"
+    },
+    {
+      "id": "orders-typecheck",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/orders-service",
+      "command": "npm run typecheck",
+      "exitCode": 0,
+      "end": "2026-11-28T16:57:29.749Z",
+      "evidence": "logs/orders-typecheck.log"
+    },
+    {
+      "id": "pricing-build",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/pricing-service",
+      "command": "npm run build",
+      "exitCode": 0,
+      "end": "2026-11-28T16:57:57.961Z",
+      "evidence": "logs/pricing-build.log"
+    },
+    {
+      "id": "pricing-lint",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/pricing-service",
+      "command": "npm run lint",
+      "exitCode": 0,
+      "end": "2026-11-28T16:57:16.112Z",
+      "evidence": "logs/pricing-lint.log"
+    },
+    {
+      "id": "pricing-test",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/pricing-service",
+      "command": "npm run test",
+      "exitCode": 0,
+      "end": "2026-11-28T16:57:47.464Z",
+      "testCounts": {
+        "vitestPassed": 24,
+        "vitestFailed": 0,
+        "nodePassed": null,
+        "nodeFailed": null
+      },
+      "evidence": "logs/pricing-test.log"
+    },
+    {
+      "id": "pricing-typecheck",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/pricing-service",
+      "command": "npm run typecheck",
+      "exitCode": 0,
+      "end": "2026-11-28T16:57:29.547Z",
+      "evidence": "logs/pricing-typecheck.log"
+    },
+    {
+      "id": "rabbit-bindings",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe",
+      "cwd": "src",
+      "command": "docker exec departamental-five-phases-rabbitmq-1 rabbitmqctl -q list_bindings source_name destination_name routing_key; list_queues name durable consumers arguments",
+      "exitCode": 0,
+      "end": "2026-11-28T17:15:20.329Z",
+      "evidence": "logs/rabbit-bindings.log"
+    },
+    {
+      "id": "realtime-build",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/realtime-service",
+      "command": "npm run build",
+      "exitCode": 0,
+      "end": "2026-11-28T16:57:58.265Z",
+      "evidence": "logs/realtime-build.log"
+    },
+    {
+      "id": "realtime-lint",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/realtime-service",
+      "command": "npm run lint",
+      "exitCode": 0,
+      "end": "2026-11-28T16:57:15.671Z",
+      "evidence": "logs/realtime-lint.log"
+    },
+    {
+      "id": "realtime-test",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/realtime-service",
+      "command": "npm run test",
+      "exitCode": 0,
+      "end": "2026-11-28T16:57:49.788Z",
+      "testCounts": {
+        "vitestPassed": 16,
+        "vitestFailed": 0,
+        "nodePassed": null,
+        "nodeFailed": null
+      },
+      "evidence": "logs/realtime-test.log"
+    },
+    {
+      "id": "realtime-typecheck",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src/services/realtime-service",
+      "command": "npm run typecheck",
+      "exitCode": 0,
+      "end": "2026-11-28T16:57:28.204Z",
+      "evidence": "logs/realtime-typecheck.log"
+    },
+    {
+      "id": "runtime-versions",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe",
+      "cwd": "src",
+      "command": "docker compose exec -T por servicio, versiones de Node, PostgreSQL, Redis, RabbitMQ, Kong y Mailpit",
+      "exitCode": 0,
+      "end": "2026-11-28T17:15:16.098Z",
+      "evidence": "logs/runtime-versions.log"
+    },
+    {
+      "id": "setup-integration",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src",
+      "command": "node scripts/setup-integration.mjs",
+      "exitCode": 0,
+      "end": "2026-11-28T16:54:19.044Z",
+      "evidence": "logs/setup-integration.log"
+    },
+    {
+      "id": "v0-audit-release-dependencies",
+      "commitBase": "fc297e3c514cd2f0134bfc637f2a018aa6565f75",
+      "tree": "abf1f8b5b6d6940bf5f6999b59a99a5a15783437",
+      "cwd": "v0",
+      "command": "node scripts/audit-release-dependencies.mjs",
+      "exitCode": 1,
+      "end": "2026-11-28T17:04:13.854Z",
+      "evidence": "logs/v0-audit-release-dependencies.log"
+    },
+    {
+      "id": "v0-build-driver",
+      "commitBase": "fc297e3c514cd2f0134bfc637f2a018aa6565f75",
+      "tree": "abf1f8b5b6d6940bf5f6999b59a99a5a15783437",
+      "cwd": "v0",
+      "command": "pwsh -NoProfile -File run.ps1 -Revision v0 -Action build",
+      "exitCode": 0,
+      "end": "2026-11-28T18:00:45.023Z",
+      "evidence": "logs/v0-build-driver.log"
+    },
+    {
+      "id": "v0-delivery-sql",
+      "commitBase": "fc297e3c514cd2f0134bfc637f2a018aa6565f75",
+      "tree": "abf1f8b5b6d6940bf5f6999b59a99a5a15783437",
+      "cwd": "v0",
+      "command": "node confirm-delivery.mjs <copia> mdd-f08-v0-principal",
+      "start": "2026-11-28T18:03:35.7800185Z",
+      "seconds": 0.534,
+      "exitCode": 0,
+      "end": "2026-11-28T18:03:36.314Z",
+      "evidence": "logs/v0-delivery-sql.log"
+    },
+    {
+      "id": "v0-principal-browser",
+      "commitBase": "fc297e3c514cd2f0134bfc637f2a018aa6565f75",
+      "tree": "abf1f8b5b6d6940bf5f6999b59a99a5a15783437",
+      "cwd": "v0",
+      "command": "node node_modules/@playwright/test/cli.js test --config playwright.phase08-principal.config.ts",
+      "start": "2026-11-28T18:02:03.4018653Z",
+      "seconds": 92.376,
+      "exitCode": 1,
+      "end": "2026-11-28T18:03:35.777Z",
+      "evidence": "logs/v0-principal-browser.log"
+    },
+    {
+      "id": "v0-principal-build",
+      "commitBase": "fc297e3c514cd2f0134bfc637f2a018aa6565f75",
+      "tree": "abf1f8b5b6d6940bf5f6999b59a99a5a15783437",
+      "cwd": "v0",
+      "command": "docker compose -p mdd-f08-v0-principal --env-file .env.f08-principal -f compose.yaml -f compose.integration.yaml -f run/images.yaml -f run/subnets.yaml -f run/ports.yaml build aplicacion-web servicio-inventario servicio-logistica servicio-tiempo-real",
+      "start": "2026-11-28T17:59:23.6352519Z",
+      "seconds": 81.277,
+      "exitCode": 0,
+      "end": "2026-11-28T18:00:44.902Z",
+      "evidence": "logs/v0-principal-build.log"
+    },
+    {
+      "id": "v0-principal-configure",
+      "commitBase": "fc297e3c514cd2f0134bfc637f2a018aa6565f75",
+      "tree": "abf1f8b5b6d6940bf5f6999b59a99a5a15783437",
+      "cwd": "v0",
+      "command": "node principal.mjs configure <copia> mdd-f08-v0-principal",
+      "exitCode": 0,
+      "end": "2026-11-28T16:57:55.526Z",
+      "evidence": "logs/v0-principal-configure.log"
+    },
+    {
+      "id": "v0-principal-down",
+      "commitBase": "fc297e3c514cd2f0134bfc637f2a018aa6565f75",
+      "tree": "abf1f8b5b6d6940bf5f6999b59a99a5a15783437",
+      "cwd": "v0",
+      "command": "docker compose -p mdd-f08-v0-principal --env-file .env.f08-principal -f compose.yaml -f compose.integration.yaml -f run/images.yaml -f run/subnets.yaml -f run/ports.yaml down --volumes",
+      "start": "2026-11-28T18:05:20.1661260Z",
+      "seconds": 20.76,
+      "exitCode": 0,
+      "end": "2026-11-28T18:05:40.925Z",
+      "evidence": "logs/v0-principal-down.log"
+    },
+    {
+      "id": "v0-principal-driver",
+      "commitBase": "fc297e3c514cd2f0134bfc637f2a018aa6565f75",
+      "tree": "abf1f8b5b6d6940bf5f6999b59a99a5a15783437",
+      "cwd": "v0",
+      "command": "pwsh -NoProfile -File run.ps1 -Revision v0 -Action run",
+      "exitCode": 0,
+      "end": "2026-11-28T18:05:40.974Z",
+      "evidence": "logs/v0-principal-driver.log"
+    },
+    {
+      "id": "v0-principal-fixture",
+      "commitBase": "fc297e3c514cd2f0134bfc637f2a018aa6565f75",
+      "tree": "abf1f8b5b6d6940bf5f6999b59a99a5a15783437",
+      "cwd": "v0",
+      "command": "node principal.mjs fixture <copia> mdd-f08-v0-principal <spec-V1-sincronizado>",
+      "start": "2026-11-28T18:01:49.9998134Z",
+      "seconds": 13.398,
+      "exitCode": 0,
+      "end": "2026-11-28T18:02:03.398Z",
+      "evidence": "logs/v0-principal-fixture.log"
+    },
+    {
+      "id": "v0-principal-resume",
+      "commitBase": "fc297e3c514cd2f0134bfc637f2a018aa6565f75",
+      "tree": "abf1f8b5b6d6940bf5f6999b59a99a5a15783437",
+      "cwd": "v0",
+      "command": "node node_modules/@playwright/test/cli.js test --config playwright.phase08-principal-resume.config.ts --grep 'sees delivered status|sends a coupon'",
+      "start": "2026-11-28T18:04:37.3588667Z",
+      "seconds": 42.804,
+      "exitCode": 0,
+      "end": "2026-11-28T18:05:20.162Z",
+      "evidence": "logs/v0-principal-resume.log"
+    },
+    {
+      "id": "v0-principal-up",
+      "commitBase": "fc297e3c514cd2f0134bfc637f2a018aa6565f75",
+      "tree": "abf1f8b5b6d6940bf5f6999b59a99a5a15783437",
+      "cwd": "v0",
+      "command": "docker compose -p mdd-f08-v0-principal --env-file .env.f08-principal -f compose.yaml -f compose.integration.yaml -f run/images.yaml -f run/subnets.yaml -f run/ports.yaml up -d --no-build --wait --wait-timeout 300",
+      "start": "2026-11-28T18:00:50.3726057Z",
+      "seconds": 54.881,
+      "exitCode": 0,
+      "end": "2026-11-28T18:01:45.250Z",
+      "evidence": "logs/v0-principal-up.log"
+    },
+    {
+      "id": "v1-delivery-sql",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe",
+      "cwd": "v1-principal",
+      "command": "node confirm-delivery.mjs <copia> mdd-f08-v1-principal",
+      "exitCode": 0,
+      "end": "2026-11-28T17:58:33.690Z",
+      "evidence": "logs/v1-delivery-sql.log"
+    },
+    {
+      "id": "v1-m01-browser",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe",
+      "cwd": "v1-principal",
+      "command": "node node_modules/@playwright/test/cli.js test --config playwright.phase08-m01.config.ts --grep-invert 'demostración HTTP'",
+      "start": "2026-11-28T17:58:32.9278098Z",
+      "seconds": 30.019,
+      "exitCode": 0,
+      "end": "2026-11-28T17:59:02.947Z",
+      "evidence": "logs/v1-m01-browser.log"
+    },
+    {
+      "id": "v1-m01-fixture",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe",
+      "cwd": "v1-principal",
+      "command": "node principal.mjs m01 <copia> mdd-f08-v1-principal",
+      "start": "2026-11-28T17:58:31.8868843Z",
+      "seconds": 1.037,
+      "exitCode": 0,
+      "end": "2026-11-28T17:58:32.923Z",
+      "evidence": "logs/v1-m01-fixture.log"
+    },
+    {
+      "id": "v1-principal-browser",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe",
+      "cwd": "v1-principal",
+      "command": "node node_modules/@playwright/test/cli.js test --config playwright.phase08-principal.config.ts",
+      "start": "2026-11-28T17:55:53.8166565Z",
+      "seconds": 97.038,
+      "exitCode": 1,
+      "end": "2026-11-28T17:57:30.854Z",
+      "evidence": "logs/v1-principal-browser.log"
+    },
+    {
+      "id": "v1-principal-configure",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe",
+      "cwd": "v1-principal",
+      "command": "node principal.mjs configure <copia> mdd-f08-v1-principal",
+      "start": "2026-11-28T17:01:16.1907502Z",
+      "seconds": 0.53,
+      "exitCode": 0,
+      "end": "2026-11-28T17:01:16.710Z",
+      "evidence": "logs/v1-principal-configure.log"
+    },
+    {
+      "id": "v1-principal-down",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe",
+      "cwd": "v1-principal",
+      "command": "docker compose -p mdd-f08-v1-principal --env-file .env.f08-principal -f compose.yaml -f compose.integration.yaml -f run/images.yaml -f run/subnets.yaml -f run/ports.yaml down --volumes",
+      "start": "2026-11-28T17:59:02.9498641Z",
+      "seconds": 20.11,
+      "exitCode": 0,
+      "end": "2026-11-28T17:59:23.059Z",
+      "evidence": "logs/v1-principal-down.log"
+    },
+    {
+      "id": "v1-principal-driver",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe",
+      "cwd": "v1-principal",
+      "command": "pwsh -NoProfile -File run.ps1 -Revision v1 -Action run",
+      "exitCode": 0,
+      "end": "2026-11-28T17:59:23.098Z",
+      "evidence": "logs/v1-principal-driver.log"
+    },
+    {
+      "id": "v1-principal-fixture",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe",
+      "cwd": "v1-principal",
+      "command": "node principal.mjs fixture <copia> mdd-f08-v1-principal",
+      "start": "2026-11-28T17:55:38.9353508Z",
+      "seconds": 14.878,
+      "exitCode": 0,
+      "end": "2026-11-28T17:55:53.813Z",
+      "evidence": "logs/v1-principal-fixture.log"
+    },
+    {
+      "id": "v1-principal-up",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe",
+      "cwd": "v1-principal",
+      "command": "docker compose -p mdd-f08-v1-principal --env-file .env.f08-principal -f compose.yaml -f compose.integration.yaml -f run/images.yaml -f run/subnets.yaml -f run/ports.yaml up -d --no-build --wait --wait-timeout 300",
+      "start": "2026-11-28T17:54:40.3597457Z",
+      "seconds": 54.473,
+      "exitCode": 0,
+      "end": "2026-11-28T17:55:34.829Z",
+      "evidence": "logs/v1-principal-up.log"
+    },
+    {
+      "id": "v1-repeat-delivery-sql",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe",
+      "cwd": "v1-principal-repeat",
+      "command": "node confirm-delivery.mjs <copia> mdd-f08-v1-principal",
+      "start": "2026-11-28T18:08:11.6799961Z",
+      "seconds": 0.333,
+      "exitCode": 0,
+      "end": "2026-11-28T18:08:12.012Z",
+      "evidence": "logs/v1-repeat-delivery-sql.log"
+    },
+    {
+      "id": "v1-repeat-principal-browser",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe",
+      "cwd": "v1-principal-repeat",
+      "command": "node node_modules/@playwright/test/cli.js test --config playwright.phase08-principal.config.ts --grep 'registers and explicitly|buys online|assigns a courier|publishes DEMO'",
+      "start": "2026-11-28T18:06:52.0873903Z",
+      "seconds": 79.591,
+      "exitCode": 1,
+      "end": "2026-11-28T18:08:11.678Z",
+      "evidence": "logs/v1-repeat-principal-browser.log"
+    },
+    {
+      "id": "v1-repeat-principal-configure",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe",
+      "cwd": "v1-principal-repeat",
+      "command": "node principal.mjs configure <copia> mdd-f08-v1-principal",
+      "start": "2026-11-28T18:00:05.8982357Z",
+      "seconds": 0.42,
+      "exitCode": 0,
+      "end": "2026-11-28T18:00:06.315Z",
+      "evidence": "logs/v1-repeat-principal-configure.log"
+    },
+    {
+      "id": "v1-repeat-principal-down",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe",
+      "cwd": "v1-principal-repeat",
+      "command": "docker compose -p mdd-f08-v1-principal --env-file .env.f08-principal -f compose.yaml -f compose.integration.yaml -f run/images.yaml -f run/subnets.yaml -f run/ports.yaml down --volumes",
+      "start": "2026-11-28T18:09:54.5457967Z",
+      "seconds": 21.555,
+      "exitCode": 0,
+      "end": "2026-11-28T18:10:16.100Z",
+      "evidence": "logs/v1-repeat-principal-down.log"
+    },
+    {
+      "id": "v1-repeat-principal-driver",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe",
+      "cwd": "v1-principal-repeat",
+      "command": "pwsh -NoProfile -File run.ps1 -Revision v1 -Action run -RepeatPrincipal",
+      "exitCode": 0,
+      "end": "2026-11-28T18:10:16.173Z",
+      "evidence": "logs/v1-repeat-principal-driver.log"
+    },
+    {
+      "id": "v1-repeat-principal-fixture",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe",
+      "cwd": "v1-principal-repeat",
+      "command": "node principal.mjs fixture <copia> mdd-f08-v1-principal",
+      "start": "2026-11-28T18:06:39.8124648Z",
+      "seconds": 12.265,
+      "exitCode": 0,
+      "end": "2026-11-28T18:06:52.077Z",
+      "evidence": "logs/v1-repeat-principal-fixture.log"
+    },
+    {
+      "id": "v1-repeat-principal-resume",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe",
+      "cwd": "v1-principal-repeat",
+      "command": "node node_modules/@playwright/test/cli.js test --config playwright.phase08-principal-resume.config.ts --grep 'sees delivered status|sends a coupon'",
+      "start": "2026-11-28T18:09:13.0346439Z",
+      "seconds": 41.507,
+      "exitCode": 0,
+      "end": "2026-11-28T18:09:54.541Z",
+      "evidence": "logs/v1-repeat-principal-resume.log"
+    },
+    {
+      "id": "v1-repeat-principal-up",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe",
+      "cwd": "v1-principal-repeat",
+      "command": "docker compose -p mdd-f08-v1-principal --env-file .env.f08-principal -f compose.yaml -f compose.integration.yaml -f run/images.yaml -f run/subnets.yaml -f run/ports.yaml up -d --no-build --wait --wait-timeout 300",
+      "start": "2026-11-28T18:05:45.8059820Z",
+      "seconds": 50.515,
+      "exitCode": 0,
+      "end": "2026-11-28T18:06:36.313Z",
+      "evidence": "logs/v1-repeat-principal-up.log"
+    },
+    {
+      "id": "web-build",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src",
+      "command": "npm run build",
+      "start": "2026-11-28T17:00:56.2628165Z",
+      "seconds": 61.5,
+      "exitCode": 0,
+      "end": "2026-11-28T17:01:57.712Z",
+      "evidence": "logs/web-build.log"
+    },
+    {
+      "id": "web-image-boundary",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "f2c576d69df7752fe175dbeb5cd6c1995d6563fe",
+      "cwd": "src",
+      "command": "docker exec departamental-five-phases-aplicacion-web-1 sh -c <alcance runtime y BUILD_ID>",
+      "exitCode": 0,
+      "end": "2026-11-28T17:18:40.983Z",
+      "evidence": "logs/web-image-boundary.log"
+    },
+    {
+      "id": "web-lint-ci",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src",
+      "command": "npm run lint -- src tests scripts e2e playwright.accounts.config.ts playwright.phases-four-six.config.ts playwright.phases-seven.config.ts playwright.principal.config.ts",
+      "exitCode": 0,
+      "end": "2026-11-28T17:04:23.582Z",
+      "evidence": "logs/web-lint-ci.log"
+    },
+    {
+      "id": "web-lint",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src",
+      "command": "npm run lint",
+      "start": "2026-11-28T16:59:31.8430416Z",
+      "seconds": 52.8,
+      "exitCode": 0,
+      "end": "2026-11-28T17:00:24.638Z",
+      "evidence": "logs/web-lint.log"
+    },
+    {
+      "id": "web-test-repeat",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src",
+      "command": "npm test",
+      "start": "2026-11-28T17:04:35.8103256Z",
+      "seconds": 13.8,
+      "exitCode": 0,
+      "end": "2026-11-28T17:04:49.632Z",
+      "testCounts": {
+        "vitestPassed": 226,
+        "vitestFailed": 0,
+        "nodePassed": 9,
+        "nodeFailed": 0
+      },
+      "evidence": "logs/web-test-repeat.log"
+    },
+    {
+      "id": "web-test",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src",
+      "command": "npm test",
+      "start": "2026-11-28T16:58:56.8419088Z",
+      "seconds": 35,
+      "exitCode": 1,
+      "end": "2026-11-28T16:59:31.832Z",
+      "testCounts": {
+        "vitestPassed": 225,
+        "vitestFailed": 1,
+        "nodePassed": null,
+        "nodeFailed": null
+      },
+      "evidence": "logs/web-test.log"
+    },
+    {
+      "id": "web-typecheck",
+      "commitBase": "5c65a41f3ac7e6525b5f5a77033e2007c44a9d28",
+      "tree": "3a2de582e9b75ec855f4427e72d8bf1128b9bc04",
+      "cwd": "src",
+      "command": "npm run typecheck",
+      "start": "2026-11-28T17:00:24.6419423Z",
+      "seconds": 31.6,
+      "exitCode": 0,
+      "end": "2026-11-28T17:00:56.257Z",
+      "evidence": "logs/web-typecheck.log"
+    }
+  ]
+}

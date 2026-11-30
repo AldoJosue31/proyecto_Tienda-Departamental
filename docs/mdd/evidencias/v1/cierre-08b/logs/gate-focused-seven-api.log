@@ -1,0 +1,9 @@
+PASS 12 independent size/color/material SKUs with branch-specific stock and inclusive reorder alerts
+PASS six physical/physical last-unit races confirm exactly once in real PostgreSQL
+PASS six physical/online last-unit races confirm exactly once with no negative stock
+PASS Redis HIT serves the same search with Catalog PostgreSQL stopped, then TTL expires
+PASS Catalog edit invalidates cached variants and Redis outage falls back to PostgreSQL
+PASS cancellation before the delayed Logistics projection cannot later be dispatched or restore twice
+PASS the absent-shipment cancellation and late completion share a transaction lock
+PASS dispatch/cancel races leave stock consistent with the winner
+PASS Realtime can stop while sales continue, then reconnects to the official stock snapshot

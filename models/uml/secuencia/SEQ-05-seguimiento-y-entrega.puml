@@ -1,0 +1,28 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+title SEQ-05 · Seguimiento y entrega
+actor "Repartidor asignado" as D
+actor "Cliente propietario" as C
+participant "Next.js / Kong" as W
+participant Logistics as L
+database "Logistics PostgreSQL" as DB
+queue RabbitMQ as R
+participant "Realtime / Kong" as RT
+actor "Operación conectada" as O
+D -> W : publicar ubicación con shipmentId
+W -> L : POST /couriers/:id/location
+L -> DB : validar asignación y SHIPPED; actualizar solo señal más nueva
+opt Nueva señal persistida
+ L ->> R : shipment.tracking.updated.v1 desde outbox
+ R ->> RT : entregar evento de ubicación
+ RT ->> O : courier.location.updated
+end
+D -> W : confirmar entrega con versión
+W -> L : PATCH status = DELIVERED
+L -> DB : validar actor y versión; guardar entrega + historial + outbox
+C -> W : consultar envío propio
+W -> L : GET /shipments/:id
+L --> W : estado e historial público
+W --> C : estado y fecha, con datos de operación omitidos
+@enduml

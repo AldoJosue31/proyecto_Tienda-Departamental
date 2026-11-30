@@ -1,0 +1,319 @@
+{
+  "typescript": "5.9.3",
+  "files": [
+    "services/logistics-service/src/shipments/shipments.service.ts"
+  ],
+  "scope": {
+    "functions": 37,
+    "decisions": 100,
+    "maxCyclomatic": 15,
+    "maxDepth": 2,
+    "maxFunctionLines": 33
+  },
+  "service": {
+    "functions": 37,
+    "decisions": 100,
+    "maxCyclomatic": 15,
+    "maxDepth": 2,
+    "maxFunctionLines": 33
+  },
+  "locationChecks": 3,
+  "functions": [
+    {
+      "file": "services/logistics-service/src/shipments/shipments.service.ts",
+      "name": "trackingFreshness",
+      "decisions": 3,
+      "cyclomatic": 4,
+      "depth": 1,
+      "lines": 6
+    },
+    {
+      "file": "services/logistics-service/src/shipments/shipments.service.ts",
+      "name": "requiresShipment",
+      "decisions": 0,
+      "cyclomatic": 1,
+      "depth": 0,
+      "lines": 3
+    },
+    {
+      "file": "services/logistics-service/src/shipments/shipments.service.ts",
+      "name": "canCancelBeforeDispatch",
+      "decisions": 1,
+      "cyclomatic": 2,
+      "depth": 0,
+      "lines": 3
+    },
+    {
+      "file": "services/logistics-service/src/shipments/shipments.service.ts",
+      "name": "couriers",
+      "decisions": 1,
+      "cyclomatic": 2,
+      "depth": 1,
+      "lines": 1
+    },
+    {
+      "file": "services/logistics-service/src/shipments/shipments.service.ts",
+      "name": "assigned",
+      "decisions": 0,
+      "cyclomatic": 1,
+      "depth": 0,
+      "lines": 4
+    },
+    {
+      "file": "services/logistics-service/src/shipments/shipments.service.ts",
+      "name": "assertCanOperate",
+      "decisions": 3,
+      "cyclomatic": 4,
+      "depth": 1,
+      "lines": 3
+    },
+    {
+      "file": "services/logistics-service/src/shipments/shipments.service.ts",
+      "name": "project",
+      "decisions": 3,
+      "cyclomatic": 4,
+      "depth": 2,
+      "lines": 15
+    },
+    {
+      "file": "services/logistics-service/src/shipments/shipments.service.ts",
+      "name": "list",
+      "decisions": 1,
+      "cyclomatic": 2,
+      "depth": 1,
+      "lines": 12
+    },
+    {
+      "file": "services/logistics-service/src/shipments/shipments.service.ts",
+      "name": "detail",
+      "decisions": 0,
+      "cyclomatic": 1,
+      "depth": 0,
+      "lines": 6
+    },
+    {
+      "file": "services/logistics-service/src/shipments/shipments.service.ts",
+      "name": "cancelForOrder",
+      "decisions": 5,
+      "cyclomatic": 6,
+      "depth": 1,
+      "lines": 23
+    },
+    {
+      "file": "services/logistics-service/src/shipments/shipments.service.ts",
+      "name": "changeStatus",
+      "decisions": 3,
+      "cyclomatic": 4,
+      "depth": 1,
+      "lines": 33
+    },
+    {
+      "file": "services/logistics-service/src/shipments/shipments.service.ts",
+      "name": "assignTracking",
+      "decisions": 9,
+      "cyclomatic": 10,
+      "depth": 1,
+      "lines": 30
+    },
+    {
+      "file": "services/logistics-service/src/shipments/shipments.service.ts",
+      "name": "recordCourierLocation",
+      "decisions": 14,
+      "cyclomatic": 15,
+      "depth": 1,
+      "lines": 31
+    },
+    {
+      "file": "services/logistics-service/src/shipments/shipments.service.ts",
+      "name": "courierLocation",
+      "decisions": 4,
+      "cyclomatic": 5,
+      "depth": 1,
+      "lines": 7
+    },
+    {
+      "file": "services/logistics-service/src/shipments/shipments.service.ts",
+      "name": "projectCompletedOrder",
+      "decisions": 3,
+      "cyclomatic": 4,
+      "depth": 1,
+      "lines": 13
+    },
+    {
+      "file": "services/logistics-service/src/shipments/shipments.service.ts",
+      "name": "lockOrder",
+      "decisions": 0,
+      "cyclomatic": 1,
+      "depth": 0,
+      "lines": 3
+    },
+    {
+      "file": "services/logistics-service/src/shipments/shipments.service.ts",
+      "name": "projectCancelledOrder",
+      "decisions": 5,
+      "cyclomatic": 6,
+      "depth": 1,
+      "lines": 11
+    },
+    {
+      "file": "services/logistics-service/src/shipments/shipments.service.ts",
+      "name": "detailFromShipment",
+      "decisions": 2,
+      "cyclomatic": 3,
+      "depth": 2,
+      "lines": 12
+    },
+    {
+      "file": "services/logistics-service/src/shipments/shipments.service.ts",
+      "name": "tracking",
+      "decisions": 7,
+      "cyclomatic": 8,
+      "depth": 1,
+      "lines": 13
+    },
+    {
+      "file": "services/logistics-service/src/shipments/shipments.service.ts",
+      "name": "requireShipment",
+      "decisions": 1,
+      "cyclomatic": 2,
+      "depth": 1,
+      "lines": 6
+    },
+    {
+      "file": "services/logistics-service/src/shipments/shipments.service.ts",
+      "name": "assertCanRead",
+      "decisions": 2,
+      "cyclomatic": 3,
+      "depth": 1,
+      "lines": 3
+    },
+    {
+      "file": "services/logistics-service/src/shipments/shipments.service.ts",
+      "name": "audit",
+      "decisions": 0,
+      "cyclomatic": 1,
+      "depth": 0,
+      "lines": 3
+    },
+    {
+      "file": "services/logistics-service/src/shipments/shipments.service.ts",
+      "name": "enqueueStatusChanged",
+      "decisions": 0,
+      "cyclomatic": 1,
+      "depth": 0,
+      "lines": 7
+    },
+    {
+      "file": "services/logistics-service/src/shipments/shipments.service.ts",
+      "name": "enqueueTrackingUpdated",
+      "decisions": 0,
+      "cyclomatic": 1,
+      "depth": 0,
+      "lines": 7
+    },
+    {
+      "file": "services/logistics-service/src/shipments/shipments.service.ts",
+      "name": "publicShipment",
+      "decisions": 0,
+      "cyclomatic": 1,
+      "depth": 0,
+      "lines": 3
+    },
+    {
+      "file": "services/logistics-service/src/shipments/shipments.service.ts",
+      "name": "publicTransition",
+      "decisions": 2,
+      "cyclomatic": 3,
+      "depth": 1,
+      "lines": 3
+    },
+    {
+      "file": "services/logistics-service/src/shipments/shipments.service.ts",
+      "name": "publicLocation",
+      "decisions": 1,
+      "cyclomatic": 2,
+      "depth": 0,
+      "lines": 3
+    },
+    {
+      "file": "services/logistics-service/src/shipments/shipments.service.ts",
+      "name": "id",
+      "decisions": 1,
+      "cyclomatic": 2,
+      "depth": 1,
+      "lines": 4
+    },
+    {
+      "file": "services/logistics-service/src/shipments/shipments.service.ts",
+      "name": "status",
+      "decisions": 1,
+      "cyclomatic": 2,
+      "depth": 1,
+      "lines": 4
+    },
+    {
+      "file": "services/logistics-service/src/shipments/shipments.service.ts",
+      "name": "version",
+      "decisions": 3,
+      "cyclomatic": 4,
+      "depth": 1,
+      "lines": 4
+    },
+    {
+      "file": "services/logistics-service/src/shipments/shipments.service.ts",
+      "name": "text",
+      "decisions": 3,
+      "cyclomatic": 4,
+      "depth": 1,
+      "lines": 6
+    },
+    {
+      "file": "services/logistics-service/src/shipments/shipments.service.ts",
+      "name": "coordinate",
+      "decisions": 4,
+      "cyclomatic": 5,
+      "depth": 1,
+      "lines": 4
+    },
+    {
+      "file": "services/logistics-service/src/shipments/shipments.service.ts",
+      "name": "timestamp",
+      "decisions": 6,
+      "cyclomatic": 7,
+      "depth": 1,
+      "lines": 7
+    },
+    {
+      "file": "services/logistics-service/src/shipments/shipments.service.ts",
+      "name": "items",
+      "decisions": 9,
+      "cyclomatic": 10,
+      "depth": 1,
+      "lines": 4
+    },
+    {
+      "file": "services/logistics-service/src/shipments/shipments.service.ts",
+      "name": "iso",
+      "decisions": 1,
+      "cyclomatic": 2,
+      "depth": 1,
+      "lines": 1
+    },
+    {
+      "file": "services/logistics-service/src/shipments/shipments.service.ts",
+      "name": "isoOrNull",
+      "decisions": 1,
+      "cyclomatic": 2,
+      "depth": 1,
+      "lines": 1
+    },
+    {
+      "file": "services/logistics-service/src/shipments/shipments.service.ts",
+      "name": "number",
+      "decisions": 1,
+      "cyclomatic": 2,
+      "depth": 1,
+      "lines": 1
+    }
+  ]
+}

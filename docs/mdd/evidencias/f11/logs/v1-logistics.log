@@ -1,0 +1,19 @@
+
+> @departamental/logistics-service@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.7 <workspace>/services/logistics-service
+
+ ✓ test/shipments.service.test.ts (4 tests) 6ms
+ ✓ test/courier-authorization.test.ts (3 tests) 11ms
+ ✓ test/pick-pack-characterization.test.ts (17 tests) 44ms
+ ✓ test/shipment-response-characterization.test.ts (6 tests) 25ms
+ ✓ test/auth-status.client.test.ts (7 tests) 45ms
+ ✓ test/identity-guard.test.ts (2 tests) 28ms
+ ✓ test/shipments.consumer.test.ts (2 tests) 8ms
+
+ Test Files  7 passed (7)
+      Tests  41 passed (41)
+   Start at  15:51:34
+   Duration  3.74s (transform 1.26s, setup 0ms, collect 16.91s, tests 167ms, environment 2ms, prepare 2.45s)

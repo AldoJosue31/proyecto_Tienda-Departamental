@@ -1,0 +1,124 @@
+{
+  "mode": "candidate",
+  "images": {
+    "rabbitmq": "sha256:675e71f68c51d4b6c6f43272a0eb102202af3d80d0e8feb0589cdbe1a13178b9",
+    "auth-postgres": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+    "inventory-postgres": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+    "servicio-autenticacion": "sha256:a3f76c38f275c70a8a7c93bc293f51ca543f8ffd1e860cf3621b0f6a64b0499e",
+    "servicio-inventario": "sha256:7a16780030632b685620b65848abe2f2b1d76a069926f08ee61cd077dbbec496",
+    "servicio-tiempo-real": "sha256:357dc261cff7317342fe6ef2548590ad0f1878769cf07015cc9f604febf3c1a8"
+  },
+  "oracleSha256": "8cecf4fa34237b4d2fe51d64a2a297c566fe8bf74c4ebf954f35bedd622377fb",
+  "results": {
+    "topology": {
+      "bindings": [
+        {
+          "queue": "realtime.inventory-stock.v1",
+          "durable": true,
+          "arguments": {
+            "x-dead-letter-exchange": "departamental.events.dlx",
+            "x-queue-type": "classic"
+          },
+          "exchange": "departamental.events",
+          "type": "topic",
+          "exchangeDurable": true,
+          "routingKey": "inventory.stock.changed.v1"
+        },
+        {
+          "queue": "realtime.inventory-stock.v1.dlq",
+          "durable": true,
+          "arguments": {
+            "x-queue-type": "classic"
+          },
+          "exchange": "departamental.events.dlx",
+          "type": "topic",
+          "exchangeDurable": true,
+          "routingKey": "inventory.stock.changed.v1"
+        }
+      ],
+      "ackRequired": true
+    },
+    "access": {
+      "ADMIN": "connect",
+      "EMPLOYEE": "connect",
+      "CUSTOMER": "UNAUTHORIZED",
+      "anonymous": "UNAUTHORIZED"
+    },
+    "persisted": [
+      7,
+      0,
+      2,
+      "RECEIPT",
+      7,
+      "rf13-f07-movement"
+    ],
+    "publication": {
+      "body": {
+        "eventId": "a0cd09bd-af43-4597-8b2a-98fce420082b",
+        "eventType": "inventory.stock.changed.v1",
+        "occurredAt": "2026-11-28T12:25:52.081Z",
+        "correlationId": "rf13-f07-movement",
+        "producer": "inventory-service",
+        "data": {
+          "onHand": 7,
+          "branchId": "b1000000-0000-4000-8000-000000000001",
+          "reserved": 0,
+          "revision": 2,
+          "available": 7,
+          "variantId": "da070000-0000-4000-8000-000000000001",
+          "branchName": "Sucursal Centro",
+          "reorderPoint": 2,
+          "lastUpdatedAt": "2026-11-28T12:25:52.081Z"
+        }
+      },
+      "properties": {
+        "type": "inventory.stock.changed.v1",
+        "timestamp": 1795868772,
+        "message_id": "a0cd09bd-af43-4597-8b2a-98fce420082b",
+        "delivery_mode": 2,
+        "headers": {},
+        "content_type": "application/json"
+      },
+      "exchange": "departamental.events",
+      "routingKey": "inventory.stock.changed.v1",
+      "socket": {
+        "eventId": "a0cd09bd-af43-4597-8b2a-98fce420082b",
+        "occurredAt": "2026-11-28T12:25:52.081Z",
+        "correlationId": "rf13-f07-movement",
+        "variantId": "da070000-0000-4000-8000-000000000001",
+        "branchId": "b1000000-0000-4000-8000-000000000001",
+        "onHand": 7,
+        "reserved": 0,
+        "available": 7,
+        "reorderPoint": 2,
+        "lastUpdatedAt": "2026-11-28T12:25:52.081Z",
+        "revision": 2
+      }
+    },
+    "recovery": {
+      "pendingAttempts": 1,
+      "confirmedAttempts": 2,
+      "error": "RabbitMQ publish failed",
+      "published": true,
+      "locksReleased": true
+    },
+    "acknowledgements": {
+      "ack": 6,
+      "unacknowledged": 0
+    },
+    "filtering": {
+      "duplicate": "ack/sin emisión",
+      "obsolete": "ack/sin emisión",
+      "legacyAfterRevision": "sin emisión",
+      "isolatedLegacy": "emitido",
+      "greaterRevision": 3,
+      "invalid": "rejected",
+      "incompatibleEnvelope": "rejected",
+      "v2Routed": false
+    },
+    "snapshot": {
+      "revision": 2,
+      "available": 7
+    }
+  }
+}

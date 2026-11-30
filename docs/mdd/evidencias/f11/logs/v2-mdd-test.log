@@ -1,0 +1,12 @@
+
+> web@0.1.0 mdd:test
+> vitest run tests/mdd && tsc -p tests/mdd/tsconfig.json
+
+
+ RUN  v4.1.11 <workspace>
+
+
+ Test Files  4 passed (4)
+      Tests  91 passed (91)
+   Start at  16:03:33
+   Duration  5.09s (transform 485ms, setup 0ms, import 1.77s, tests 3.83s, environment 1ms)

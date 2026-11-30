@@ -1,0 +1,64 @@
+{
+  "revision": "6ef0b35b661edf74b1cd680c79945353890cba2f",
+  "first": {
+    "gateChecks": 13,
+    "gatePassed": 12,
+    "step12": {
+      "command": "node scripts/verify-close-seven.mjs",
+      "passed": true,
+      "milliseconds": 42081
+    },
+    "step13": {
+      "command": "npx playwright test --config playwright.phases-seven.config.ts",
+      "passed": false,
+      "milliseconds": 100242
+    },
+    "measuredCase": "Dashboard receives 12 physical sales, reconnects and shows AGOTADO without revision regression",
+    "assertion": {
+      "file": "e2e/phases-seven/flows.spec.ts",
+      "line": 66,
+      "operator": "<=",
+      "targetMilliseconds": 3000,
+      "actualMilliseconds": null
+    },
+    "latencyReportWritten": false
+  },
+  "retry": {
+    "gateChecks": 13,
+    "gatePassed": 13,
+    "step12": {
+      "command": "node scripts/verify-close-seven.mjs",
+      "passed": true,
+      "milliseconds": 45280
+    },
+    "step13": {
+      "command": "npx playwright test --config playwright.phases-seven.config.ts",
+      "passed": true,
+      "milliseconds": 39710
+    },
+    "latency": {
+      "completedAt": "2026-11-29T06:59:08.534Z",
+      "passed": true,
+      "project": "departamental-five-phases",
+      "sampleSize": 12,
+      "milliseconds": [
+        481,
+        990,
+        1012,
+        1033,
+        977,
+        1034,
+        1007,
+        1003,
+        1311,
+        988,
+        1055,
+        976
+      ],
+      "p95Milliseconds": 1311,
+      "measurement": "HTTP sale request start through visible Dashboard available cell; healthy local Docker, one browser",
+      "targetMilliseconds": 3000,
+      "reconnectedSnapshot": true
+    }
+  }
+}

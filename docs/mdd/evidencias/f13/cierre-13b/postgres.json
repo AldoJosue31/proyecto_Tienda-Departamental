@@ -1,0 +1,72 @@
+{
+  "sha": "ffd26879e973895bc480cbf255905131827c5b8a",
+  "tree": "9f3432e4aaa6d5d5f1d1677ee6aa8ea02c0efb42",
+  "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+  "rejected": [
+    {
+      "case": "anonymous",
+      "status": 401,
+      "code": "UNAUTHORIZED",
+      "transactions": 0
+    },
+    {
+      "case": "employee",
+      "status": 403,
+      "code": "FORBIDDEN",
+      "transactions": 0
+    },
+    {
+      "case": "customer",
+      "status": 403,
+      "code": "FORBIDDEN",
+      "transactions": 0
+    },
+    {
+      "case": "missing",
+      "status": 400,
+      "code": "IDEMPOTENCY_KEY_REQUIRED",
+      "transactions": 0
+    },
+    {
+      "case": "empty",
+      "status": 400,
+      "code": "IDEMPOTENCY_KEY_REQUIRED",
+      "transactions": 0
+    },
+    {
+      "case": "whitespace-only",
+      "status": 400,
+      "code": "IDEMPOTENCY_KEY_REQUIRED",
+      "transactions": 0
+    },
+    {
+      "case": "overlong",
+      "status": 400,
+      "code": "VALIDATION_ERROR",
+      "transactions": 0
+    }
+  ],
+  "rejectedCounts": {
+    "campaigns": 0,
+    "recipients": 0,
+    "outbox": 0,
+    "dispatches": 0
+  },
+  "accepted": {
+    "validStatus": 202,
+    "replayStatus": 202,
+    "sameCampaign": true,
+    "conflictStatus": 409,
+    "conflictCode": "IDEMPOTENCY_KEY_REUSED",
+    "counts": {
+      "campaigns": 1,
+      "recipients": 1,
+      "outbox": 1,
+      "dispatches": 0
+    },
+    "authorityCalls": 1,
+    "transactions": 3
+  },
+  "scope": "Real CRM HTTP, guards, service and PostgreSQL; synthetic identity status and customer directory; no broker, SMTP, BFF or Gateway",
+  "disposed": true
+}

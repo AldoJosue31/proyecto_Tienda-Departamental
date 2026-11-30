@@ -1,0 +1,31 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+title ACT-03 · Del cambio de existencias a la vista operativa
+start
+:Persistir cambio de stock y outbox en Inventory;
+:Intentar publicación persistente;
+fork
+ :Esperar confirmación del broker;
+ if (¿Publicación confirmada?) then (sí)
+  :Marcar outbox publicado;
+ else (no)
+  :Reprogramar intento del outbox;
+ endif
+fork again
+ if (¿Broker recibió mensaje para la cola?) then (sí)
+  :Consumir en Realtime con ACK manual;
+  if (¿Contrato válido?) then (sí)
+   if (¿ID nuevo y versión más reciente?) then (sí)
+    :Emitir stock.updated por Socket.IO;
+   else (no)
+    :Omitir emisión;
+   endif
+   :Confirmar consumo;
+  else (no)
+   :Rechazar sin reencolar hacia DLQ;
+  endif
+ endif
+end merge
+stop
+@enduml

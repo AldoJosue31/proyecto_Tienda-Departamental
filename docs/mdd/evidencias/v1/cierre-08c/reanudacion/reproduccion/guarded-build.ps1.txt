@@ -1,0 +1,42 @@
+param([ValidateSet('build-before','build-fixed','build-gate-image')][string]$Mode,[string]$Revision)
+$ErrorActionPreference='Stop'
+$area=$PSScriptRoot
+$drives=@('C','F','G','H')
+$floor=8GB
+$env:COMPOSE_PARALLEL_LIMIT='2'
+$monitor=Join-Path $area "storage-$Mode.jsonl"
+function Sample-Storage {
+  $record=[ordered]@{at=[DateTime]::UtcNow.ToString('o');floorBytes=$floor}
+  foreach ($item in Get-PSDrive -Name $drives -ErrorAction Stop) { $record[$item.Name]=[long]$item.Free }
+  $mount=(wsl -d docker-desktop -e df -Pk /mnt/docker-desktop-disk)
+  if ($LASTEXITCODE -ne 0) { throw 'Cannot read Linux Docker disk capacity' }
+  $fields=(($mount|Select-Object -Last 1).Trim() -split '\s+')
+  if ($fields.Count -lt 6 -or $fields[-1] -ne '/mnt/docker-desktop-disk') { throw 'Unknown Docker data volume' }
+  $record.dockerFilesystemFree=[long]$fields[3] * 1KB
+  [pscustomobject]$record|ConvertTo-Json -Compress|Add-Content -LiteralPath $monitor
+  return $record
+}
+function Sufficient($space) {
+  foreach ($name in $drives+'dockerFilesystemFree') { if ($space[$name] -lt $floor) { return $false } }
+  return $true
+}
+if (!(Sufficient (Sample-Storage))) { throw 'Storage safety floor reached before build' }
+$command=Join-Path $area 'compose-phase.ps1'
+$child=Start-Process -FilePath (Get-Process -Id $PID).Path -ArgumentList @('-NoProfile','-File',('"' + $command + '"'),'-Mode',$Mode,'-Revision',$Revision) -WindowStyle Hidden -PassThru -RedirectStandardOutput "$area/logs/driver-$Mode.log" -RedirectStandardError "$area/logs/driver-$Mode.stderr"
+try {
+  while (!$child.HasExited) {
+    Start-Sleep -Seconds 5
+    if (!(Sufficient (Sample-Storage))) { throw 'Storage safety floor reached' }
+  }
+} catch {
+  # Limit cancellation to Docker build clients that carry the phase's path.
+  $pattern=[regex]::Escape('mdd-f08c-54792e31')
+  $ownBuild=@(Get-CimInstance Win32_Process | Where-Object {
+    $_.Name -in @('docker.exe','docker-compose.exe') -and $_.CommandLine -match $pattern -and $_.CommandLine -match '(?:^|\s)build(?:\s|$)'
+  })
+  foreach ($proc in $ownBuild) { Stop-Process -Id $proc.ProcessId -ErrorAction SilentlyContinue }
+  throw
+}
+$child.WaitForExit()
+$child.ExitCode | Set-Content (Join-Path $area "logs/storage-$Mode.exit")
+exit $child.ExitCode

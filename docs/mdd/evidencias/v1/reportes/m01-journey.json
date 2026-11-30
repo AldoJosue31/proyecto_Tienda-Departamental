@@ -1,0 +1,96 @@
+{
+  "actorUI": "ADMIN",
+  "courier": "EMPLOYEE",
+  "tracking": 2,
+  "packed": 3,
+  "shipped": 4,
+  "stale": {
+    "status": 409,
+    "code": "SHIPMENT_VERSION_CONFLICT",
+    "message": "El envío fue actualizado por otra sesión. Actualiza el tablero e inténtalo de nuevo."
+  },
+  "terminal": {
+    "status": 409,
+    "code": "INVALID_SHIPMENT_TRANSITION",
+    "message": "La transición de estado solicitada no está permitida"
+  },
+  "persisted": {
+    "status": "DELIVERED",
+    "version": 5,
+    "assigned": true,
+    "address": true,
+    "milestones": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "history": [
+      {
+        "from": null,
+        "to": "PENDING",
+        "role": null,
+        "source": "ORDER_EVENT",
+        "correlated": true
+      },
+      {
+        "from": "PENDING",
+        "to": "PENDING",
+        "role": "ADMIN",
+        "source": "OPERATIONS",
+        "correlated": true
+      },
+      {
+        "from": "PENDING",
+        "to": "PACKING",
+        "role": "ADMIN",
+        "source": "OPERATIONS",
+        "correlated": true
+      },
+      {
+        "from": "PACKING",
+        "to": "SHIPPED",
+        "role": "ADMIN",
+        "source": "OPERATIONS",
+        "correlated": true
+      },
+      {
+        "from": "SHIPPED",
+        "to": "DELIVERED",
+        "role": "EMPLOYEE",
+        "source": "OPERATIONS",
+        "correlated": true
+      }
+    ],
+    "events": [
+      {
+        "type": "shipment.status.changed.v1",
+        "state": "PENDING",
+        "version": 1,
+        "published": true,
+        "correlated": true
+      },
+      {
+        "type": "shipment.status.changed.v1",
+        "state": "PACKING",
+        "version": 3,
+        "published": true,
+        "correlated": true
+      },
+      {
+        "type": "shipment.status.changed.v1",
+        "state": "SHIPPED",
+        "version": 4,
+        "published": true,
+        "correlated": true
+      },
+      {
+        "type": "shipment.status.changed.v1",
+        "state": "DELIVERED",
+        "version": 5,
+        "published": true,
+        "correlated": true
+      }
+    ]
+  }
+}

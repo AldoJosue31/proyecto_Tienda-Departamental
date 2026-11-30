@@ -1,0 +1,122 @@
+{
+  "path": "<temp>\\mdd-f08-8ae0d8f8",
+  "pathIsReparsePoint": false,
+  "worktrees": [],
+  "rootNames": [
+    "logs",
+    "run-principal",
+    "src",
+    "v0",
+    "v1-principal",
+    "v1-principal-repeat",
+    "adapt-inventory.mjs",
+    "after.json",
+    "artifacts-before.sha256",
+    "artifacts-first.sha256",
+    "artifacts-repeat.sha256",
+    "before.json",
+    "candidate-r2-tree.txt",
+    "candidate-r2.patch",
+    "candidate.tar",
+    "certify-start.txt",
+    "check-evidence.mjs",
+    "cleanup-docker.ps1",
+    "collect-evidence.mjs",
+    "comparacion-estatica.txt",
+    "compare-delivery.mjs",
+    "compare-parity.mjs",
+    "confirm-delivery.mjs",
+    "credenciales-aisladas.json",
+    "docker-cotejo.json",
+    "health.json",
+    "identidad-artefactos.json",
+    "inventory-integrated.json",
+    "matriz.template.md",
+    "paridad-pilotos.json",
+    "postgate.ps1",
+    "preflight.json",
+    "primary-starts-after.txt",
+    "primary-starts-before.txt",
+    "primary-volumes-after.txt",
+    "primary-volumes-before.txt",
+    "principal-commands.jsonl",
+    "principal-entrega-comparacion.json",
+    "r1-built-images.txt",
+    "r2-built-images.txt",
+    "r2.index",
+    "runtime.json",
+    "toolchain.json",
+    "v0-principal-runtime.json",
+    "v0.tar",
+    "v1-principal-repeat.tar",
+    "v1-principal-runtime.json",
+    "v1-principal.tar",
+    "v1-repeat-principal-runtime.json",
+    "validacion.template.md",
+    "verified.json",
+    "web-commands.jsonl"
+  ],
+  "envFileNames": [
+    "src\\.env.browser-fixture",
+    "src\\.env.integration",
+    "src\\.env.phase-seven-fixture",
+    "src\\.env.phases-four-six-fixture",
+    "v0\\.env",
+    "v0\\.env.f08-principal",
+    "v0\\.env.integration",
+    "v0\\.env.principal-fixture",
+    "v1-principal\\.env",
+    "v1-principal\\.env.f08-principal",
+    "v1-principal\\.env.integration",
+    "v1-principal\\.env.principal-fixture",
+    "v1-principal\\.phase08\\.env.mdd-f05",
+    "v1-principal\\.phase08\\.env.principal-fixture",
+    "v1-principal-repeat\\.env",
+    "v1-principal-repeat\\.env.f08-principal",
+    "v1-principal-repeat\\.env.integration",
+    "v1-principal-repeat\\.env.principal-fixture"
+  ],
+  "snapshotArchives": [
+    {
+      "name": "candidate.tar",
+      "sha256": "d5eb28fe18f7553c7d8707b06a69459f716ccdaf316d8db29ef283fc9d62c428"
+    },
+    {
+      "name": "v0.tar",
+      "sha256": "99946776f2cac22c54c12532a28a63bf89931064256c106801ed8c59dd691850"
+    },
+    {
+      "name": "v1-principal-repeat.tar",
+      "sha256": "d5eb28fe18f7553c7d8707b06a69459f716ccdaf316d8db29ef283fc9d62c428"
+    },
+    {
+      "name": "v1-principal.tar",
+      "sha256": "d5eb28fe18f7553c7d8707b06a69459f716ccdaf316d8db29ef283fc9d62c428"
+    }
+  ],
+  "junctions": [],
+  "otherProcesses": [],
+  "containerMounts": [],
+  "corpArchiveOid": "92363556142b55f23d6c2f8afbfda8cc32b0ca8e",
+  "v0Oid": "fc297e3c514cd2f0134bfc637f2a018aa6565f75",
+  "ownerMatchesLocalAccount": true,
+  "attempts": [
+    {
+      "operation": "Remove-Item -LiteralPath <ruta verificada> -Recurse -Force",
+      "result": "blocked by policy"
+    }
+  ],
+  "archiveIntegrity": [
+    {
+      "name": "candidate.tar",
+      "matches": true
+    },
+    {
+      "name": "v0.tar",
+      "matches": true
+    }
+  ],
+  "pointsOfReanalysis": [],
+  "privateFilesShareOwner": true,
+  "remainedAfterAutomaticReview": true
+}

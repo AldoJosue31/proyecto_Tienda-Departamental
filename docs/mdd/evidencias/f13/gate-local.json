@@ -1,0 +1,102 @@
+{
+  "sha": "ee851df7133d7c717ac5b74aa93757553e9f910c",
+  "tree": "6fc58e31adfd311cff1384549c1b6476169c1fad",
+  "cases": [
+    {
+      "id": "canonical",
+      "exitCode": 0,
+      "reached": [
+        "mdd:validate",
+        "mdd:check",
+        "mdd:transform",
+        "mdd:generate",
+        "mdd:check",
+        "mdd:test"
+      ],
+      "generatedBytesPreserved": true,
+      "vitestPassed": 91
+    },
+    {
+      "id": "invalid-pim",
+      "exitCode": 1,
+      "reached": [
+        "mdd:validate"
+      ],
+      "generatedBytesPreserved": true,
+      "failedCommand": "mdd:validate",
+      "commandExitCode": 2
+    },
+    {
+      "id": "outdated-typescript",
+      "exitCode": 1,
+      "reached": [
+        "mdd:validate",
+        "mdd:check"
+      ],
+      "generatedBytesPreserved": true,
+      "failedCommand": "mdd:check",
+      "commandExitCode": 1
+    },
+    {
+      "id": "valid-pim-psm-mismatch",
+      "exitCode": 1,
+      "reached": [
+        "mdd:validate",
+        "mdd:check"
+      ],
+      "generatedBytesPreserved": true,
+      "failedCommand": "mdd:check",
+      "commandExitCode": 1
+    },
+    {
+      "id": "mandatory-test-failure",
+      "exitCode": 1,
+      "reached": [
+        "mdd:validate",
+        "mdd:check",
+        "mdd:transform",
+        "mdd:generate",
+        "mdd:check",
+        "mdd:test"
+      ],
+      "generatedBytesPreserved": true,
+      "failedCommand": "mdd:test",
+      "commandExitCode": 1
+    }
+  ],
+  "summaries": [
+    {
+      "simulatedResult": "all-success",
+      "exitCode": 0
+    },
+    {
+      "simulatedResult": "MDD_RESULT=failure",
+      "exitCode": 1
+    },
+    {
+      "simulatedResult": "SERVICES_RESULT=skipped",
+      "exitCode": 1
+    },
+    {
+      "simulatedResult": "RELEASE_RESULT=cancelled",
+      "exitCode": 1
+    },
+    {
+      "simulatedResult": "WEB_RESULT=missing",
+      "exitCode": 1
+    }
+  ],
+  "originalJobsEqual": true,
+  "canonicalCheckAfterFixtures": {
+    "exitCode": 0,
+    "hashes": {
+      "models/psm/M-01.json": "9efcc6613e24f8059ff50b9e2496fb11f8157ba802cea9a7843c9b20836fbe1e",
+      "models/psm/M-03.json": "4d9ca6668bdd369ee0723df401f14b4fbb0385b487a6aec1c39e34f61a2a85b5",
+      "models/psm/M-05.json": "2e3cc52f2c5347eebb79dfcad14aad73d951bde839b2483093ebb35c7d72dfd0",
+      "services/inventory-service/src/generated/stock-event.generated.ts": "803c9eababe464131d26787d3547376050f90e40ed2161bdde9dc85c7ce1959c",
+      "services/inventory-service/src/generated/stock-rules.generated.ts": "db8327e1d285c22be898f197e807002a4dbe88bcc97cb25f6701e967147b6def",
+      "services/logistics-service/src/generated/pick-pack.generated.ts": "eed285e7c3efcf75859414c8ad8c73a297c84e9fad9e411a546837a85894996f",
+      "services/realtime-service/src/generated/stock-binding.generated.ts": "abf0270792434dab6c3f46dd32c6557b976394bbba01cc93e3780b3b487232d7"
+    }
+  }
+}

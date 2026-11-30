@@ -1,0 +1,33 @@
+const { createRequire } = require("node:module");
+const path = require("node:path");
+const fromApp = createRequire("/app/package.json");
+const { Channel } = fromApp(path.join(path.dirname(fromApp.resolve("amqplib")), "lib/channel_model.js"));
+const queue = "inventory.order-cancelled.v1";
+const consume = Channel.prototype.consume;
+let generation = 0;
+
+Channel.prototype.consume = function (name, callback, options) {
+  if (name !== queue) return consume.call(this, name, callback, options);
+  const current = ++generation;
+  if (current === 1) {
+    return consume.call(this, name, callback, options).then(result => {
+      console.log("[F08C] initial-subscription-ready");
+      return result;
+    });
+  }
+  let delivered = false;
+  let release;
+  const firstDelivery = new Promise(resolve => { release = resolve; });
+  const onClose = () => release();
+  this.once("close", onClose);
+  const registered = consume.call(this, name, message => {
+    if (!message || delivered) return callback(message);
+    delivered = true;
+    console.log("[F08C] first-real-delivery-before-consume-resolves " + current);
+    try { return callback(message); } finally { release(); }
+  }, options);
+  return registered.then(async result => {
+    await firstDelivery;
+    return result;
+  }).finally(() => this.removeListener("close", onClose));
+};

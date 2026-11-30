@@ -1,0 +1,32 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+title SEQ-06 · Inventory → RabbitMQ → Realtime
+participant "Inventory" as I
+database "Inventory PostgreSQL" as DB
+participant "InventoryOutboxService" as OB
+queue "RabbitMQ" as R
+participant "InventoryStockConsumer" as C
+participant "RealtimeGateway / Kong" as GW
+actor "Dashboard ADMIN" as U
+I -> DB : cambio + inventory_outbox_events en transacción
+OB -> DB : seleccionar pendientes con lock SKIP LOCKED
+OB ->> R : publish persistente · inventory.stock.changed.v1
+alt Confirmado
+ R -->> OB : publisher confirm
+ OB -> DB : marcar publicado
+else Fallo o falta de confirmación
+ OB -> DB : reprogramar intento con backoff
+end
+note over R,C : La entrega puede ocurrir antes del confirm.\nUn confirm perdido puede causar reentrega. 
+R ->> C : cola realtime.inventory-stock.v1
+alt Envelope o payload inválido
+ C -->> R : nack sin requeue → DLX → DLQ
+else Válido
+ opt eventId nuevo y revisión o timestamp posterior
+  C -> GW : broadcastStockUpdated
+  GW ->> U : stock.updated
+ end
+ C -->> R : ack
+end
+@enduml

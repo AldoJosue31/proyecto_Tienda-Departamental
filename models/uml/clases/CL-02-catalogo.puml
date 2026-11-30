@@ -1,0 +1,40 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+title CL-02 · catalogo
+skinparam classAttributeIconSize 0
+
+class Categoria { 
+ slug
+}
+class Marca {
+ slug
+}
+class Producto {
+ slug
+ status
+ catalogVersion
+}
+class Variante {
+ sku
+ size
+ color
+ material
+ listPrice
+ currency
+ status
+}
+class CatalogService {
+ listarConFacetas()
+ resolverVariante()
+ modificarProducto()
+}
+Categoria "1" -- "0..*" Producto
+Marca "1" -- "0..*" Producto
+Producto "1" -- "0..*" Variante
+CatalogService ..> Producto
+note right of Variante
+ SKU único. Precio de lista no negativo.
+ El catálogo publicado filtra por estado.
+end note
+@enduml

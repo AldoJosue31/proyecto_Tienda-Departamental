@@ -1,0 +1,15 @@
+
+> @departamental/[email-redacted] test
+> vitest run
+
+
+ RUN  v3.2.7 <aislado-08b>/run/services/inventory-service
+
+ ✓ test/auth-status.client.spec.ts (7 tests) 60ms
+ ✓ test/identity-guard.spec.ts (2 tests) 32ms
+ ✓ test/inventory.service.spec.ts (4 tests) 29ms
+
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+   Start at  17:25:03
+   Duration  10.14s (transform 4.28s, setup 0ms, collect 12.48s, tests 120ms, environment 1ms, prepare 2.68s)
