@@ -1,7 +1,7 @@
 import { CrmAuthorityService, type CustomerActivity, type DirectoryCustomer } from "./crm-authority.service";
 import { inactiveCutoff } from "./inactive-cutoff";
 import { Injectable } from "@nestjs/common";
-import { createHash, randomUUID } from "node:crypto";
+import { createHash } from "node:crypto";
 import type { PoolClient, QueryResultRow } from "pg";
 import { ApiException } from "../common/api-exception";
 import { DatabaseService } from "../database/database.service";
@@ -57,7 +57,8 @@ export class CrmService {
   async createCampaign(inputValue: CouponCampaignInput, createdBy: string, rawIdempotencyKey: string | undefined, correlationId: string | null): Promise<CampaignResponse> {
     const input = this.campaignInput(inputValue);
     const creator = this.customerId(createdBy);
-    const requestKey = rawIdempotencyKey?.trim() || randomUUID();
+    const requestKey = rawIdempotencyKey?.trim();
+    if (!requestKey) throw new ApiException(400, "IDEMPOTENCY_KEY_REQUIRED", "El encabezado Idempotency-Key es obligatorio");
     if (requestKey.length > 200) throw new ApiException(400, "VALIDATION_ERROR", "Idempotency-Key no puede exceder 200 caracteres");
     return this.database.withTransaction(async (client) => {
       await client.query("SELECT pg_advisory_xact_lock(hashtext($1))", [creator + ":" + requestKey]);
