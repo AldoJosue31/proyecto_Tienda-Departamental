@@ -1,0 +1,271 @@
+{
+  "v0": {
+    "passed": 364,
+    "evidence": "F01 exacta",
+    "technicalPackages": 11
+  },
+  "v1": {
+    "passed": 472,
+    "evidence": "F08-B/C. Cotejo de paquete y alcance del cambio",
+    "technicalPackages": 11
+  },
+  "v2": {
+    "passed": 481.0,
+    "packages": [
+      {
+        "package": "web",
+        "vitestPassed": 226,
+        "nodePassed": 9,
+        "checks": [
+          {
+            "name": "test",
+            "exit": 0
+          },
+          {
+            "name": "lint",
+            "exit": 0
+          },
+          {
+            "name": "typecheck",
+            "exit": 0
+          },
+          {
+            "name": "build",
+            "exit": 1
+          }
+        ]
+      },
+      {
+        "package": "analytics-service",
+        "vitestPassed": 17,
+        "nodePassed": 0,
+        "checks": [
+          {
+            "name": "test",
+            "exit": 0
+          },
+          {
+            "name": "lint",
+            "exit": 0
+          },
+          {
+            "name": "typecheck",
+            "exit": 0
+          },
+          {
+            "name": "build",
+            "exit": 0
+          }
+        ]
+      },
+      {
+        "package": "auth-service",
+        "vitestPassed": 36,
+        "nodePassed": 0,
+        "checks": [
+          {
+            "name": "test",
+            "exit": 0
+          },
+          {
+            "name": "lint",
+            "exit": 0
+          },
+          {
+            "name": "typecheck",
+            "exit": 0
+          },
+          {
+            "name": "build",
+            "exit": 0
+          }
+        ]
+      },
+      {
+        "package": "catalog-service",
+        "vitestPassed": 30,
+        "nodePassed": 0,
+        "checks": [
+          {
+            "name": "test",
+            "exit": 0
+          },
+          {
+            "name": "lint",
+            "exit": 0
+          },
+          {
+            "name": "typecheck",
+            "exit": 0
+          },
+          {
+            "name": "build",
+            "exit": 0
+          }
+        ]
+      },
+      {
+        "package": "crm-service",
+        "vitestPassed": 19,
+        "nodePassed": 0,
+        "checks": [
+          {
+            "name": "test",
+            "exit": 0
+          },
+          {
+            "name": "lint",
+            "exit": 0
+          },
+          {
+            "name": "typecheck",
+            "exit": 0
+          },
+          {
+            "name": "build",
+            "exit": 0
+          }
+        ]
+      },
+      {
+        "package": "inventory-service",
+        "vitestPassed": 16,
+        "nodePassed": 0,
+        "checks": [
+          {
+            "name": "test",
+            "exit": 0
+          },
+          {
+            "name": "lint",
+            "exit": 0
+          },
+          {
+            "name": "typecheck",
+            "exit": 0
+          },
+          {
+            "name": "build",
+            "exit": 0
+          }
+        ]
+      },
+      {
+        "package": "logistics-service",
+        "vitestPassed": 41,
+        "nodePassed": 0,
+        "checks": [
+          {
+            "name": "test",
+            "exit": 0
+          },
+          {
+            "name": "lint",
+            "exit": 0
+          },
+          {
+            "name": "typecheck",
+            "exit": 0
+          },
+          {
+            "name": "build",
+            "exit": 0
+          }
+        ]
+      },
+      {
+        "package": "notification-service",
+        "vitestPassed": 24,
+        "nodePassed": 0,
+        "checks": [
+          {
+            "name": "test",
+            "exit": 0
+          },
+          {
+            "name": "lint",
+            "exit": 0
+          },
+          {
+            "name": "typecheck",
+            "exit": 0
+          },
+          {
+            "name": "build",
+            "exit": 0
+          }
+        ]
+      },
+      {
+        "package": "orders-service",
+        "vitestPassed": 23,
+        "nodePassed": 0,
+        "checks": [
+          {
+            "name": "test",
+            "exit": 0
+          },
+          {
+            "name": "lint",
+            "exit": 0
+          },
+          {
+            "name": "typecheck",
+            "exit": 0
+          },
+          {
+            "name": "build",
+            "exit": 0
+          }
+        ]
+      },
+      {
+        "package": "pricing-service",
+        "vitestPassed": 24,
+        "nodePassed": 0,
+        "checks": [
+          {
+            "name": "test",
+            "exit": 0
+          },
+          {
+            "name": "lint",
+            "exit": 0
+          },
+          {
+            "name": "typecheck",
+            "exit": 0
+          },
+          {
+            "name": "build",
+            "exit": 0
+          }
+        ]
+      },
+      {
+        "package": "realtime-service",
+        "vitestPassed": 16,
+        "nodePassed": 0,
+        "checks": [
+          {
+            "name": "test",
+            "exit": 0
+          },
+          {
+            "name": "lint",
+            "exit": 0
+          },
+          {
+            "name": "typecheck",
+            "exit": 0
+          },
+          {
+            "name": "build",
+            "exit": 0
+          }
+        ]
+      }
+    ],
+    "webBuildRetry": 0
+  }
+}

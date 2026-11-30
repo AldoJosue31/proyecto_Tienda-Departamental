@@ -210,3 +210,15 @@ El catálogo vincula pruebas dirigidas locales y antecedentes por revisión. Los
 | RNF-10 · CAL-05 | 219 valores comparables iguales. La regresión integral de las tres revisiones y la comparación visual completa quedan para F12. |
 
 [Informe](refactorizacion/INFORME_REFACTORIZACION.md) · [Comparación JSON](evidencias/f11/equivalencia.json)
+
+## Regresión cruzada · Fase 12
+
+| Requisitos | Evidencia y decisión |
+| --- | --- |
+| RF-14/15, RNF-01/03/05 · M-01 | Se conservaron guardias, entrega versión 5, historial, localización y privacidad. El acuse después de vaciar la lista corresponde al mantenimiento F08-B. |
+| RF-10, RNF-03/05 · M-03 | Venta, agotado, reservas y bajo stock se cotejaron en tres revisiones. Las fronteras SQL de nulo, cero e igualdad se vinculan al contraste de F06. |
+| RF-13, RNF-01/04 · M-05 | Binding real, publicación confirmada y evento `stock.updated` se preservaron. F07 conserva la evidencia de DLQ, reintentos y despliegue mixto. |
+| RNF-07/10 | Capturas originales y diferenciales RGB por escenario, con el caso de mantenimiento separado. Los ocho JSON coincidieron entre V1 y V2. |
+| RNF-09 | Se preservan objetivos y mediciones por revisión, con retención y restauración coordinada pendientes. |
+
+[Matriz diferencial](evidencias/f12/MATRIZ_DIFERENCIAL.md) · [Dictamen F12](RESULTADOS_REGRESION.md)

@@ -1,0 +1,54 @@
+{
+  "v0": {
+    "package-lock.json": "757414b0cbefbda447db41c8d754f7403894da091469ffa736cd2a67e14f7871",
+    "services/analytics-service/package-lock.json": "165eba07a360f19bf5067e778ea3b903f52c1f66f69131bd6bd425b47822db4e",
+    "services/auth-service/package-lock.json": "4b531684245ac5782737dc63dbf5c17ad061d650bd29803d5cc54de217d9622f",
+    "services/catalog-service/package-lock.json": "e7c3d9b44d237e37797c4547e5cef9d82ef66873dfc842fb35250b8b58baba5a",
+    "services/crm-service/package-lock.json": "8778ff9406c44d451c08b7542e80fb683c4d54e9021201e36e8fcfc72d29446d",
+    "services/inventory-service/package-lock.json": "174f4c81815070266050e6db22655d9659f66ba79fa2895ecc0fe7a05f9354f0",
+    "services/logistics-service/package-lock.json": "42c15d31b33756fe07966d66764cb58ab16388a88e2caa04c1cfe94dabccda3f",
+    "services/notification-service/package-lock.json": "ceb01a94d005395b430324a6e0632e4e0da6f9587a29ba4ccfa46d4ce6b62b44",
+    "services/orders-service/package-lock.json": "6e3c3cf39cf917655919c1ecf8de4ceabbfdd5679466480ea88330952c53e231",
+    "services/pricing-service/package-lock.json": "665114fc94fea4d31c5a467cdc366d4ad7768ecd1ea5f85b73b3c7908e5bd9ef",
+    "services/realtime-service/package-lock.json": "76dc7cc93e14de1c435d1c4e0772032a16f8394e6e9f3a1708775306951074d1"
+  },
+  "mdd": {
+    "package-lock.json": "757414b0cbefbda447db41c8d754f7403894da091469ffa736cd2a67e14f7871",
+    "services/analytics-service/package-lock.json": "165eba07a360f19bf5067e778ea3b903f52c1f66f69131bd6bd425b47822db4e",
+    "services/auth-service/package-lock.json": "4b531684245ac5782737dc63dbf5c17ad061d650bd29803d5cc54de217d9622f",
+    "services/catalog-service/package-lock.json": "e7c3d9b44d237e37797c4547e5cef9d82ef66873dfc842fb35250b8b58baba5a",
+    "services/crm-service/package-lock.json": "8778ff9406c44d451c08b7542e80fb683c4d54e9021201e36e8fcfc72d29446d",
+    "services/inventory-service/package-lock.json": "174f4c81815070266050e6db22655d9659f66ba79fa2895ecc0fe7a05f9354f0",
+    "services/logistics-service/package-lock.json": "42c15d31b33756fe07966d66764cb58ab16388a88e2caa04c1cfe94dabccda3f",
+    "services/notification-service/package-lock.json": "ceb01a94d005395b430324a6e0632e4e0da6f9587a29ba4ccfa46d4ce6b62b44",
+    "services/orders-service/package-lock.json": "6e3c3cf39cf917655919c1ecf8de4ceabbfdd5679466480ea88330952c53e231",
+    "services/pricing-service/package-lock.json": "665114fc94fea4d31c5a467cdc366d4ad7768ecd1ea5f85b73b3c7908e5bd9ef",
+    "services/realtime-service/package-lock.json": "76dc7cc93e14de1c435d1c4e0772032a16f8394e6e9f3a1708775306951074d1"
+  },
+  "v1": {
+    "package-lock.json": "8e9bcfa1114dc0a31a56609bb18654ab8c57e3526fd96654c34eb588875a6460",
+    "services/analytics-service/package-lock.json": "863f44c68e3533eb66e820d78f4211774435d94f472affc4b968da031bcb71b5",
+    "services/auth-service/package-lock.json": "efa6ed421550f5cf935cb3deaffa1ca835bd8e5decd04ee6f9eee246aeb758f0",
+    "services/catalog-service/package-lock.json": "534ac8d3e2386c69520dc22fd5793fee83b1837f9fdb4a96289b73ee721bf6c7",
+    "services/crm-service/package-lock.json": "01bba30ea8a1c27c3c99bf6a418a3d3526eeac729516e32dd5878cb2faf05ce0",
+    "services/inventory-service/package-lock.json": "35d24bf59d71a1e05a64fb7f03c1fc1c0e4726df23ed86dc6bfae87d32530290",
+    "services/logistics-service/package-lock.json": "85e8b8161d6cd8a1048b105785e79eead09455c42963fac46a0498f188120ae0",
+    "services/notification-service/package-lock.json": "cc0b22c37ea0f9d62437a2195cb37f9adbd9d493b5a08e02f38eba9c2e156b10",
+    "services/orders-service/package-lock.json": "6818f25ab540ccdec071894930276407c5a737398cf14bb4159eba892f4838f6",
+    "services/pricing-service/package-lock.json": "8b1769524e835f15a9b96dec194ac81f82e09656c4c8959c825b66af9ebbd801",
+    "services/realtime-service/package-lock.json": "9a92666fa605312aea265654e5cb2d9c92440ab2b2ac4d57031a96e47142bedc"
+  },
+  "v2": {
+    "package-lock.json": "8e9bcfa1114dc0a31a56609bb18654ab8c57e3526fd96654c34eb588875a6460",
+    "services/analytics-service/package-lock.json": "863f44c68e3533eb66e820d78f4211774435d94f472affc4b968da031bcb71b5",
+    "services/auth-service/package-lock.json": "efa6ed421550f5cf935cb3deaffa1ca835bd8e5decd04ee6f9eee246aeb758f0",
+    "services/catalog-service/package-lock.json": "534ac8d3e2386c69520dc22fd5793fee83b1837f9fdb4a96289b73ee721bf6c7",
+    "services/crm-service/package-lock.json": "01bba30ea8a1c27c3c99bf6a418a3d3526eeac729516e32dd5878cb2faf05ce0",
+    "services/inventory-service/package-lock.json": "35d24bf59d71a1e05a64fb7f03c1fc1c0e4726df23ed86dc6bfae87d32530290",
+    "services/logistics-service/package-lock.json": "85e8b8161d6cd8a1048b105785e79eead09455c42963fac46a0498f188120ae0",
+    "services/notification-service/package-lock.json": "cc0b22c37ea0f9d62437a2195cb37f9adbd9d493b5a08e02f38eba9c2e156b10",
+    "services/orders-service/package-lock.json": "6818f25ab540ccdec071894930276407c5a737398cf14bb4159eba892f4838f6",
+    "services/pricing-service/package-lock.json": "8b1769524e835f15a9b96dec194ac81f82e09656c4c8959c825b66af9ebbd801",
+    "services/realtime-service/package-lock.json": "9a92666fa605312aea265654e5cb2d9c92440ab2b2ac4d57031a96e47142bedc"
+  }
+}

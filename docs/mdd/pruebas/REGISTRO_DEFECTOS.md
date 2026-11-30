@@ -64,3 +64,12 @@ No se observó una regresión funcional crítica nueva en la selección ejecutad
 - **F09-CRM-01, abierto.** Sin cambio de implementación ni creación de campañas. **HIST-PP-UI**, **RNF-09** y **RNF-10** mantienen su condición.
 - **F10-ENT-01, entorno recuperado.** El primer Compose perdió la condición saludable del broker; una reconfirmación sobre el mismo proyecto aprobó. [Arranque](../evidencias/simulacion-usuarios/f10-up.log) · [Reintento](../evidencias/simulacion-usuarios/f10-up-retry.log)
 - **F10-QA-01 y F10-QA-02, errores de sincronización de prueba corregidos.** Reparto esperaba antes de la primera publicación DEMO y salida reevaluaba la ruta antes de que desaparecieran las cookies. Se esperaron las señales pertinentes y aprobaron en reconfirmación. [Diagnóstico](../evidencias/simulacion-usuarios/f10-diagnostico.json) · [Reconfirmación](../evidencias/simulacion-usuarios/f10-final-profiles.json)
+
+## Seguimiento de Fase 12
+
+- **F09-CRM-01, abierto.** V2 reprodujo el acceso al doble de transacción con la clave ausente. Se ejecutó el oráculo de F09 y se detuvo antes de escribir o remitir campañas. La implementación de CRM coincide en V0/V1/V2. [Diagnóstico](../evidencias/f12/v2/crm-f09-diagnostic.log)
+- **HIST-PP-UI, abierto.** La campaña comparable espera la asignación antes de avanzar. El control de versión conserva el oráculo dirigido, y la ventana interactiva mantiene su condición histórica. [Matriz](../evidencias/f12/MATRIZ_DIFERENCIAL.md)
+- **HIST-ENTREGA, mantenimiento preservado.** V0, V1 y V2 llegaron a DELIVERED versión 5. El acuse quedó visible tras el vaciado en V1/V2. [Comparación](../evidencias/f12/diferencial.json)
+- **F12-QA-01, fallo transitorio recuperado.** El recorrido de visitante de V2 falló en el primer intento y aprobó con los mismos datos, pasos e imagen. La causa exacta queda sin confirmar. [Primer reporte](../evidencias/f12/v2/browser.json) · [Reintento](../evidencias/f12/v2/retry-USR-01/browser.json)
+- **F12-ENT-01, arranques recuperados.** Los primeros arranques se detuvieron en las comprobaciones de salud de RabbitMQ en V0, Logistics en V1 y Catalog en V2. F12 conservó las salidas y reconfirmó los tres stacks. [Expediente](../evidencias/f12/README.md)
+- **RNF-09 y RNF-10.** Se conservan el alcance de mediciones y las limitaciones visuales y de cobertura declaradas en el dictamen. [Resultados](../RESULTADOS_REGRESION.md)

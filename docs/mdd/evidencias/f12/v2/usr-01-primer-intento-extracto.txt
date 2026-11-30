@@ -1,0 +1,4 @@
+- searchbox "Buscar productos en el catálogo" [active] [ref=e12]: Prenda QA 120000a0
+- option "Todas las categorías" [selected]
+- option "Moda QA (1)"
+- option "Todas las marcas" [selected]

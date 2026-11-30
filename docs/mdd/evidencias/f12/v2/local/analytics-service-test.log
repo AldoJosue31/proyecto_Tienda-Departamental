@@ -1,0 +1,19 @@
+
+> @departamental/analytics-service@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.7 <aislado-f12>/v2/services/analytics-service
+
+ ✓ test/consumer-recovery.test.ts (3 tests) 19ms
+ ✓ test/analytics.service.test.ts (2 tests) 33ms
+ ✓ test/identity-guard.test.ts (2 tests) 45ms
+ ✓ test/auth-status.client.test.ts (7 tests) 110ms
+[Nest] 36360  - 29/11/2026, 9:00:41 p.m.    WARN [InventoryReconciliationService] Inventory reconciliation will be retried.
+[Nest] 36360  - 29/11/2026, 9:00:41 p.m.    WARN [InventoryReconciliationService] Inventory reconciliation will be retried.
+ ✓ test/inventory-reconciliation.test.ts (3 tests) 38ms
+
+ Test Files  5 passed (5)
+      Tests  17 passed (17)
+   Start at  21:00:37
+   Duration  4.05s (transform 810ms, setup 0ms, collect 9.52s, tests 244ms, environment 2ms, prepare 1.86s)

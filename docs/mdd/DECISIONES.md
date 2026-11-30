@@ -127,3 +127,13 @@ Decisiones del agente principal dentro del [encargo P-MDD-06](PROMPTS.md#p-mdd-0
 | D-11-02 | Fijar seis oráculos de contrato y reusar dos recorridos de F10 y los 17 casos de Pick & Pack. | Combina comprobación estricta de objetos, guardias y escrituras simuladas con PostgreSQL, RabbitMQ y Chromium reales. [Ejecución](evidencias/f11/README.md) |
 | D-11-03 | Restablecer las bases y el broker aislados para V2 y sustituir solo la imagen de Logistics. | Los demás IDs de imagen ejecutados coinciden. El cotejo incluye las marcas de los contenedores principales y las identidades de sus redes. [Docker](evidencias/f11/docker.json) |
 | D-11-04 | Identificar V2 con un commit exclusivamente funcional y reservar el contraste integral para F12. | Las dos revisiones coincidieron en 219 valores. El historial conserva separados el ensayo previo, la implementación y el expediente. [Informe](refactorizacion/INFORME_REFACTORIZACION.md) |
+
+## Fase 12 · Regresión y comparación integral
+
+| ID | Decisión | Motivo y comprobación |
+| --- | --- | --- |
+| D-12-01 | Fijar tres revisiones principales y usar las comparativas históricas de los pilotos para aislar el MDD del mantenimiento. | F01 y F08-C identifican árboles y oráculos. F05–F07 conservan contrastes específicos y mutaciones. [Protocolo](evidencias/f12/PROTOCOLO.md) |
+| D-12-02 | Ejecutar stacks por turno y conservar cada entorno principal. | Los montajes, redes y credenciales de ensayo son desechables. V1/V2 ejecutaron las mismas imágenes de apoyo. [Expediente](evidencias/f12/README.md) |
+| D-12-03 | Instalar desde los locks de cada revisión. | La instalación principal presentaba entradas distintas del lock. El enlace temporal a la instalación V1 verificada sirvió para pruebas, pero Turbopack falló al resolverlo fuera de su raíz. V2 se construyó con una instalación física aislada. [Resultados](RESULTADOS_REGRESION.md) |
+| D-12-04 | Retener el intento fallido de USR-01 y reintentar solo ese caso. | El segundo ensayo conservó el fixture y el oráculo. V0 y V1 conservaron sus campañas. [Matriz](evidencias/f12/MATRIZ_DIFERENCIAL.md) |
+| D-12-05 | Cotejar píxeles sin máscara y conservar el acuse de V0 como diferencia. | La validación funcional y visual documenta formatos, cuentas, estados y efectos sin equiparar automáticamente todas las capturas. [Comparación](evidencias/f12/visual.json) |

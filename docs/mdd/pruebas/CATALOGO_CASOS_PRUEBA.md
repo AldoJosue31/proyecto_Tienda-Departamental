@@ -1005,3 +1005,7 @@ Los estados de las fichas anteriores corresponden a F09. La ejecución F10 añad
 | CAL-05 | V2 ya tiene SHA y árbol. Se conserva el contraste dirigido V1/V2. El estado integral depende de F12. |
 
 [Caracterización CT-F11-LOG-01](../../../services/logistics-service/test/shipment-response-characterization.test.ts) · [Informe](../refactorizacion/INFORME_REFACTORIZACION.md) · [Comparación](../evidencias/f11/equivalencia.json)
+
+## Seguimiento de Fase 12
+
+La matriz F12 registra seis casos comunes en las tres revisiones y el oráculo adicional de HTTP, SQL y RabbitMQ. El acuse de PP-07 queda como diferencia de mantenimiento. AUT-06 emplea el mismo oráculo de cookies en V0/V1/V2. CAL-05 recibe evidencia funcional y visual de las escenas ejecutadas. CAL-04, PP-06 y SEG-02 conservan las limitaciones registradas. [Matriz diferencial](../evidencias/f12/MATRIZ_DIFERENCIAL.md)

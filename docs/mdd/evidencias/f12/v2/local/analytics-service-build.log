@@ -1,0 +1,3 @@
+
+> @departamental/analytics-service@0.1.0 build
+> tsc -p tsconfig.build.json

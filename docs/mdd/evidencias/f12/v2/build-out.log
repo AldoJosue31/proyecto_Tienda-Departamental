@@ -1,0 +1,80 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 713B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 925B 0.0s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/node:22-alpine
+#3 DONE 1.6s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [build 1/7] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#6 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+#6 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a 0.1s done
+#6 DONE 0.1s
+
+#5 [internal] load build context
+#5 transferring context: 248.47kB 0.3s done
+#5 DONE 0.4s
+
+#7 [build 3/7] COPY package.json package-lock.json ./
+#7 CACHED
+
+#8 [build 4/7] RUN npm ci
+#8 CACHED
+
+#9 [build 2/7] WORKDIR /app
+#9 CACHED
+
+#10 [build 5/7] COPY tsconfig.json tsconfig.build.json ./
+#10 CACHED
+
+#11 [build 6/7] COPY src ./src
+#11 DONE 0.2s
+
+#12 [build 7/7] RUN npm run build
+#12 2.026
+#12 2.026 > @departamental/logistics-service@0.1.0 build
+#12 2.026 > tsc -p tsconfig.build.json
+#12 2.026
+#12 DONE 11.3s
+
+#13 [runtime 4/8] RUN npm ci --omit=dev && npm cache clean --force
+#13 CACHED
+
+#14 [runtime 5/8] COPY --from=build /app/dist ./dist
+#14 DONE 0.3s
+
+#15 [runtime 6/8] COPY migrations ./migrations
+#15 DONE 0.2s
+
+#16 [runtime 7/8] COPY docker-entrypoint.sh ./docker-entrypoint.sh
+#16 DONE 0.2s
+
+#17 [runtime 8/8] RUN tr -d '\r' < ./docker-entrypoint.sh > ./docker-entrypoint.sh.normalized && mv ./docker-entrypoint.sh.normalized ./docker-entrypoint.sh && chmod 0555 ./docker-entrypoint.sh
+#17 DONE 0.6s
+
+#18 exporting to image
+#18 exporting layers
+#18 exporting layers 0.8s done
+#18 exporting manifest sha256:1cc76dda7f8befc0b51ccc27d7409081af5fd1bcd595c2a5e80e416d6542adba 0.1s done
+#18 exporting config sha256:ef79018db0e9d6fd4f56ccf494e9ed9535b0560bf5aecc2f6ed900e71aea2195 0.0s done
+#18 exporting attestation manifest sha256:352e9e4984f65bc99829f0164fc8f45b415ede4527be3dfde1c35173b6658fc8
+#18 exporting attestation manifest sha256:352e9e4984f65bc99829f0164fc8f45b415ede4527be3dfde1c35173b6658fc8 0.0s done
+#18 exporting manifest list sha256:29acb9f18b7e4ac275f3aac00e89ceebcaf6a5fd401935025e19771e820ea7e1 0.1s done
+#18 naming to docker.io/library/departamental-five-phases-servicio-logistica:latest
+#18 naming to docker.io/library/departamental-five-phases-servicio-logistica:latest 0.0s done
+#18 unpacking to docker.io/library/departamental-five-phases-servicio-logistica:latest
+#18 unpacking to docker.io/library/departamental-five-phases-servicio-logistica:latest 0.2s done
+#18 DONE 1.3s
+
+#19 resolving provenance for metadata file
+#19 DONE 0.1s

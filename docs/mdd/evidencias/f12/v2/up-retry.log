@@ -1,0 +1,50 @@
+ Container departamental-five-phases-pricing-postgres-1 Running
+ Container departamental-five-phases-catalog-postgres-1 Running
+ Container departamental-five-phases-smtp-capture-1 Running
+ Container departamental-five-phases-logistics-postgres-1 Running
+ Container departamental-five-phases-rabbitmq-1 Running
+ Container departamental-five-phases-servicio-tiempo-real-1 Running
+ Container departamental-five-phases-orders-postgres-1 Running
+ Container departamental-five-phases-inventory-postgres-1 Running
+ Container departamental-five-phases-notification-postgres-1 Running
+ Container departamental-five-phases-crm-postgres-1 Running
+ Container departamental-five-phases-auth-postgres-1 Running
+ Container departamental-five-phases-catalog-redis-1 Running
+ Container departamental-five-phases-analytics-postgres-1 Running
+ Container departamental-five-phases-analytics-postgres-1 Waiting
+ Container departamental-five-phases-rabbitmq-1 Waiting
+ Container departamental-five-phases-auth-postgres-1 Waiting
+ Container departamental-five-phases-catalog-postgres-1 Waiting
+ Container departamental-five-phases-crm-postgres-1 Waiting
+ Container departamental-five-phases-inventory-postgres-1 Waiting
+ Container departamental-five-phases-notification-postgres-1 Waiting
+ Container departamental-five-phases-logistics-postgres-1 Waiting
+ Container departamental-five-phases-orders-postgres-1 Waiting
+ Container departamental-five-phases-pricing-postgres-1 Waiting
+ Container departamental-five-phases-catalog-postgres-1 Healthy
+ Container departamental-five-phases-servicio-catalogo-1 Starting
+ Container departamental-five-phases-rabbitmq-1 Healthy
+ Container departamental-five-phases-servicio-tiempo-real-1 Waiting
+ Container departamental-five-phases-servicio-tiempo-real-1 Healthy
+ Container departamental-five-phases-servicio-catalogo-1 Started
+ Container departamental-five-phases-servicio-catalogo-1 Waiting
+ Container departamental-five-phases-servicio-catalogo-1 Error dependency servicio-catalogo failed to start
+ Container departamental-five-phases-inventory-postgres-1 Skipped: condition "service_healthy" of service "inventory-postgres" not reached: interrupted by the unmet condition "service_healthy" of service "servicio-catalogo"
+ Container departamental-five-phases-pasarela-api-1 not started: condition "service_healthy" of service "servicio-catalogo" not met
+ Container departamental-five-phases-servicio-clientes-1 not started: condition "service_healthy" of service "crm-postgres" not reached: interrupted by the unmet condition "service_healthy" of service "servicio-catalogo"
+ Container departamental-five-phases-pricing-postgres-1 Skipped: condition "service_healthy" of service "pricing-postgres" not reached: interrupted by the unmet condition "service_healthy" of service "servicio-catalogo"
+ Container departamental-five-phases-servicio-inventario-1 not started: condition "service_healthy" of service "inventory-postgres" not reached: interrupted by the unmet condition "service_healthy" of service "servicio-catalogo"
+ Container departamental-five-phases-logistics-postgres-1 Skipped: condition "service_healthy" of service "logistics-postgres" not reached: interrupted by the unmet condition "service_healthy" of service "servicio-catalogo"
+ Container departamental-five-phases-analytics-postgres-1 Skipped: condition "service_healthy" of service "analytics-postgres" not reached: interrupted by the unmet condition "service_healthy" of service "servicio-catalogo"
+ Container departamental-five-phases-notification-postgres-1 Skipped: condition "service_healthy" of service "notification-postgres" not reached: interrupted by the unmet condition "service_healthy" of service "servicio-catalogo"
+ Container departamental-five-phases-orders-postgres-1 Skipped: condition "service_healthy" of service "orders-postgres" not reached: interrupted by the unmet condition "service_healthy" of service "servicio-catalogo"
+ Container departamental-five-phases-crm-postgres-1 Skipped: condition "service_healthy" of service "crm-postgres" not reached: interrupted by the unmet condition "service_healthy" of service "servicio-catalogo"
+ Container departamental-five-phases-servicio-pedidos-1 not started: condition "service_healthy" of service "servicio-catalogo" not met
+ Container departamental-five-phases-servicio-autenticacion-1 not started: condition "service_healthy" of service "auth-postgres" not reached: interrupted by the unmet condition "service_healthy" of service "servicio-catalogo"
+ Container departamental-five-phases-aplicacion-web-1 not started: condition "service_healthy" of service "servicio-catalogo" not met
+ Container departamental-five-phases-servicio-notificaciones-1 not started: condition "service_healthy" of service "notification-postgres" not reached: interrupted by the unmet condition "service_healthy" of service "servicio-catalogo"
+ Container departamental-five-phases-servicio-analitica-1 not started: condition "service_healthy" of service "analytics-postgres" not reached: interrupted by the unmet condition "service_healthy" of service "servicio-catalogo"
+ Container departamental-five-phases-servicio-precios-1 not started: condition "service_healthy" of service "pricing-postgres" not reached: interrupted by the unmet condition "service_healthy" of service "servicio-catalogo"
+ Container departamental-five-phases-servicio-logistica-1 not started: condition "service_healthy" of service "logistics-postgres" not reached: interrupted by the unmet condition "service_healthy" of service "servicio-catalogo"
+ Container departamental-five-phases-auth-postgres-1 Skipped: condition "service_healthy" of service "auth-postgres" not reached: interrupted by the unmet condition "service_healthy" of service "servicio-catalogo"
+dependency failed to start: container departamental-five-phases-servicio-catalogo-1 is unhealthy

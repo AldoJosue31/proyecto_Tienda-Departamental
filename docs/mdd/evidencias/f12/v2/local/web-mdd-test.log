@@ -1,0 +1,12 @@
+
+> web@0.1.0 mdd:test
+> vitest run tests/mdd && tsc -p tests/mdd/tsconfig.json
+
+
+ RUN  v4.1.11 <aislado-f12>/v2
+
+
+ Test Files  4 passed (4)
+      Tests  91 passed (91)
+   Start at  20:58:38
+   Duration  9.44s (transform 1.35s, setup 0ms, import 3.80s, tests 6.83s, environment 1ms)

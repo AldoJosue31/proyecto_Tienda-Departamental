@@ -84,3 +84,14 @@ El seguimiento parte del [encargo de auditoría](PROMPTS.md#p-aud-01--auditoría
 | AC-10 y AC-11 | Candidata V2 fijada por SHA y árbol, con commits de pruebas y documentación independientes. La aprobación de liberación conserva su fase. |
 
 [Informe y alcance](refactorizacion/INFORME_REFACTORIZACION.md) · [Evidencias](evidencias/f11/README.md)
+
+## Evidencia añadida en Fase 12
+
+| Requisitos académicos | Resultado |
+| --- | --- |
+| AC-01 y AC-02 | Tres pilotos comprobados. V1 y V2 conservan las huellas de los cuatro módulos generados, la infraestructura y los consumidores. |
+| AC-04 y AC-07 | Seis recorridos comunes y el observador de integración pasaron en cada revisión, con reconfirmación dirigida de USR-01 en V2. Los gates y los paquetes se detallan por revisión. |
+| AC-08 y AC-09 | V1/V2 coinciden en 233 valores comparables. V0 difiere del mantenimiento en el acuse. Se preservan capturas y evidencia específica de F05–F07. |
+| AC-10 y AC-11 | Referencias inmutables y decisión técnica reproducible para la revisión candidata. La autorización consolidada corresponde a F13. |
+
+[Informe y dictamen](RESULTADOS_REGRESION.md) · [Evidencias](evidencias/f12/README.md)

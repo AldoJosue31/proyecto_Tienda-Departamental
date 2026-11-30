@@ -1,0 +1,11 @@
+
+> web@0.1.0 mdd:check
+> tsx scripts/mdd/cli.ts check
+
+ok models/psm/M-01.json sha256=9efcc6613e24f8059ff50b9e2496fb11f8157ba802cea9a7843c9b20836fbe1e
+ok models/psm/M-03.json sha256=4d9ca6668bdd369ee0723df401f14b4fbb0385b487a6aec1c39e34f61a2a85b5
+ok models/psm/M-05.json sha256=2e3cc52f2c5347eebb79dfcad14aad73d951bde839b2483093ebb35c7d72dfd0
+ok services/inventory-service/src/generated/stock-event.generated.ts sha256=803c9eababe464131d26787d3547376050f90e40ed2161bdde9dc85c7ce1959c
+ok services/inventory-service/src/generated/stock-rules.generated.ts sha256=db8327e1d285c22be898f197e807002a4dbe88bcc97cb25f6701e967147b6def
+ok services/logistics-service/src/generated/pick-pack.generated.ts sha256=eed285e7c3efcf75859414c8ad8c73a297c84e9fad9e411a546837a85894996f
+ok services/realtime-service/src/generated/stock-binding.generated.ts sha256=abf0270792434dab6c3f46dd32c6557b976394bbba01cc93e3780b3b487232d7

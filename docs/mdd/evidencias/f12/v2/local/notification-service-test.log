@@ -1,0 +1,18 @@
+
+> @departamental/notification-service@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.7 <aislado-f12>/v2/services/notification-service
+
+ ✓ test/auth-onboarding.client.test.ts (3 tests) 285ms
+ ✓ test/onboarding-delivery.test.ts (8 tests) 128ms
+ ✓ test/notification-delivery.test.ts (5 tests) 47ms
+ ✓ test/onboarding.crypto.test.ts (5 tests) 97ms
+[Nest] 8356  - 29/11/2026, 9:04:18 p.m.     LOG [EmailProvider] Coupon delivery simulated. notificationId=a77c82dc-1b70-452b-b92d-d7bfc2640c6c
+ ✓ test/email.provider.test.ts (3 tests) 24ms
+
+ Test Files  5 passed (5)
+      Tests  24 passed (24)
+   Start at  21:04:13
+   Duration  5.26s (transform 1.64s, setup 0ms, collect 17.29s, tests 581ms, environment 1ms, prepare 1.59s)

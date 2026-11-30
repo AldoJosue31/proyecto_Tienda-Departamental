@@ -1,0 +1,18 @@
+
+> @departamental/orders-service@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.7 <aislado-f12>/v2/services/orders-service
+
+ ✓ test/report-security.spec.ts (2 tests) 7ms
+ ✓ test/identity-guard.spec.ts (2 tests) 37ms
+ ✓ test/auth-status.client.spec.ts (7 tests) 51ms
+ ✓ test/inventory.client.spec.ts (1 test) 21ms
+ ✓ test/displayed-price.spec.ts (1 test) 24ms
+ ✓ test/orders.service.spec.ts (10 tests) 90ms
+
+ Test Files  6 passed (6)
+      Tests  23 passed (23)
+   Start at  21:04:44
+   Duration  3.85s (transform 1.16s, setup 0ms, collect 15.11s, tests 229ms, environment 4ms, prepare 1.94s)

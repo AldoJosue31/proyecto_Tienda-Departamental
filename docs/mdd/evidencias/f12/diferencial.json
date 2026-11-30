@@ -1,0 +1,252 @@
+[
+  {
+    "from": "v0",
+    "to": "v1",
+    "reports": [
+      {
+        "file": "observation.json",
+        "status": "EQUIVALENTE",
+        "values": [
+          199,
+          199
+        ],
+        "differences": []
+      },
+      {
+        "file": "perfiles/USR-04/efectos.json",
+        "status": "EQUIVALENTE",
+        "values": [
+          10,
+          10
+        ],
+        "differences": []
+      },
+      {
+        "file": "perfiles/USR-05/efectos.json",
+        "status": "EQUIVALENTE",
+        "values": [
+          9,
+          9
+        ],
+        "differences": []
+      },
+      {
+        "file": "perfiles/USR-07/efectos.json",
+        "status": "EQUIVALENTE",
+        "values": [
+          2,
+          2
+        ],
+        "differences": []
+      },
+      {
+        "file": "perfiles/USR-08/efectos.json",
+        "status": "DIFERENCIA INTENCIONAL DE MANTENIMIENTO",
+        "values": [
+          3,
+          3
+        ],
+        "differences": [
+          {
+            "field": "/ackVisible",
+            "before": false,
+            "after": true,
+            "beforePresent": true,
+            "afterPresent": true
+          }
+        ]
+      },
+      {
+        "file": "perfiles/USR-09/efectos.json",
+        "status": "EQUIVALENTE",
+        "values": [
+          2,
+          2
+        ],
+        "differences": []
+      },
+      {
+        "file": "perfiles/USR-10/efectos.json",
+        "status": "EQUIVALENTE",
+        "values": [
+          4,
+          4
+        ],
+        "differences": []
+      },
+      {
+        "file": "perfiles/USR-11/efectos.json",
+        "status": "EQUIVALENTE",
+        "values": [
+          4,
+          4
+        ],
+        "differences": []
+      }
+    ]
+  },
+  {
+    "from": "v0",
+    "to": "v2",
+    "reports": [
+      {
+        "file": "observation.json",
+        "status": "EQUIVALENTE",
+        "values": [
+          199,
+          199
+        ],
+        "differences": []
+      },
+      {
+        "file": "perfiles/USR-04/efectos.json",
+        "status": "EQUIVALENTE",
+        "values": [
+          10,
+          10
+        ],
+        "differences": []
+      },
+      {
+        "file": "perfiles/USR-05/efectos.json",
+        "status": "EQUIVALENTE",
+        "values": [
+          9,
+          9
+        ],
+        "differences": []
+      },
+      {
+        "file": "perfiles/USR-07/efectos.json",
+        "status": "EQUIVALENTE",
+        "values": [
+          2,
+          2
+        ],
+        "differences": []
+      },
+      {
+        "file": "perfiles/USR-08/efectos.json",
+        "status": "DIFERENCIA INTENCIONAL DE MANTENIMIENTO",
+        "values": [
+          3,
+          3
+        ],
+        "differences": [
+          {
+            "field": "/ackVisible",
+            "before": false,
+            "after": true,
+            "beforePresent": true,
+            "afterPresent": true
+          }
+        ]
+      },
+      {
+        "file": "perfiles/USR-09/efectos.json",
+        "status": "EQUIVALENTE",
+        "values": [
+          2,
+          2
+        ],
+        "differences": []
+      },
+      {
+        "file": "perfiles/USR-10/efectos.json",
+        "status": "EQUIVALENTE",
+        "values": [
+          4,
+          4
+        ],
+        "differences": []
+      },
+      {
+        "file": "perfiles/USR-11/efectos.json",
+        "status": "EQUIVALENTE",
+        "values": [
+          4,
+          4
+        ],
+        "differences": []
+      }
+    ]
+  },
+  {
+    "from": "v1",
+    "to": "v2",
+    "reports": [
+      {
+        "file": "observation.json",
+        "status": "EQUIVALENTE",
+        "values": [
+          199,
+          199
+        ],
+        "differences": []
+      },
+      {
+        "file": "perfiles/USR-04/efectos.json",
+        "status": "EQUIVALENTE",
+        "values": [
+          10,
+          10
+        ],
+        "differences": []
+      },
+      {
+        "file": "perfiles/USR-05/efectos.json",
+        "status": "EQUIVALENTE",
+        "values": [
+          9,
+          9
+        ],
+        "differences": []
+      },
+      {
+        "file": "perfiles/USR-07/efectos.json",
+        "status": "EQUIVALENTE",
+        "values": [
+          2,
+          2
+        ],
+        "differences": []
+      },
+      {
+        "file": "perfiles/USR-08/efectos.json",
+        "status": "EQUIVALENTE",
+        "values": [
+          3,
+          3
+        ],
+        "differences": []
+      },
+      {
+        "file": "perfiles/USR-09/efectos.json",
+        "status": "EQUIVALENTE",
+        "values": [
+          2,
+          2
+        ],
+        "differences": []
+      },
+      {
+        "file": "perfiles/USR-10/efectos.json",
+        "status": "EQUIVALENTE",
+        "values": [
+          4,
+          4
+        ],
+        "differences": []
+      },
+      {
+        "file": "perfiles/USR-11/efectos.json",
+        "status": "EQUIVALENTE",
+        "values": [
+          4,
+          4
+        ],
+        "differences": []
+      }
+    ]
+  }
+]

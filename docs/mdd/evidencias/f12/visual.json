@@ -1,0 +1,759 @@
+{
+  "pillow": "9.5.0",
+  "comparisons": [
+    {
+      "from": "v0",
+      "to": "v1",
+      "scene": "perfiles/USR-01/vista.png",
+      "hashes": [
+        "48a29b2db9da667f4e850e7bbf37806a81db7346d4c406f52bda310344b9d8da",
+        "48a29b2db9da667f4e850e7bbf37806a81db7346d4c406f52bda310344b9d8da"
+      ],
+      "dimensions": [
+        [
+          1440,
+          1000
+        ],
+        [
+          1440,
+          1000
+        ]
+      ],
+      "changedPixels": 0,
+      "totalPixels": 1440000,
+      "bounds": null
+    },
+    {
+      "from": "v0",
+      "to": "v1",
+      "scene": "perfiles/USR-03/vista.png",
+      "hashes": [
+        "202d7d1e47dd9f829e1872e82f837e3290d14b8052efecb9a405d7aad02aceb6",
+        "0a32a06e98a54f2768c83d8d6aa619a807033f12c35571f272ba448942b84a45"
+      ],
+      "dimensions": [
+        [
+          1440,
+          1000
+        ],
+        [
+          1440,
+          1000
+        ]
+      ],
+      "changedPixels": 3115,
+      "totalPixels": 1440000,
+      "bounds": [
+        154,
+        288,
+        1004,
+        641
+      ]
+    },
+    {
+      "from": "v0",
+      "to": "v1",
+      "scene": "perfiles/USR-04/agotado.png",
+      "hashes": [
+        "788eaa477f64656716a7ced33d6c919a5f131fcbe102a369147b8b1e082768f6",
+        "914ebf6d954f2c16085ee11f3f822cdd2058847156c54f82c937c7a3080fc91e"
+      ],
+      "dimensions": [
+        [
+          1440,
+          1000
+        ],
+        [
+          1440,
+          1000
+        ]
+      ],
+      "changedPixels": 13069,
+      "totalPixels": 1440000,
+      "bounds": [
+        1066,
+        202,
+        1393,
+        951
+      ]
+    },
+    {
+      "from": "v0",
+      "to": "v1",
+      "scene": "perfiles/USR-04/cantidad-superior.png",
+      "hashes": [
+        "3c1a2ee1afdade7674b000d4b85cf9d163ad459517322fcb82b654b30488d7f5",
+        "3c1a2ee1afdade7674b000d4b85cf9d163ad459517322fcb82b654b30488d7f5"
+      ],
+      "dimensions": [
+        [
+          1440,
+          1000
+        ],
+        [
+          1440,
+          1000
+        ]
+      ],
+      "changedPixels": 0,
+      "totalPixels": 1440000,
+      "bounds": null
+    },
+    {
+      "from": "v0",
+      "to": "v1",
+      "scene": "perfiles/USR-05/vista.png",
+      "hashes": [
+        "30681c591a2da64b0471d0087791cc250bdfef2427ad8cc07991355cef35870f",
+        "07d9c5d0ea0aee51fadbd5c0b735361af231ce879a928b4d96c3aba8baa531d0"
+      ],
+      "dimensions": [
+        [
+          1440,
+          1000
+        ],
+        [
+          1440,
+          1000
+        ]
+      ],
+      "changedPixels": 21638,
+      "totalPixels": 1440000,
+      "bounds": [
+        974,
+        36,
+        1397,
+        256
+      ]
+    },
+    {
+      "from": "v0",
+      "to": "v1",
+      "scene": "perfiles/USR-07/vista.png",
+      "hashes": [
+        "19a45b243cce88d7990a978a7f64ef1e1e10e21cc1cea75b34996add2b9fe475",
+        "81870efd472aecc9d5efb074297bf5c824c56e7420c5d45799b947cf0d7ee990"
+      ],
+      "dimensions": [
+        [
+          1440,
+          1000
+        ],
+        [
+          1440,
+          1000
+        ]
+      ],
+      "changedPixels": 1232,
+      "totalPixels": 1440000,
+      "bounds": [
+        1278,
+        176,
+        1351,
+        297
+      ],
+      "diff": "v0-v1-USR-07.png"
+    },
+    {
+      "from": "v0",
+      "to": "v1",
+      "scene": "perfiles/USR-08/vista.png",
+      "hashes": [
+        "5b4cbdb029813e733605a51b05de2df4202942e5b9b994150aa45078924ae415",
+        "89568c7fad659f5022cbde045abd2674efe85e24f6d48048c641b07d52325fd7"
+      ],
+      "dimensions": [
+        [
+          1440,
+          1000
+        ],
+        [
+          1440,
+          1000
+        ]
+      ],
+      "changedPixels": 2758,
+      "totalPixels": 1440000,
+      "bounds": [
+        329,
+        421,
+        772,
+        434
+      ],
+      "diff": "v0-v1-USR-08.png"
+    },
+    {
+      "from": "v0",
+      "to": "v1",
+      "scene": "perfiles/USR-09/vista.png",
+      "hashes": [
+        "21d9b7ddcb51f669e874d72c8f8a29dbc8027b1ca3391e6401748a642c540ec0",
+        "21d9b7ddcb51f669e874d72c8f8a29dbc8027b1ca3391e6401748a642c540ec0"
+      ],
+      "dimensions": [
+        [
+          1440,
+          1000
+        ],
+        [
+          1440,
+          1000
+        ]
+      ],
+      "changedPixels": 0,
+      "totalPixels": 1440000,
+      "bounds": null
+    },
+    {
+      "from": "v0",
+      "to": "v1",
+      "scene": "perfiles/USR-10/vista.png",
+      "hashes": [
+        "9b9b0c6263c7ac16d6fdf2119059d67ed0e1bdfa06802d7a6038d593ec47d7fa",
+        "c7e7077c8d5867fdc71c07701301de6f717994b4e89a9acc9cd1f776154c262a"
+      ],
+      "dimensions": [
+        [
+          1440,
+          1000
+        ],
+        [
+          1440,
+          1000
+        ]
+      ],
+      "changedPixels": 3265,
+      "totalPixels": 1440000,
+      "bounds": [
+        133,
+        294,
+        536,
+        483
+      ],
+      "diff": "v0-v1-USR-10.png"
+    },
+    {
+      "from": "v0",
+      "to": "v1",
+      "scene": "perfiles/USR-11/vista.png",
+      "hashes": [
+        "8a26527a75389e40b81b05e7b30b7a417062ff9983b4b0695b3d984f9b47ed1f",
+        "8a26527a75389e40b81b05e7b30b7a417062ff9983b4b0695b3d984f9b47ed1f"
+      ],
+      "dimensions": [
+        [
+          1440,
+          1000
+        ],
+        [
+          1440,
+          1000
+        ]
+      ],
+      "changedPixels": 0,
+      "totalPixels": 1440000,
+      "bounds": null
+    },
+    {
+      "from": "v0",
+      "to": "v2",
+      "scene": "perfiles/USR-01/vista.png",
+      "hashes": [
+        "48a29b2db9da667f4e850e7bbf37806a81db7346d4c406f52bda310344b9d8da",
+        "48a29b2db9da667f4e850e7bbf37806a81db7346d4c406f52bda310344b9d8da"
+      ],
+      "dimensions": [
+        [
+          1440,
+          1000
+        ],
+        [
+          1440,
+          1000
+        ]
+      ],
+      "changedPixels": 0,
+      "totalPixels": 1440000,
+      "bounds": null
+    },
+    {
+      "from": "v0",
+      "to": "v2",
+      "scene": "perfiles/USR-03/vista.png",
+      "hashes": [
+        "202d7d1e47dd9f829e1872e82f837e3290d14b8052efecb9a405d7aad02aceb6",
+        "ae1300348b49add277ac782235b33f8394394f8e164d28277762c16474d7feb1"
+      ],
+      "dimensions": [
+        [
+          1440,
+          1000
+        ],
+        [
+          1440,
+          1000
+        ]
+      ],
+      "changedPixels": 3212,
+      "totalPixels": 1440000,
+      "bounds": [
+        154,
+        288,
+        1024,
+        641
+      ]
+    },
+    {
+      "from": "v0",
+      "to": "v2",
+      "scene": "perfiles/USR-04/agotado.png",
+      "hashes": [
+        "788eaa477f64656716a7ced33d6c919a5f131fcbe102a369147b8b1e082768f6",
+        "c1787faf4a3a3e9357331fe19c3a890de89b0afd439cc0ad423e0e6975606af5"
+      ],
+      "dimensions": [
+        [
+          1440,
+          1000
+        ],
+        [
+          1440,
+          1000
+        ]
+      ],
+      "changedPixels": 9,
+      "totalPixels": 1440000,
+      "bounds": [
+        1390,
+        202,
+        1393,
+        208
+      ]
+    },
+    {
+      "from": "v0",
+      "to": "v2",
+      "scene": "perfiles/USR-04/cantidad-superior.png",
+      "hashes": [
+        "3c1a2ee1afdade7674b000d4b85cf9d163ad459517322fcb82b654b30488d7f5",
+        "3c1a2ee1afdade7674b000d4b85cf9d163ad459517322fcb82b654b30488d7f5"
+      ],
+      "dimensions": [
+        [
+          1440,
+          1000
+        ],
+        [
+          1440,
+          1000
+        ]
+      ],
+      "changedPixels": 0,
+      "totalPixels": 1440000,
+      "bounds": null
+    },
+    {
+      "from": "v0",
+      "to": "v2",
+      "scene": "perfiles/USR-05/vista.png",
+      "hashes": [
+        "30681c591a2da64b0471d0087791cc250bdfef2427ad8cc07991355cef35870f",
+        "b5fed070b38316bafda5d656fcf0b9be0284a8e14c106bfbb9da58858a3aec21"
+      ],
+      "dimensions": [
+        [
+          1440,
+          1000
+        ],
+        [
+          1440,
+          1000
+        ]
+      ],
+      "changedPixels": 7914,
+      "totalPixels": 1440000,
+      "bounds": [
+        974,
+        36,
+        1397,
+        256
+      ]
+    },
+    {
+      "from": "v0",
+      "to": "v2",
+      "scene": "perfiles/USR-07/vista.png",
+      "hashes": [
+        "19a45b243cce88d7990a978a7f64ef1e1e10e21cc1cea75b34996add2b9fe475",
+        "637dc69abbec805d4d242ec14b793bb19bec977e8db1706aa2f9062c309e0496"
+      ],
+      "dimensions": [
+        [
+          1440,
+          1000
+        ],
+        [
+          1440,
+          1000
+        ]
+      ],
+      "changedPixels": 1734,
+      "totalPixels": 1440000,
+      "bounds": [
+        1266,
+        176,
+        1353,
+        297
+      ],
+      "diff": "v0-v2-USR-07.png"
+    },
+    {
+      "from": "v0",
+      "to": "v2",
+      "scene": "perfiles/USR-08/vista.png",
+      "hashes": [
+        "5b4cbdb029813e733605a51b05de2df4202942e5b9b994150aa45078924ae415",
+        "89568c7fad659f5022cbde045abd2674efe85e24f6d48048c641b07d52325fd7"
+      ],
+      "dimensions": [
+        [
+          1440,
+          1000
+        ],
+        [
+          1440,
+          1000
+        ]
+      ],
+      "changedPixels": 2758,
+      "totalPixels": 1440000,
+      "bounds": [
+        329,
+        421,
+        772,
+        434
+      ],
+      "diff": "v0-v2-USR-08.png"
+    },
+    {
+      "from": "v0",
+      "to": "v2",
+      "scene": "perfiles/USR-09/vista.png",
+      "hashes": [
+        "21d9b7ddcb51f669e874d72c8f8a29dbc8027b1ca3391e6401748a642c540ec0",
+        "21d9b7ddcb51f669e874d72c8f8a29dbc8027b1ca3391e6401748a642c540ec0"
+      ],
+      "dimensions": [
+        [
+          1440,
+          1000
+        ],
+        [
+          1440,
+          1000
+        ]
+      ],
+      "changedPixels": 0,
+      "totalPixels": 1440000,
+      "bounds": null
+    },
+    {
+      "from": "v0",
+      "to": "v2",
+      "scene": "perfiles/USR-10/vista.png",
+      "hashes": [
+        "9b9b0c6263c7ac16d6fdf2119059d67ed0e1bdfa06802d7a6038d593ec47d7fa",
+        "b45b4440a3bbb3fe1c6157b970c5c05f664bbdcad5d55cd7dece5e51c3a31103"
+      ],
+      "dimensions": [
+        [
+          1440,
+          1000
+        ],
+        [
+          1440,
+          1000
+        ]
+      ],
+      "changedPixels": 3031,
+      "totalPixels": 1440000,
+      "bounds": [
+        137,
+        294,
+        536,
+        483
+      ],
+      "diff": "v0-v2-USR-10.png"
+    },
+    {
+      "from": "v0",
+      "to": "v2",
+      "scene": "perfiles/USR-11/vista.png",
+      "hashes": [
+        "8a26527a75389e40b81b05e7b30b7a417062ff9983b4b0695b3d984f9b47ed1f",
+        "8a26527a75389e40b81b05e7b30b7a417062ff9983b4b0695b3d984f9b47ed1f"
+      ],
+      "dimensions": [
+        [
+          1440,
+          1000
+        ],
+        [
+          1440,
+          1000
+        ]
+      ],
+      "changedPixels": 0,
+      "totalPixels": 1440000,
+      "bounds": null
+    },
+    {
+      "from": "v1",
+      "to": "v2",
+      "scene": "perfiles/USR-01/vista.png",
+      "hashes": [
+        "48a29b2db9da667f4e850e7bbf37806a81db7346d4c406f52bda310344b9d8da",
+        "48a29b2db9da667f4e850e7bbf37806a81db7346d4c406f52bda310344b9d8da"
+      ],
+      "dimensions": [
+        [
+          1440,
+          1000
+        ],
+        [
+          1440,
+          1000
+        ]
+      ],
+      "changedPixels": 0,
+      "totalPixels": 1440000,
+      "bounds": null
+    },
+    {
+      "from": "v1",
+      "to": "v2",
+      "scene": "perfiles/USR-03/vista.png",
+      "hashes": [
+        "0a32a06e98a54f2768c83d8d6aa619a807033f12c35571f272ba448942b84a45",
+        "ae1300348b49add277ac782235b33f8394394f8e164d28277762c16474d7feb1"
+      ],
+      "dimensions": [
+        [
+          1440,
+          1000
+        ],
+        [
+          1440,
+          1000
+        ]
+      ],
+      "changedPixels": 1360,
+      "totalPixels": 1440000,
+      "bounds": [
+        154,
+        288,
+        1024,
+        640
+      ]
+    },
+    {
+      "from": "v1",
+      "to": "v2",
+      "scene": "perfiles/USR-04/agotado.png",
+      "hashes": [
+        "914ebf6d954f2c16085ee11f3f822cdd2058847156c54f82c937c7a3080fc91e",
+        "c1787faf4a3a3e9357331fe19c3a890de89b0afd439cc0ad423e0e6975606af5"
+      ],
+      "dimensions": [
+        [
+          1440,
+          1000
+        ],
+        [
+          1440,
+          1000
+        ]
+      ],
+      "changedPixels": 13060,
+      "totalPixels": 1440000,
+      "bounds": [
+        1066,
+        907,
+        1368,
+        951
+      ]
+    },
+    {
+      "from": "v1",
+      "to": "v2",
+      "scene": "perfiles/USR-04/cantidad-superior.png",
+      "hashes": [
+        "3c1a2ee1afdade7674b000d4b85cf9d163ad459517322fcb82b654b30488d7f5",
+        "3c1a2ee1afdade7674b000d4b85cf9d163ad459517322fcb82b654b30488d7f5"
+      ],
+      "dimensions": [
+        [
+          1440,
+          1000
+        ],
+        [
+          1440,
+          1000
+        ]
+      ],
+      "changedPixels": 0,
+      "totalPixels": 1440000,
+      "bounds": null
+    },
+    {
+      "from": "v1",
+      "to": "v2",
+      "scene": "perfiles/USR-05/vista.png",
+      "hashes": [
+        "07d9c5d0ea0aee51fadbd5c0b735361af231ce879a928b4d96c3aba8baa531d0",
+        "b5fed070b38316bafda5d656fcf0b9be0284a8e14c106bfbb9da58858a3aec21"
+      ],
+      "dimensions": [
+        [
+          1440,
+          1000
+        ],
+        [
+          1440,
+          1000
+        ]
+      ],
+      "changedPixels": 16798,
+      "totalPixels": 1440000,
+      "bounds": [
+        1012,
+        46,
+        1397,
+        254
+      ]
+    },
+    {
+      "from": "v1",
+      "to": "v2",
+      "scene": "perfiles/USR-07/vista.png",
+      "hashes": [
+        "81870efd472aecc9d5efb074297bf5c824c56e7420c5d45799b947cf0d7ee990",
+        "637dc69abbec805d4d242ec14b793bb19bec977e8db1706aa2f9062c309e0496"
+      ],
+      "dimensions": [
+        [
+          1440,
+          1000
+        ],
+        [
+          1440,
+          1000
+        ]
+      ],
+      "changedPixels": 1330,
+      "totalPixels": 1440000,
+      "bounds": [
+        1266,
+        176,
+        1353,
+        296
+      ],
+      "diff": "v1-v2-USR-07.png"
+    },
+    {
+      "from": "v1",
+      "to": "v2",
+      "scene": "perfiles/USR-08/vista.png",
+      "hashes": [
+        "89568c7fad659f5022cbde045abd2674efe85e24f6d48048c641b07d52325fd7",
+        "89568c7fad659f5022cbde045abd2674efe85e24f6d48048c641b07d52325fd7"
+      ],
+      "dimensions": [
+        [
+          1440,
+          1000
+        ],
+        [
+          1440,
+          1000
+        ]
+      ],
+      "changedPixels": 0,
+      "totalPixels": 1440000,
+      "bounds": null,
+      "diff": "v1-v2-USR-08.png"
+    },
+    {
+      "from": "v1",
+      "to": "v2",
+      "scene": "perfiles/USR-09/vista.png",
+      "hashes": [
+        "21d9b7ddcb51f669e874d72c8f8a29dbc8027b1ca3391e6401748a642c540ec0",
+        "21d9b7ddcb51f669e874d72c8f8a29dbc8027b1ca3391e6401748a642c540ec0"
+      ],
+      "dimensions": [
+        [
+          1440,
+          1000
+        ],
+        [
+          1440,
+          1000
+        ]
+      ],
+      "changedPixels": 0,
+      "totalPixels": 1440000,
+      "bounds": null
+    },
+    {
+      "from": "v1",
+      "to": "v2",
+      "scene": "perfiles/USR-10/vista.png",
+      "hashes": [
+        "c7e7077c8d5867fdc71c07701301de6f717994b4e89a9acc9cd1f776154c262a",
+        "b45b4440a3bbb3fe1c6157b970c5c05f664bbdcad5d55cd7dece5e51c3a31103"
+      ],
+      "dimensions": [
+        [
+          1440,
+          1000
+        ],
+        [
+          1440,
+          1000
+        ]
+      ],
+      "changedPixels": 2125,
+      "totalPixels": 1440000,
+      "bounds": [
+        133,
+        294,
+        529,
+        483
+      ],
+      "diff": "v1-v2-USR-10.png"
+    },
+    {
+      "from": "v1",
+      "to": "v2",
+      "scene": "perfiles/USR-11/vista.png",
+      "hashes": [
+        "8a26527a75389e40b81b05e7b30b7a417062ff9983b4b0695b3d984f9b47ed1f",
+        "8a26527a75389e40b81b05e7b30b7a417062ff9983b4b0695b3d984f9b47ed1f"
+      ],
+      "dimensions": [
+        [
+          1440,
+          1000
+        ],
+        [
+          1440,
+          1000
+        ]
+      ],
+      "changedPixels": 0,
+      "totalPixels": 1440000,
+      "bounds": null
+    }
+  ]
+}
