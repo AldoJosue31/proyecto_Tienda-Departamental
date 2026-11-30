@@ -3204,3 +3204,7 @@ El agente principal ejecutó el encargo de contraste integral. Tras la interrupc
 ## P-MDD-13 · Quality Gate y acta
 
 El agente principal Codex ejecutó el encargo y realizó las comprobaciones, el cotejo de evidencias y el dictamen técnico. Sin delegación. El mensaje archivado corresponde al texto recibido, incluidos sus caracteres de escape. [Encargo literal](evidencias/f13/prompt-recibido.md) · [Actividad y resultados](evidencias/f13/README.md).
+
+## P-MDD-13-B · Corrección de F09-CRM-01
+
+El agente principal Codex ejecutó la corrección autorizada, reprodujo el defecto y reevaluó el Quality Gate. El archivo preserva el texto recibido y sus escapes. [Encargo literal](evidencias/f13/cierre-13b/prompt-recibido.md) · [Ejecuciones](evidencias/f13/cierre-13b/README.md).

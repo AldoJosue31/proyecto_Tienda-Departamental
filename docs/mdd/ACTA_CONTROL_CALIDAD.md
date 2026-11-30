@@ -1,5 +1,7 @@
 # Acta de control de calidad · Fase 13
 
+**Estado vigente del mantenimiento F13-B · BLOQUEADO POR FALTA DE EVIDENCIA.** Aprobación humana pendiente. El acta de F13 conserva su dictamen para la revisión histórica. [Reevaluación](#reevaluación-f13-b).
+
 ## Identificación, alcance y aceptación
 
 | Campo | Registro |
@@ -72,6 +74,37 @@ Las limitaciones de mayor impacto son la falta de una ejecución remota del work
 APROBACIÓN HUMANA: PENDIENTE.
 
 | Campo | Registro de la autoridad |
+| --- | --- |
+| Responsable | ______________________________ |
+| Fecha | ______________________________ |
+| Decisión | ______________________________ |
+| Firma | ______________________________ |
+| Observaciones | ______________________________ |
+
+## Reevaluación F13-B
+
+**Mantenimiento evaluado** `ffd26879e973895bc480cbf255905131827c5b8a`, árbol `9f3432e4aaa6d5d5f1d1677ee6aa8ea02c0efb42`. La corrección funcional está en `aa2de15d75a7217076efcf6e0657432103e4d8c6`, árbol `0e1972eb6f2403e0d2a8e0319d2d77a24e86a0b0`. Base `2916b7aee9354051c53a0a03a07efbd737a5e6b1`, con el dictamen **RECHAZADO** de F13 para V2 histórica. La corrección es mantenimiento independiente de MDD y de la refactorización de F11. [Identidades, alcance y comandos](evidencias/f13/cierre-13b/README.md).
+
+**QG-CR-01 APROBADO. F09-CRM-01 corregido en mantenimiento.** El reproductor original falló antes y aprobó después. BFF y CRM rechazan ausencia, vacío y espacios antes de reenviar o abrir una transacción. CRM conserva el máximo de 200 caracteres. Las regresiones estándar de web y CRM fallan con los blobs de la base cuando reaparece la fabricación de una clave. En PostgreSQL aislado, siete rechazos dejaron cero transacciones y escrituras. La operación válida y su reintento devolvieron 202 con la misma campaña y una sola fila de outbox pendiente. Una solicitud distinta con la misma clave devolvió 409. Hubo cero despachos. [Validación local](evidencias/f13/cierre-13b/controles-locales.json) · [Integración dirigida](evidencias/f13/cierre-13b/postgres.json).
+
+| Control original | Estado y efecto sobre el dictamen de mantenimiento |
+| --- | --- |
+| QG-MD-01 a QG-MD-04 | Comprobaciones MDD aprobadas, 91/91 y siete huellas canónicas. Los oráculos y consumidores de M-01, M-03 y M-05 mantienen la evidencia F12 por identidad de código y entradas. |
+| QG-CO-01 y QG-CO-02 | Web y CRM tienen pruebas, tipos, lint aplicable y builds locales aprobados. Los demás paquetes conservan sus insumos y evidencia histórica. |
+| QG-FU-01 | La parte de CRM se comprobó con BFF aislado mediante dobles y HTTP real de CRM con PostgreSQL desechable. **BLOQUEADO** para acreditar la certificación integrada completa de esta revisión. Dos verificadores de release invocan el endpoint modificado. |
+| QG-PP-01 | Aprobado en su alcance histórico de recorrido sincronizado y guardia de versión. La ventana de concurrencia de Pick & Pack sigue abierta como riesgo residual. |
+| QG-SE-01 y QG-SE-02 | Producción 11/11, sin hallazgos. El grafo web que incluye desarrollo conserva uno alto y nueve moderados. QG-SE-02 mantiene su tratamiento de seguimiento. |
+| QG-CI-01 y QG-CI-02 | Configuración intacta y casos obligatorios cubiertos por los jobs existentes. GitHub Actions remoto **NO EJECUTADO**. El criterio para acreditar CI remoto sigue pendiente. |
+| QG-OP-01 a QG-OP-04 | RNF-09 parcial. Se conserva la medición de V2 de 1.112 ms en el escenario de 12 ventas. Siguen pendientes estabilidad de la revisión actual, retención, recuperación coordinada y aprobación de metas. |
+| QG-FU-02 y QG-VI-01 | RNF-10 parcial. F12 conserva la equivalencia observada para la selección original. F13-B agrega el cambio contractual intencional de CRM, con controles de autorización e idempotencia. Queda pendiente la cobertura visual integral. |
+
+**Dictamen técnico consolidado · BLOQUEADO POR FALTA DE EVIDENCIA.** QG-CR-01 deja de justificar rechazo para este mantenimiento. La certificación conjunta de la revisión, QG-CI-02 y los pendientes de acreditación RNF-09 y RNF-10 conservan su obligatoriedad y sus límites. Los resultados locales dirigidos y la evidencia de V2 delimitan qué partes están acreditadas. La fase de corrección y reevaluación queda cerrada con los pendientes registrados. [Matriz de reevaluación](MATRIZ_CONTROL_CALIDAD.md#reevaluación-f13-b).
+
+**Recomendación técnica.** Mantener pendiente la autorización de entrega integral hasta completar las verificaciones obligatorias y documentar las decisiones operativas y de riesgo.
+
+APROBACIÓN HUMANA: PENDIENTE.
+
+| Campo | Registro de la autoridad para F13-B |
 | --- | --- |
 | Responsable | ______________________________ |
 | Fecha | ______________________________ |

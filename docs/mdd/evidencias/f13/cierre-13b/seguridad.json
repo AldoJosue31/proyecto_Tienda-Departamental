@@ -1,0 +1,200 @@
+{
+  "sha": "ffd26879e973895bc480cbf255905131827c5b8a",
+  "tree": "9f3432e4aaa6d5d5f1d1677ee6aa8ea02c0efb42",
+  "queriedAtUtc": "2026-11-30T04:22:42.075Z",
+  "production": {
+    "exitCode": 0,
+    "checks": [
+      {
+        "project": "analytics",
+        "passed": true,
+        "counts": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        }
+      },
+      {
+        "project": "auth",
+        "passed": true,
+        "counts": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        }
+      },
+      {
+        "project": "catalog",
+        "passed": true,
+        "counts": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        }
+      },
+      {
+        "project": "crm",
+        "passed": true,
+        "counts": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        }
+      },
+      {
+        "project": "inventory",
+        "passed": true,
+        "counts": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        }
+      },
+      {
+        "project": "logistics",
+        "passed": true,
+        "counts": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        }
+      },
+      {
+        "project": "notification",
+        "passed": true,
+        "counts": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        }
+      },
+      {
+        "project": "orders",
+        "passed": true,
+        "counts": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        }
+      },
+      {
+        "project": "pricing",
+        "passed": true,
+        "counts": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        }
+      },
+      {
+        "project": "realtime",
+        "passed": true,
+        "counts": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        }
+      },
+      {
+        "project": "web",
+        "passed": true,
+        "counts": {
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "high": 0,
+          "critical": 0,
+          "total": 0
+        }
+      }
+    ]
+  },
+  "rootIncludingDevelopment": {
+    "exitCode": 1,
+    "counts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 9,
+      "high": 1,
+      "critical": 0,
+      "total": 10
+    },
+    "advisories": [
+      {
+        "package": "@vitest/mocker",
+        "id": "GHSA-qxg6-89mg-rqv8",
+        "severity": "moderate"
+      },
+      {
+        "package": "@vitest/mocker",
+        "id": "GHSA-xp26-3454-mjgp",
+        "severity": "moderate"
+      },
+      {
+        "package": "minimatch",
+        "id": "GHSA-g3hv-75wg-m249",
+        "severity": "moderate"
+      },
+      {
+        "package": "vite",
+        "id": "GHSA-698v-4r3x-3vcv",
+        "severity": "moderate"
+      },
+      {
+        "package": "vite",
+        "id": "GHSA-r825-w8mm-5pxw",
+        "severity": "moderate"
+      },
+      {
+        "package": "vite",
+        "id": "GHSA-587h-7wmj-h5pm",
+        "severity": "high"
+      },
+      {
+        "package": "vite",
+        "id": "GHSA-9jrq-w75r-8gcw",
+        "severity": "low"
+      },
+      {
+        "package": "vite",
+        "id": "GHSA-rq7h-c2jc-7f22",
+        "severity": "moderate"
+      },
+      {
+        "package": "vite",
+        "id": "GHSA-vfpm-58rq-9qcg",
+        "severity": "moderate"
+      }
+    ]
+  }
+}

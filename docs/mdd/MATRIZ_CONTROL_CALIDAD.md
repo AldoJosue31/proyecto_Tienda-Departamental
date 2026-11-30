@@ -1,5 +1,7 @@
 # Matriz de control de calidad · Fase 13
 
+El [corte de reevaluación F13-B](#reevaluación-f13-b) registra los resultados del mantenimiento. La matriz F13 conserva los resultados del corte original.
+
 **Identificadores de revisión.** V2 `8495031c2620f4800839f443d1347218b335cce1` (árbol `6d4c2eae538c98ee1b4f11719f6ba322d2621b71`). CI13 `ee851df7133d7c717ac5b74aa93757553e9f910c` (árbol `6fc58e31adfd311cff1384549c1b6476169c1fad`). Los resultados V2 se aplican a los mismos insumos conservados en CI13. El [expediente](evidencias/f13/README.md) relaciona los SHA con las comprobaciones y el [acta](ACTA_CONTROL_CALIDAD.md) resuelve el dictamen.
 
 | ID | Requisito | Criterio | Obligatorio | Tipo | Comando o procedimiento | Evidencia | SHA | Resultado | Limitación | Responsable | Decisión |
@@ -27,3 +29,26 @@
 | QG-DO-01 | AC-03/05/10/11 | Trazabilidad, prompt, agente, defectos, regresión y limitaciones por SHA | Sí | Documental | Cotejo de árboles, oráculos y reportes | [Expediente](evidencias/f13/README.md) · [Prompts](PROMPTS.md#p-mdd-13--quality-gate-y-acta) | CI13 / V2 | APROBADO | Un agente principal, sin delegación | QA | Conservar historial |
 | QG-NA-01 | AC-01/02 | Ejecutar generadores sobre V0 | Fuera del alcance | Documental | Consultar inventario de V0 | [GEN-01](evidencias/f12/MATRIZ_DIFERENCIAL.md) | `fc297e3c514cd2f0134bfc637f2a018aa6565f75` | NO APLICABLE | V0 carece de la infraestructura MDD | MDD | Mantener como referencia histórica |
 | QG-AU-01 | AC-10 | Autorizar entrega y decidir riesgos abiertos | Sí para liberar | Humana | Firmar acta después de resolver el dictamen y revisar evidencia | [Acta](ACTA_CONTROL_CALIDAD.md#dictamen-y-autorización) | CI13 / V2 | PENDIENTE DE APROBACIÓN HUMANA | Decisión reservada al responsable | Responsable de entrega | Pendiente |
+
+## Reevaluación F13-B
+
+**Mantenimiento B13** `ffd26879e973895bc480cbf255905131827c5b8a`, árbol `9f3432e4aaa6d5d5f1d1677ee6aa8ea02c0efb42`. V2 y CI13 mantienen su identidad histórica. Esta sección se lee con los requisitos, obligatoriedad, procedimientos y responsables de la matriz F13. Los criterios restantes conservan su alcance tras el cotejo de insumos. [Identidades y evidencia](evidencias/f13/cierre-13b/README.md).
+
+| ID original | Obligatorio | Verificación actual y revisión | Resultado F13-B | Limitación y decisión |
+| --- | --- | --- | --- | --- |
+| QG-MD-01 a QG-MD-03 | Sí | Secuencia MDD completa en B13 | APROBADO | 91/91 y siete huellas. Ejecución en entorno del job MDD. |
+| QG-MD-04 | Sí | Identidad de consumidores y artefactos B13, oráculos de integración V2 | APROBADO | Conserva M-01, M-03 y M-05 en el alcance histórico. |
+| QG-CO-01 y QG-CO-02 | Sí | CRM y web en B13. Paquetes restantes por identidad con V2 | APROBADO | Firmes en sus respectivos alcances. |
+| QG-CR-01 | Sí | `CT-F09-SEG-02` antes/después. Vitest obligatorio de CRM y web. HTTP y PostgreSQL aislados en B13 | APROBADO | Cero transacciones para rechazos. Reintento 202 sin duplicados y conflicto 409. Cerrar defecto en B13. [Ejecuciones](evidencias/f13/cierre-13b/controles-locales.json) · [PostgreSQL](evidencias/f13/cierre-13b/postgres.json) |
+| QG-FU-01 | Sí | Certificación histórica V2 y ensayo dirigido B13 | BLOQUEADO | Los pasos integrados que consumen el endpoint modificado requieren ejecución en la revisión nueva para acreditar la certificación completa. |
+| QG-PP-01 | Sí | Guardia y recorrido histórico, insumos conservados en B13 | APROBADO | Ventana de concurrencia abierta. Tratar como riesgo residual de interfaz. |
+| QG-SE-01 | Sí | Auditoría de producción de once locks en B13 | APROBADO | 11/11 sin hallazgos en la consulta. [Seguridad](evidencias/f13/cierre-13b/seguridad.json) |
+| QG-SE-02 | Seguimiento | Grafo web con desarrollo en B13 | FALLIDO | Un hallazgo alto y nueve moderados. Mantener seguimiento separado del umbral de producción. |
+| QG-CI-01 | Sí | Workflow idéntico a CI13 y casos estándar comprobados localmente en B13 | APROBADO | Jobs `web` y `services` cubren el defecto. El agregador conserva su regla. |
+| QG-CI-02 | Sí para CI remoto | `Application checks` de B13 | NO EJECUTADO | Queda pendiente la evidencia remota, incluida estabilidad. |
+| QG-OP-01 | Sí para acreditar RNF-09 | Serie de latencia de V2 y comparación de insumos | APROBADO | Referencia válida en su escenario medido. |
+| QG-OP-02 | Sí para acreditar RNF-09 | Estabilidad de 30 minutos para el mantenimiento | NO EJECUTADO | F01 y F12 conservan sus alcances históricos. |
+| QG-OP-03 y QG-OP-04 | Sí para acreditar RNF-09 | Retención, recuperación coordinada y metas | BLOQUEADO / PENDIENTE DE APROBACIÓN HUMANA | Mantener RNF-09 parcial. |
+| QG-FU-02 y QG-VI-01 | Sí para su alcance / para acreditar RNF-10 | Diferencial histórico V2 y cambio contractual dirigido B13 | APROBADO en selección / BLOQUEADO para cobertura integral | Mantener RNF-10 parcial. |
+| QG-DO-01 | Sí | Registro de revisiones, ejecuciones, prompt y limitaciones en B13 | APROBADO | Expediente local verificable. |
+| QG-AU-01 | Sí para liberar | Decisión de entrega de B13 | PENDIENTE DE APROBACIÓN HUMANA | Dictamen consolidado **BLOQUEADO POR FALTA DE EVIDENCIA**. [Acta](ACTA_CONTROL_CALIDAD.md#reevaluación-f13-b) |

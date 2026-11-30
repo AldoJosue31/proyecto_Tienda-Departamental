@@ -107,3 +107,13 @@ El seguimiento parte del [encargo de auditoría](PROMPTS.md#p-aud-01--auditoría
 | AC-10 | Evaluación de F13 completada. Dictamen técnico de producto RECHAZADO por el criterio obligatorio de CRM. Aprobación humana pendiente. |
 
 [Quality Gate](QUALITY_GATE.md) · [Matriz de control](MATRIZ_CONTROL_CALIDAD.md) · [Acta](ACTA_CONTROL_CALIDAD.md).
+
+## Evidencia añadida en Fase 13-B
+
+| Requisitos académicos | Resultado |
+| --- | --- |
+| AC-01/02 | 91 casos MDD y siete huellas. Los tres pilotos conservan su evidencia histórica aplicable. |
+| AC-04/07/09 | Reproducción original, regresiones obligatorias y ensayo aislado acreditan QG-CR-01 en mantenimiento. Certificación integrada y CI remoto de la revisión nueva pendientes. |
+| AC-10/11 | Commits funcional y de pruebas separados, revisión y árbol verificados, expediente de reevaluación y dictamen bloqueado. Aprobación humana pendiente. |
+
+[Expediente F13-B](evidencias/f13/cierre-13b/README.md) · [Acta](ACTA_CONTROL_CALIDAD.md#reevaluación-f13-b).

@@ -215,3 +215,7 @@ El catálogo registra 53 casos, 37 ejecutados con 35 aprobados y 2 fallidos, 9 b
 ## Ejecución MDD-13-01
 
 29 de noviembre de 2026, Ciudad de México. El agente principal verificó Git, cotejó V2 y añadió dos jobs a `Application checks`. Probó el gate en un worktree desechable con `npm ci`, renovó la auditoría de los once grafos de producción y conservó el seguimiento de desarrollo. Se documentaron fallos iniciales y reconfirmación del reproductor, la lógica de estados simulados y los resultados por revisión. Docker se inspeccionó en lectura. El alcance de F12 se reutilizó con sus oráculos y limitaciones. El acta emite RECHAZADO por el contrato de campañas y registra la aprobación humana pendiente. [Ejecuciones](evidencias/f13/README.md) · [Acta](ACTA_CONTROL_CALIDAD.md).
+
+## Ejecución MDD-13B-01
+
+29 de noviembre de 2026, Ciudad de México. Se reprodujo el oráculo original con el lockfile de CRM antes y después de exigir la clave explícita. Las nuevas suites fallaron con los blobs anteriores y aprobaron en `ffd2687`. PostgreSQL aislado verificó autorización, cero transacciones rechazadas, una campaña y un único outbox sin despacho. Se reconfirmó la secuencia MDD en el entorno de su job tras apartar los directorios ignorados de CRM en la copia temporal. QG-CR-01 aprobado, dictamen consolidado bloqueado por evidencia pendiente y aprobación humana pendiente. [Comandos y resultados](evidencias/f13/cierre-13b/README.md) · [Acta](ACTA_CONTROL_CALIDAD.md#reevaluación-f13-b).

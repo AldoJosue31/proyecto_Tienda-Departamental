@@ -147,3 +147,13 @@ Decisiones del agente principal dentro del [encargo P-MDD-06](PROMPTS.md#p-mdd-0
 | D-13-03 | Fijar el código de CI en un commit y registrar su evaluación en el cierre. | Permite citar el SHA y árbol comprobados sin referencia circular y mantener la revisión funcional V2 identificable. [Acta](ACTA_CONTROL_CALIDAD.md) |
 | D-13-04 | Aplicar la evidencia F12 a los mismos insumos y renovar la auditoría de producción. | Los locks y oráculos permanecen idénticos. La fuente de avisos cambia y el nuevo workflow requiere evidencia propia. [Aplicabilidad](evidencias/f13/README.md) |
 | D-13-05 | Mantener el contrato de CRM como obligatorio y elevar la decisión al responsable. | El fallo reproducido con doble es aplicable por identidad de código. La ventana de Pick & Pack y los pendientes RNF-09/10 conservan sus alcances. [Matriz](MATRIZ_CONTROL_CALIDAD.md) · [Acta](ACTA_CONTROL_CALIDAD.md) |
+
+## Fase 13-B · Corrección dirigida
+
+| ID | Decisión | Motivo y comprobación |
+| --- | --- | --- |
+| D-13B-01 | Exigir una clave explícita en BFF y CRM. | Ambos puntos fabricaban una clave al recibir vacío o ausencia. Se reutilizó la respuesta de clave obligatoria empleada por Orders y se preservó el error de longitud de CRM y su traducción web. |
+| D-13B-02 | Añadir casos a las suites estándar de CRM y web y ensayar HTTP con PostgreSQL aislado. | Los jobs requeridos del workflow detectan las dos reapariciones. El ensayo acotado comprobó cero transacciones ante rechazos, replay sin duplicados y outbox retenido. |
+| D-13B-03 | Conservar el rechazo histórico y emitir dictamen de bloqueo para el mantenimiento. | QG-CR-01 aprueba. La certificación nueva completa, CI remoto y los pendientes de RNF-09/10 conservan su obligatoriedad. La aprobación humana queda pendiente. |
+
+[Ejecuciones](evidencias/f13/cierre-13b/README.md) · [Acta](ACTA_CONTROL_CALIDAD.md#reevaluación-f13-b).

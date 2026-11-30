@@ -1,0 +1,25 @@
+{
+  "beforeDependencyInstallFreeBytes": 24807346176,
+  "beforePostgresAndBuilds": {
+    "freeBytes": 24191758336,
+    "containers": 24,
+    "volumes": 11,
+    "networks": 22,
+    "resourceIdentitySha256": "ac916147c91acd67fcbcb79cbc4966b2376eace40713b89a018a7d47970e43f6",
+    "postgresImage": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d"
+  },
+  "afterIsolatedResourcesRemoved": {
+    "freeBytes": 33151385600,
+    "containers": 24,
+    "volumes": 11,
+    "networks": 22,
+    "resourceIdentitySha256": "ac916147c91acd67fcbcb79cbc4966b2376eace40713b89a018a7d47970e43f6",
+    "disposableContainers": 0,
+    "dockerVersion": "29.9.3",
+    "composeVersion": "5.7.1"
+  },
+  "dockerMainIdentityPreserved": true,
+  "temporaryWorktreeRemoved": true,
+  "node": "25.0.0",
+  "npm": "9.7.1"
+}

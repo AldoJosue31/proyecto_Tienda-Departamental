@@ -80,3 +80,8 @@ No se observó una regresión funcional crítica nueva en la selección ejecutad
 - **HIST-PP-UI permanece abierto.** El conflicto optimista protege los cambios y permite reintento. Evaluación de severidad media sobre el flujo interactivo, con frecuencia operativa desconocida. La prioridad y el tratamiento corresponden al responsable del tablero.
 
 [Impacto y mitigación](../ACTA_CONTROL_CALIDAD.md#defectos-riesgos-residuales-y-decisión) · [Criterios](../MATRIZ_CONTROL_CALIDAD.md).
+
+## Seguimiento de Fase 13-B
+
+- **F09-CRM-01 corregido y verificado en mantenimiento.** BFF y CRM exigen clave explícita y conservan la autorización, límite de longitud y deduplicación. La reproducción original pasó de una llamada a transacción sin clave a cero. Las suites obligatorias detectan el comportamiento previo y PostgreSQL aislado confirmó cero escrituras ante rechazos y un único outbox ante reintentos. QG-CR-01 aprobado para `ffd2687`. El defecto sigue reproducible en la referencia histórica V2. [Evidencias F13-B](../evidencias/f13/cierre-13b/README.md).
+- **HIST-PP-UI sigue abierto.** Conserva su 409 protector, su alcance interactivo y el tratamiento pendiente registrado en F13. [Matriz](../MATRIZ_CONTROL_CALIDAD.md#reevaluación-f13-b).

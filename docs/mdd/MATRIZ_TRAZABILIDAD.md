@@ -236,3 +236,7 @@ El catálogo vincula pruebas dirigidas locales y antecedentes por revisión. Los
 | AC-03/04/05/07/10/11 | QG-CO, QG-CI, QG-DO y QG-AU respaldan suites por SHA, comprobación local del workflow, registros y autorización pendiente. |
 
 [Matriz consolidada](MATRIZ_CONTROL_CALIDAD.md) · [Acta](ACTA_CONTROL_CALIDAD.md).
+
+## Corrección independiente de CRM · Fase 13-B
+
+RF-16 y RNF-03 enlazan `CT-F09-SEG-02`, F09-CRM-01 y QG-CR-01 con la reproducción original antes/después, las regresiones estándar de CRM y BFF y el ensayo HTTP con PostgreSQL aislado de `ffd2687`. Las rutas y consumidores de M-01, M-03 y M-05 conservan sus fuentes y oráculos históricos. [Evidencias](evidencias/f13/cierre-13b/README.md) · [Matriz de reevaluación](MATRIZ_CONTROL_CALIDAD.md#reevaluación-f13-b).

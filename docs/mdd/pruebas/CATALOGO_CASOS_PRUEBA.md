@@ -794,6 +794,8 @@ Cada estado se refiere a la ejecución F09 y a la frontera descrita. Los informe
 | Oráculo | [Contrato de campañas](../../arquitectura.md#fase-12-campañas-y-notification) · [Requisitos y reglas](../../../AUDITORIA_TECNICA.md#8-requisitos-funcionales-y-no-funcionales) |
 | Defecto | [F09-CRM-01](REGISTRO_DEFECTOS.md#f09-crm-01) |
 
+**Reevaluación F13-B · APROBADO en `ffd2687`.** El mismo oráculo pasa con cero llamadas al quitar la generación implícita. Las suites estándar de CRM y BFF incorporan los casos de clave ausente, vacía o con espacios, longitud fuera de límite, clave válida y autorización web. El ensayo HTTP con PostgreSQL aislado compara las tablas ante rechazo, creación, reintento y conflicto al cambiar el payload. Se conserva arriba el estado histórico de F09. [Ejecuciones y condiciones](../evidencias/f13/cierre-13b/README.md).
+
 ### CT-F09-SEG-03
 
 **Objetivo** Distinguir alta y última compra exactamente en el corte.
