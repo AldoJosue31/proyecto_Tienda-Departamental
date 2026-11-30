@@ -117,3 +117,14 @@ El seguimiento parte del [encargo de auditoría](PROMPTS.md#p-aud-01--auditoría
 | AC-10/11 | Commits funcional y de pruebas separados, revisión y árbol verificados, expediente de reevaluación y dictamen bloqueado. Aprobación humana pendiente. |
 
 [Expediente F13-B](evidencias/f13/cierre-13b/README.md) · [Acta](ACTA_CONTROL_CALIDAD.md#reevaluación-f13-b).
+
+## Evidencia añadida en Fase 14
+
+| Requisitos | Evidencia entregada | Estado para revisión académica |
+| --- | --- | --- |
+| AC-01/02 | [Informe](INFORME_FINAL.md#13-metamodelos-pim-y-psm) e [índice de los pilotos](INDICE_EVIDENCIAS.md). | Modelos, generación, ejecución y mutaciones respaldados por sus fases originales. |
+| AC-03/05/06/07 | [Índice de encargos](PROMPTS.md#índice-de-encargos-ejecutados), [tester](pruebas/INFORME_AGENTE_TESTER.md) y [simulación](pruebas/SIMULACION_USUARIOS.md). | Agentes, casos formales y perfiles trazables a los registros de ejecución. |
+| AC-04/08/09 | [Comparación histórica](INFORME_FINAL.md#21-comparación-v0-candidato-v1-v2-y-mantenimiento). | Evidencia por alcance y por SHA. Alcance operativo y visual pendiente donde corresponde. |
+| AC-10 | [Acta](ACTA_CONTROL_CALIDAD.md#reevaluación-f13-b) y [entrada de auditoría](ENTRADA_AUDITORIA_F15.md). | Dictamen bloqueado por falta de evidencia y aprobación humana pendiente. |
+| AC-11 | [Informe](INFORME_FINAL.md), [bitácora](BITACORA.md#ejecución-mdd-14-01), [prompts](PROMPTS.md#p-mdd-14--documentación-académica-final) e [índice](INDICE_EVIDENCIAS.md). | Expediente consolidado para revisión independiente. |
+| AC-12 | [README](../../README.md#proyecto-académico-de-desarrollo-basado-en-modelos), [guía](GUIA_DEMOSTRACION.md) y [revisión de publicación](REVISION_PUBLICACION.md). | Presentación local preparada. Pendientes de publicación y autorización conservados. |

@@ -4,6 +4,8 @@ Aplicación de tienda departamental con catálogo, compras online, caja de venta
 
 La interfaz usa Next.js 16 y React 19. El backend tiene diez microservicios NestJS detrás de Kong, bases PostgreSQL independientes, Redis, RabbitMQ y actualizaciones por Socket.IO. Consulta los [contratos y la arquitectura](docs/arquitectura.md) para los detalles técnicos.
 
+[Consultar el proyecto académico MDD](#proyecto-académico-de-desarrollo-basado-en-modelos)
+
 ## Requisitos
 
 - Git.
@@ -158,3 +160,37 @@ Las guías históricas pueden mencionar 3005, 3105 o imágenes locales congelada
 - [Arquitectura y contratos](docs/arquitectura.md): dominios, permisos y API.
 
 Las versiones descartadas de documentos e imágenes pueden recuperarse desde el historial de Git. Los temporales de Office, cachés, dependencias, secretos y resultados locales de pruebas se excluyen mediante `.gitignore`.
+
+## Proyecto académico de Desarrollo Basado en Modelos
+
+Sobre la tienda departamental preexistente, el proyecto de la Facultad de Ciencias de la Computación de la BUAP integra tres pilotos. PIM JSON validados se transforman en PSM y luego en cuatro módulos TypeScript que consumen los microservicios.
+
+| Piloto | Integración en el flujo real |
+| --- | --- |
+| [M-01 · Pick & Pack](docs/mdd/PILOTO_M01_PICK_PACK.md) | Logistics evalúa la política generada de estados y guardias para empaque, despacho y entrega. |
+| [M-03 · Inventory](docs/mdd/PILOTO_M03_INVENTORY.md) | Inventory consume cálculos de existencia, predicado de bajo stock y límites de entrada generados. |
+| [M-05 · RabbitMQ y Realtime](docs/mdd/PILOTO_M05_RABBITMQ_REALTIME.md) | Inventory publica con el contrato generado y Realtime configura el binding y proyecta la actualización autorizada por Socket.IO. |
+
+Para reproducir una revisión de la entrega, comprobar su identidad con `git rev-parse HEAD` antes de seguir la instalación local. El comando de clonación anterior instala la referencia habitual de la tienda. En la copia que contiene la rama local, seleccionar la entrega con `git switch feature/mdd-fase-14-documentacion`. Si se recibe otra copia de la entrega académica, identificar el SHA antes del arranque. [Comparación de revisiones](docs/mdd/INFORME_FINAL.md#21-comparación-v0-candidato-v1-v2-y-mantenimiento)
+
+Desde la raíz de la revisión académica, con Node.js 22:
+
+```bash
+npm ci
+npm run mdd:validate
+npm run mdd:check
+npm run mdd:test
+```
+
+Después de editar un PIM en una copia de trabajo, ejecutar `npm run mdd:transform` y `npm run mdd:generate` en ese orden. Repetir `npm run mdd:check` para detectar deriva. Los [comandos y formatos](docs/mdd/INFRAESTRUCTURA_MDD.md) explican qué lee y escribe cada paso.
+
+Las verificaciones habituales cubren web y microservicios. La [certificación integrada](docs/mdd/QUALITY_GATE.md) usa Docker y Chromium con fixtures aislados. El [workflow](.github/workflows/ci.yml) incorpora MDD y un agregador que exige éxito de web, servicios, integración y MDD. La [guía académica](docs/mdd/GUIA_DEMOSTRACION.md) contempla una demostración con la aplicación funcionando o con evidencia ya archivada.
+
+| Documento | Contenido |
+| --- | --- |
+| [Informe académico final](docs/mdd/INFORME_FINAL.md) | Alcance, arquitectura, modelos, agentes, pruebas, refactorización y resultados. |
+| [Índice de evidencias](docs/mdd/INDICE_EVIDENCIAS.md) | SHA, procedimientos, modelos, diagramas, capturas y resultados por fase. |
+| [Trazabilidad](docs/mdd/MATRIZ_TRAZABILIDAD.md) y [prompts](docs/mdd/PROMPTS.md) | Requisitos, oráculos y encargos documentados. |
+| [Acta vigente](docs/mdd/ACTA_CONTROL_CALIDAD.md#reevaluación-f13-b) | Estado por criterio, reevaluación de CRM y decisión de calidad. |
+
+**Estado técnico.** F12 acreditó 481/481 pruebas y certificación 13/13 en la V2 histórica. F13-B corrigió F09-CRM-01 y aprobó QG-CR-01 en mantenimiento. La certificación completa del mantenimiento, GitHub Actions remoto y parte de RNF-09 y RNF-10 siguen pendientes. La ventana de concurrencia en Pick & Pack permanece abierta y los hallazgos de desarrollo siguen en seguimiento. Dictamen **BLOQUEADO POR FALTA DE EVIDENCIA**, aprobación humana **PENDIENTE**. [Expediente de mantenimiento](docs/mdd/evidencias/f13/cierre-13b/README.md)

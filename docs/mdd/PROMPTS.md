@@ -3208,3 +3208,40 @@ El agente principal Codex ejecutó el encargo y realizó las comprobaciones, el 
 ## P-MDD-13-B · Corrección de F09-CRM-01
 
 El agente principal Codex ejecutó la corrección autorizada, reprodujo el defecto y reevaluó el Quality Gate. El archivo preserva el texto recibido y sus escapes. [Encargo literal](evidencias/f13/cierre-13b/prompt-recibido.md) · [Ejecuciones](evidencias/f13/cierre-13b/README.md).
+
+## P-MDD-14 · Documentación académica final
+
+El agente principal Codex ejecutó el encargo del 29 de noviembre de 2026 sin subagentes. El [mensaje recibido](evidencias/f14/prompt-recibido.md) conserva el texto completo y normaliza los escapes de presentación Markdown. La inspección de privacidad no requirió redacciones. [Bitácora](BITACORA.md#ejecución-mdd-14-01) · [Resultados](INFORME_FINAL.md)
+
+## Índice de encargos ejecutados
+
+| Fase | Encargos y registros | Ejecución documentada |
+| --- | --- | --- |
+| 00 | [Preparación](#p-mdd-00--preparación) · [Auditoría antecedente](#p-aud-01--auditoría-técnica-original) | Agente principal y alcance autorizado por el usuario. |
+| 01 | [Línea base](#p-mdd-01--establecimiento-de-la-línea-base-v0) | Agente principal y runners aislados. |
+| 02 | [Modelado](#p-mdd-02--modelado-funcional-estructural-y-arquitectónico) | Agente principal en el rol de modelado. |
+| 03 | [Diseño](#p-mdd-03--diseño-de-la-infraestructura-mdd) | Agente principal en el rol de arquitectura. |
+| 04 | [Generadores](#p-mdd-04--implementación-de-la-infraestructura-mdd) | Agente principal y comandos de validación. |
+| 05 | [Pick & Pack](#p-mdd-05--integración-del-piloto-pick--pack) | Agente principal, caracterización, integración y reproductores. |
+| 06 | [Inventory](#p-mdd-06--integración-del-piloto-estructural-de-inventory) | Agente principal y oráculos de persistencia y eventos. |
+| 07 | [RabbitMQ y Realtime](#p-mdd-07--inventory-rabbitmq-y-realtime) | Agente principal, caracterización en imágenes, compatibilidad y mutación. [Bitácora](BITACORA.md#ejecución-mdd-07-01) |
+| 08 | [Validación](#p-mdd-08--validación-integral-de-v1) | Principal ejecutó suites y Docker. Los subagentes reales `comparacion` y `principal` hicieron revisión y preparación, respectivamente. |
+| 08-B | [Encargo y reanudación](#p-mdd-08-b--resolución-de-bloqueos) | Principal, con correcciones separadas de acuse y dependencias. |
+| 08-C | [Corrección y reanudación](#p-mdd-08-c--corrección-independiente-de-concurrencia) | Usuario autorizó corregir el consumidor y reanudar. Principal reprodujo con broker y PostgreSQL. |
+| 09 | [Encargo y delegación literal](#p-mdd-09--agente-tester-y-casos-formales) | `/root/tester` es un subagente real. El principal dirigió la campaña y verificó sus resultados con locks fijados. |
+| 10 | [Encargo y once consignas](#p-mdd-10--simulación-de-perfiles) | Principal seleccionó y reconfirmó casos. Playwright en Chromium ejecutó las interacciones de los once perfiles ficticios. `8f1d44b` corrige el oráculo autorizado. |
+| 11 | [Refactorización](#p-mdd-11--refactorización-y-v2-candidata) | Principal hizo caracterización previa, refactor y comparación. |
+| 12 | [Regresión y reanudación](#p-mdd-12--regresión-y-reanudación) | Principal y scripts de campaña por revisión. |
+| 13 | [Quality Gate y acta](#p-mdd-13--quality-gate-y-acta) | Principal y comprobaciones locales del control. |
+| 13-B | [Corrección CRM](#p-mdd-13-b--corrección-de-f09-crm-01) | Usuario autorizó la corrección. Principal verificó ambas fronteras y reevaluó el criterio. |
+| 14 | [Documentación](#p-mdd-14--documentación-académica-final) | Principal y cotejos de archivos, Git y Markdown. |
+
+Los roles conceptuales ordenan actividades del agente principal, salvo delegaciones con evidencia de ejecución. Los scripts y perfiles simulados tienen sus propios resultados. Las decisiones de autorización, firma y entrega corresponden a las personas responsables. Los expedientes registran las sanitizaciones de evidencias donde aplican. [Decisiones](DECISIONES.md) · [Revisión de publicación](REVISION_PUBLICACION.md)
+
+### Consignas ejecutadas en F10
+
+- [USR-01 · Catálogo y acceso de visitante](evidencias/simulacion-usuarios/prompts-perfiles.md#usr-01) · [USR-02 · Registro y confirmación](evidencias/simulacion-usuarios/prompts-perfiles.md#usr-02) · [USR-03 · Compra de cliente activo](evidencias/simulacion-usuarios/prompts-perfiles.md#usr-03) · [USR-04 · Límites de stock](evidencias/simulacion-usuarios/prompts-perfiles.md#usr-04).
+- [USR-05 · Venta física](evidencias/simulacion-usuarios/prompts-perfiles.md#usr-05) · [USR-06 · Reabastecimiento](evidencias/simulacion-usuarios/prompts-perfiles.md#usr-06) · [USR-07 · Preparación y despacho](evidencias/simulacion-usuarios/prompts-perfiles.md#usr-07).
+- [USR-08 · Repartidor asignado](evidencias/simulacion-usuarios/prompts-perfiles.md#usr-08) · [USR-09 · Repartidor ajeno](evidencias/simulacion-usuarios/prompts-perfiles.md#usr-09) · [USR-10 · Dashboard de administración](evidencias/simulacion-usuarios/prompts-perfiles.md#usr-10) · [USR-11 · Restricciones y cierre de sesión](evidencias/simulacion-usuarios/prompts-perfiles.md#usr-11).
+
+La [matriz por perfil](pruebas/SIMULACION_USUARIOS.md#matriz-de-resultados-por-perfil) vincula cada consigna con casos formales, efectos y capturas.

@@ -219,3 +219,14 @@ El catálogo registra 53 casos, 37 ejecutados con 35 aprobados y 2 fallidos, 9 b
 ## Ejecución MDD-13B-01
 
 29 de noviembre de 2026, Ciudad de México. Se reprodujo el oráculo original con el lockfile de CRM antes y después de exigir la clave explícita. Las nuevas suites fallaron con los blobs anteriores y aprobaron en `ffd2687`. PostgreSQL aislado verificó autorización, cero transacciones rechazadas, una campaña y un único outbox sin despacho. Se reconfirmó la secuencia MDD en el entorno de su job tras apartar los directorios ignorados de CRM en la copia temporal. QG-CR-01 aprobado, dictamen consolidado bloqueado por evidencia pendiente y aprobación humana pendiente. [Comandos y resultados](evidencias/f13/cierre-13b/README.md) · [Acta](ACTA_CONTROL_CALIDAD.md#reevaluación-f13-b).
+
+## Ejecución MDD-14-01
+
+**Fecha** 29 de noviembre de 2026, Ciudad de México. **Ejecutor** agente principal Codex, sin subagentes. **Encargo** [P-MDD-14](PROMPTS.md#p-mdd-14--documentación-académica-final). Se encontró el repositorio Git en la carpeta de la aplicación dentro del espacio de trabajo. Se creó `feature/mdd-fase-14-documentacion` desde `0fc406b` con el árbol inicial limpio.
+
+- Se cotejaron `git status`, `git log`, `git rev-parse`, `git ls-tree`, `git diff` y los expedientes de F00–F13-B. La validación abarcó 70 archivos Markdown, 2.357 enlaces relativos, 509 fragmentos y 108 referencias a SVG/PNG, sin destinos o fragmentos inválidos en ese alcance. El archivo Git del árbol preparado permitió verificar comandos y rutas de instalación, 30 apartados del informe, artefactos y resultados de los reportes JSON. Se cotejaron diez pares commit/árbol y la identidad de 845 rutas fuera de la documentación.
+- Se consolidaron 30 apartados académicos, el recorrido de demostración de 18 minutos, la evidencia por revisión y la entrada F15. Se inspeccionaron visualmente tres capturas F10 sin generar archivos de imagen.
+- La revisión de publicación recorrió blobs de Git accesibles, inventarió archivos sensibles y grandes y verificó metadatos del Word. Los hallazgos de rutas locales y autoría histórica quedan como asuntos de preparación de publicación. [Revisión](REVISION_PUBLICACION.md)
+- Se preservaron resultados históricos y alcance dirigido de F13-B. Se realizó validación documental ligera, sin campañas de aplicación ni compilaciones. F15 queda pendiente de autorización.
+
+[Informe](INFORME_FINAL.md) · [Demostración](GUIA_DEMOSTRACION.md) · [Índice](INDICE_EVIDENCIAS.md) · [Entrada F15](ENTRADA_AUDITORIA_F15.md)

@@ -2,7 +2,7 @@
 
 **Actualización** 29 de noviembre de 2026, Ciudad de México.
 
-**Fases 00–13 y mantenimiento F13-B ejecutados en sus alcances documentados. V1 validada en F08-C. V2 validada en el alcance de regresión de F12 y con dictamen histórico F13 RECHAZADO. F13-B corrigió F09-CRM-01 y su dictamen consolidado es BLOQUEADO POR FALTA DE EVIDENCIA. RNF-09 y RNF-10 parciales. Aprobación humana y fases 14–15 pendientes.** [Dictamen V1](VALIDACION_V1.md#22-reanudación-y-cierre-de-fase-08-c) · [Dictamen V2](RESULTADOS_REGRESION.md) · [Reevaluación](ACTA_CONTROL_CALIDAD.md#reevaluación-f13-b).
+**Fases 00–13 y mantenimiento F13-B ejecutados en sus alcances documentados. V1 validada en F08-C. V2 validada en el alcance de regresión de F12 y con dictamen histórico F13 RECHAZADO. F13-B corrigió F09-CRM-01 y su dictamen consolidado es BLOQUEADO POR FALTA DE EVIDENCIA. RNF-09 y RNF-10 parciales. F14 documentada. Aprobación humana y auditoría F15 pendientes.** [Dictamen V1](VALIDACION_V1.md#22-reanudación-y-cierre-de-fase-08-c) · [Dictamen V2](RESULTADOS_REGRESION.md) · [Reevaluación](ACTA_CONTROL_CALIDAD.md#reevaluación-f13-b).
 
 **Rama de Fase 08** `feature/mdd-fase-08-validacion-v1`, desde `5c65a41f3ac7e6525b5f5a77033e2007c44a9d28`. El árbol de pruebas inicial fue `3a2de582e9b75ec855f4427e72d8bf1128b9bc04`. El árbol corregido para empaquetado es `f2c576d69df7752fe175dbeb5cd6c1995d6563fe`.
 
@@ -97,3 +97,9 @@ Rama `feature/mdd-fase-13-quality-gate` desde el cierre F12 `de7165d`. Los contr
 ## Fase 13-B · Mantenimiento CRM
 
 Rama `maintenance/mdd-fase-13b-crm` desde `2916b7a`. La revisión verificada `ffd26879e973895bc480cbf255905131827c5b8a`, árbol `9f3432e4aaa6d5d5f1d1677ee6aa8ea02c0efb42`, corrige F09-CRM-01 con regresiones estándar en CRM y web. Los tres pilotos y sus evidencias siguen aplicables. La certificación conjunta, ejecución remota y acreditación completa de RNF-09 y RNF-10 siguen pendientes. Pick & Pack conserva el riesgo interactivo. Aprobación humana pendiente. [Expediente](evidencias/f13/cierre-13b/README.md) · [Matriz de reevaluación](MATRIZ_CONTROL_CALIDAD.md#reevaluación-f13-b).
+
+## Fase 14 · Documentación académica final
+
+Rama local `feature/mdd-fase-14-documentacion` desde `0fc406b`. Se consolidaron el [informe](INFORME_FINAL.md), la [guía de demostración](GUIA_DEMOSTRACION.md), el [índice](INDICE_EVIDENCIAS.md), el [README](../../README.md#proyecto-académico-de-desarrollo-basado-en-modelos) y la [revisión de publicación](REVISION_PUBLICACION.md). El código funcional, CI, contratos, modelos, dependencias y artefactos generados mantienen identidad con la base de F14. [Bitácora](BITACORA.md#ejecución-mdd-14-01)
+
+La [entrada de auditoría](ENTRADA_AUDITORIA_F15.md) identifica revisiones, criterios y discrepancias para F15. Permanecen pendientes la certificación integrada de mantenimiento, GitHub Actions remoto y los pendientes RNF-09/RNF-10. La carrera del tablero y los hallazgos de desarrollo siguen registrados. [Acta vigente](ACTA_CONTROL_CALIDAD.md#reevaluación-f13-b)

@@ -240,3 +240,14 @@ El catálogo vincula pruebas dirigidas locales y antecedentes por revisión. Los
 ## Corrección independiente de CRM · Fase 13-B
 
 RF-16 y RNF-03 enlazan `CT-F09-SEG-02`, F09-CRM-01 y QG-CR-01 con la reproducción original antes/después, las regresiones estándar de CRM y BFF y el ensayo HTTP con PostgreSQL aislado de `ffd2687`. Las rutas y consumidores de M-01, M-03 y M-05 conservan sus fuentes y oráculos históricos. [Evidencias](evidencias/f13/cierre-13b/README.md) · [Matriz de reevaluación](MATRIZ_CONTROL_CALIDAD.md#reevaluación-f13-b).
+
+## Consolidación documental · Fase 14
+
+| Traza | Evidencia consolidada | Alcance verificado |
+| --- | --- | --- |
+| RF-14 → M-01 → PP-T02 → T-M-01-01/02 | [Piloto](PILOTO_M01_PICK_PACK.md) · [Mutación](evidencias/f05/resultado.json) | Política real de transición y persistencia. Ventana interactiva registrada. |
+| RF-10 → M-03 → INV-04 → T-M-03-01/02 | [Piloto](PILOTO_M03_INVENTORY.md) · [Mutación](evidencias/f06/resultado.json) | Paridad SQL dirigida y cambio de evento de bajo stock. |
+| RF-13 → M-05 → EVT-B02 → T-M-05-01/02 | [Piloto](PILOTO_M05_RABBITMQ_REALTIME.md) · [Mutación](evidencias/f07/mutated.json) | Broker, topología derivada y socket autorizado. |
+| RF-16/RNF-03 → F09-CRM-01 → QG-CR-01 | [F13-B](evidencias/f13/cierre-13b/README.md) | Corrección y regresiones de `ffd2687`. Certificación conjunta pendiente. |
+| RNF-09/10 → F12/F13/F13-B | [Resultados](RESULTADOS_REGRESION.md) · [Matriz vigente](MATRIZ_CONTROL_CALIDAD.md#reevaluación-f13-b) | Parciales. Identidades, muestra funcional y visual y evidencia operativa diferenciadas. |
+| AC-11/12 → F14 | [Índice](INDICE_EVIDENCIAS.md) · [Guía](GUIA_DEMOSTRACION.md) · [Entrada F15](ENTRADA_AUDITORIA_F15.md) | Recuperación de ruta, artefacto, modelo, prueba y revisión aplicable. |

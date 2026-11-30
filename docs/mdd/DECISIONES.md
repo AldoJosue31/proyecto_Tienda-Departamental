@@ -157,3 +157,13 @@ Decisiones del agente principal dentro del [encargo P-MDD-06](PROMPTS.md#p-mdd-0
 | D-13B-03 | Conservar el rechazo histórico y emitir dictamen de bloqueo para el mantenimiento. | QG-CR-01 aprueba. La certificación nueva completa, CI remoto y los pendientes de RNF-09/10 conservan su obligatoriedad. La aprobación humana queda pendiente. |
 
 [Ejecuciones](evidencias/f13/cierre-13b/README.md) · [Acta](ACTA_CONTROL_CALIDAD.md#reevaluación-f13-b).
+
+## Decisiones de Fase 14
+
+| ID | Decisión | Fundamento comprobable |
+| --- | --- | --- |
+| D-14-01 | Consolidar desde `0fc406b` exclusivamente en documentación y abrir una rama local. | Mandato de preservación del [encargo F14](evidencias/f14/prompt-recibido.md), con cotejo de Git. |
+| D-14-02 | Conservar identidades y denominadores de V0, candidato, V1, V2 y mantenimiento. | La evidencia F12 y F13-B cubre revisiones y controles diferentes. [Comparación](INFORME_FINAL.md#21-comparación-v0-candidato-v1-v2-y-mantenimiento) |
+| D-14-03 | Reutilizar diagramas y capturas, con flujo de transformación en Mermaid y una demostración de 18 minutos adaptable. | La reconstrucción del flujo se apoya en archivos existentes y protocolos reproducibles. [Guía](GUIA_DEMOSTRACION.md) |
+| D-14-04 | Preservar evidencias adversas y registrar riesgos antes de cualquier publicación. | Rutas locales y metadatos heredados conservados para tratamiento bajo decisión humana. [Revisión](REVISION_PUBLICACION.md) |
+| D-14-05 | Entregar a F15 una entrada de auditoría con criterios pendientes y discrepancias aparentes. | El dictamen F13-B y la aprobación humana conservan su estado. [Entrada](ENTRADA_AUDITORIA_F15.md) |
